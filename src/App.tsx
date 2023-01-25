@@ -17,6 +17,7 @@ export function App(props: { rootId: DocumentId }) {
   const newTodoInput = useRef<HTMLInputElement>(null)
   const [localState, setLocalState] = useState<LocalState>({
     filter: Filter.all,
+    userId: null
   })
   const { filter } = localState
 

@@ -13,7 +13,7 @@ export interface SharedState {
 
 export interface LocalState {
   filter: Filter
-  userId: string
+  userId: string | null
 }
 
 export interface TodoData {

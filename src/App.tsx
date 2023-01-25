@@ -1,7 +1,8 @@
 import { DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import cx from "classnames"
-import { useRef, useState } from "react"
+import { useRef } from "react"
+import { useLocalStorageState } from "./hooks/useLocalStorageState"
 
 import { Todo } from "./Todo.js"
 
@@ -16,10 +17,13 @@ import { UserSelect } from "./UserSelect.js"
 
 export function App(props: { rootId: DocumentId }) {
   const newTodoInput = useRef<HTMLInputElement>(null)
-  const [localState, setLocalState] = useState<LocalState>({
-    filter: Filter.all,
-    userId: null,
-  })
+  const [localState, setLocalState] = useLocalStorageState<LocalState>(
+    "localState",
+    {
+      filter: Filter.all,
+      userId: null,
+    }
+  )
   const { filter, userId } = localState
 
   const repo = useRepo()

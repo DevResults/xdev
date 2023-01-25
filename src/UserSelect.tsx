@@ -16,9 +16,9 @@ export const UserSelect = ({ value, onChange }: SelectProps) => {
       <option value="" disabled>
         Sign in...
       </option>
-      {USERS.map(user => (
-        <option value={user.userId}>
-          {user.firstName} {user.lastName}
+      {USERS.map(({ userId, firstName, lastName }) => (
+        <option key={userId} value={userId}>
+          {firstName} {lastName}
         </option>
       ))}
     </select>

@@ -12,14 +12,15 @@ import {
   SharedState,
   TodoData,
 } from "./types.js"
+import { UserSelect } from "./UserSelect.js"
 
 export function App(props: { rootId: DocumentId }) {
   const newTodoInput = useRef<HTMLInputElement>(null)
   const [localState, setLocalState] = useState<LocalState>({
     filter: Filter.all,
-    userId: null
+    userId: null,
   })
-  const { filter } = localState
+  const { filter, userId } = localState
 
   const repo = useRepo()
 
@@ -52,6 +53,14 @@ export function App(props: { rootId: DocumentId }) {
       const todo = await repo.find<TodoData>(id).value()
       if (todo.completed) destroy(id)
     }
+  }
+
+  const onLogin = (newValue: string) => {
+    setLocalState(state => ({ ...state, userId: newValue }))
+  }
+
+  if (userId == null) {
+    return <UserSelect value={userId ?? ""} onChange={onLogin} />
   }
 
   return (

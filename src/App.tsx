@@ -5,17 +5,26 @@ import { useRef, useState } from "react"
 
 import { Todo } from "./Todo.js"
 
-import { ExtendedArray, Filter, State, TodoData } from "./types.js"
+import {
+  ExtendedArray,
+  Filter,
+  LocalState,
+  SharedState,
+  TodoData,
+} from "./types.js"
 
 export function App(props: { rootId: DocumentId }) {
   const newTodoInput = useRef<HTMLInputElement>(null)
-  const [filter, setFilter] = useState<Filter>(Filter.all)
+  const [localState, setLocalState] = useState<LocalState>({
+    filter: Filter.all,
+  })
+  const { filter } = localState
 
   const repo = useRepo()
 
   const { rootId: documentId } = props
 
-  const [state, changeState] = useDocument<State>(documentId)
+  const [state, changeState] = useDocument<SharedState>(documentId)
 
   const destroy = (id: DocumentId) => {
     changeState(s => {
@@ -139,7 +148,7 @@ export function App(props: { rootId: DocumentId }) {
                           className={buttonStyle}
                           onClick={e => {
                             e.preventDefault()
-                            setFilter(key)
+                            setLocalState(s => ({ ...s, filter: key }))
                           }}
                         >
                           {key}

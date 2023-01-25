@@ -6,8 +6,12 @@ export interface ExtendedArray<T> extends Array<T> {
   deleteAt(index: number, numDelete?: number): ExtendedArray<T>
 }
 
-export interface State {
+export interface SharedState {
   todos: DocumentId[]
+}
+
+export interface LocalState {
+  filter: Filter
 }
 
 export interface TodoData {

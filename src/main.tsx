@@ -6,7 +6,7 @@ import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
 import React from "react"
 import ReactDOM from "react-dom/client"
 import { App } from "./App.js"
-import { State } from "./types.js"
+import { SharedState } from "./types.js"
 import "./index.css"
 
 const repo = new Repo({
@@ -28,7 +28,7 @@ const getRootId = () => {
   if (idFromHash) return idFromHash as DocumentId
 
   // create an empty document
-  const handle = repo.create<State>()
+  const handle = repo.create<SharedState>()
   // set its initial state
   handle.change(s => {
     s.todos = []

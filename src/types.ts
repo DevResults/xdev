@@ -8,10 +8,12 @@ export interface ExtendedArray<T> extends Array<T> {
 
 export interface SharedState {
   todos: DocumentId[]
+  dones: DocumentId[]
 }
 
 export interface LocalState {
   filter: Filter
+  userId: string
 }
 
 export interface TodoData {
@@ -20,9 +22,25 @@ export interface TodoData {
   completed: boolean
 }
 
+export interface DoneData {
+  id: DocumentId
+  content: string
+  userId: string
+  date: string // yyyy-mm-dd
+  // TODO: maybe use JodaTime or something?
+  // clientId: string
+}
+
 export const Filter = {
   all: "all",
   incomplete: "incomplete",
   completed: "completed",
 } as const
 export type Filter = typeof Filter[keyof typeof Filter]
+
+export interface User {
+  userId: string
+  avatarUrl: string
+  firstName: string
+  lastName: string
+}

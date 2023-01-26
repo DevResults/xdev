@@ -26,9 +26,12 @@ export interface DoneData {
   id: DocumentId
   content: string
   userId: string
-  date: string // yyyy-mm-dd
+
   // TODO: maybe use JodaTime or something?
-  // clientId: string
+  date: string // yyyy-mm-dd
+
+  // At some point will want to be associate Dones with projects or clients
+  // clientId: string // subdomain? projectId?
 }
 
 export const Filter = {

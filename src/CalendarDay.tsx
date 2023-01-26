@@ -34,10 +34,8 @@ export const CalendarDay = ({
       </h2>
       <div className="font-normal text-gray-700 dark:text-gray-400">
         <ul>
-          {dones.map(({ id, content }) => (
-            <li key={id}>
-              <Done documentId={id} onDestroy={onDestroyDone} />
-            </li>
+          {dones.map(({ id }) => (
+            <Done key={id} documentId={id} onDestroy={onDestroyDone} />
           ))}
         </ul>
       </div>

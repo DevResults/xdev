@@ -26,7 +26,7 @@ export const CalendarWeek = ({ dones }: CalendarWeekProps) => {
     daysOfWeek.push(date)
   }
   return (
-    <div className="flex h-screen pt-2 pb-96 bg-primary-50">
+    <div className="flex h-full w-full">
       {daysOfWeek.map(dayOfWeek => {
         const donesOfDay = dones.filter(d => {
           return (

@@ -12,9 +12,13 @@ export function App({ rootId }: { rootId: DocumentId }) {
     setLocalState(state => ({ ...state, userId: newValue }))
   }
 
-  return userId ? (
-    <MyDones />
-  ) : (
-    <UserSelect value={userId ?? ""} onChange={onLogin} />
+  return (
+    <div className="p-4 bg-primary-50 h-screen">
+      {userId ? (
+        <MyDones />
+      ) : (
+        <UserSelect value={userId ?? ""} onChange={onLogin} />
+      )}
+    </div>
   )
 }

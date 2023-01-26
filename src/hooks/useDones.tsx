@@ -45,9 +45,6 @@ export const useDones = () => {
       // it's not being called again.
       return dones
     },
-    forUser: (userId: string) => {
-      return dones.filter(d => d.userId === userId)
-    },
     forDateRange: (start: LocalDate, end: LocalDate) => {
       const sStart = start.toString()
       const sEnd = end.toString()

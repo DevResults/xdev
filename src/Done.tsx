@@ -7,11 +7,14 @@ import { DoneData } from "./types.js"
 export const Done = ({ documentId, onDestroy }: TodoProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
 
+  console.log("rendering Done", { done })
+
   const {
     id = "" as DocumentId, //
     content = "",
   } = done ?? {}
 
+  console.log({ done })
   // editing mode
   const [editing, setEditing] = useState(false)
 
@@ -39,10 +42,6 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
 
   // now we can bail, because we've already set up all the hooks
   if (!done) return null
-
-  // // if the todo is not in the current filter, don't render it
-  // if (filter === Filter.incomplete && completed) return null
-  // if (filter === Filter.completed && !completed) return null
 
   return (
     <li className="px-3 py-1 leading-none flex items-center group">

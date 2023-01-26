@@ -1,4 +1,5 @@
 import { DocumentId } from "automerge-repo"
+import { AppFrame } from "./AppFrame"
 import { useLocalState } from "./hooks/useLocalState"
 
 import { MyDones } from "./MyDones.js"
@@ -11,11 +12,16 @@ export function App({ rootId }: { rootId: DocumentId }) {
   const onLogin = (newValue: string) => {
     setLocalState(state => ({ ...state, userId: newValue }))
   }
+  const onLogout = () => {
+    setLocalState(state => ({ ...state, userId: undefined }))
+  }
 
   return (
     <div className="p-4 bg-primary-50 h-screen flex">
       {userId ? (
-        <MyDones />
+        <AppFrame onLogout={onLogout}>
+          <MyDones />
+        </AppFrame>
       ) : (
         <div className="block m-auto w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
           <UserSelect value={userId ?? ""} onChange={onLogin} />

@@ -1,14 +1,11 @@
 import { DocumentId } from "automerge-repo"
-import { useLocalStorageState } from "./hooks/useLocalStorage"
+import { useLocalState } from "./hooks/useLocalState"
+
 import { MyDones } from "./MyDones.js"
-import { LocalState } from "./types.js"
 import { UserSelect } from "./UserSelect.js"
 
-export function App(props: { rootId: DocumentId }) {
-  const [localState, setLocalState] = useLocalStorageState<LocalState>(
-    "localState",
-    {}
-  )
+export function App({ rootId }: { rootId: DocumentId }) {
+  const [localState, setLocalState] = useLocalState()
   const { userId } = localState
 
   const onLogin = (newValue: string) => {

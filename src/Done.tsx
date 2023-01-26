@@ -2,22 +2,15 @@ import { DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
-import { Filter, TodoData } from "./types.js"
+import { DoneData } from "./types.js"
 
-export const Todo = ({ documentId, onDestroy, filter }: TodoProps) => {
-  const [todo, changeTodo] = useDocument<TodoData>(documentId)
+export const Done = ({ documentId, onDestroy }: TodoProps) => {
+  const [done, changeDone] = useDocument<DoneData>(documentId)
 
-  // for reasons I don't understand, the todo is always undefined for a couple of cycles
-
-  // we'd love to just bail, but hooks can't be called conditionally
-  //  if (!todo) return null // 🡐 not allowed because we have more hooks further down
-
-  // so we have to do this ridiculousness
   const {
     id = "" as DocumentId, //
     content = "",
-    completed = false,
-  } = todo ?? {}
+  } = done ?? {}
 
   // editing mode
   const [editing, setEditing] = useState(false)
@@ -45,26 +38,14 @@ export const Todo = ({ documentId, onDestroy, filter }: TodoProps) => {
   }, [content])
 
   // now we can bail, because we've already set up all the hooks
-  if (!todo) return null
+  if (!done) return null
 
-  // if the todo is not in the current filter, don't render it
-  if (filter === Filter.incomplete && completed) return null
-  if (filter === Filter.completed && !completed) return null
+  // // if the todo is not in the current filter, don't render it
+  // if (filter === Filter.incomplete && completed) return null
+  // if (filter === Filter.completed && !completed) return null
 
   return (
     <li className="px-3 py-1 leading-none flex items-center group">
-      {/* checkbox */}
-      <input
-        className="w-4 h-4 flex-none cursor-pointer"
-        type="checkbox"
-        checked={completed}
-        onChange={e => {
-          changeTodo(t => {
-            t.completed = !t.completed
-          })
-        }}
-      />
-
       {/* todo content */}
       <input
         className="flex-1 mx-1 p-1"
@@ -80,7 +61,7 @@ export const Todo = ({ documentId, onDestroy, filter }: TodoProps) => {
           }
           // otherwise, update the content
           else {
-            changeTodo(t => {
+            changeDone(t => {
               t.content = newContent
             })
           }
@@ -118,5 +99,4 @@ export const Todo = ({ documentId, onDestroy, filter }: TodoProps) => {
 export interface TodoProps {
   documentId: DocumentId
   onDestroy: (id: DocumentId) => void
-  filter: Filter
 }

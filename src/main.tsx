@@ -5,8 +5,10 @@ import { RepoContext } from "automerge-repo-react-hooks"
 import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
 import React from "react"
 import ReactDOM from "react-dom/client"
+
 import { App } from "./App.js"
 import { SharedState } from "./types.js"
+
 import "./index.css"
 
 const repo = new Repo({

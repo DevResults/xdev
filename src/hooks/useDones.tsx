@@ -2,7 +2,7 @@ import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
-import { SharedState, DoneData } from "../types"
+import { SharedState, DoneData, ExtendedArray } from "../types"
 import { getRootDocumentId } from "../util/getRootDocumentId"
 import { mapAsync } from "../util/mapAsync"
 import { useLocalState } from "./useLocalState"
@@ -64,6 +64,13 @@ export const useDones = () => {
       // update state with new todo
       changeState(s => {
         s.dones.push(id)
+      })
+    },
+    destroy(id: DocumentId) {
+      changeState(s => {
+        const dones = s.dones as ExtendedArray<DocumentId>
+        const index = dones.findIndex(_ => _ === id)
+        dones.deleteAt(index)
       })
     },
   }

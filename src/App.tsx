@@ -15,13 +15,9 @@ export function App(props: { rootId: DocumentId }) {
     setLocalState(state => ({ ...state, userId: newValue }))
   }
 
-  if (userId == null) {
-    return <UserSelect value={userId ?? ""} onChange={onLogin} />
-  }
-
-  return (
-    <>
-      <MyDones />
-    </>
+  return userId ? (
+    <MyDones />
+  ) : (
+    <UserSelect value={userId ?? ""} onChange={onLogin} />
   )
 }

@@ -1,17 +1,24 @@
+import { DocumentId } from "automerge-repo"
 import { CalendarDay } from "./CalendarDay"
 import { DoneData } from "./types"
 import { getDaysOfWeek } from "./util/getDaysOfWeek"
 
 interface CalendarWeekProps {
   dones: DoneData[]
+  onDestroyDone: (id: DocumentId) => void
 }
 
-export const CalendarWeek = ({ dones }: CalendarWeekProps) => (
+export const CalendarWeek = ({ dones, onDestroyDone }: CalendarWeekProps) => (
   <div className="flex h-full w-full">
     {getDaysOfWeek().map(date => {
       const donesOfDay = dones.filter(d => d.date === date.toString())
       return (
-        <CalendarDay key={date.toString()} date={date} dones={donesOfDay} />
+        <CalendarDay
+          key={date.toString()}
+          date={date}
+          dones={donesOfDay}
+          onDestroyDone={onDestroyDone}
+        />
       )
     })}
   </div>

@@ -12,14 +12,7 @@ export interface SharedState {
 }
 
 export interface LocalState {
-  filter: Filter
-  userId: string | null
-}
-
-export interface TodoData {
-  id: DocumentId
-  content: string
-  completed: boolean
+  userId?: string
 }
 
 export interface DoneData {
@@ -33,13 +26,6 @@ export interface DoneData {
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?
 }
-
-export const Filter = {
-  all: "all",
-  incomplete: "incomplete",
-  completed: "completed",
-} as const
-export type Filter = typeof Filter[keyof typeof Filter]
 
 export interface User {
   userId: string

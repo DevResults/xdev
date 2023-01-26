@@ -1,9 +1,13 @@
 import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
+import { LocalDate } from "@js-joda/core"
+import { getSunday } from "./util/getSunday"
 
 export function WeeklyDones({}: WeeklyDoneProps) {
-  const { all } = useDones()
-  const dones = all()
+  const start = getSunday()
+  const end = start.plusDays(6)
+  const { forDateRange } = useDones()
+  const dones = forDateRange(start, end)
 
   const byUser = dones.reduce((userDones, done) => {
     if (userDones[done.userId]) userDones[done.userId].push(done)

@@ -48,6 +48,11 @@ export const useDones = () => {
     forUser: (userId: string) => {
       return dones.filter(d => d.userId === userId)
     },
+    forDateRange: (start: LocalDate, end: LocalDate) => {
+      const sStart = start.toString()
+      const sEnd = end.toString()
+      return dones.filter(({ date }) => date >= sStart && date <= sEnd)
+    },
 
     // write
     add: (content: string, date: LocalDate) => {

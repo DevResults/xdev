@@ -17,7 +17,9 @@ export function App({ rootId }: { rootId: DocumentId }) {
       {userId ? (
         <MyDones />
       ) : (
-        <UserSelect value={userId ?? ""} onChange={onLogin} />
+        <div className="block w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
+          <UserSelect value={userId ?? ""} onChange={onLogin} />
+        </div>
       )}
     </div>
   )

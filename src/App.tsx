@@ -1,5 +1,5 @@
 import { DocumentId } from "automerge-repo"
-import { useLocalStorageState } from "./hooks/useLocalStorageState"
+import { useLocalStorageState } from "./hooks/useLocalStorage"
 import { MyDones } from "./MyDones.js"
 import { LocalState } from "./types.js"
 import { UserSelect } from "./UserSelect.js"

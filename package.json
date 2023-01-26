@@ -10,6 +10,7 @@
   "dependencies": {
     "@automerge/automerge": "^2.0.1-alpha.2",
     "@ibm/plex": "^6.1.1",
+    "@js-joda/core": "^5.5.2",
     "automerge-repo": "*",
     "automerge-repo-network-broadcastchannel": "*",
     "automerge-repo-network-websocket": "*",

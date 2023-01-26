@@ -54,9 +54,7 @@ export const useDones = () => {
       handle.change(t => {
         t.id = id
         t.content = content
-        t.date = {
-          ...date,
-        } as LocalDate
+        t.date = date.toString()
         t.userId = userId! // at this point we are guaranteed a userId
       })
 

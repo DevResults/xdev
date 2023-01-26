@@ -19,8 +19,7 @@ export interface DoneData {
   id: DocumentId
   content: string
   userId: string
-
-  date: LocalDate
+  date: string
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?

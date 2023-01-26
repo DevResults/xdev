@@ -1,69 +1,70 @@
+import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
 import { SharedState, DoneData } from "../types"
 import { getRootDocumentId } from "../util/getRootDocumentId"
+import { mapAsync } from "../util/mapAsync"
+import { useLocalState } from "./useLocalState"
 
 export const useDones = () => {
   const repo = useRepo()
   const rootDocId = getRootDocumentId(repo)
+
   const [state, changeState] = useDocument<SharedState>(rootDocId)
+
+  // these are the dones that have actually been loaded
+  // (as opposed to state.dones which is just a list of ids)
   const [dones, setDones] = useState<DoneData[]>([])
 
+  console.log({ state, rootDocId, dones })
+
+  const [localState] = useLocalState()
+  const { userId } = localState
+
   useEffect(() => {
+    const dones = state?.dones ?? []
+    console.log("useDones useEffect", { dones })
+
     const getFilteredDones = async () => {
-      if (!state?.dones) return []
-      const loadedDones: DoneData[] = []
-      for (const id of state.dones) {
-        loadedDones.push(await repo.find<DoneData>(id).value())
-      }
-      //setDones(loadedDones)
-      // dummy data for now
-      setDones([
-        {
-          id: "1" as DocumentId,
-          content: "First thing - day 1",
-          date: "2023-01-23",
-          userId: "fred" as DocumentId,
-        },
-        {
-          id: "2" as DocumentId,
-          content: "Second thing - day 1",
-          date: "2023-01-23",
-          userId: "fred" as DocumentId,
-        },
-        {
-          id: "3" as DocumentId,
-          content: "First thing - day 2",
-          date: "2023-01-24",
-          userId: "fred" as DocumentId,
-        },
-        {
-          id: "4" as DocumentId,
-          content: "Second thing - day 2",
-          date: "2023-01-24",
-          userId: "fred" as DocumentId,
-        },
-        {
-          id: "5" as DocumentId,
-          content: "First thing - day 3",
-          date: "2023-01-25",
-          userId: "fred" as DocumentId,
-        },
-        {
-          id: "6" as DocumentId,
-          content: "Second thing - day 3",
-          date: "2023-01-25",
-          userId: "fred" as DocumentId,
-        },
-      ])
+      const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
+        repo.find<DoneData>(id).value()
+      )
+      setDones(loadedDones)
     }
 
     getFilteredDones()
-  }, [])
+  }, [state])
 
   return {
-    all: () => dones,
-    // other selector functions
+    // read
+    all: () => {
+      // TODO: this isn't being called after the state is loaded.
+      // It's called several times while state is still `undefined`, but
+      // then when the state is loaded and actually has some dones to display,
+      // it's not being called again.
+      console.log("all", dones.length)
+      return dones
+    },
+
+    // write
+    add: (content: string, date: LocalDate) => {
+      const handle = repo.create<DoneData>()
+      const id = handle.documentId
+      handle.change(t => {
+        t.id = id
+        t.content = content
+        t.date = {
+          ...date,
+        } as LocalDate
+        t.userId = userId! // at this point we are guaranteed a userId
+      })
+
+      handle.value().then(v => console.log("added done", v))
+      // update state with new todo
+      changeState(s => {
+        s.dones.push(id)
+      })
+    },
   }
 }

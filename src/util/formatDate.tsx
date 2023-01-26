@@ -1,0 +1,12 @@
+import { LocalDate } from "@js-joda/core"
+import { DateTimeFormatter } from "@js-joda/core"
+import { Locale } from "@js-joda/locale_en-us"
+
+export const formatDate = (
+  date: LocalDate,
+  pattern: string,
+  locale = Locale.US
+) => {
+  const formatter = DateTimeFormatter.ofPattern(pattern).withLocale(locale)
+  return date.format(formatter)
+}

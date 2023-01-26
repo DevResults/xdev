@@ -1,5 +1,7 @@
-export function getSunday(d: Date) {
-  var day = d.getDay(),
-    diff = d.getDate() - day
-  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), diff))
-}
+import { LocalDate, TemporalAdjusters, DayOfWeek } from "@js-joda/core"
+
+const { previousOrSame } = TemporalAdjusters
+const { SUNDAY } = DayOfWeek
+
+export const getSunday = (d: LocalDate = LocalDate.now()) =>
+  d.with(previousOrSame(SUNDAY))

@@ -1,3 +1,4 @@
+import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 
 /** Inside an Automerge change function, any arrays found on the document have these utility functions */
@@ -7,7 +8,6 @@ export interface ExtendedArray<T> extends Array<T> {
 }
 
 export interface SharedState {
-  todos: DocumentId[]
   dones: DocumentId[]
 }
 
@@ -20,8 +20,7 @@ export interface DoneData {
   content: string
   userId: string
 
-  // TODO: maybe use JodaTime or something?
-  date: string // yyyy-mm-dd
+  date: LocalDate
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?

@@ -43,8 +43,10 @@ export const useDones = () => {
       // It's called several times while state is still `undefined`, but
       // then when the state is loaded and actually has some dones to display,
       // it's not being called again.
-      console.log("all", dones.length)
       return dones
+    },
+    forUser: (userId: string) => {
+      return dones.filter(d => d.userId === userId)
     },
 
     // write

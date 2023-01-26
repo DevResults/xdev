@@ -1,10 +1,12 @@
 import { DocumentId } from "automerge-repo"
 import { CalendarWeek } from "./CalendarWeek"
 import { useDones } from "./hooks/useDones"
+import { useLocalState } from "./hooks/useLocalState"
 
 export function MyDones() {
-  const { all } = useDones()
-  const dones = all()
+  const [{ userId }] = useLocalState()
+  const { forUser } = useDones()
+  const dones = forUser(userId!)
 
   const destroyDone = (id: DocumentId) => {
     // changeState(s => {

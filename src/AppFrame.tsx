@@ -1,10 +1,13 @@
 import * as React from "react"
+import { Toolbar } from "./Toolbar"
 
 interface AppFrameProps {
   onLogout: () => void
   children: React.ReactNode
   consolidate: boolean
-  onConsolidate: () => void
+  onConsolidate: () => void,
+  week: any, // This is been passed only because of Toolbar
+  setWeek: any
 }
 
 export const AppFrame = ({
@@ -12,6 +15,8 @@ export const AppFrame = ({
   onLogout,
   consolidate,
   onConsolidate,
+  week,
+  setWeek
 }: AppFrameProps) => {
   return (
     <div className="flex flex-col">
@@ -23,6 +28,7 @@ export const AppFrame = ({
           Log out
         </button>
       </div>
+      <Toolbar {...{ week, setWeek }}/>
       {children}
     </div>
   )

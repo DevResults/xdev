@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --open",
+    "dev": "run-p dev:*",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
+    "dev:start": "vite --open",
+    "dev:syncserver": "node ./scripts/syncserver.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,10 +18,10 @@
     "@js-joda/timezone": "^2.17.2",
     "@types/jest": "^29.4.0",
     "automerge-repo": "*",
-    "automerge-repo-network-broadcastchannel": "*",
-    "automerge-repo-network-websocket": "*",
-    "automerge-repo-react-hooks": "*",
-    "automerge-repo-storage-localforage": "*",
+    "automerge-repo-network-broadcastchannel": "^0.0.32",
+    "automerge-repo-network-websocket": "^0.0.31",
+    "automerge-repo-react-hooks": "^0.0.42",
+    "automerge-repo-storage-localforage": "^0.0.11",
     "autoprefixer": "^10.4.13",
     "classnames": "^2.3.2",
     "postcss": "^8.4.21",
@@ -30,13 +32,17 @@
     "@types/react": "^18.0.26",
     "@types/react-dom": "^18.0.9",
     "@vitejs/plugin-react": "^3.0.0",
+    "automerge-repo-storage-nodefs": "^0.0.11",
+    "express": "^4.18.1",
     "jest": "^29.4.0",
+    "npm-run-all": "^4.1.5",
     "tailwindcss": "^3.2.4",
     "ts-jest": "^29.0.5",
     "typescript": "^4.9.3",
     "vite": "^4.0.0",
     "vite-plugin-top-level-await": "^1.2.2",
-    "vite-plugin-wasm": "^3.1.0"
+    "vite-plugin-wasm": "^3.1.0",
+    "ws": "^8.7.0"
   },
   "prettier": {
     "semi": false,

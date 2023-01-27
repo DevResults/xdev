@@ -1,0 +1,46 @@
+/**
+ * Copy-and-pasted from automerge-repo-sync-server since it's not published to npm yet.
+ */
+
+import fs from "fs"
+import express from "express"
+import { WebSocketServer } from "ws"
+import { Repo } from "automerge-repo"
+import { NodeWSServerAdapter } from "automerge-repo-network-websocket"
+import { NodeFSStorageAdapter } from "automerge-repo-storage-nodefs"
+import os from "os"
+
+const dir = ".dev-sync-server-data"
+if (!fs.existsSync(dir)) fs.mkdirSync(dir)
+
+var hostname = os.hostname()
+
+const wsServer = new WebSocketServer({ noServer: true })
+const PORT = parseInt(process.env.PORT ?? 3030)
+const app = express()
+app.use(express.static("public"))
+
+const config = {
+  network: [new NodeWSServerAdapter(wsServer)],
+  storage: new NodeFSStorageAdapter(),
+  peerId: `sync-server-${hostname}`,
+
+  // Since this is a server, we don't share generously — meaning we only sync documents they already
+  // know about and can ask for by ID.
+  sharePolicy: peerId => false,
+}
+const serverRepo = new Repo(config)
+
+app.get("/", (req, res) => {
+  res.send(`👍 automerge-repo-sync-server is running`)
+})
+
+const server = app.listen(PORT, () => {
+  console.log(`sync server listening on port ${PORT}`)
+})
+
+server.on("upgrade", (request, socket, head) => {
+  wsServer.handleUpgrade(request, socket, head, socket => {
+    wsServer.emit("connection", socket, request)
+  })
+})

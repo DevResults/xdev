@@ -105,3 +105,4 @@ dist
 
 # other
 .vscode
+.dev-sync-server-data

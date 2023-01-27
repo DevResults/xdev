@@ -1,11 +1,8 @@
+import { LocalDate } from "@js-joda/core"
 import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
-import { LocalDate } from "@js-joda/core"
-import { getSunday } from "./util/getSunday"
 
-export function WeeklyDones({}: WeeklyDoneProps) {
-  const start = getSunday()
-  const end = start.plusDays(6)
+export function WeeklyDones({ start, end }: WeeklyDoneProps) {
   const { forDateRange } = useDones()
   const dones = forDateRange(start, end)
 
@@ -36,4 +33,7 @@ export function WeeklyDones({}: WeeklyDoneProps) {
   )
 }
 
-interface WeeklyDoneProps {}
+interface WeeklyDoneProps {
+  start: LocalDate,
+  end: LocalDate
+}

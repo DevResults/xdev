@@ -4,7 +4,7 @@ import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
 import { DoneData } from "./types.js"
 
-export const Done = ({ documentId, onDestroy }: TodoProps) => {
+export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
 
   const {
@@ -15,10 +15,10 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
   // editing mode
   const [editing, setEditing] = useState(false)
 
-  // the content of the todo when editing
+  // the content of the done when editing
   const [newContent, setNewContent] = useState(content)
 
-  // the input element for editing the todo content
+  // the input element for editing the done content
   const contentInput = useRef<HTMLInputElement>(null)
 
   // handle entering and exiting edit mode
@@ -32,7 +32,7 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
     if (!editing) contentInput.current.blur()
   }, [editing])
 
-  // update the input when the content of the todo is modified from elsewhere
+  // update the input when the content of the done is modified from elsewhere
   useEffect(() => {
     setNewContent(content)
   }, [content])
@@ -40,9 +40,19 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
   // now we can bail, because we've already set up all the hooks
   if (!done) return null
 
+  // TODO we're going to have to use a noun other than "done" — it's confusing & misleading, case in point the line above
+  // ideas:
+  // - post
+  // - note
+  // - item
+  // - entry
+  // - memo
+  // - message
+  // - comment
+
   return (
     <li className="px-3 py-1 leading-none flex items-center group">
-      {/* todo content */}
+      {/* done content */}
       <input
         className="flex-1 mx-1 p-1"
         ref={contentInput}
@@ -51,7 +61,7 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
         onBlur={e => {
           const newContent = e.target.value.trim()
 
-          // if user has removed all the content of the todo, delete it
+          // if user has removed all the content of the done, delete it
           if (newContent.length === 0) {
             onDestroy(id)
           }
@@ -92,7 +102,7 @@ export const Done = ({ documentId, onDestroy }: TodoProps) => {
   )
 }
 
-export interface TodoProps {
+export interface DoneProps {
   documentId: DocumentId
   onDestroy: (id: DocumentId) => void
 }

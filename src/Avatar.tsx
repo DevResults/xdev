@@ -13,7 +13,7 @@ export const Avatar = ({
     <img
       src={user?.avatarUrl}
       className={cx(
-        "inline-block rounded-full border border-black",
+        "inline-block rounded-full border border-white",
         sizeStyles[size],
         className
       )}

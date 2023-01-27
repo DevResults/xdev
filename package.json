@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "node ./scripts/syncserver.js",
     "dev": "run-p dev:*",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
     "dev:start": "vite --open",

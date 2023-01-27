@@ -17,14 +17,11 @@ export const useDones = () => {
   // (as opposed to state.dones which is just a list of ids)
   const [dones, setDones] = useState<DoneData[]>([])
 
-  console.log({ state, rootDocId, dones })
-
   const [localState] = useLocalState()
   const { userId } = localState
 
   useEffect(() => {
     const dones = state?.dones ?? []
-    console.log("useDones useEffect", { dones })
 
     const getFilteredDones = async () => {
       const loadedDones = await mapAsync(dones, async (id: DocumentId) =>

@@ -7,14 +7,11 @@ import { DoneData } from "./types.js"
 export const Done = ({ documentId, onDestroy }: TodoProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
 
-  console.log("rendering Done", { done })
-
   const {
     id = "" as DocumentId, //
     content = "",
   } = done ?? {}
 
-  console.log({ done })
   // editing mode
   const [editing, setEditing] = useState(false)
 

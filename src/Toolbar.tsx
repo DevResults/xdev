@@ -11,32 +11,32 @@ export const Toolbar = ({ week, setWeek }:ToolBarProps) => {
     
     return (
         <div>
-        <span>
-          <button
-            type="button"
-          >
-            Today
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateTo(-7)}
-          >
-            <div className="flex flex-row align-middle">
-                <span className="ml-2">Previous</span>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateTo(7)}
-          >
-            <div className="flex flex-row align-middle">
-                <span className="mr-2">Next</span>
-            </div>
-          </button>
-        </span>
+          <span>
+            <button
+              type="button"
+            >
+              Today
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo(-7)}
+            >
+              <div className="flex flex-row align-middle">
+                  <span className="ml-2">Previous</span>
+              </div>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo(7)}
+            >
+              <div className="flex flex-row align-middle">
+                  <span className="mr-2">Next</span>
+              </div>
+            </button>
+          </span>
 
-        { /*TODO: Add logic for displaying the label accordingly to the week */}
-        <span>January 2023</span>
+          { /*TODO: Add logic for displaying the label accordingly to the week */}
+          <span>January 2023</span>
       </div>
     )
 }

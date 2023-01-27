@@ -8,6 +8,7 @@
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
     "dev:start": "vite --open",
     "dev:syncserver": "node ./scripts/syncserver.js",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

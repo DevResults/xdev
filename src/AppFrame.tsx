@@ -34,13 +34,8 @@ export const AppFrame = ({
           Log out
         </Button>
       </div>
-      <Toolbar {...{ week, setWeek }} />
-      <div>
-        {consolidate ? (
-          <WeeklyHeading {...{ endOfWeek: week.endOfWeek }} />
-        ) : (
-          ""
-        )}
+      <div className="flex flex-row">
+        <Toolbar {...{ week, setWeek }} />
       </div>
       {children}
     </div>

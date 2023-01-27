@@ -17,7 +17,7 @@ if (!fs.existsSync(dir)) fs.mkdirSync(dir)
 var hostname = os.hostname()
 
 const wsServer = new WebSocketServer({ noServer: true })
-const PORT = parseInt(process.env.PORT ?? 3030)
+const PORT = process.env.PORT || 3030
 const app = express()
 app.use(express.static("dist"))
 

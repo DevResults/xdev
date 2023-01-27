@@ -51,10 +51,10 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   // - comment
 
   return (
-    <li className="px-3 py-1 leading-none flex items-center group">
+    <li className="py-1 leading-none flex items-center group">
       {/* done content */}
       <input
-        className="flex-1 mx-1 p-1"
+        className="flex-1 p-1"
         ref={contentInput}
         value={newContent}
         onFocus={e => setEditing(true)}

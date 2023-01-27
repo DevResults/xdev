@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Button } from "./Button"
+import { DoneImporter } from "./DoneImporter"
 import { Toolbar } from "./Toolbar"
 
 interface AppFrameProps {
@@ -31,6 +32,7 @@ export const AppFrame = ({
       </div>
       <Toolbar {...{ week, setWeek }} />
       {children}
+      <DoneImporter />
     </div>
   )
 }

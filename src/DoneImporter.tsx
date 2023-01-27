@@ -16,6 +16,7 @@ export const DoneImporter = ({}) => {
 
   function importDones() {
     const userIds = new Set<string>(USERS.map(u => u.userId))
+    let importCount = 0
     for (const line of importData.split("\n")) {
       if (!line) continue
       const [userId, date, ...rest] = line.split(",")
@@ -36,8 +37,9 @@ export const DoneImporter = ({}) => {
         continue
       }
       addForUser(content, parsedDate, userId)
+      importCount++
     }
-    setImportMessage("Import completed!")
+    setImportMessage(`Imported ${importCount} dones`)
   }
 
   return (
@@ -45,6 +47,7 @@ export const DoneImporter = ({}) => {
       <Button
         size="xs"
         color="white"
+        className="my-3"
         onClick={() => {
           setImportMessage("")
           setImportData("")
@@ -65,7 +68,7 @@ export const DoneImporter = ({}) => {
           ></textarea>
           <br />
           <Button onClick={importDones}>Import</Button>
-          {importMessage && <p>{importMessage}</p>}
+          {importMessage && <span className="ml-3">{importMessage}</span>}
         </div>
       )}
     </div>

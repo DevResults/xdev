@@ -22,7 +22,7 @@ app.use(express.static("public"))
 
 const config = {
   network: [new NodeWSServerAdapter(wsServer)],
-  storage: new NodeFSStorageAdapter(),
+  storage: new NodeFSStorageAdapter(dir),
   peerId: `sync-server-${hostname}`,
 
   // Since this is a server, we don't share generously — meaning we only sync documents they already

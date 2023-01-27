@@ -13,7 +13,7 @@ export const Toolbar = ({ week, setWeek }:ToolBarProps) => {
     }
     
     return (
-        <div>
+        <div className="flex flex-row">
         <span>
           <button
             type="button"

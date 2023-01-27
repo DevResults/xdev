@@ -34,9 +34,7 @@ export const AppFrame = ({
           Log out
         </Button>
       </div>
-      <div className="flex flex-row">
-        <Toolbar {...{ week, setWeek }} />
-      </div>
+      <Toolbar {...{ week, setWeek }} />
       {children}
     </div>
   )

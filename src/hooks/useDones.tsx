@@ -60,7 +60,7 @@ export const useDones = () => {
       })
 
       handle.value().then(v => console.log("added done", v))
-      // update state with new todo
+      // update state with new done
       changeState(s => {
         s.dones.push(id)
       })

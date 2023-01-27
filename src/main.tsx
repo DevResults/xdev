@@ -9,7 +9,7 @@ import ReactDOM from "react-dom/client"
 import { App } from "./App.js"
 
 import "./index.css"
-import { getRootDocumentId } from "./util/getRootDocumentId.js"
+import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
 
 const repo = new Repo({
   network: [
@@ -20,6 +20,8 @@ const repo = new Repo({
 })
 
 const rootId = getRootDocumentId(repo)
+// store rootDocId to restore session if we come back without the ID
+window.localStorage.setItem(ROOT_DOC_ID_KEY, rootId)
 window.location.hash = `id=${rootId}`
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

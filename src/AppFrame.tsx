@@ -2,6 +2,7 @@ import * as React from "react"
 import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { Toolbar } from "./Toolbar"
+import { WeeklyHeading } from "./WeeklyHeading"
 
 interface AppFrameProps {
   onLogout: () => void
@@ -34,6 +35,11 @@ export const AppFrame = ({
         </Button>
       </div>
       <Toolbar {...{ week, setWeek }} />
+      <div>
+          { consolidate ? 
+            <WeeklyHeading {...{ endOfWeek: week.endOfWeek}}/>
+            : ""}
+      </div>
       {children}
     </div>
   )

@@ -14,7 +14,7 @@ import { getRootDocumentId } from "./util/getRootDocumentId.js"
 const repo = new Repo({
   network: [
     new BroadcastChannelNetworkAdapter(),
-    new BrowserWebSocketClientAdapter("ws://localhost:3030"),
+    new BrowserWebSocketClientAdapter("wss://xdev.devresults.com"),
   ],
   storage: new LocalForageStorageAdapter(),
 })

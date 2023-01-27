@@ -15,10 +15,27 @@ export const DoneImporter = ({}) => {
   }
 
   function importDones() {
+    const userIds = new Set<string>(USERS.map(u => u.userId))
     for (const line of importData.split("\n")) {
+      if (!line) continue
       const [userId, date, ...rest] = line.split(",")
       const content = rest.join(",")
-      addForUser(content, LocalDate.parse(date), userId)
+      if (!userIds.has(userId)) {
+        console.log(`Skipping entry with invalid user: ${userId}`)
+        continue
+      }
+      let parsedDate: LocalDate
+      try {
+        parsedDate = LocalDate.parse(date)
+      } catch (error) {
+        console.log(`Skipping entry with invalid date: ${date}`)
+        continue
+      }
+      if (!content) {
+        console.log(`Skipping entry with empty content: ${userId} ${date}`)
+        continue
+      }
+      addForUser(content, parsedDate, userId)
     }
     setImportMessage("Import completed!")
   }

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { Toolbar } from "./Toolbar"
 
@@ -9,6 +10,7 @@ interface AppFrameProps {
   onConsolidate: () => void
   week: any // This is been passed only because of Toolbar
   setWeek: any
+  userId: string
 }
 
 export const AppFrame = ({
@@ -18,6 +20,7 @@ export const AppFrame = ({
   onConsolidate,
   week,
   setWeek,
+  userId,
 }: AppFrameProps) => {
   return (
     <div className="flex flex-col">
@@ -25,6 +28,7 @@ export const AppFrame = ({
         <Button onClick={onConsolidate} className="mb-2 mr-2">
           {consolidate ? "View My Dones" : "View Weekly"}
         </Button>
+        <Avatar userId={userId} className="mr-2 h-10 w-10" />
         <Button onClick={onLogout} className="self-end mb-2">
           Log out
         </Button>

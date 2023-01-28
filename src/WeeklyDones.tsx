@@ -1,4 +1,5 @@
 import { LocalDate } from "@js-joda/core"
+import { Avatar } from "./Avatar"
 import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
 
@@ -17,7 +18,8 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
       {Object.keys(byUser).map(userId => (
         <div className="block p-6 bg-white border border-gray-200 rounded-lg shadow hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-            <span className="text-sm font-normal uppercase">{userId}</span>
+            <Avatar className="mr-2" userId={userId} />
+            <span className="text-lg font-normal capitalize">{userId}</span>
           </h2>
           <hr></hr>
           <div className="font-normal text-gray-700 dark:text-gray-400">
@@ -34,6 +36,6 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
 }
 
 interface WeeklyDoneProps {
-  start: LocalDate,
+  start: LocalDate
   end: LocalDate
 }

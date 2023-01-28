@@ -20,9 +20,6 @@ const repo = new Repo({
 })
 
 const rootId = getRootDocumentId(repo)
-// store rootDocId to restore session if we come back without the ID
-window.localStorage.setItem(ROOT_DOC_ID_KEY, rootId)
-window.location.hash = `id=${rootId}`
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <RepoContext.Provider value={repo}>

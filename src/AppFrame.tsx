@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Avatar } from "./Avatar"
 import { Button } from "./Button"
+import { DoneImporter } from "./DoneImporter"
 import { Toolbar } from "./Toolbar"
 import { WeeklyHeading } from "./WeeklyHeading"
 
@@ -36,6 +37,7 @@ export const AppFrame = ({
       </div>
       <Toolbar {...{ week, setWeek }} />
       {children}
+      <DoneImporter />
     </div>
   )
 }

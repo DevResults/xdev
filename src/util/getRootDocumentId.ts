@@ -1,6 +1,8 @@
 import { DocumentId, Repo } from "automerge-repo"
 import { SharedState } from "../types"
 
+export const ROOT_DOC_ID_KEY = "rootDocId"
+
 export const getRootDocumentId = (repo: Repo) => {
   const getHashValue = (key: string) => {
     const { hash } = window.location
@@ -8,13 +10,28 @@ export const getRootDocumentId = (repo: Repo) => {
     return matches ? matches[1] : undefined
   }
 
-  const idFromHash = getHashValue("id")
-  if (idFromHash) return idFromHash as DocumentId
-  // create an empty document
-  const handle = repo.create<SharedState>()
-  // set its initial state
-  handle.change(s => {
-    s.dones = []
-  })
-  return handle.documentId
+  // 1. Check url hash for id
+  let rootDocId = getHashValue("id")
+  if (!rootDocId) {
+    // 2. Check for persisted document id in localStorage
+    rootDocId = window.localStorage.getItem(ROOT_DOC_ID_KEY) ?? ""
+  }
+  if (!rootDocId) {
+    // 3. Create a new root document and use its id
+    // create an empty document
+    const handle = repo.create<SharedState>()
+    // set its initial state
+    handle.change(s => {
+      s.dones = []
+    })
+    rootDocId = handle.documentId
+  }
+
+  // store rootDocId to restore session if we come back with no ID
+  window.localStorage.setItem(ROOT_DOC_ID_KEY, rootDocId)
+
+  // put the document id in the hash so we can share it
+  window.location.hash = `id=${rootDocId}`
+
+  return rootDocId as DocumentId
 }

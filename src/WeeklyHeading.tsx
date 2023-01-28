@@ -1,5 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { formatDate } from "./util/formatDate"
+import { formatDate } from "./util/formatDate.js"
 
 export const WeeklyHeading = ({ endOfWeek }: WeeklyHeadingProps) => {
   return (

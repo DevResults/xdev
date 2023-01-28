@@ -35,13 +35,6 @@ export const AppFrame = ({
         </Button>
       </div>
       <Toolbar {...{ week, setWeek }} />
-      <div>
-        {consolidate ? (
-          <WeeklyHeading {...{ endOfWeek: week.endOfWeek }} />
-        ) : (
-          ""
-        )}
-      </div>
       {children}
     </div>
   )

@@ -24,15 +24,13 @@ export const Toolbar = ({ week, setWeek }:ToolBarProps) => {
             onClick={() => navigateTo(-7)}
             className="m-2"
           >
-            <span>Previous</span>
+            Previous
           </Button>
           <Button
             onClick={() => navigateTo(7)}
             className="m-2"
           >
-            <span>
-              Next
-            </span>
+            Next           
           </Button>
         </span>
         <span>{getWeekYearDescription(week.startOfWeek, week.endOfWeek)}</span>

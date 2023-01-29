@@ -3,6 +3,7 @@ import "@js-joda/timezone"
 import { DocumentId } from "automerge-repo"
 import cx from "classnames"
 import { useRef } from "react"
+import TextareaAutosize from "react-textarea-autosize"
 
 import { Done } from "./Done"
 import { useDones } from "./hooks/useDones"
@@ -20,53 +21,64 @@ export const CalendarDay = ({
   dones,
   onDestroyDone,
 }: CalendarDayProps) => {
-  const newDoneInput = useRef<HTMLInputElement>(null)
-
   const { add } = useDones()
 
+  const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
-    <div
-      className={cx(
-        "block flex-1 p-6",
-        "bg-white border border-gray-200 rounded-lg shadow ",
-        "hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700"
-      )}
-    >
-      <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-        <span className="text-sm font-normal uppercase">
+    <div className="block flex-1">
+      <h2 className="mb-2  p-2 text-2xl font-bold tracking-tight text-gray-900 border-b border-gray-500">
+        <span className="block text-sm font-normal uppercase">
           {formatDate(date, DAY_OF_WEEK)}
         </span>
-        <br />
-        {formatDate(date, DAY_OF_MONTH)}
+        <span className="block">{formatDate(date, DAY_OF_MONTH)}</span>
       </h2>
-      <div className="font-normal text-gray-700 dark:text-gray-400">
+      <div className="p-2">
         <ul>
           {dones.map(({ id }) => (
-            <Done key={id} documentId={id} onDestroy={onDestroyDone} />
+            <li key={id} className="relative group">
+              {/* editable done */}
+              <Done documentId={id} onDestroy={onDestroyDone} />
+              {/* delete button */}
+              <button
+                className={cx(
+                  "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
+                  "absolute right-0 top-1",
+                  "after:content-['⨉']",
+                  "font-extrabold text-danger-500",
+                  "cursor-pointer"
+                )}
+                onClick={e => onDestroyDone(id)}
+              />
+            </li>
           ))}
+          <li className="">
+            {/* new done */}
+            <TextareaAutosize
+              ref={newDoneInput}
+              cacheMeasurements
+              className="w-full p-1 resize-none focus:outline-none"
+              autoFocus={true}
+              // blur when the user presses enter
+              onKeyDown={e => {
+                if (e.key === "Enter") {
+                  e.preventDefault()
+                  e.currentTarget.blur()
+                  newDoneInput.current?.focus()
+                }
+              }}
+              onBlur={e => {
+                e.preventDefault()
+                const newDoneText = e.target.value.trim()
+                // don't create empty dones
+                if (newDoneText.length === 0) return
+                add(newDoneText, date)
+                // clear input
+                e.target.value = ""
+              }}
+            />
+          </li>
         </ul>
       </div>
-
-      {/* new done */}
-      <form
-        onSubmit={e => {
-          e.preventDefault()
-          if (!newDoneInput.current) return
-          const newDoneText = newDoneInput.current.value.trim()
-          // don't create empty dones
-          if (newDoneText.length === 0) return
-          add(newDoneText, date)
-          // clear input
-          newDoneInput.current.value = ""
-        }}
-      >
-        <input
-          className="w-full p-3 rounded-md"
-          placeholder="What does your team need to know?"
-          ref={newDoneInput}
-          autoFocus={true}
-        />
-      </form>
     </div>
   )
 }

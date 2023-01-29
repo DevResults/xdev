@@ -15,17 +15,13 @@ export const Toolbar = ({ week, setWeek }: ToolBarProps) => {
   }
 
   return (
-    <div className="flex flex-row">
-      <span>
-        <button type="button">Today</button>
-        <Button onClick={() => navigateTo(-7)} className="m-2">
-          Previous
-        </Button>
-        <Button onClick={() => navigateTo(7)} className="m-2">
-          Next
-        </Button>
+    <div className="flex flex-row my-2 gap-1 items-center">
+      <Button>Today</Button>
+      <Button onClick={() => navigateTo(-7)}>Previous</Button>
+      <Button onClick={() => navigateTo(7)}>Next</Button>
+      <span className="mx-2 text-2xl font-medium">
+        {getWeekYearDescription(week.startOfWeek, week.endOfWeek)}
       </span>
-      <span>{getWeekYearDescription(week.startOfWeek, week.endOfWeek)}</span>
     </div>
   )
 }

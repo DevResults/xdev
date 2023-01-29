@@ -3,7 +3,6 @@ import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { DoneImporter } from "./DoneImporter"
 import { Toolbar } from "./Toolbar"
-import { WeeklyHeading } from "./WeeklyHeading"
 
 interface AppFrameProps {
   onLogout: () => void
@@ -25,7 +24,7 @@ export const AppFrame = ({
   userId,
 }: AppFrameProps) => {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-full">
       <div className="flex flex-row self-end">
         <Button onClick={onConsolidate} className="mb-2 mr-2">
           {consolidate ? "View My Dones" : "View Weekly"}

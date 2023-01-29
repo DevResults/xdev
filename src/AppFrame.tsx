@@ -25,15 +25,16 @@ export const AppFrame = ({
 }: AppFrameProps) => {
   return (
     <div className="flex flex-col w-full">
-      <div className="flex flex-row self-end">
-        <Button onClick={onConsolidate} className="mb-2 mr-2">
+      {/* user tools */}
+      <div className="flex flex-row self-end gap-2 my-2 absolute">
+        <Button onClick={onConsolidate}>
           {consolidate ? "View My Dones" : "View Weekly"}
         </Button>
-        <Avatar userId={userId} className="mr-2 h-10 w-10" />
-        <Button onClick={onLogout} className="self-end mb-2">
-          Log out
-        </Button>
+        <Button onClick={onLogout}>Log out</Button>
+        <Avatar userId={userId} className="h-10 w-10" />
       </div>
+
+      {/* week navigation */}
       <Toolbar {...{ week, setWeek }} />
       {children}
       <DoneImporter />

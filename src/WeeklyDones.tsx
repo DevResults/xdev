@@ -14,20 +14,18 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
   }, {} as Record<string, DoneData[]>)
 
   return (
-    <div className="flex flex-row">
+    <div className="flex border divide-x divide-x-gray-200">
       {Object.keys(byUser).map(userId => (
-        <div className="block p-6 bg-white border border-gray-200 rounded-lg shadow hover:bg-gray-100">
+        <div className="block p-3 w-1/5">
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">
             <Avatar className="mr-2" userId={userId} />
             <span className="text-lg font-normal capitalize">{userId}</span>
           </h2>
-          <div className="font-normal text-gray-700">
-            <ul>
-              {byUser[userId].map(({ id, content }) => (
-                <li key={id}>{content}</li>
-              ))}
-            </ul>
-          </div>
+          <ul>
+            {byUser[userId].map(({ id, content }) => (
+              <li key={id}>{content}</li>
+            ))}
+          </ul>
         </div>
       ))}
     </div>

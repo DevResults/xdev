@@ -25,8 +25,6 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   // handle entering and exiting edit mode
   useEffect(() => {
     if (!doneInput.current) return
-    // select all content in the input when going into editing mode
-    // if (editing) doneInput.current.select()
     // blur when leaving editing mode
     if (!editing) {
       doneInput.current.blur()
@@ -57,8 +55,8 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
       <TextareaAutosize
         ref={doneInput}
         className="w-full p-1 resize-none focus:outline-none"
-        onFocus={e => setEditing(true)}
         value={newContent}
+        onFocus={e => setEditing(true)}
         onBlur={e => {
           const newContent = e.target.value.trim()
 

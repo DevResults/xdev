@@ -26,11 +26,13 @@ export const CalendarDay = ({
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
     <div className="block flex-1">
-      <h2 className="mb-2  p-2 text-2xl font-bold tracking-tight text-gray-900 border-b border-gray-500">
-        <span className="block text-sm font-normal uppercase">
+      <h2 className="mb-2 p-2 tracking-tight text-gray-900 border-b border-gray-500">
+        <span className="block text-xs font-normal uppercase">
           {formatDate(date, DAY_OF_WEEK)}
         </span>
-        <span className="block">{formatDate(date, DAY_OF_MONTH)}</span>
+        <span className="block text-3xl font-extrabold">
+          {formatDate(date, DAY_OF_MONTH)}
+        </span>
       </h2>
       <div className="p-2">
         <ul>
@@ -73,7 +75,9 @@ export const CalendarDay = ({
                 if (newDoneText.length === 0) return
                 add(newDoneText, date)
                 // clear input
-                e.target.value = ""
+                setTimeout(() => {
+                  e.target.value = ""
+                }, 1)
               }}
             />
           </li>

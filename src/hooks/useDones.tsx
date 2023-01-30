@@ -33,6 +33,23 @@ export const useDones = () => {
     getFilteredDones()
   }, [state])
 
+  function addForUser(content: string, date: LocalDate, userId: string) {
+    const handle = repo.create<DoneData>()
+    const id = handle.documentId
+    handle.change(t => {
+      t.id = id
+      t.content = content
+      t.date = date.toString()
+      t.userId = userId
+    })
+
+    handle.value().then(v => console.log("added done", v))
+    // update state with new done
+    changeState(s => {
+      s.dones.push(id)
+    })
+  }
+
   return {
     // read
     all: () => {
@@ -49,21 +66,10 @@ export const useDones = () => {
     },
 
     // write
+    addForUser,
     add: (content: string, date: LocalDate) => {
-      const handle = repo.create<DoneData>()
-      const id = handle.documentId
-      handle.change(t => {
-        t.id = id
-        t.content = content
-        t.date = date.toString()
-        t.userId = userId! // at this point we are guaranteed a userId
-      })
-
-      handle.value().then(v => console.log("added done", v))
-      // update state with new done
-      changeState(s => {
-        s.dones.push(id)
-      })
+      // at this point we are guaranteed a userId
+      addForUser(content, date, userId!)
     },
     destroy(id: DocumentId) {
       changeState(s => {

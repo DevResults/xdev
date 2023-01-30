@@ -9,7 +9,7 @@ import ReactDOM from "react-dom/client"
 import { App } from "./App.js"
 
 import "./index.css"
-import { getRootDocumentId } from "./util/getRootDocumentId.js"
+import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
 
 const repo = new Repo({
   network: [
@@ -20,7 +20,6 @@ const repo = new Repo({
 })
 
 const rootId = getRootDocumentId(repo)
-window.location.hash = `id=${rootId}`
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <RepoContext.Provider value={repo}>

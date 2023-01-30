@@ -4,7 +4,7 @@ import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate"
 export const DayOfMonth = ({ date }: DayOfMonthProps) => {
   const isToday = date.equals(LocalDate.now())
   return (
-    <>
+    <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
       <span
         className={
           isToday
@@ -22,7 +22,7 @@ export const DayOfMonth = ({ date }: DayOfMonthProps) => {
       ) : (
         <div>{formatDate(date, DAY_OF_MONTH)}</div>
       )}
-    </>
+    </h2>
   )
 }
 

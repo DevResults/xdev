@@ -29,7 +29,7 @@ export const Toolbar = ({ week, setWeek }: ToolBarProps) => {
   return (
     <div className="flex flex-row">
       <span>
-        <Button onClick={() => navigateToToday()}>Today</Button>
+        <Button onClick={navigateToToday}>Today</Button>
         <Button onClick={() => navigateTo(-7)} className="m-2">
           Previous
         </Button>

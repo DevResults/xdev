@@ -1,6 +1,7 @@
 import { DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import { useLocalState } from "./hooks/useLocalState"
+import { Likes } from "./Likes"
 import { DoneData } from "./types"
 
 export function DoneDisplay({ doneId }: DoneDisplayProps) {
@@ -26,13 +27,7 @@ export function DoneDisplay({ doneId }: DoneDisplayProps) {
         className="cursor-pointer hover:bg-white"
         onClick={() => toggleLike(id)}
       >
-        {content}{" "}
-        {numLikes ? (
-          <>
-            <span title={likes.join(",")}>👍🏿</span>
-            {numLikes > 1 ? <span className="pl-1">{numLikes}</span> : null}
-          </>
-        ) : null}
+        {content} {!!numLikes && <Likes likes={likes} />}
       </div>
     </li>
   )

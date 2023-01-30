@@ -1,5 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-import { DocumentId } from "automerge-repo"
 import { useState } from "react"
 import { AppFrame } from "./AppFrame"
 import { useLocalState } from "./hooks/useLocalState"
@@ -9,7 +8,7 @@ import { UserSelect } from "./UserSelect.js"
 import { getSunday } from "./util/getSunday"
 import { WeeklyDones } from "./WeeklyDones"
 
-export function App({ rootId }: { rootId: DocumentId }) {
+export function App() {
   const [consolidate, setConsolidate] = useState(false)
   const today = LocalDate.now()
   const [week, setWeek] = useState({

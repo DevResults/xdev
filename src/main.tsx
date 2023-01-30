@@ -11,10 +11,17 @@ import { App } from "./App.js"
 import "./index.css"
 import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
 
+// quick and dirty way to default a sync server based on the current location
+// might need to get fancier at some point
+function getPeerUrl() {
+  const { protocol, hostname, port } = window.location
+  return `${protocol.replace("http", "ws")}//${hostname}${port ? ":3030" : ""}`
+}
+
 const repo = new Repo({
   network: [
     new BroadcastChannelNetworkAdapter(),
-    new BrowserWebSocketClientAdapter("wss://xdev.devresults.com"),
+    new BrowserWebSocketClientAdapter(getPeerUrl()),
   ],
   storage: new LocalForageStorageAdapter(),
 })

@@ -1,10 +1,12 @@
 import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
-import { AppFrame } from "./AppFrame"
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+
+import { AppFrame } from "./AppFrame.js"
 
 import { MyDones } from "./MyDones.js"
-import { getSunday } from "./util/getSunday"
-import { WeeklyDones } from "./WeeklyDones"
+import { getSunday } from "./util/getSunday.js"
+import { WeeklyDones } from "./WeeklyDones.js"
 
 export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
   const [consolidate, setConsolidate] = useState(false)
@@ -18,17 +20,26 @@ export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
     setConsolidate(!consolidate)
   }
 
-  return (
-    <AppFrame
-      {...{ onLogout, consolidate, onConsolidate, week, setWeek, userId }}
-    >
-      {consolidate ? (
-        <WeeklyDones {...{ start: week.startOfWeek, end: week.endOfWeek }} />
-      ) : (
-        <MyDones {...{ start: week.startOfWeek, end: week.endOfWeek }} />
-      )}
-    </AppFrame>
-  )
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: (
+        <AppFrame
+          {...{ onLogout, consolidate, onConsolidate, week, setWeek, userId }}
+        >
+          {consolidate ? (
+            <WeeklyDones
+              {...{ start: week.startOfWeek, end: week.endOfWeek }}
+            />
+          ) : (
+            <MyDones {...{ start: week.startOfWeek, end: week.endOfWeek }} />
+          )}
+        </AppFrame>
+      ),
+    },
+  ])
+
+  return <RouterProvider router={router} />
 }
 
 interface AppRoutesProps {

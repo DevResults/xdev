@@ -1,5 +1,6 @@
 /**
  * Copy-and-pasted from automerge-repo-sync-server since it's not published to npm yet.
+ * Updated to also serve the built app, so that we can deploy in a single spot
  */
 
 import fs from "fs"
@@ -16,9 +17,9 @@ if (!fs.existsSync(dir)) fs.mkdirSync(dir)
 var hostname = os.hostname()
 
 const wsServer = new WebSocketServer({ noServer: true })
-const PORT = parseInt(process.env.PORT ?? 3030)
+const PORT = process.env.PORT || 3030
 const app = express()
-app.use(express.static("public"))
+app.use(express.static("dist"))
 
 const config = {
   network: [new NodeWSServerAdapter(wsServer)],
@@ -31,8 +32,12 @@ const config = {
 }
 const serverRepo = new Repo(config)
 
-app.get("/", (req, res) => {
-  res.send(`👍 automerge-repo-sync-server is running`)
+app.get("/", (_, res) => {
+  if (!fs.existsSync("dist/index.html")) {
+    res.send("👍 automerge-repo-sync-server is running")
+  } else {
+    res.sendFile("dist/index.html")
+  }
 })
 
 const server = app.listen(PORT, () => {

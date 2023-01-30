@@ -3,11 +3,11 @@ import "@js-joda/timezone"
 import { DocumentId } from "automerge-repo"
 import cx from "classnames"
 import { useRef } from "react"
+import { DayOfMonth } from "./DayOfMonth"
 
 import { Done } from "./Done"
 import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
-import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate"
 
 interface CalendarDayProps {
   date: LocalDate
@@ -32,13 +32,7 @@ export const CalendarDay = ({
         "hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700"
       )}
     >
-      <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-        <span className="text-sm font-normal uppercase">
-          {formatDate(date, DAY_OF_WEEK)}
-        </span>
-        <br />
-        {formatDate(date, DAY_OF_MONTH)}
-      </h2>
+      <DayOfMonth {...{ date }} />
       <div className="font-normal text-gray-700 dark:text-gray-400">
         <ul>
           {dones.map(({ id }) => (

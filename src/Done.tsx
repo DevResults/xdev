@@ -2,6 +2,7 @@ import { DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
+import { Likes } from "./Likes.js"
 import { DoneData } from "./types.js"
 
 export const Done = ({ documentId, onDestroy }: DoneProps) => {
@@ -10,6 +11,7 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const {
     id = "" as DocumentId, //
     content = "",
+    likes = [],
   } = done ?? {}
 
   // editing mode
@@ -51,53 +53,56 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   // - comment
 
   return (
-    <li className="py-1 leading-none flex items-center group">
-      {/* done content */}
-      <input
-        className="flex-1 p-1"
-        ref={contentInput}
-        value={newContent}
-        onFocus={e => setEditing(true)}
-        onBlur={e => {
-          const newContent = e.target.value.trim()
+    <li className="py-1 leading-none group">
+      <div className="flex items-center">
+        {/* done content */}
+        <input
+          className="flex-1 p-1"
+          ref={contentInput}
+          value={newContent}
+          onFocus={e => setEditing(true)}
+          onBlur={e => {
+            const newContent = e.target.value.trim()
 
-          // if user has removed all the content of the done, delete it
-          if (newContent.length === 0) {
-            onDestroy(id)
-          }
-          // otherwise, update the content
-          else {
-            changeDone(t => {
-              t.content = newContent
-            })
-          }
+            // if user has removed all the content of the done, delete it
+            if (newContent.length === 0) {
+              onDestroy(id)
+            }
+            // otherwise, update the content
+            else {
+              changeDone(t => {
+                t.content = newContent
+              })
+            }
 
-          setEditing(false)
-        }}
-        onChange={e => setNewContent(e.target.value)}
-        onKeyDown={e => {
-          if (e.key === "Escape") {
-            // restore the original content
-            setNewContent(content)
             setEditing(false)
-          } else if (e.key === "Enter") {
-            setEditing(false)
-          }
-        }}
-      />
+          }}
+          onChange={e => setNewContent(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === "Escape") {
+              // restore the original content
+              setNewContent(content)
+              setEditing(false)
+            } else if (e.key === "Enter") {
+              setEditing(false)
+            }
+          }}
+        />
 
-      {/* delete button */}
-      <button
-        className={cx(
-          "p-1",
-          "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
-          "transition-opacity duration-300",
-          "after:content-['⨉']",
-          "font-extrabold text-danger-500"
-        )}
-        style={{ cursor: "pointer" }}
-        onClick={e => onDestroy(id)}
-      />
+        {/* delete button */}
+        <button
+          className={cx(
+            "p-1",
+            "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
+            "transition-opacity duration-300",
+            "after:content-['⨉']",
+            "font-extrabold text-danger-500"
+          )}
+          style={{ cursor: "pointer" }}
+          onClick={e => onDestroy(id)}
+        />
+      </div>
+      <Likes likes={likes} />
     </li>
   )
 }

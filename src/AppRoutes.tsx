@@ -3,6 +3,7 @@ import { useState } from "react"
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame.js"
+import ErrorPage from "./ErrorPage.js"
 
 import { MyDones } from "./MyDones.js"
 import { getSunday } from "./util/getSunday.js"
@@ -23,6 +24,7 @@ export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
           <Outlet />
         </AppFrame>
       ),
+      errorElement: <ErrorPage />,
       children: [
         {
           path: "/dones/weekly",

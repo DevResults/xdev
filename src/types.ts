@@ -1,4 +1,4 @@
-import { LocalDate } from "@js-joda/core"
+import { DayOfWeek, LocalTime } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 
 /** Inside an Automerge change function, any arrays found on the document have these utility functions */
@@ -30,4 +30,11 @@ export interface User {
   avatarUrl: string
   firstName: string
   lastName: string
+  notifications: ReminderNotification[]
+}
+
+export interface ReminderNotification {
+  content: string
+  dayOfWeek: DayOfWeek
+  when: LocalTime
 }

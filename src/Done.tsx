@@ -54,7 +54,7 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
       {/* done content */}
       <TextareaAutosize
         ref={doneInput}
-        className="w-full p-1 resize-none focus:outline-none"
+        className="w-full p-1 resize-none focus:outline-none overflow-hidden"
         value={newContent}
         onFocus={e => setEditing(true)}
         onBlur={e => {

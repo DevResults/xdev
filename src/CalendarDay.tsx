@@ -64,7 +64,7 @@ export const CalendarDay = ({
             <TextareaAutosize
               ref={newDoneInput}
               cacheMeasurements
-              className="w-full p-1 resize-none focus:outline-none"
+              className="w-full p-1 resize-none focus:outline-none overflow-hidden"
               autoFocus={true}
               // blur when the user presses enter
               onKeyDown={e => {

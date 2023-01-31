@@ -21,16 +21,22 @@ export const CalendarDay = ({
   dones,
   onDestroyDone,
 }: CalendarDayProps) => {
+  const isToday = date.equals(LocalDate.now())
   const { add } = useDones()
 
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
-    <div className="block flex-1">
-      <h2 className="mb-2 p-2 tracking-tight text-gray-900 border-b border-gray-500">
+    <div className="flex-1">
+      <h2 className="flex flex-col items-center text-center mb-2 p-2 tracking-tight text-gray-600 border-b border-gray-500 ">
         <span className="block text-xs font-normal uppercase">
           {formatDate(date, DAY_OF_WEEK)}
         </span>
-        <span className="block text-3xl font-extrabold">
+        <span
+          className={cx([
+            "flex justify-center items-center text-xl font-semibold aspect-square rounded-full w-10",
+            { "text-white bg-primary-500": isToday },
+          ])}
+        >
           {formatDate(date, DAY_OF_MONTH)}
         </span>
       </h2>

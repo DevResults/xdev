@@ -3,8 +3,8 @@ import cx from "classnames"
 export const Button = ({
   children,
   onClick = () => {},
-  size = "md",
-  color = "primary",
+  size = "sm",
+  color = "white",
   className = "",
 }: ButtonProps) => {
   return (
@@ -17,7 +17,7 @@ export const Button = ({
           sizeStyles[size],
           colorStyles[color],
           "inline-flex items-center rounded border border-transparent",
-          "font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 border"
+          "font-medium focus:outline-none focus:ring-2 border"
         )}
       >
         {children}

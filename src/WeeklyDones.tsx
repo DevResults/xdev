@@ -16,7 +16,7 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
   return (
     <div className="flex border divide-x divide-x-gray-200">
       {Object.keys(byUser).map(userId => (
-        <div className="block p-3 w-1/5">
+        <div className="block p-3 w-1/5" key={userId}>
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">
             <Avatar className="mr-2" userId={userId} />
             <span className="text-lg font-normal capitalize">{userId}</span>

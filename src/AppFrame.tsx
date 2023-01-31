@@ -1,9 +1,13 @@
 import * as React from "react"
+import { toast, ToastContainer } from "react-toastify"
 import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { DoneImporter } from "./DoneImporter"
 import { Toolbar } from "./Toolbar"
-import { WeeklyHeading } from "./WeeklyHeading"
+import { ChronoUnit, LocalDate, LocalTime } from "@js-joda/core"
+import { USERS } from "./users"
+import { ReminderNotification } from "./types"
+import "react-toastify/dist/ReactToastify.css"
 
 interface AppFrameProps {
   onLogout: () => void
@@ -24,20 +28,61 @@ export const AppFrame = ({
   setWeek,
   userId,
 }: AppFrameProps) => {
+  const notifications = USERS.find(u => u.userId == userId)?.notifications ?? []
+  const localTimeNow = LocalTime.now()
+  const [time, setTime] = React.useState(localTimeNow)
+
+  const notify = ({ content }: ReminderNotification) =>
+    toast(content, {
+      position: toast.POSITION.TOP_RIGHT,
+      type: toast.TYPE.INFO,
+      autoClose: false,
+    })
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(LocalTime.now())
+    }, 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  React.useEffect(() => {
+    const todayDate = LocalDate.now()
+    const notificationInterval = setInterval(() => {
+      for (let notification of notifications) {
+        if (
+          todayDate.dayOfWeek().equals(notification.dayOfWeek) &&
+          time
+            .truncatedTo(ChronoUnit.SECONDS)
+            .equals(notification.when.truncatedTo(ChronoUnit.SECONDS))
+        ) {
+          notify(notification)
+          stopNotifying()
+        }
+      }
+    }, 1000)
+
+    const stopNotifying = () => {
+      clearInterval(notificationInterval)
+    }
+  }, [time])
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-row self-end">
-        <Button onClick={onConsolidate} className="mb-2 mr-2">
-          {consolidate ? "View My Dones" : "View Weekly"}
-        </Button>
-        <Avatar userId={userId} className="mr-2 h-10 w-10" />
-        <Button onClick={onLogout} className="self-end mb-2">
-          Log out
-        </Button>
+    <>
+      <ToastContainer />
+      <div className="flex flex-col">
+        <div className="flex flex-row self-end">
+          <Button onClick={onConsolidate} className="mb-2 mr-2">
+            {consolidate ? "View My Dones" : "View Weekly"}
+          </Button>
+          <Avatar userId={userId} className="mr-2 h-10 w-10" />
+          <Button onClick={onLogout} className="self-end mb-2">
+            Log out
+          </Button>
+        </div>
+        <Toolbar {...{ week, setWeek }} />
+        {children}
+        <DoneImporter />
       </div>
-      <Toolbar {...{ week, setWeek }} />
-      {children}
-      <DoneImporter />
-    </div>
+    </>
   )
 }

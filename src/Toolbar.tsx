@@ -1,4 +1,6 @@
+import { LocalDate } from "@js-joda/core"
 import { Button } from "./Button"
+import { getSunday } from "./util/getSunday"
 import { getWeekYearDescription } from "./util/getWeekYearDescription"
 
 interface ToolBarProps {
@@ -14,9 +16,19 @@ export const Toolbar = ({ week, setWeek }: ToolBarProps) => {
     })
   }
 
+  const navigateToToday = () => {
+    const today = LocalDate.now()
+    const startOfWeek = getSunday(today)
+    const endOfWeek = startOfWeek.plusDays(6)
+    setWeek({
+      startOfWeek,
+      endOfWeek,
+    })
+  }
+
   return (
     <div className="flex flex-row my-2 gap-1 items-center">
-      <Button>Today</Button>
+      <Button onClick={navigateToToday}>Today</Button>
       <Button onClick={() => navigateTo(-7)}>Previous</Button>
       <Button onClick={() => navigateTo(7)}>Next</Button>
       <span className="mx-2 text-2xl font-medium">

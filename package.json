@@ -2,12 +2,14 @@
   "name": "devx",
   "private": true,
   "version": "0.0.0",
+  "main": "./scripts/run.cjs",
   "type": "module",
   "scripts": {
     "dev": "run-p dev:*",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
     "dev:start": "vite --open",
     "dev:syncserver": "node ./scripts/syncserver.js",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,25 +18,25 @@
     "@js-joda/core": "^5.5.2",
     "@js-joda/locale_en-us": "^4.8.6",
     "@js-joda/timezone": "^2.17.2",
-    "@types/jest": "^29.4.0",
-    "automerge-repo": "*",
+    "automerge-repo": "^0.0.40",
     "automerge-repo-network-broadcastchannel": "^0.0.32",
     "automerge-repo-network-websocket": "^0.0.31",
     "automerge-repo-react-hooks": "^0.0.42",
     "automerge-repo-storage-localforage": "^0.0.11",
-    "autoprefixer": "^10.4.13",
+    "automerge-repo-storage-nodefs": "^0.0.11",
     "classnames": "^2.3.2",
-    "postcss": "^8.4.21",
+    "express": "^4.18.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-textarea-autosize": "^8.4.0"
+    "ws": "^8.7.0"
   },
   "devDependencies": {
+    "@types/jest": "^29.4.0",
     "@types/react": "^18.0.26",
     "@types/react-dom": "^18.0.9",
     "@vitejs/plugin-react": "^3.0.0",
-    "automerge-repo-storage-nodefs": "^0.0.11",
-    "express": "^4.18.1",
+    "autoprefixer": "^10.4.13",
+    "postcss": "^8.4.21",
     "jest": "^29.4.0",
     "npm-run-all": "^4.1.5",
     "tailwindcss": "^3.2.4",
@@ -42,8 +44,7 @@
     "typescript": "^4.9.3",
     "vite": "^4.0.0",
     "vite-plugin-top-level-await": "^1.2.2",
-    "vite-plugin-wasm": "^3.1.0",
-    "ws": "^8.7.0"
+    "vite-plugin-wasm": "^3.1.0"
   },
   "prettier": {
     "semi": false,

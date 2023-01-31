@@ -15,7 +15,7 @@ export function App() {
   }
 
   return (
-    <div className="p-4 bg-primary-50 h-screen flex">
+    <div className="p-4 h-screen flex">
       {userId ? (
         <AppRoutes {...{ onLogout, userId }} />
       ) : (

@@ -5,7 +5,6 @@ import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { DoneImporter } from "./DoneImporter"
 import { Toolbar } from "./Toolbar"
-import { WeeklyHeading } from "./WeeklyHeading"
 
 interface AppFrameProps {
   onLogout: () => void
@@ -49,6 +48,8 @@ export const AppFrame = ({
           Log out
         </Button>
       </div>
+
+      {/* week navigation */}
       <Toolbar {...{ week, setWeek }} />
       {children}
       <DoneImporter />

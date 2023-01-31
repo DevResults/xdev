@@ -12,15 +12,17 @@ export const UserSelect = ({ value, onChange }: SelectProps) => {
   }
 
   return (
-    <select value={value} onChange={valueChanged}>
-      <option value="" disabled>
-        Sign in...
-      </option>
-      {USERS.map(({ userId, firstName, lastName }) => (
-        <option key={userId} value={userId}>
-          {firstName} {lastName}
+    <div className="block m-auto w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
+      <select value={value} onChange={valueChanged}>
+        <option value="" disabled>
+          Sign in...
         </option>
-      ))}
-    </select>
+        {USERS.map(({ userId, firstName, lastName }) => (
+          <option key={userId} value={userId}>
+            {firstName} {lastName}
+          </option>
+        ))}
+      </select>
+    </div>
   )
 }

@@ -30,8 +30,9 @@ export const getRootDocumentId = (repo: Repo) => {
   // store rootDocId to restore session if we come back with no ID
   window.localStorage.setItem(ROOT_DOC_ID_KEY, rootDocId)
 
-  // put the document id in the hash so we can share it
-  window.location.hash = `id=${rootDocId}`
+  // TODO: commenting this out for now to make react router happy;
+  // we do need to surface an easy way to share the document ID though
+  // window.location.hash = `id=${rootDocId}`
 
   return rootDocId as DocumentId
 }

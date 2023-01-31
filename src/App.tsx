@@ -15,13 +15,11 @@ export function App() {
   }
 
   return (
-    <div className="p-4 h-screen flex">
+    <div className="p-2 h-screen flex">
       {userId ? (
         <AppRoutes {...{ onLogout, userId }} />
       ) : (
-        <div className="block m-auto w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
-          <UserSelect value={userId ?? ""} onChange={onLogin} />
-        </div>
+        <UserSelect value={userId ?? ""} onChange={onLogin} />
       )}
     </div>
   )

@@ -7,19 +7,19 @@ export const DayOfMonth = ({ date }: DayOfMonthProps) => {
     <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
       <span
         className={`text-sm font-normal uppercase ${
-          isToday ? "text-primary-700" : ""
+          isToday ? "text-primary-600" : ""
         }`}
       >
         {formatDate(date, DAY_OF_WEEK)}
       </span>
       <br />
-      {isToday ? (
-        <div className="inline-block rounded-full border border-transparent h-9 w-9 flex items-center justify-center bg-primary-600 text-white">
-          {formatDate(date, DAY_OF_MONTH)}
-        </div>
-      ) : (
-        <div>{formatDate(date, DAY_OF_MONTH)}</div>
-      )}
+      <div
+        className={`inline-block rounded-full border border-transparent h-9 w-9 flex items-center justify-center ${
+          isToday ? "bg-primary-600 text-white" : ""
+        }`}
+      >
+        {formatDate(date, DAY_OF_MONTH)}
+      </div>
     </h2>
   )
 }

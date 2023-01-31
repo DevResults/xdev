@@ -3,6 +3,7 @@ import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
 import { DoneData } from "./types.js"
+import TextareaAutosize from "react-textarea-autosize"
 
 export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
@@ -19,17 +20,15 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [newContent, setNewContent] = useState(content)
 
   // the input element for editing the done content
-  const contentInput = useRef<HTMLInputElement>(null)
+  const doneInput = useRef<HTMLTextAreaElement>(null)
 
   // handle entering and exiting edit mode
   useEffect(() => {
-    if (!contentInput.current) return
-
-    // select all content in the input when going into editing mode
-    if (editing) contentInput.current.select()
-
+    if (!doneInput.current) return
     // blur when leaving editing mode
-    if (!editing) contentInput.current.blur()
+    if (!editing) {
+      doneInput.current.blur()
+    }
   }, [editing])
 
   // update the input when the content of the done is modified from elsewhere
@@ -51,11 +50,11 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   // - comment
 
   return (
-    <li className="py-1 leading-none flex items-center group">
+    <>
       {/* done content */}
-      <input
-        className="flex-1 p-1"
-        ref={contentInput}
+      <TextareaAutosize
+        ref={doneInput}
+        className="w-full p-1 resize-none focus:outline-none overflow-hidden"
         value={newContent}
         onFocus={e => setEditing(true)}
         onBlur={e => {
@@ -81,24 +80,13 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
             setNewContent(content)
             setEditing(false)
           } else if (e.key === "Enter") {
+            e.preventDefault()
             setEditing(false)
+            // TODO: would be nice to focus on the next done
           }
         }}
       />
-
-      {/* delete button */}
-      <button
-        className={cx(
-          "p-1",
-          "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
-          "transition-opacity duration-300",
-          "after:content-['⨉']",
-          "font-extrabold text-danger-500"
-        )}
-        style={{ cursor: "pointer" }}
-        onClick={e => onDestroy(id)}
-      />
-    </li>
+    </>
   )
 }
 

@@ -43,7 +43,6 @@ export const useDones = () => {
       t.userId = userId
     })
 
-    handle.value().then(v => console.log("added done", v))
     // update state with new done
     changeState(s => {
       s.dones.push(id)

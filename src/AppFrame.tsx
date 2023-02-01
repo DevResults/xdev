@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom"
 import { Avatar } from "./Avatar"
 import { Button } from "./Button"
 import { DoneImporter } from "./DoneImporter"
+import { ShareableLink } from "./ShareableLink"
 import { Toolbar } from "./Toolbar"
 
 interface AppFrameProps {
@@ -43,6 +44,7 @@ export const AppFrame = ({
               {label}
             </NavLink>
           ))}
+          <ShareableLink className={cx(shared, inactive)} />
         </div>
         {/* user tools */}
         <div>

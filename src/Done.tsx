@@ -4,6 +4,7 @@ import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
 import { Likes } from "./Likes.js"
 import { DoneData } from "./types.js"
+import TextareaAutosize from "react-textarea-autosize"
 
 export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
@@ -21,17 +22,15 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [newContent, setNewContent] = useState(content)
 
   // the input element for editing the done content
-  const contentInput = useRef<HTMLInputElement>(null)
+  const doneInput = useRef<HTMLTextAreaElement>(null)
 
   // handle entering and exiting edit mode
   useEffect(() => {
-    if (!contentInput.current) return
-
-    // select all content in the input when going into editing mode
-    if (editing) contentInput.current.select()
-
+    if (!doneInput.current) return
     // blur when leaving editing mode
-    if (!editing) contentInput.current.blur()
+    if (!editing) {
+      doneInput.current.blur()
+    }
   }, [editing])
 
   // update the input when the content of the done is modified from elsewhere
@@ -53,57 +52,43 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   // - comment
 
   return (
-    <li className="py-1 leading-none group">
-      <div className="flex items-center">
-        {/* done content */}
-        <input
-          className="flex-1 p-1"
-          ref={contentInput}
-          value={newContent}
-          onFocus={e => setEditing(true)}
-          onBlur={e => {
-            const newContent = e.target.value.trim()
+    <>
+      {/* done content */}
+      <TextareaAutosize
+        ref={doneInput}
+        className="w-full p-1 resize-none focus:outline-none overflow-hidden"
+        value={newContent}
+        onFocus={e => setEditing(true)}
+        onBlur={e => {
+          const newContent = e.target.value.trim()
 
-            // if user has removed all the content of the done, delete it
-            if (newContent.length === 0) {
-              onDestroy(id)
-            }
-            // otherwise, update the content
-            else {
-              changeDone(t => {
-                t.content = newContent
-              })
-            }
+          // if user has removed all the content of the done, delete it
+          if (newContent.length === 0) {
+            onDestroy(id)
+          }
+          // otherwise, update the content
+          else {
+            changeDone(t => {
+              t.content = newContent
+            })
+          }
 
+          setEditing(false)
+        }}
+        onChange={e => setNewContent(e.target.value)}
+        onKeyDown={e => {
+          if (e.key === "Escape") {
+            // restore the original content
+            setNewContent(content)
             setEditing(false)
-          }}
-          onChange={e => setNewContent(e.target.value)}
-          onKeyDown={e => {
-            if (e.key === "Escape") {
-              // restore the original content
-              setNewContent(content)
-              setEditing(false)
-            } else if (e.key === "Enter") {
-              setEditing(false)
-            }
-          }}
-        />
-
-        {/* delete button */}
-        <button
-          className={cx(
-            "p-1",
-            "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
-            "transition-opacity duration-300",
-            "after:content-['⨉']",
-            "font-extrabold text-danger-500"
-          )}
-          style={{ cursor: "pointer" }}
-          onClick={e => onDestroy(id)}
-        />
-      </div>
-      <Likes likes={likes} />
-    </li>
+          } else if (e.key === "Enter") {
+            e.preventDefault()
+            setEditing(false)
+            // TODO: would be nice to focus on the next done
+          }
+        }}
+      />
+    </>
   )
 }
 

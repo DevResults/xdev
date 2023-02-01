@@ -48,7 +48,7 @@ The new tool will replace the current system of writing updates in weekly meetin
 - [x] On the consolidated list, I can navigate to any previous week.
 - [x] I can react with a thumbs-up (or maybe with any emoji) to any update.
 - [ ] I can associate an update with a client or project.
-- [ ] I can choose to get a reminder at a designated time each day
+- [ ] I can choose to get a desktop reminder at a designated time each workday (or each week?). The reminder is delivered using the [Web Push Notifications API](https://web.dev/notifications/).
 
 ### Non-goals
 

@@ -6,8 +6,10 @@ import { Avatar } from "./Avatar.js"
 import { Button } from "./Button.js"
 import { DoneImporter } from "./DoneImporter.js"
 import { Toolbar } from "./Toolbar.js"
-import { logout } from "./store/reducer.js"
+import { actions } from "./store/reducer.js"
 import { selectUserId } from "./store/selectors.js"
+
+const { logout } = actions
 
 const shared = "whitespace-nowrap py-2 px-1 border-b-2 text-xs mr-4 uppercase"
 const active = "border-black font-extrabold text-black"
@@ -22,7 +24,7 @@ const navs = [
   { to: "/dones/weekly", label: "Team" },
 ]
 
-export const AppFrame = ({ children, week, setWeek }: AppFrameProps) => {
+export const AppFrame = ({ children }: Props) => {
   const userId = useSelector(selectUserId)
   const dispatch = useDispatch()
 
@@ -51,15 +53,13 @@ export const AppFrame = ({ children, week, setWeek }: AppFrameProps) => {
       </div>
 
       {/* week navigation */}
-      <Toolbar {...{ week, setWeek }} />
+      <Toolbar />
       {children}
       <DoneImporter />
     </div>
   )
 }
 
-interface AppFrameProps {
+interface Props {
   children: React.ReactNode
-  week: any // This is been passed only because of Toolbar
-  setWeek: any
 }

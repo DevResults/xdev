@@ -1,8 +1,10 @@
 import { useDispatch, useSelector } from "react-redux"
 
-import { login } from "./store/reducer.js"
+import { actions } from "./store/reducer.js"
 import { USERS } from "./users.js"
 import { selectUserId } from "./store/selectors.js"
+
+const { login } = actions
 
 export const UserSelect = () => {
   const userId = useSelector(selectUserId)
@@ -16,7 +18,7 @@ export const UserSelect = () => {
           dispatch(login({ userId: e.target.value }))
         }}
       >
-        {/* null value */}
+        {/* null value/prompt */}
         <option value="">Sign in...</option>
 
         {/* users */}

@@ -2,16 +2,16 @@ import { configureStore } from "@reduxjs/toolkit"
 
 import type { LocalState } from "../types"
 
+import { initialState } from "./initialState.js"
 import { reducer } from "./reducer.js"
 
 const KEY = "reduxLocalState"
-const INITIAL_STATE = {} as LocalState
 
 // Load the state from local storage
 const serializedState = window.localStorage.getItem(KEY)
 const preloadedState = serializedState
   ? JSON.parse(serializedState)
-  : INITIAL_STATE
+  : initialState
 
 export const store = configureStore<LocalState>({ reducer, preloadedState })
 

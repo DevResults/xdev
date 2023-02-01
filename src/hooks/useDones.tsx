@@ -1,13 +1,14 @@
 import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
-import { useRepo, useDocument } from "automerge-repo-react-hooks"
+import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
+import { useSelector } from "react-redux"
 
-import type { SharedState, DoneData, ExtendedArray } from "../types"
+import type { DoneData, ExtendedArray, SharedState } from "../types"
 
+import { selectUserId } from "../store/selectors.js"
 import { getRootDocumentId } from "../util/getRootDocumentId.js"
 import { mapAsync } from "../util/mapAsync.js"
-import { useLocalState } from "./useLocalState.js"
 
 export const useDones = () => {
   const repo = useRepo()
@@ -19,8 +20,7 @@ export const useDones = () => {
   // (as opposed to state.dones which is just a list of ids)
   const [dones, setDones] = useState<DoneData[]>([])
 
-  const [localState] = useLocalState()
-  const { userId } = localState
+  const userId = useSelector(selectUserId)
 
   useEffect(() => {
     const dones = state?.dones ?? []
@@ -54,10 +54,6 @@ export const useDones = () => {
   return {
     // read
     all: () => {
-      // TODO: this isn't being called after the state is loaded.
-      // It's called several times while state is still `undefined`, but
-      // then when the state is loaded and actually has some dones to display,
-      // it's not being called again.
       return dones
     },
     forDateRange: (start: LocalDate, end: LocalDate) => {

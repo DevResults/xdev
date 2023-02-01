@@ -1,11 +1,16 @@
-import { LocalDate } from "@js-joda/core"
-import { Avatar } from "./Avatar"
-import { DoneDisplay } from "./DoneDisplay"
-import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
 
-export function WeeklyDones({ start, end }: WeeklyDoneProps) {
+import { Avatar } from "./Avatar.js"
+import { DoneDisplay } from "./DoneDisplay.js"
+import { useDones } from "./hooks/useDones.js"
+import { useSelector } from "react-redux"
+import { selectWeek } from "./store/selectors.js"
+
+export function WeeklyDones() {
   const { forDateRange } = useDones()
+
+  const { start, end } = useSelector(selectWeek)
+
   const dones = forDateRange(start, end)
 
   const byUser = dones.reduce((userDones, done) => {
@@ -34,9 +39,4 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
       ))}
     </div>
   )
-}
-
-interface WeeklyDoneProps {
-  start: LocalDate
-  end: LocalDate
 }

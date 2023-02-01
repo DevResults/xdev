@@ -1,8 +1,7 @@
+import { LocalDate } from "@js-joda/core"
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 
-import { LocalState } from "../types"
-
-const initialState: LocalState = {}
+import { initialState } from "./initialState.js"
 
 const slice = createSlice({
   name: "reducer",
@@ -14,8 +13,12 @@ const slice = createSlice({
     logout: state => {
       state.userId = undefined
     },
+    setWeek: (state, action: PayloadAction<{ start: string }>) => {
+      const { start } = action.payload
+      const end = LocalDate.parse(start).plusDays(6).toString()
+      state.week = { start, end }
+    },
   },
 })
 
-export const { reducer } = slice
-export const { login, logout } = slice.actions
+export const { reducer, actions } = slice

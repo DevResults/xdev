@@ -9,17 +9,11 @@ import { getSunday } from "./util/getSunday.js"
 import { WeeklyDones } from "./WeeklyDones.js"
 
 export function AppRoutes() {
-  const today = LocalDate.now()
-  const [week, setWeek] = useState({
-    startOfWeek: getSunday(today),
-    endOfWeek: getSunday(today).plusDays(6),
-  })
-
   const router = createBrowserRouter([
     {
       path: "/",
       element: (
-        <AppFrame {...{ week, setWeek }}>
+        <AppFrame>
           <Outlet />
         </AppFrame>
       ),
@@ -27,18 +21,12 @@ export function AppRoutes() {
       children: [
         {
           path: "/dones/weekly",
-          element: (
-            <WeeklyDones
-              {...{ start: week.startOfWeek, end: week.endOfWeek }}
-            />
-          ),
+          element: <WeeklyDones />,
         },
         {
           // Let MyDones be the default page for now
           index: true,
-          element: (
-            <MyDones {...{ start: week.startOfWeek, end: week.endOfWeek }} />
-          ),
+          element: <MyDones />,
         },
       ],
     },

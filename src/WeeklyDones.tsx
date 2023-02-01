@@ -3,6 +3,7 @@ import { Avatar } from "./Avatar"
 import { DoneDisplay } from "./DoneDisplay"
 import { useDones } from "./hooks/useDones"
 import { DoneData } from "./types"
+import { USERS } from "./users"
 
 export function WeeklyDones({ start, end }: WeeklyDoneProps) {
   const { forDateRange } = useDones()
@@ -16,7 +17,7 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
 
   return (
     <div className="flex border divide-x divide-x-gray-200">
-      {Object.keys(byUser).map(userId => (
+      {USERS.map(({ userId }) => (
         <div className="block p-3 w-1/5" key={userId}>
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900">
             <Avatar className="mr-2" userId={userId} />
@@ -25,7 +26,7 @@ export function WeeklyDones({ start, end }: WeeklyDoneProps) {
           <hr></hr>
           <div className="font-normal text-gray-700 dark:text-gray-400">
             <ul>
-              {byUser[userId].map(({ id }) => (
+              {byUser[userId]?.map(({ id }) => (
                 <DoneDisplay key={id} doneId={id} />
               ))}
             </ul>

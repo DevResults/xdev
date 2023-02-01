@@ -1,8 +1,9 @@
-import { useLocalState } from "./hooks/useLocalState"
-import { likesDescription } from "./util/likesDescription"
+import { useSelector } from "react-redux"
+import { selectUserId } from "./store/selectors.js"
+import { likesDescription } from "./util/likesDescription.js"
 
 export function Likes({ likes }: LikesProps) {
-  const [{ userId }] = useLocalState()
+  const userId = useSelector(selectUserId)
   const numLikes = likes?.length ?? 0
   if (numLikes === 0) return null
 

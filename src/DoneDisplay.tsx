@@ -8,10 +8,9 @@ import { Likes } from "./Likes.js"
 import { selectUserId } from "./store/selectors.js"
 
 export function DoneDisplay({ doneId }: DoneDisplayProps) {
+  const userId = useSelector(selectUserId)
   const [done, changeDone] = useDocument<DoneData>(doneId)
   if (done == null) return null
-
-  const userId = useSelector(selectUserId)
 
   const { id, content, likes } = done
   const numLikes = likes?.length ?? 0

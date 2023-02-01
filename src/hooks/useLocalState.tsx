@@ -1,4 +1,4 @@
-import { LocalState } from "../types"
+import type { LocalState } from "../types"
 import { useLocalStorage } from "./useLocalStorage.js"
 
 const KEY = "localState"

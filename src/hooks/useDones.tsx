@@ -2,10 +2,12 @@ import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
-import { SharedState, DoneData, ExtendedArray } from "../types"
-import { getRootDocumentId } from "../util/getRootDocumentId"
-import { mapAsync } from "../util/mapAsync"
-import { useLocalState } from "./useLocalState"
+
+import type { SharedState, DoneData, ExtendedArray } from "../types"
+
+import { getRootDocumentId } from "../util/getRootDocumentId.js"
+import { mapAsync } from "../util/mapAsync.js"
+import { useLocalState } from "./useLocalState.js"
 
 export const useDones = () => {
   const repo = useRepo()

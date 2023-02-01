@@ -1,17 +1,22 @@
 import { DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
-import { useLocalState } from "./hooks/useLocalState"
-import { Likes } from "./Likes"
-import { DoneData } from "./types"
+import { useSelector } from "react-redux"
+
+import type { DoneData } from "./types"
+
+import { Likes } from "./Likes.js"
+import { selectUserId } from "./store/selectors.js"
 
 export function DoneDisplay({ doneId }: DoneDisplayProps) {
-  const [{ userId }] = useLocalState()
   const [done, changeDone] = useDocument<DoneData>(doneId)
   if (done == null) return null
+
+  const userId = useSelector(selectUserId)
 
   const { id, content, likes } = done
   const numLikes = likes?.length ?? 0
 
+  // TODO: id is unused
   function toggleLike(id: DocumentId) {
     if (userId == null) return
     const newLikes = new Set(likes ?? [])

@@ -4,12 +4,11 @@ import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame.js"
 import ErrorPage from "./ErrorPage.js"
-
 import { MyDones } from "./MyDones.js"
 import { getSunday } from "./util/getSunday.js"
 import { WeeklyDones } from "./WeeklyDones.js"
 
-export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
+export function AppRoutes() {
   const today = LocalDate.now()
   const [week, setWeek] = useState({
     startOfWeek: getSunday(today),
@@ -20,7 +19,7 @@ export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
     {
       path: "/",
       element: (
-        <AppFrame {...{ onLogout, week, setWeek, userId }}>
+        <AppFrame {...{ week, setWeek }}>
           <Outlet />
         </AppFrame>
       ),
@@ -46,9 +45,4 @@ export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
   ])
 
   return <RouterProvider router={router} />
-}
-
-interface AppRoutesProps {
-  userId: string
-  onLogout: () => void
 }

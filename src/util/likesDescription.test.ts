@@ -10,7 +10,7 @@ describe("likesDescription", () => {
   })
 
   describe("puts 'you' last", () => {
-    expect(likes("a", "b", "joe", "z")).toBe("a, b, z, and you liked")
+    expect(likes("a", "b", "joe", "z")).toBe("a, b, z, and you liked this")
   })
 
   describe("does not elide anyone", () => {

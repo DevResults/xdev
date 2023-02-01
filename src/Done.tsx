@@ -2,6 +2,7 @@ import { DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import cx from "classnames"
 import { useEffect, useRef, useState } from "react"
+import { Likes } from "./Likes.js"
 import { DoneData } from "./types.js"
 import TextareaAutosize from "react-textarea-autosize"
 
@@ -11,6 +12,7 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const {
     id = "" as DocumentId, //
     content = "",
+    likes = [],
   } = done ?? {}
 
   // editing mode

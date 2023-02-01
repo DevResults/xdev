@@ -20,6 +20,7 @@ export interface DoneData {
   content: string
   userId: string
   date: string
+  likes: string[] // userId is string right now (will be documentId eventually)
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?

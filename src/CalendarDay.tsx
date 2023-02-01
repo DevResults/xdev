@@ -5,9 +5,10 @@ import cx from "classnames"
 import { useRef } from "react"
 import TextareaAutosize from "react-textarea-autosize"
 
+import type { DoneData } from "./types"
+
 import { Done } from "./Done.js"
 import { useDones } from "./hooks/useDones.js"
-import { DoneData } from "./types.js"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate.js"
 
 interface CalendarDayProps {

@@ -1,10 +1,9 @@
 import { DocumentId } from "automerge-repo"
-import { useDocument, useRepo } from "automerge-repo-react-hooks"
-import cx from "classnames"
+import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useRef, useState } from "react"
-import { Likes } from "./Likes.js"
-import { DoneData } from "./types.js"
 import TextareaAutosize from "react-textarea-autosize"
+
+import type { DoneData } from "./types"
 
 export const Done = ({ documentId, onDestroy }: DoneProps) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)

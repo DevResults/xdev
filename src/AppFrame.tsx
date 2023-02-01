@@ -6,7 +6,6 @@ import { Avatar } from "./Avatar.js"
 import { Button } from "./Button.js"
 import { DoneImporter } from "./DoneImporter.js"
 import { Toolbar } from "./Toolbar.js"
-import { LocalState } from "./types.js"
 import { logout } from "./store/reducer.js"
 import { selectUserId } from "./store/selectors.js"
 

@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 
-import { LocalState } from "../types.js"
+import { LocalState } from "../types"
 
 const initialState: LocalState = {}
 

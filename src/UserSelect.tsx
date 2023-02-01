@@ -1,7 +1,8 @@
 import { useDispatch, useSelector } from "react-redux"
 
+import type { LocalState } from "./types"
+
 import { login } from "./store/reducer.js"
-import { LocalState } from "./types.js"
 import { USERS } from "./users.js"
 
 export const UserSelect = () => {

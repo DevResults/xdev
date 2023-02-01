@@ -36,18 +36,19 @@ The new tool will replace the current system of writing updates in weekly meetin
 
 ### Minimum viable product
 
-- I can "sign in" by choosing my name from a drop-down list.
-- Once signed in, I see a calendar view of the current work week and any entries I've already made.
-- I can enter one or more updates for any day.
-- At weekly meeting, during study hall, I can review a consolidated list of everyone's entries for the week.
+- [x] I can "sign in" by choosing my name from a drop-down list.
+- [x] Once signed in, I see a calendar view of the current work week and any entries I've already made.
+- [x] I can enter one or more updates for any day.
+- [x] I can modify or delete my updates at any time.
+- [x] At weekly meeting, during study hall, I can review a consolidated list of everyone's entries for the week.
 
 ### Stretch
 
-- On my updates screen, I can navigate to any previous week.
-- On the consolidated list, I can navigate to any previous week.
-- I can react with a thumbs-up (or maybe with any emoji) to any update.
-- I can associate an update with a client or project.
-- I can choose to get a reminder at a designated time each day
+- [x] On my updates screen, I can navigate to any previous week.
+- [x] On the consolidated list, I can navigate to any previous week.
+- [x] I can react with a thumbs-up (or maybe with any emoji) to any update.
+- [ ] I can associate an update with a client or project.
+- [ ] I can choose to get a reminder at a designated time each day
 
 ### Non-goals
 

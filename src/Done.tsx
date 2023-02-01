@@ -5,7 +5,7 @@ import TextareaAutosize from "react-textarea-autosize"
 
 import type { DoneData } from "./types"
 
-export const Done = ({ documentId, onDestroy }: DoneProps) => {
+export const Done = ({ documentId, onDestroy }: Props) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)
 
   const {
@@ -91,7 +91,7 @@ export const Done = ({ documentId, onDestroy }: DoneProps) => {
   )
 }
 
-export interface DoneProps {
+export interface Props {
   documentId: DocumentId
   onDestroy: (id: DocumentId) => void
 }

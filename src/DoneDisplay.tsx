@@ -7,11 +7,11 @@ import type { DoneData } from "./types"
 import { Likes } from "./Likes.js"
 import { selectUserId } from "./store/selectors.js"
 
-export function DoneDisplay({ doneId }: DoneDisplayProps) {
+export function DoneDisplay({ doneId }: Props) {
   const userId = useSelector(selectUserId)
   const [done, changeDone] = useDocument<DoneData>(doneId)
-  if (done == null) return null
 
+  if (done == null) return null
   const { id, content, likes } = done
   const numLikes = likes?.length ?? 0
 
@@ -37,6 +37,6 @@ export function DoneDisplay({ doneId }: DoneDisplayProps) {
   )
 }
 
-interface DoneDisplayProps {
+interface Props {
   doneId: DocumentId
 }

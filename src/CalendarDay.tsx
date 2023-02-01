@@ -11,17 +11,7 @@ import { Done } from "./Done.js"
 import { useDones } from "./hooks/useDones.js"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate.js"
 
-interface CalendarDayProps {
-  date: LocalDate
-  dones: DoneData[]
-  onDestroyDone: (id: DocumentId) => void
-}
-
-export const CalendarDay = ({
-  date,
-  dones,
-  onDestroyDone,
-}: CalendarDayProps) => {
+export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())
   const { add } = useDones()
 
@@ -92,4 +82,10 @@ export const CalendarDay = ({
       </div>
     </div>
   )
+}
+
+interface Props {
+  date: LocalDate
+  dones: DoneData[]
+  onDestroyDone: (id: DocumentId) => void
 }

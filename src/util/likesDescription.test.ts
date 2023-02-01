@@ -1,19 +1,19 @@
 import { likesDescription } from "./likesDescription"
 
 describe("likesDescription", () => {
-  describe("sorts names", () => {
+  test("sorts names", () => {
     expect(likes("b", "a")).toBe("a and b liked this")
   })
 
-  describe("replaces userId with 'you'", () => {
+  test("replaces userId with 'you'", () => {
     expect(likes("joe")).toBe("you liked this")
   })
 
-  describe("puts 'you' last", () => {
+  test("puts 'you' last", () => {
     expect(likes("a", "b", "joe", "z")).toBe("a, b, z, and you liked this")
   })
 
-  describe("does not elide anyone", () => {
+  test("does not elide anyone", () => {
     expect(likes("a", "b", "c", "d", "e", "f", "g", "h", "i", "j")).toBe(
       "a, b, c, d, e, f, g, h, i, and j liked this"
     )

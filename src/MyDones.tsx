@@ -1,17 +1,21 @@
 import { LocalDate } from "@js-joda/core"
-import { CalendarWeek } from "./CalendarWeek"
-import { useDones } from "./hooks/useDones"
-import { useLocalState } from "./hooks/useLocalState"
+import { useSelector } from "react-redux"
+
+import { CalendarWeek } from "./CalendarWeek.js"
+import { useDones } from "./hooks/useDones.js"
+import { selectUserId } from "./store/selectors.js"
 
 export function MyDones({ start, end }: MyDonesProps) {
-  const [{ userId }] = useLocalState()
+  const userId = useSelector(selectUserId)
   const { forDateRange, destroy } = useDones()
   const dones = forDateRange(start, end).filter(d => d.userId === userId)
 
-  return <CalendarWeek {...{startOfWeek: start, onDestroyDone: destroy, dones}}/>
+  return (
+    <CalendarWeek {...{ startOfWeek: start, onDestroyDone: destroy, dones }} />
+  )
 }
 
-interface MyDonesProps{
-  start: LocalDate,
+interface MyDonesProps {
+  start: LocalDate
   end: LocalDate
 }

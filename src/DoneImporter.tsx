@@ -45,8 +45,8 @@ export const DoneImporter = ({}) => {
   return (
     <div>
       <Button
-        size="xs"
-        color="white"
+        buttonSize="xs"
+        buttonColor="white"
         onClick={() => {
           setImportMessage("")
           setImportData("")

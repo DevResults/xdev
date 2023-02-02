@@ -45,7 +45,7 @@ export const AppFrame = ({ children }: Props) => {
           <Avatar userId={userId!} className="mr-2 h-10 w-10" />
           <Button
             onClick={() => dispatch(logout())}
-            size="xs"
+            buttonSize="xs"
             className="self-end"
           >
             Log out

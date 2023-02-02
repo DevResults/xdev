@@ -27,13 +27,13 @@ export const Toolbar = () => {
 
   return (
     <div className="flex flex-row my-2 gap-1 items-center">
-      <Button size="xs" onClick={navigateToToday}>
+      <Button buttonSize="xs" onClick={navigateToToday}>
         Today
       </Button>
-      <Button size="xs" onClick={navigateTo(-1)}>
+      <Button buttonSize="xs" onClick={navigateTo(-1)}>
         {"<"}
       </Button>
-      <Button size="xs" onClick={navigateTo(+1)}>
+      <Button buttonSize="xs" onClick={navigateTo(+1)}>
         {">"}
       </Button>
       <span className="mx-2 text-2xl font-medium">

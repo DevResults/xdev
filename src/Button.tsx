@@ -3,8 +3,8 @@ import cx from "classnames"
 export const Button = ({
   children,
   onClick = () => {},
-  size = "sm",
-  color = "white",
+  buttonSize = "sm",
+  buttonColor = "white",
   className = "",
 }: Props) => {
   return (
@@ -14,8 +14,8 @@ export const Button = ({
         onClick={onClick}
         className={cx(
           className,
-          sizeStyles[size],
-          colorStyles[color],
+          sizeStyles[buttonSize],
+          colorStyles[buttonColor],
           "inline-flex items-center rounded border border-transparent",
           "font-medium focus:outline-none focus:ring-2 border"
         )}
@@ -49,6 +49,6 @@ interface Props {
   children: React.ReactNode
   className?: string
   onClick?: () => void
-  size?: keyof typeof sizeStyles
-  color?: keyof typeof colorStyles
+  buttonSize?: keyof typeof sizeStyles
+  buttonColor?: keyof typeof colorStyles
 }

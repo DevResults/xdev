@@ -8,7 +8,7 @@ export function Button<T extends ButtonType>({
   color = "white",
   className = "",
   tag = "button" as T,
-  ...props
+  ...remainingProps
 }: Props<T>) {
   const styles = cx(
     className,
@@ -18,7 +18,7 @@ export function Button<T extends ButtonType>({
     "font-medium focus:outline-none focus:ring-2"
   )
 
-  return createElement(tag, { className: styles, ...props })
+  return createElement(tag, { className: styles, ...remainingProps })
 }
 
 // prettier-ignore

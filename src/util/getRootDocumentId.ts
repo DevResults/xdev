@@ -1,5 +1,6 @@
 import { DocumentId, Repo } from "automerge-repo"
-import { SharedState } from "../types"
+
+import type { SharedState } from "../types"
 
 export const ROOT_DOC_ID_KEY = "rootDocId"
 
@@ -29,10 +30,6 @@ export const getRootDocumentId = (repo: Repo) => {
 
   // store rootDocId to restore session if we come back with no ID
   window.localStorage.setItem(ROOT_DOC_ID_KEY, rootDocId)
-
-  // TODO: commenting this out for now to make react router happy;
-  // we do need to surface an easy way to share the document ID though
-  // window.location.hash = `id=${rootDocId}`
 
   return rootDocId as DocumentId
 }

@@ -1,3 +1,4 @@
+import { Provider } from "react-redux"
 import { Repo } from "automerge-repo"
 import { BroadcastChannelNetworkAdapter } from "automerge-repo-network-broadcastchannel"
 import { BrowserWebSocketClientAdapter } from "automerge-repo-network-websocket"
@@ -6,6 +7,7 @@ import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
 import React from "react"
 import ReactDOM from "react-dom/client"
 
+import { store } from "./store"
 import { App } from "./App.js"
 
 import "./index.css"
@@ -29,9 +31,11 @@ const repo = new Repo({
 const rootId = getRootDocumentId(repo)
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <RepoContext.Provider value={repo}>
-    <React.StrictMode>
-      <App rootId={rootId} />
-    </React.StrictMode>
-  </RepoContext.Provider>
+  <Provider store={store}>
+    <RepoContext.Provider value={repo}>
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    </RepoContext.Provider>
+  </Provider>
 )

@@ -1,29 +1,28 @@
 import { LocalDate } from "@js-joda/core"
-import { Button } from "./Button"
-import { getSunday } from "./util/getSunday"
-import { getWeekYearDescription } from "./util/getWeekYearDescription"
+import { useDispatch, useSelector } from "react-redux"
 
-interface ToolBarProps {
-  week: any // I've set this to any right now because I don't know I couldn't recall if it's a good practice to pass the state and setState function like this
-  setWeek: any
-}
+import { Button } from "./Button.js"
+import { actions } from "./store/reducer.js"
+import { selectWeek } from "./store/selectors.js"
+import { getSunday } from "./util/getSunday.js"
+import { getWeekYearDescription } from "./util/getWeekYearDescription.js"
 
-export const Toolbar = ({ week, setWeek }: ToolBarProps) => {
-  const navigateTo = (diff: number) => {
-    setWeek({
-      startOfWeek: week.startOfWeek.plusDays(diff),
-      endOfWeek: week.endOfWeek.plusDays(diff),
-    })
+const { setWeek } = actions
+
+export const Toolbar = () => {
+  const week = useSelector(selectWeek)
+  const dispatch = useDispatch()
+
+  const navigateTo = (weekDiff: number) => () => {
+    const dayDiff = weekDiff * 7
+    const start = week.start.plusDays(dayDiff).toString()
+    dispatch(setWeek({ start }))
   }
 
   const navigateToToday = () => {
     const today = LocalDate.now()
-    const startOfWeek = getSunday(today)
-    const endOfWeek = startOfWeek.plusDays(6)
-    setWeek({
-      startOfWeek,
-      endOfWeek,
-    })
+    const start = getSunday(today).toString()
+    dispatch(setWeek({ start }))
   }
 
   return (
@@ -31,14 +30,14 @@ export const Toolbar = ({ week, setWeek }: ToolBarProps) => {
       <Button size="xs" onClick={navigateToToday}>
         Today
       </Button>
-      <Button size="xs" onClick={() => navigateTo(-7)}>
+      <Button size="xs" onClick={navigateTo(-1)}>
         {"<"}
       </Button>
-      <Button size="xs" onClick={() => navigateTo(7)}>
+      <Button size="xs" onClick={navigateTo(+1)}>
         {">"}
       </Button>
       <span className="mx-2 text-2xl font-medium">
-        {getWeekYearDescription(week.startOfWeek, week.endOfWeek)}
+        {getWeekYearDescription(week.start, week.end)}
       </span>
     </div>
   )

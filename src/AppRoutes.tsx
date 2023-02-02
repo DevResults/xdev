@@ -4,23 +4,16 @@ import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame.js"
 import ErrorPage from "./ErrorPage.js"
-
 import { MyDones } from "./MyDones.js"
 import { getSunday } from "./util/getSunday.js"
 import { WeeklyDones } from "./WeeklyDones.js"
 
-export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
-  const today = LocalDate.now()
-  const [week, setWeek] = useState({
-    startOfWeek: getSunday(today),
-    endOfWeek: getSunday(today).plusDays(6),
-  })
-
+export function AppRoutes() {
   const router = createBrowserRouter([
     {
       path: "/",
       element: (
-        <AppFrame {...{ onLogout, week, setWeek, userId }}>
+        <AppFrame>
           <Outlet />
         </AppFrame>
       ),
@@ -28,27 +21,16 @@ export function AppRoutes({ onLogout, userId }: AppRoutesProps) {
       children: [
         {
           path: "/dones/weekly",
-          element: (
-            <WeeklyDones
-              {...{ start: week.startOfWeek, end: week.endOfWeek }}
-            />
-          ),
+          element: <WeeklyDones />,
         },
         {
           // Let MyDones be the default page for now
           index: true,
-          element: (
-            <MyDones {...{ start: week.startOfWeek, end: week.endOfWeek }} />
-          ),
+          element: <MyDones />,
         },
       ],
     },
   ])
 
   return <RouterProvider router={router} />
-}
-
-interface AppRoutesProps {
-  userId: string
-  onLogout: () => void
 }

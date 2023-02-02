@@ -2,11 +2,7 @@ import cx from "classnames"
 
 import { USERS } from "./users"
 
-export const Avatar = ({
-  className = "",
-  size = "md",
-  userId,
-}: AvatarProps) => {
+export const Avatar = ({ className = "", size = "md", userId }: Props) => {
   const user = USERS.find(d => d.userId === userId)
 
   return (
@@ -28,7 +24,7 @@ const sizeStyles = {
   lg: "w-12 h-12",
 }
 
-interface AvatarProps {
+interface Props {
   className?: string
   size?: keyof typeof sizeStyles
   userId: string

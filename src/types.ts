@@ -1,4 +1,3 @@
-import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 
 /** Inside an Automerge change function, any arrays found on the document have these utility functions */
@@ -13,6 +12,7 @@ export interface SharedState {
 
 export interface LocalState {
   userId?: string
+  week: { start: string; end: string }
 }
 
 export interface DoneData {

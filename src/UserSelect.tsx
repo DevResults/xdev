@@ -1,22 +1,27 @@
-import * as React from "react"
-import { USERS } from "./users"
+import { useDispatch, useSelector } from "react-redux"
 
-interface SelectProps {
-  value: string
-  onChange: (newValue: string) => void
-}
+import { actions } from "./store/reducer.js"
+import { USERS } from "./users.js"
+import { selectUserId } from "./store/selectors.js"
 
-export const UserSelect = ({ value, onChange }: SelectProps) => {
-  function valueChanged(event: React.ChangeEvent<HTMLSelectElement>) {
-    onChange(event.target.value)
-  }
+const { login } = actions
+
+export const UserSelect = () => {
+  const userId = useSelector(selectUserId)
+  const dispatch = useDispatch()
 
   return (
     <div className="block m-auto w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <select value={value} onChange={valueChanged}>
-        <option value="" disabled>
-          Sign in...
-        </option>
+      <select
+        value={userId}
+        onChange={e => {
+          dispatch(login({ userId: e.target.value }))
+        }}
+      >
+        {/* null value/prompt */}
+        <option value="">Sign in...</option>
+
+        {/* users */}
         {USERS.map(({ userId, firstName, lastName }) => (
           <option key={userId} value={userId}>
             {firstName} {lastName}

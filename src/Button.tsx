@@ -21,7 +21,7 @@ export function Button<T extends ButtonType>({
   const props = {
     className: styles,
 
-    // for buttons, default to type="button"
+    // for buttons, default to type="button" (can be overridden)
     ...(tag === "button" ? { type: "button" } : {}),
 
     // pass on any other button or anchor props provided

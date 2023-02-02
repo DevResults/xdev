@@ -18,7 +18,16 @@ export function Button<T extends ButtonType>({
     "font-medium focus:outline-none focus:ring-2"
   )
 
-  return createElement(tag, { className: styles, ...remainingProps })
+  const props = {
+    className: styles,
+
+    // for buttons, default to type="button"
+    ...(tag === "button" ? { type: "button" } : {}),
+
+    // pass on any other button or anchor props provided
+    ...remainingProps,
+  }
+  return createElement(tag, props)
 }
 
 // prettier-ignore

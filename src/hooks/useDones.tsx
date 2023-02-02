@@ -9,10 +9,10 @@ import type { DoneData, ExtendedArray, SharedState } from "../types"
 import { selectUserId } from "../store/selectors.js"
 import { getRootDocumentId } from "../util/getRootDocumentId.js"
 import { mapAsync } from "../util/mapAsync.js"
+import { useRootDocumentId } from "./useRootDocumentId.js"
 
 export const useDones = () => {
-  const repo = useRepo()
-  const rootDocId = getRootDocumentId(repo)
+  const rootDocId = useRootDocumentId()
 
   const [state, changeState] = useDocument<SharedState>(rootDocId)
 

@@ -6,7 +6,7 @@ export const Button = ({
   size = "sm",
   color = "white",
   className = "",
-}: ButtonProps) => {
+}: Props) => {
   return (
     <>
       <button
@@ -45,7 +45,7 @@ const colorStyles = {
   warning:   "bg-warning-600   hover:bg-warning-700   focus:ring-warning-500   text-white     border-transparent ",
 }
 
-interface ButtonProps {
+interface Props {
   children: React.ReactNode
   className?: string
   onClick?: () => void

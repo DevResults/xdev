@@ -4,15 +4,9 @@ import { CalendarDay } from "./CalendarDay"
 import { DoneData } from "./types"
 import { getDaysOfWeek } from "./util/getDaysOfWeek"
 
-interface Props {
-  startOfWeek: LocalDate
-  dones: DoneData[]
-  onDestroyDone: (id: DocumentId) => void
-}
-
-export const CalendarWeek = ({ startOfWeek, dones, onDestroyDone }: Props) => (
+export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
   <div className="flex h-full w-full border border-gray-300 divide-x divide-gray-300">
-    {getDaysOfWeek(startOfWeek).map(date => {
+    {getDaysOfWeek(start).map(date => {
       const donesOfDay = dones.filter(d => d.date === date.toString())
       return (
         <CalendarDay
@@ -25,3 +19,9 @@ export const CalendarWeek = ({ startOfWeek, dones, onDestroyDone }: Props) => (
     })}
   </div>
 )
+
+interface Props {
+  start: LocalDate
+  dones: DoneData[]
+  onDestroyDone: (id: DocumentId) => void
+}

@@ -1,6 +1,6 @@
 import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
-import { useDocument } from "automerge-repo-react-hooks"
+import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
 
@@ -12,6 +12,7 @@ import { useRootDocumentId } from "./useRootDocumentId.js"
 
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
+  const repo = useRepo()
 
   const [state, changeState] = useDocument<SharedState>(rootDocId)
 

@@ -47,7 +47,6 @@ export const DoneImporter = ({}) => {
       <Button
         size="xs"
         color="white"
-        className="my-3"
         onClick={() => {
           setImportMessage("")
           setImportData("")

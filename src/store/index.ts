@@ -5,7 +5,7 @@ import type { LocalState } from "../types"
 import { initialState } from "./initialState.js"
 import { reducer } from "./reducer.js"
 
-const KEY = "reduxLocalState"
+const KEY = "localState"
 
 // Load the state from local storage
 const serializedState = window.localStorage.getItem(KEY)

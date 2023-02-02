@@ -1,13 +1,12 @@
 import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
-import { useDocument, useRepo } from "automerge-repo-react-hooks"
+import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
 
 import type { DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store/selectors.js"
-import { getRootDocumentId } from "../util/getRootDocumentId.js"
 import { mapAsync } from "../util/mapAsync.js"
 import { useRootDocumentId } from "./useRootDocumentId.js"
 

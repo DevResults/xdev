@@ -2,6 +2,7 @@ import { useSelector, useDispatch } from "react-redux"
 import cx from "classnames"
 import { NavLink } from "react-router-dom"
 
+import { ShareableLink } from "./ShareableLink.js"
 import { Avatar } from "./Avatar.js"
 import { Button } from "./Button.js"
 import { DoneImporter } from "./DoneImporter.js"
@@ -55,7 +56,20 @@ export const AppFrame = ({ children }: Props) => {
       {/* week navigation */}
       <Toolbar />
       {children}
-      <DoneImporter />
+      <div className="flex">
+        <DoneImporter />
+        <div>
+          {/* HACK: copy-pasted styles from <Button>; better solution is to allow <Button> to return <button> or <a> */}
+          <ShareableLink
+            className={cx([
+              "text-xs px-2.5 py-1.5 m-3",
+              "bg-white hover:bg-gray-50 focus:ring-gray-500 text-gray-700 border-gray-300",
+              "inline-flex items-center rounded border border-transparent",
+              "font-medium focus:outline-none focus:ring-2 border",
+            ])}
+          />
+        </div>
+      </div>
     </div>
   )
 }

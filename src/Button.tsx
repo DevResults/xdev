@@ -10,16 +10,15 @@ export function Button<T extends ButtonType>({
   tag = "button" as T,
   ...remainingProps
 }: Props<T>) {
-  const styles = cx(
-    className,
-    sizeStyles[size],
-    colorStyles[color],
-    "inline-flex items-center rounded border border-transparent",
-    "font-medium focus:outline-none focus:ring-2"
-  )
-
   const props = {
-    className: styles,
+    // add button styles to any classes provided
+    className: cx(
+      className,
+      sizeStyles[size],
+      colorStyles[color],
+      "inline-flex items-center rounded border border-transparent",
+      "font-medium focus:outline-none focus:ring-2"
+    ),
 
     // for buttons, default to type="button" (can be overridden)
     ...(tag === "button" ? { type: "button" } : {}),

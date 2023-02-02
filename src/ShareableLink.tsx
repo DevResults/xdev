@@ -8,7 +8,7 @@ export function ShareableLink(props: { className: string }) {
   const sharedLink = `${window.location.origin}#${getRootDocumentId(useRepo())}`
   return (
     <a {...props} href={sharedLink} target="_blank">
-      Shareable Link
+      Share
     </a>
   )
 }

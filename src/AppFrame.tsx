@@ -58,17 +58,7 @@ export const AppFrame = ({ children }: Props) => {
       {children}
       <div className="flex gap-2 mt-2">
         <DoneImporter />
-        <div>
-          {/* HACK: copy-pasted styles from <Button>; better solution is to allow <Button> to return <button> or <a> */}
-          <ShareableLink
-            className={cx([
-              "text-xs px-2.5 py-1.5",
-              "bg-white hover:bg-gray-50 focus:ring-gray-500 text-gray-700 border-gray-300",
-              "inline-flex items-center rounded border border-transparent",
-              "font-medium focus:outline-none focus:ring-2 border",
-            ])}
-          />
-        </div>
+        <ShareableLink />
       </div>
     </div>
   )

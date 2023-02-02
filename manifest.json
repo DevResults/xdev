@@ -1,7 +1,7 @@
 {
   "name": "xDev",
   "short_name": "xDev",
-  "start_url": "index.html",
+  "start_url": ".",
   "icons": [
     {
       "src": "/icons/local_128.png",

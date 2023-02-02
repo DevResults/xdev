@@ -1,0 +1,10 @@
+{
+  "name": "xDev",
+  "short_name": "xDev",
+  "start_url": "index.html",
+  "icons": [
+  ],
+  "background_color": "#FFFFFF",
+  "display": "standalone",
+  "theme_color": "#000000"
+}

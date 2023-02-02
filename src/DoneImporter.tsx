@@ -58,14 +58,13 @@ export const DoneImporter = ({}) => {
       {showImporter && (
         <div>
           <textarea
-            className="p-1"
+            className="p-1 block"
             value={importData}
             onChange={onImportDataChange}
             rows={20}
             cols={200}
             placeholder="Enter comma-delimited entries, one per line in this format: &#10; userId,date,content &#10; Example: &#10; brent,2023-01-27,Added feature X"
           ></textarea>
-          <br />
           <Button onClick={importDones}>Import</Button>
           {importMessage && <span className="ml-3">{importMessage}</span>}
         </div>

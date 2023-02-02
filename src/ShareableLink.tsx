@@ -1,3 +1,4 @@
+import { Button } from "./Button.js"
 import { useRootDocumentId } from "./hooks/useRootDocumentId.js"
 
 /**
@@ -8,8 +9,16 @@ export function ShareableLink(props: React.HTMLProps<HTMLAnchorElement>) {
   const shareLink = `${window.location.origin}#id=${rootDocumentId}`
   // TODO: this could open a modal or put the link on your clipboard or whatever
   return (
-    <a {...props} href={shareLink} target="_blank">
-      Share
-    </a>
+    <div>
+      <Button
+        buttonSize="xs"
+        tag="a"
+        href={shareLink}
+        target="_blank"
+        {...props}
+      >
+        Share
+      </Button>
+    </div>
   )
 }

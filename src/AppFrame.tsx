@@ -33,7 +33,7 @@ export const AppFrame = ({ children }: Props) => {
     <div className="flex flex-col w-full">
       <div className="flex flex-row gap-2 w-full border-b mb-6">
         {/* navigation */}
-        <div className="flex flex-grow mt-2 -mb-px space-x-8">
+        <div className="flex flex-grow mt-2 -mb-px ">
           {navs.map(({ to, label }) => (
             <NavLink key={to} to={to} className={getClassName}>
               {label}

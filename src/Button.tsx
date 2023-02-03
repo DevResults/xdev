@@ -48,9 +48,9 @@ const colorStyles = {
   warning:   "bg-warning-600   hover:bg-warning-700   focus:ring-warning-500   text-white     border-transparent ",
 }
 
-type Props<T extends "button" | "a"> = //
-  // expose native button or anchor props EXCEPT size and color (which are deprecated html attributes)
-  Omit<PropsOf<T>, "size" | "color"> & {
+type Props<T extends "button" | "a"> =
+  // expose all native button or anchor props for maximum flexibility
+  PropsOf<T> & {
     size?: keyof typeof sizeStyles
     color?: keyof typeof colorStyles
     tag?: T

@@ -1,6 +1,5 @@
 import cx from "classnames"
 import { createElement } from "react"
-import { PropsOf } from "./util/PropsOf.js"
 
 export const Button = <T extends "button" | "a">({
   children,
@@ -50,7 +49,7 @@ const colorStyles = {
 
 type Props<T extends "button" | "a"> =
   // expose all native button or anchor props for maximum flexibility
-  PropsOf<T> & {
+  JSX.IntrinsicElements[T] & {
     size?: keyof typeof sizeStyles
     color?: keyof typeof colorStyles
     tag?: T

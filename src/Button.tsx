@@ -1,5 +1,6 @@
 import cx from "classnames"
-import { createElement, HTMLAttributes } from "react"
+import { createElement } from "react"
+import { PropsOf } from "./util/PropsOf.js"
 
 export const Button = <T extends ButtonType>({
   children,
@@ -49,11 +50,11 @@ const colorStyles = {
 }
 
 type ButtonType = "button" | "a"
-type HTMLElementType<T extends ButtonType> = HTMLElementTagNameMap[T]
-type Attributes<T extends ButtonType> = HTMLAttributes<HTMLElementType<T>>
 
-type Props<T extends ButtonType> = Attributes<T> & {
-  size?: keyof typeof sizeStyles
-  color?: keyof typeof colorStyles
-  tag?: T
-}
+type Props<T extends ButtonType> = //
+  // expose native button or anchor props EXCEPT size and color (which are deprecated html attributes)
+  Omit<PropsOf<T>, "size" | "color"> & {
+    size?: keyof typeof sizeStyles
+    color?: keyof typeof colorStyles
+    tag?: T
+  }

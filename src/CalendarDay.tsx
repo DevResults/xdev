@@ -56,7 +56,8 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
               ref={newDoneInput}
               cacheMeasurements
               className="w-full p-1 resize-none focus:outline-none overflow-hidden"
-              autoFocus={true}
+              // autofocus on today's input
+              autoFocus={isToday}
               // blur when the user presses enter
               onKeyDown={e => {
                 if (e.key === "Enter") {
@@ -65,6 +66,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
                   newDoneInput.current?.focus()
                 }
               }}
+              // save on blur
               onBlur={e => {
                 e.preventDefault()
                 const newDoneText = e.target.value.trim()

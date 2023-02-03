@@ -10,7 +10,7 @@ export const Button = <T extends ButtonType>({
   className = "",
   tag = "button" as T,
   ...remainingProps
-}: Props<T>) {
+}: Props<T>) => {
   const props = {
     // add button styles to any classes provided
     className: cx(

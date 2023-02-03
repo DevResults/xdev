@@ -27,7 +27,7 @@ export const Button = <T extends ButtonType>({
     // pass on any other button or anchor props provided
     ...remainingProps,
   }
-  return createElement(tag, props)
+  return createElement(tag, props, children)
 }
 
 // prettier-ignore

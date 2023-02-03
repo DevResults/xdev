@@ -1,5 +1,5 @@
 import cx from "classnames"
-import { createElement, HTMLAttributes, ReactNode } from "react"
+import { createElement, HTMLAttributes } from "react"
 
 export const Button = <T extends ButtonType>({
   children,
@@ -53,9 +53,6 @@ type HTMLElementType<T extends ButtonType> = HTMLElementTagNameMap[T]
 type Attributes<T extends ButtonType> = HTMLAttributes<HTMLElementType<T>>
 
 type Props<T extends ButtonType> = Attributes<T> & {
-  children: ReactNode
-  className?: string
-  onClick?: () => void
   size?: keyof typeof sizeStyles
   color?: keyof typeof colorStyles
   tag?: T

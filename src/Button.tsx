@@ -1,7 +1,7 @@
 import cx from "classnames"
 import { createElement, HTMLAttributes, ReactNode } from "react"
 
-export function Button<T extends ButtonType>({
+export const Button = <T extends ButtonType>({
   children,
   onClick = () => {},
   size = "sm",

@@ -2,7 +2,7 @@ import cx from "classnames"
 import { createElement } from "react"
 import { PropsOf } from "./util/PropsOf.js"
 
-export const Button = <T extends ButtonType>({
+export const Button = <T extends "button" | "a">({
   children,
   size = "sm",
   color = "white",
@@ -48,9 +48,7 @@ const colorStyles = {
   warning:   "bg-warning-600   hover:bg-warning-700   focus:ring-warning-500   text-white     border-transparent ",
 }
 
-type ButtonType = "button" | "a"
-
-type Props<T extends ButtonType> = //
+type Props<T extends "button" | "a"> = //
   // expose native button or anchor props EXCEPT size and color (which are deprecated html attributes)
   Omit<PropsOf<T>, "size" | "color"> & {
     size?: keyof typeof sizeStyles

@@ -4,7 +4,6 @@ import { PropsOf } from "./util/PropsOf.js"
 
 export const Button = <T extends ButtonType>({
   children,
-  onClick = () => {},
   size = "sm",
   color = "white",
   className = "",

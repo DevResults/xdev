@@ -1,11 +1,22 @@
 import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
+import cx from "classnames"
+
 import { CalendarDay } from "./CalendarDay"
 import { DoneData } from "./types"
 import { getDaysOfWeek } from "./util/getDaysOfWeek"
 
 export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
-  <div className="flex h-full w-full border border-gray-300 divide-x divide-gray-300">
+  <div
+    className={cx(
+      // mobile
+      "grid grid-cols-[auto_1fr] ",
+      // desktop
+      "sm:grid-cols-7 sm:grid-rows-[auto_1fr] sm:grid-flow-col sm:divide-x ",
+      // common
+      "h-full w-full border border-b-0"
+    )}
+  >
     {getDaysOfWeek(start).map(date => {
       const donesOfDay = dones.filter(d => d.date === date.toString())
       return (

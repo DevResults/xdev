@@ -18,8 +18,17 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
     <>
-      <h2 className="flex flex-col items-center text-center mb-2 p-2 tracking-tight text-gray-600 border-b border-gray-500 ">
-        <span className="block text-xs font-normal uppercase">
+      <h2
+        className={cx([
+          // mobile: dark line to right, day & date horizontal
+          "flex border-r border-r-black border-b ",
+          // desktop: dark line below, day & date vertical
+          "sm:flex-col sm:border-r-0  sm:border-b-black",
+          // common
+          "items-center text-center p-2 tracking-tight",
+        ])}
+      >
+        <span className="block flex-1 text-xs font-normal uppercase p-1 text-gray-500">
           {formatDate(date, DAY_OF_WEEK)}
         </span>
         <span

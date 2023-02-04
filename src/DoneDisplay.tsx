@@ -7,7 +7,7 @@ import type { DoneData } from "./types"
 import { Likes } from "./Likes.js"
 import { selectUserId } from "./store/selectors.js"
 
-export function DoneDisplay({ doneId }: Props) {
+export function DoneDisplay({ className = "", doneId }: Props) {
   const userId = useSelector(selectUserId)
   const [done, changeDone] = useDocument<DoneData>(doneId)
 
@@ -38,5 +38,6 @@ export function DoneDisplay({ doneId }: Props) {
 }
 
 interface Props {
+  className?: string
   doneId: DocumentId
 }

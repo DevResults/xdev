@@ -9,13 +9,12 @@ export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
     {getDaysOfWeek(start).map(date => {
       const donesOfDay = dones.filter(d => d.date === date.toString())
       return (
-        <div className="flex-1" key={date.toString()}>
-          <CalendarDay
-            date={date}
-            dones={donesOfDay}
-            onDestroyDone={onDestroyDone}
-          />
-        </div>
+        <CalendarDay
+          key={date.toString()}
+          date={date}
+          dones={donesOfDay}
+          onDestroyDone={onDestroyDone}
+        />
       )
     })}
   </div>

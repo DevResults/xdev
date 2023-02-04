@@ -6,13 +6,13 @@ import TextareaAutosize from "react-textarea-autosize"
 import type { DoneData } from "../types"
 
 export const Done = ({ documentId, onDestroy }: Props) => {
-  const [done, changeDone] = useDocument<DoneData>(documentId)
+  const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
 
   const {
     id = "" as DocumentId, //
     content = "",
     likes = [],
-  } = done ?? {}
+  } = doneData ?? {}
 
   // editing mode
   const [editing, setEditing] = useState(false)
@@ -38,7 +38,7 @@ export const Done = ({ documentId, onDestroy }: Props) => {
   }, [content])
 
   // now we can bail if necessary, because we've already set up all the hooks
-  if (done === undefined) return null
+  if (doneData === undefined) return null
 
   return (
     <p className="done-entry">
@@ -57,7 +57,7 @@ export const Done = ({ documentId, onDestroy }: Props) => {
           }
           // otherwise, update the content
           else {
-            changeDone(t => {
+            changeDoneData(t => {
               t.content = newContent
             })
           }

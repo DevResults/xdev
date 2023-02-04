@@ -3,7 +3,7 @@ import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 import { AppFrame } from "./AppFrame.js"
 import ErrorPage from "./pages/ErrorPage.js"
 import { MyDones } from "./pages/MyDones.js"
-import { WeeklyDones } from "./pages/WeeklyDones.js"
+import { WeeklyDones } from "./pages/TeamDones.js"
 
 export function AppRoutes() {
   const router = createBrowserRouter([

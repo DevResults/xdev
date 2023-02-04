@@ -1,5 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-import "@js-joda/timezone"
 import { DocumentId } from "automerge-repo"
 import cx from "classnames"
 import { useRef } from "react"

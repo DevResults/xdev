@@ -40,16 +40,6 @@ export const Done = ({ documentId, onDestroy }: Props) => {
   // now we can bail, because we've already set up all the hooks
   if (!done) return null
 
-  // TODO we're going to have to use a noun other than "done" — it's confusing & misleading,
-  // case in point the line above. Ideas:
-  // - post
-  // - note
-  // - item
-  // - entry
-  // - memo
-  // - message
-  // - comment
-
   return (
     <p className="done-entry">
       {/* done content */}

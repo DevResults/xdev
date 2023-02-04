@@ -37,8 +37,8 @@ export const Done = ({ documentId, onDestroy }: Props) => {
     setNewContent(content)
   }, [content])
 
-  // now we can bail, because we've already set up all the hooks
-  if (!done) return null
+  // now we can bail if necessary, because we've already set up all the hooks
+  if (done === undefined) return null
 
   return (
     <p className="done-entry">

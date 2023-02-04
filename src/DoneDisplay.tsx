@@ -1,11 +1,13 @@
 import { DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
+import cx from "classnames"
 
 import type { DoneData } from "./types"
 
 import { Likes } from "./Likes.js"
 import { selectUserId } from "./store/selectors.js"
+import { DoneStyles } from "./DoneStyles"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
   const userId = useSelector(selectUserId)
@@ -25,13 +27,13 @@ export function DoneDisplay({ className = "", doneId }: Props) {
   }
 
   return (
-    <li>
-      <div
-        className="cursor-pointer hover:bg-white"
-        onClick={() => toggleLike()}
-      >
+    <li
+      className={cx(className, "cursor-pointer hover:bg-white")}
+      onClick={() => toggleLike()}
+    >
+      <DoneStyles>
         {content} {!!numLikes && <Likes likes={likes} />}
-      </div>
+      </DoneStyles>
     </li>
   )
 }

@@ -1,5 +1,6 @@
 import { LocalDate } from "@js-joda/core"
-import { getSunday } from "../getSunday"
+
+import { getSunday } from ".."
 
 describe("getPreviousSunday", () => {
   const testCase = (date: string, sunday: string): void => {

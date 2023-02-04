@@ -23,7 +23,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
         </span>
         <span
           className={cx([
-            "flex justify-center items-center text-xl font-semibold aspect-square rounded-full w-10",
+            "flex justify-center items-center text-xl font-semibold aspect-square rounded-full w-10 text-black-900",
             { "text-white bg-primary-500": isToday },
           ])}
         >

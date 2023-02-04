@@ -7,7 +7,6 @@ import TextareaAutosize from "react-textarea-autosize"
 import type { DoneData } from "./types"
 
 import { Done } from "./Done.js"
-import { DoneStyles } from "./DoneStyles"
 import { useDones } from "./hooks/useDones.js"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate.js"
 
@@ -58,37 +57,35 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
             />
           </li>
         ))}
-        <li>
+        <li className="done-entry focus-within:border-b py-1">
           {/* new done */}
-          <DoneStyles className="focus-within:border-b py-1">
-            <TextareaAutosize
-              ref={newDoneInput}
-              cacheMeasurements
-              className="w-full resize-none focus:outline-none overflow-hidden "
-              // autofocus on today's input
-              autoFocus={isToday}
-              // blur when the user presses enter
-              onKeyDown={e => {
-                if (e.key === "Enter") {
-                  e.preventDefault()
-                  e.currentTarget.blur()
-                  newDoneInput.current?.focus()
-                }
-              }}
-              // save on blur
-              onBlur={e => {
+          <TextareaAutosize
+            ref={newDoneInput}
+            cacheMeasurements
+            className="w-full resize-none focus:outline-none overflow-hidden "
+            // autofocus on today's input
+            autoFocus={isToday}
+            // blur when the user presses enter
+            onKeyDown={e => {
+              if (e.key === "Enter") {
                 e.preventDefault()
-                const newDoneText = e.target.value.trim()
-                // don't create empty dones
-                if (newDoneText.length === 0) return
-                add(newDoneText, date)
-                // clear input
-                setTimeout(() => {
-                  e.target.value = ""
-                }, 1)
-              }}
-            />
-          </DoneStyles>
+                e.currentTarget.blur()
+                newDoneInput.current?.focus()
+              }
+            }}
+            // save on blur
+            onBlur={e => {
+              e.preventDefault()
+              const newDoneText = e.target.value.trim()
+              // don't create empty dones
+              if (newDoneText.length === 0) return
+              add(newDoneText, date)
+              // clear input
+              setTimeout(() => {
+                e.target.value = ""
+              }, 1)
+            }}
+          />
         </li>
       </ul>
     </>

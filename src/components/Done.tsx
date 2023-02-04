@@ -3,7 +3,7 @@ import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useRef, useState } from "react"
 import TextareaAutosize from "react-textarea-autosize"
 
-import type { DoneData } from "./types"
+import type { DoneData } from "../types"
 
 export const Done = ({ documentId, onDestroy }: Props) => {
   const [done, changeDone] = useDocument<DoneData>(documentId)

@@ -7,8 +7,8 @@ import { Avatar } from "./Avatar.js"
 import { Button } from "./Button.js"
 import { DoneImporter } from "./DoneImporter.js"
 import { Toolbar } from "./Toolbar.js"
-import { actions } from "./store/reducer.js"
-import { selectUserId } from "./store/selectors.js"
+import { actions } from "../store/reducer.js"
+import { selectUserId } from "../store/selectors.js"
 
 const { logout } = actions
 

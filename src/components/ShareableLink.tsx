@@ -1,4 +1,4 @@
-import { useRootDocumentId } from "./hooks/useRootDocumentId.js"
+import { useRootDocumentId } from "../hooks/useRootDocumentId.js"
 
 /**
  * A link to the root page with the root documentID. You can copy the link or open it in a new tab.

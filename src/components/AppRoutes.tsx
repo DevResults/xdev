@@ -1,11 +1,8 @@
-import { LocalDate } from "@js-joda/core"
-import { useState } from "react"
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame.js"
 import ErrorPage from "./ErrorPage.js"
 import { MyDones } from "./MyDones.js"
-import { getSunday } from "./util/getSunday.js"
 import { WeeklyDones } from "./WeeklyDones.js"
 
 export function AppRoutes() {

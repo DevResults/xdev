@@ -2,10 +2,10 @@ import { LocalDate } from "@js-joda/core"
 import { useDispatch, useSelector } from "react-redux"
 
 import { Button } from "./Button.js"
-import { actions } from "./store/reducer.js"
-import { selectWeek } from "./store/selectors.js"
-import { getSunday } from "./util/getSunday.js"
-import { getWeekYearDescription } from "./util/getWeekYearDescription.js"
+import { actions } from "../store/reducer.js"
+import { selectWeek } from "../store/selectors.js"
+import { getSunday } from "../util/getSunday.js"
+import { getWeekYearDescription } from "../util/getWeekYearDescription.js"
 
 const { setWeek } = actions
 

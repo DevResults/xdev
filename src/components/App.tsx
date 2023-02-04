@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux"
 
 import { AppRoutes } from "./AppRoutes.js"
-import { selectUserId } from "./store/selectors.js"
+import { selectUserId } from "../store/selectors.js"
 import { UserSelect } from "./UserSelect.js"
 
 export function App() {

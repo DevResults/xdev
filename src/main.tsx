@@ -8,7 +8,7 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 
 import { store } from "./store"
-import { App } from "./App.js"
+import { App } from "./components/App.js"
 
 import "./index.css"
 import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"

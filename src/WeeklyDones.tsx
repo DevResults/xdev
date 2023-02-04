@@ -30,7 +30,7 @@ export function WeeklyDones() {
             <span className="text-lg font-normal capitalize">{userId}</span>
           </h2>
           <hr></hr>
-          <ul className="font-normal text-gray-700 dark:text-gray-400">
+          <ul className="font-normal text-gray-700 dark:text-gray-400 divide-y">
             {byUser[userId]?.map(({ id }) => (
               <DoneDisplay key={id} doneId={id} />
             ))}

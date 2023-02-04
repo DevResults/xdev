@@ -8,7 +8,7 @@ import type { DoneData } from "../types"
 
 import { useDones } from "../hooks"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util"
-import { Done } from "."
+import { DoneEditable } from "."
 
 export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())
@@ -43,7 +43,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
         {dones.map(({ id }) => (
           <li key={id} className="relative group py-1">
             {/* editable done */}
-            <Done documentId={id} onDestroy={onDestroyDone} />
+            <DoneEditable documentId={id} onDestroy={onDestroyDone} />
             {/* delete button */}
             <button
               className={cx(

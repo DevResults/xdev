@@ -5,7 +5,7 @@ import TextareaAutosize from "react-textarea-autosize"
 
 import type { DoneData } from "../types"
 
-export const Done = ({ documentId, onDestroy }: Props) => {
+export const DoneEditable = ({ documentId, onDestroy }: Props) => {
   const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
 
   const {

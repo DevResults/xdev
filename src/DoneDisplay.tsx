@@ -12,11 +12,10 @@ export function DoneDisplay({ className = "", doneId }: Props) {
   const [done, changeDone] = useDocument<DoneData>(doneId)
 
   if (done == null) return null
-  const { id, content, likes } = done
+  const { content, likes } = done
   const numLikes = likes?.length ?? 0
 
-  // TODO: id is unused
-  function toggleLike(id: DocumentId) {
+  function toggleLike() {
     if (userId == null) return
     const newLikes = new Set(likes ?? [])
     newLikes.delete(userId) || newLikes.add(userId)
@@ -29,7 +28,7 @@ export function DoneDisplay({ className = "", doneId }: Props) {
     <li>
       <div
         className="cursor-pointer hover:bg-white"
-        onClick={() => toggleLike(id)}
+        onClick={() => toggleLike()}
       >
         {content} {!!numLikes && <Likes likes={likes} />}
       </div>

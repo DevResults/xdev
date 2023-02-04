@@ -1,75 +1,79 @@
 import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
 
+import { Button } from "."
 import { useDones } from "../hooks"
 import { USERS } from "../users"
-import { Button } from "."
+import { dummyData, randomElement } from "../util"
 
 export const DoneImporter = ({}) => {
   const [showImporter, setShowImporter] = useState(false)
-  const [importData, setImportData] = useState("")
-  const [importMessage, setImportMessage] = useState("")
-  const { addForUser } = useDones()
+  const { destroyAll, addForUser } = useDones()
 
-  function onImportDataChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
-    setImportData(event.target.value)
-  }
+  // TODO: make these options
+  const weeks = 4
+  const productivity = 1
+  const clearDonesFirst = true
+  const likePropensity = 0.05
 
-  function importDones() {
-    const userIds = new Set<string>(USERS.map(u => u.userId))
-    let importCount = 0
-    for (const line of importData.split("\n")) {
-      if (!line) continue
-      const [userId, date, ...rest] = line.split(",")
-      const content = rest.join(",")
-      if (!userIds.has(userId)) {
-        console.log(`Skipping entry with invalid user: ${userId}`)
-        continue
-      }
-      let parsedDate: LocalDate
-      try {
-        parsedDate = LocalDate.parse(date)
-      } catch (error) {
-        console.log(`Skipping entry with invalid date: ${date}`)
-        continue
-      }
-      if (!content) {
-        console.log(`Skipping entry with empty content: ${userId} ${date}`)
-        continue
-      }
-      addForUser(content, parsedDate, userId)
-      importCount++
+  const N = weeks * 7 * productivity * USERS.length
+
+  const generateDones = () => {
+    if (clearDonesFirst) destroyAll()
+    for (let i = 0; i < N; i++) {
+      const { userId } = randomElement(USERS)
+
+      const date = getRandomWorkday(weeks)
+
+      const content = randomElement(dummyData)
+
+      const likes = USERS.map(u => u.userId).filter(
+        () => Math.random() < likePropensity
+      )
+      addForUser(content, date, userId, likes)
     }
-    setImportMessage(`Imported ${importCount} dones`)
   }
 
   return (
     <div>
-      <Button
-        size="xs"
-        color="white"
-        onClick={() => {
-          setImportMessage("")
-          setImportData("")
-          setShowImporter(!showImporter)
-        }}
-      >
-        Import dones
-      </Button>
+      {!showImporter && (
+        <Button size="xs" color="white" onClick={() => setShowImporter(true)}>
+          Generate data
+        </Button>
+      )}
       {showImporter && (
-        <div>
-          <textarea
-            className="p-1 block"
-            value={importData}
-            onChange={onImportDataChange}
-            rows={20}
-            cols={200}
-            placeholder="Enter comma-delimited entries, one per line in this format: &#10; userId,date,content &#10; Example: &#10; brent,2023-01-27,Added feature X"
-          ></textarea>
-          <Button onClick={importDones}>Import</Button>
-          {importMessage && <span className="ml-3">{importMessage}</span>}
+        <div className="text-sm py-2 space-y-2">
+          <p>Generate {N} dones</p>
+          <p>For the last {weeks} weeks</p>
+          <p>Clear existing dones first: {clearDonesFirst.toString()}</p>
+          <p className="space-x-2">
+            <Button
+              size="xs"
+              color="white"
+              onClick={() => setShowImporter(false)}
+            >
+              Cancel
+            </Button>
+            <Button size="xs" color="primary" onClick={generateDones}>
+              Generate
+            </Button>
+          </p>
         </div>
       )}
     </div>
   )
+}
+
+/** choose a random workday in the last n weeks */
+const getRandomWorkday = (weeks: number): LocalDate => {
+  const now = LocalDate.now()
+  const days = weeks * 7
+  const date = now.minusDays(Math.floor(Math.random() * days))
+  return isWeekend(date) ? getRandomWorkday(weeks) : date
+}
+
+/** does the given date fall on a weekend? */
+const isWeekend = (date: LocalDate) => {
+  const dayOfWeek = date.dayOfWeek().value()
+  return dayOfWeek === 6 || dayOfWeek === 7
 }

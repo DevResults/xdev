@@ -17,7 +17,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
 
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
-    <div className="flex-1">
+    <>
       <h2 className="flex flex-col items-center text-center mb-2 p-2 tracking-tight text-gray-600 border-b border-gray-500 ">
         <span className="block text-xs font-normal uppercase">
           {formatDate(date, DAY_OF_WEEK)}
@@ -82,7 +82,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
           </li>
         </ul>
       </div>
-    </div>
+    </>
   )
 }
 

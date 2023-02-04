@@ -7,7 +7,6 @@ import type { DoneData } from "./types"
 
 import { Likes } from "./Likes.js"
 import { selectUserId } from "./store/selectors.js"
-import { DoneStyles } from "./DoneStyles"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
   const userId = useSelector(selectUserId)
@@ -28,12 +27,10 @@ export function DoneDisplay({ className = "", doneId }: Props) {
 
   return (
     <li
-      className={cx(className, "cursor-pointer hover:bg-white")}
+      className={cx(className, "done-entry cursor-pointer hover:bg-white")}
       onClick={() => toggleLike()}
     >
-      <DoneStyles>
-        {content} {!!numLikes && <Likes likes={likes} />}
-      </DoneStyles>
+      {content} {!!numLikes && <Likes likes={likes} />}
     </li>
   )
 }

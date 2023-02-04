@@ -6,9 +6,9 @@ import { useSelector } from "react-redux"
 
 import type { DoneData, ExtendedArray, SharedState } from "../types"
 
-import { selectUserId } from "../store/selectors.js"
-import { mapAsync } from "../util/mapAsync.js"
-import { useRootDocumentId } from "./useRootDocumentId.js"
+import { selectUserId } from "../store/selectors"
+import { mapAsync } from "../util/mapAsync"
+import { useRootDocumentId } from "./useRootDocumentId"
 
 export const useDones = () => {
   const rootDocId = useRootDocumentId()

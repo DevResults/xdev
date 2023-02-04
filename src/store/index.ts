@@ -2,8 +2,8 @@ import { configureStore } from "@reduxjs/toolkit"
 
 import type { LocalState } from "../types"
 
-import { initialState } from "./initialState.js"
-import { reducer } from "./reducer.js"
+import { initialState } from "./initialState"
+import { reducer } from "./reducer"
 
 const KEY = "localState"
 

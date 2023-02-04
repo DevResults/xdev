@@ -8,10 +8,10 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 
 import { store } from "./store"
-import { App } from "./App.js"
+import { App } from "./App"
 
 import "./index.css"
-import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
+import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point

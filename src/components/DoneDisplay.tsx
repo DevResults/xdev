@@ -5,8 +5,8 @@ import cx from "classnames"
 
 import type { DoneData } from "../types"
 
-import { Likes } from "./Likes.js"
-import { selectUserId } from "../store/selectors.js"
+import { Likes } from "./Likes"
+import { selectUserId } from "../store/selectors"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
   const userId = useSelector(selectUserId)

@@ -2,13 +2,13 @@ import { useSelector, useDispatch } from "react-redux"
 import cx from "classnames"
 import { NavLink } from "react-router-dom"
 
-import { ShareableLink } from "./components/ShareableLink.js"
-import { Avatar } from "./components/Avatar.js"
-import { Button } from "./components/Button.js"
-import { DoneImporter } from "./components/DoneImporter.js"
-import { Toolbar } from "./components/Toolbar.js"
-import { actions } from "./store/reducer.js"
-import { selectUserId } from "./store/selectors.js"
+import { ShareableLink } from "./components/ShareableLink"
+import { Avatar } from "./components/Avatar"
+import { Button } from "./components/Button"
+import { DoneImporter } from "./components/DoneImporter"
+import { Toolbar } from "./components/Toolbar"
+import { actions } from "./store/reducer"
+import { selectUserId } from "./store/selectors"
 
 const { logout } = actions
 

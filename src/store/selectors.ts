@@ -1,6 +1,6 @@
 import { LocalDate } from "@js-joda/core"
 import type { LocalState } from "../types"
-import { currentWeek } from "../util/currentWeek.js"
+import { currentWeek } from "../util/currentWeek"
 
 export const selectUserId = (s: LocalState) => s.userId
 

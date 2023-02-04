@@ -1,7 +1,7 @@
 import { LocalDate } from "@js-joda/core"
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 
-import { initialState } from "./initialState.js"
+import { initialState } from "./initialState"
 
 const slice = createSlice({
   name: "reducer",

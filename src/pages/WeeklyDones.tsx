@@ -1,12 +1,12 @@
 import { useSelector } from "react-redux"
 
-import { DoneData } from "./types"
-import { USERS } from "./users"
+import { DoneData } from "../types"
+import { USERS } from "../users"
 
-import { Avatar } from "./Avatar.js"
-import { DoneDisplay } from "./DoneDisplay.js"
-import { useDones } from "./hooks/useDones.js"
-import { selectWeek } from "./store/selectors.js"
+import { Avatar } from "../components/Avatar.js"
+import { DoneDisplay } from "../components/DoneDisplay.js"
+import { useDones } from "../hooks/useDones.js"
+import { selectWeek } from "../store/selectors.js"
 
 export function WeeklyDones() {
   const { forDateRange } = useDones()

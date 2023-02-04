@@ -4,11 +4,11 @@ import cx from "classnames"
 import { useRef } from "react"
 import TextareaAutosize from "react-textarea-autosize"
 
-import type { DoneData } from "./types"
+import type { DoneData } from "../types"
 
 import { Done } from "./Done.js"
-import { useDones } from "./hooks/useDones.js"
-import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate.js"
+import { useDones } from "../hooks/useDones.js"
+import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util/formatDate.js"
 
 export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())

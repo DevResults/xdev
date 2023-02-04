@@ -1,6 +1,6 @@
 import cx from "classnames"
 
-import { USERS } from "./users"
+import { USERS } from "../users"
 
 export const Avatar = ({ className = "", size = "md", userId }: Props) => {
   const user = USERS.find(d => d.userId === userId)

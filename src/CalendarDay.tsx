@@ -48,13 +48,13 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
                 onClick={e => onDestroyDone(id)}
               />
             </li>
-          ))}
-          <li className="">
-            {/* new done */}
+        <li>
+          {/* new done */}
+          <DoneStyles className="focus-within:border-b py-1">
             <TextareaAutosize
               ref={newDoneInput}
               cacheMeasurements
-              className="w-full p-1 resize-none focus:outline-none overflow-hidden"
+              className="w-full resize-none focus:outline-none overflow-hidden "
               // autofocus on today's input
               autoFocus={isToday}
               // blur when the user presses enter
@@ -78,7 +78,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
                 }, 1)
               }}
             />
-          </li>
+          </DoneStyles>
         </ul>
       </div>
     </>

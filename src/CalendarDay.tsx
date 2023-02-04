@@ -7,6 +7,7 @@ import TextareaAutosize from "react-textarea-autosize"
 import type { DoneData } from "./types"
 
 import { Done } from "./Done.js"
+import { DoneStyles } from "./DoneStyles"
 import { useDones } from "./hooks/useDones.js"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "./util/formatDate.js"
 

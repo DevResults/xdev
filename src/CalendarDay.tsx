@@ -30,24 +30,24 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
           {formatDate(date, DAY_OF_MONTH)}
         </span>
       </h2>
-      <div className="p-2">
-        <ul>
-          {dones.map(({ id }) => (
-            <li key={id} className="relative group">
-              {/* editable done */}
-              <Done documentId={id} onDestroy={onDestroyDone} />
-              {/* delete button */}
-              <button
-                className={cx(
-                  "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
-                  "absolute right-0 top-1",
-                  "after:content-['⨉']",
-                  "font-extrabold text-danger-500",
-                  "cursor-pointer"
-                )}
-                onClick={e => onDestroyDone(id)}
-              />
-            </li>
+      <ul className="flex flex-col p-2 divide-y border-b">
+        {dones.map(({ id }) => (
+          <li key={id} className="relative group py-1">
+            {/* editable done */}
+            <Done documentId={id} onDestroy={onDestroyDone} />
+            {/* delete button */}
+            <button
+              className={cx(
+                "opacity-5 group-hover:opacity-100 focus:opacity-100 ",
+                "absolute right-0 top-1",
+                "after:content-['⨉']",
+                "font-extrabold text-danger-500",
+                "cursor-pointer"
+              )}
+              onClick={e => onDestroyDone(id)}
+            />
+          </li>
+        ))}
         <li>
           {/* new done */}
           <DoneStyles className="focus-within:border-b py-1">
@@ -79,8 +79,8 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
               }}
             />
           </DoneStyles>
-        </ul>
-      </div>
+        </li>
+      </ul>
     </>
   )
 }

@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux"
 
-import { CalendarWeek } from "../components/CalendarWeek"
-import { useDones } from "../hooks/useDones"
-import { selectUserId, selectWeek } from "../store/selectors"
+import { CalendarWeek } from "../components"
+import { useDones } from "../hooks"
+import { selectUserId, selectWeek } from "../store"
 
 export function MyDones() {
   const userId = useSelector(selectUserId)

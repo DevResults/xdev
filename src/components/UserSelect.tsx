@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from "react-redux"
 
-import { actions } from "../store/reducer"
+import { actions, selectUserId } from "../store"
 import { USERS } from "../users"
-import { selectUserId } from "../store/selectors"
 
 const { login } = actions
 

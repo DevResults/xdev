@@ -6,9 +6,9 @@ import TextareaAutosize from "react-textarea-autosize"
 
 import type { DoneData } from "../types"
 
-import { Done } from "./Done"
-import { useDones } from "../hooks/useDones"
-import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util/formatDate"
+import { useDones } from "../hooks"
+import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util"
+import { Done } from "."
 
 export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())

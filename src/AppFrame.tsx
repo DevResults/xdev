@@ -1,14 +1,15 @@
-import { useSelector, useDispatch } from "react-redux"
 import cx from "classnames"
+import { useDispatch, useSelector } from "react-redux"
 import { NavLink } from "react-router-dom"
 
-import { ShareableLink } from "./components/ShareableLink"
-import { Avatar } from "./components/Avatar"
-import { Button } from "./components/Button"
-import { DoneImporter } from "./components/DoneImporter"
-import { Toolbar } from "./components/Toolbar"
-import { actions } from "./store/reducer"
-import { selectUserId } from "./store/selectors"
+import {
+  Avatar,
+  Button,
+  DoneImporter,
+  ShareableLink,
+  Toolbar,
+} from "./components"
+import { actions, selectUserId } from "./store"
 
 const { logout } = actions
 

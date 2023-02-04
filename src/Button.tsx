@@ -1,29 +1,31 @@
 import cx from "classnames"
+import { createElement } from "react"
 
-export const Button = ({
+export const Button = <T extends "button" | "a">({
   children,
-  onClick = () => {},
   size = "sm",
   color = "white",
   className = "",
-}: Props) => {
-  return (
-    <>
-      <button
-        type="button"
-        onClick={onClick}
-        className={cx(
-          className,
-          sizeStyles[size],
-          colorStyles[color],
-          "inline-flex items-center rounded border border-transparent",
-          "font-medium focus:outline-none focus:ring-2 border"
-        )}
-      >
-        {children}
-      </button>
-    </>
-  )
+  tag = "button" as T,
+  ...remainingProps
+}: Props<T>) => {
+  const props = {
+    // add button styles to any classes provided
+    className: cx(
+      className,
+      sizeStyles[size],
+      colorStyles[color],
+      "inline-flex items-center rounded border border-transparent",
+      "font-medium focus:outline-none focus:ring-2"
+    ),
+
+    // for buttons, default to type="button" (can be overridden)
+    ...(tag === "button" ? { type: "button" } : {}),
+
+    // pass on any other button or anchor props provided
+    ...remainingProps,
+  }
+  return createElement(tag, props, children)
 }
 
 // prettier-ignore
@@ -45,10 +47,10 @@ const colorStyles = {
   warning:   "bg-warning-600   hover:bg-warning-700   focus:ring-warning-500   text-white     border-transparent ",
 }
 
-interface Props {
-  children: React.ReactNode
-  className?: string
-  onClick?: () => void
-  size?: keyof typeof sizeStyles
-  color?: keyof typeof colorStyles
-}
+type Props<T extends "button" | "a"> =
+  // expose all native button or anchor props for maximum flexibility
+  JSX.IntrinsicElements[T] & {
+    size?: keyof typeof sizeStyles
+    color?: keyof typeof colorStyles
+    tag?: T
+  }

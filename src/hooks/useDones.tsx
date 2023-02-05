@@ -53,7 +53,7 @@ export const useDones = () => {
 
   // WRITE
 
-  /** Add a done for a specified user */
+  /** Adds a done for a specified user */
   const add = (
     content: string,
     date: LocalDate,
@@ -76,12 +76,12 @@ export const useDones = () => {
     })
   }
 
-  /** Add a done for the current user */
+  /** Adds a done for the current user */
   const addForCurrentUser = (content: string, date: LocalDate) => {
     add(content, date, userId)
   }
 
-  /** Remove the done with the given id */
+  /** Removes the done with the given id */
   const destroy = (id: DocumentId) => {
     changeState(s => {
       const dones = s.dones as ExtendedArray<DocumentId>
@@ -90,7 +90,7 @@ export const useDones = () => {
     })
   }
 
-  /** Remove all dones */
+  /** Removes all dones */
   const destroyAll = () => {
     changeState(s => {
       s.dones = []

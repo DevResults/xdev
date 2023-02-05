@@ -5,9 +5,9 @@ import { Button } from "."
 import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
+import { Dialog } from "./Dialog"
 
 export const DoneGenerator = ({}) => {
-  const [showImporter, setShowImporter] = useState(false)
   const { destroyAll, addForUser } = useDones()
 
   // TODO: make these options
@@ -34,32 +34,27 @@ export const DoneGenerator = ({}) => {
     }
   }
 
+  let [isOpen, setIsOpen] = useState(false)
+
   return (
     <div>
-      {!showImporter && (
-        <Button size="xs" color="white" onClick={() => setShowImporter(true)}>
-          Generate data
-        </Button>
-      )}
-      {showImporter && (
-        <div className="text-sm py-2 space-y-2">
-          <p>Generate {N} dones</p>
-          <p>For the last {weeks} weeks</p>
-          <p>Clear existing dones first: {clearDonesFirst.toString()}</p>
-          <p className="space-x-2">
-            <Button
-              size="xs"
-              color="white"
-              onClick={() => setShowImporter(false)}
-            >
-              Cancel
-            </Button>
-            <Button size="xs" color="primary" onClick={generateDones}>
-              Generate
-            </Button>
-          </p>
-        </div>
-      )}
+      <Button size="xs" color="white" onClick={() => setIsOpen(true)}>
+        Generate data
+      </Button>
+      <Dialog
+        isOpen={isOpen}
+        title="Generate dummy data"
+        confirmText="Generate"
+        onConfirm={() => {
+          generateDones()
+          setIsOpen(false)
+        }}
+        onCancel={() => setIsOpen(false)}
+      >
+        <p>Generate {N} dones</p>
+        <p>For the last {weeks} weeks</p>
+        <p>Clear existing dones first: {clearDonesFirst.toString()}</p>
+      </Dialog>
     </div>
   )
 }

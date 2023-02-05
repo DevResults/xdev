@@ -10,9 +10,15 @@ import { selectUserId } from "../store"
 import { mapAsync } from "../util"
 import { useRootDocumentId } from "."
 
+let effectCount = 0
+
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
+
+  // the user id is in local state. we are assured to have it at this point,
+  // because this hook is only called from pages that we get to after signing in
+  const userId = useSelector(selectUserId)!
 
   // `state` is our shared state. `state.dones` is a list of ids
   const [state, changeState] = useDocument<SharedState>(rootDocId)
@@ -20,24 +26,19 @@ export const useDones = () => {
   // `dones` is a list of `DoneData` objects
   const [dones, setDones] = useState<DoneData[]>([])
 
-  // the user id is in local state. we are assured to have it at this point,
-  // because this hook is only called from pages that we get to after signing in
-  const userId = useSelector(selectUserId)!
-
   // any time the state changes (i.e. we have new ids) we update the list of loaded dones
   useEffect(() => {
     if (state === undefined) return
     const dones = state.dones ?? []
 
-    // load dones asynchronously
-    const getFilteredDones = async () => {
+    const loadDonesAsynchronously = async () => {
       const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
         repo.find<DoneData>(id).value()
       )
       setDones(loadedDones)
     }
-    getFilteredDones()
-  }, [state])
+    loadDonesAsynchronously()
+  }, [state?.dones.length])
 
   // READ
 

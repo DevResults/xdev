@@ -1,7 +1,7 @@
 import * as Headless from "@headlessui/react"
-import { MutableRefObject, Fragment, useRef } from "react"
-import { Button } from "."
 import cx from "classnames"
+import { Fragment, useRef } from "react"
+import { Button } from "."
 
 export const Dialog = ({
   isOpen,
@@ -12,7 +12,7 @@ export const Dialog = ({
   onCancel = () => {},
   children,
 }: Props) => {
-  let confirmButtonRef = useRef<typeof Button>(null)
+  const confirmButtonRef = useRef(null)
 
   return (
     <Headless.Transition.Root show={isOpen} as={Fragment}>
@@ -20,7 +20,7 @@ export const Dialog = ({
         as="div"
         className="relative z-10"
         onClose={onCancel}
-        // initialFocus={confirmButtonRef}
+        initialFocus={confirmButtonRef}
       >
         <Backdrop />
         <div className="fixed inset-0 z-10 overflow-y-auto">

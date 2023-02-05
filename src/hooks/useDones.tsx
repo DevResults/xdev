@@ -22,7 +22,7 @@ export const useDones = () => {
 
   const userId = useSelector(selectUserId)! // at this point we know the user is logged in
 
-  /** load dones as they are added to the state */
+  // load dones as they are added to the state
   useEffect(() => {
     if (state === undefined) return
     const dones = state.dones ?? []

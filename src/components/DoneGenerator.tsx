@@ -22,11 +22,8 @@ export const DoneGenerator = ({}) => {
     if (clearDonesFirst) destroyAll()
     for (let i = 0; i < N; i++) {
       const { userId } = randomElement(USERS)
-
       const date = getRandomWorkday(weeks)
-
       const content = randomElement(dummyData)
-
       const likes = USERS.map(u => u.userId).filter(
         () => Math.random() < likePropensity
       )

@@ -20,7 +20,7 @@ export const useDones = () => {
   // (as opposed to state.dones which is just a list of ids)
   const [dones, setDones] = useState<DoneData[]>([])
 
-  const userId = useSelector(selectUserId)
+  const userId = useSelector(selectUserId)! // at this point we know the user is logged in
 
   useEffect(() => {
     const dones = state?.dones ?? []
@@ -71,8 +71,7 @@ export const useDones = () => {
     // write
     addForUser,
     add: (content: string, date: LocalDate) => {
-      // at this point we are guaranteed a userId
-      addForUser(content, date, userId!)
+      addForUser(content, date, userId)
     },
     destroy(id: DocumentId) {
       changeState(s => {

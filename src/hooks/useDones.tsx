@@ -54,18 +54,13 @@ export const useDones = () => {
   // WRITE
 
   /** Adds a done for a specified user */
-  const add = (
-    content: string,
-    date: LocalDate,
-    userId: string,
-    likes: string[] = []
-  ) => {
+  const add = ({ content, date, userId, likes }: Omit<DoneData, "id">) => {
     const handle = repo.create<DoneData>()
     const id = handle.documentId
     handle.change(t => {
       t.id = id
       t.content = content
-      t.date = date.toString()
+      t.date = date
       t.userId = userId
       t.likes = likes
     })
@@ -78,7 +73,12 @@ export const useDones = () => {
 
   /** Adds a done for the current user */
   const addForCurrentUser = (content: string, date: LocalDate) => {
-    add(content, date, userId)
+    add({
+      content,
+      date: date.toString(),
+      userId,
+      likes: [],
+    })
   }
 
   /** Removes the done with the given id */

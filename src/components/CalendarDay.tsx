@@ -12,7 +12,7 @@ import { DoneEditable } from "."
 
 export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())
-  const { add } = useDones()
+  const { addForCurrentUser: add } = useDones()
 
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (

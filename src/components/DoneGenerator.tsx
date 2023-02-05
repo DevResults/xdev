@@ -6,7 +6,7 @@ import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
 export const DoneGenerator = ({}) => {
-  const { destroyAll, addForUser } = useDones()
+  const { destroyAll, add: addForUser } = useDones()
   let [isOpen, setIsOpen] = useState(false)
 
   const weekOptions = ["1", "2", "10", "20"]

@@ -38,7 +38,7 @@ export const useDones = () => {
   }, [state])
 
   /** Add a done for a specified user */
-  function addForUser(
+  function add(
     content: string,
     date: LocalDate,
     userId: string,
@@ -72,9 +72,9 @@ export const useDones = () => {
     },
 
     // write
-    addForUser,
-    add: (content: string, date: LocalDate) => {
-      addForUser(content, date, userId)
+    add,
+    addForCurrentUser: (content: string, date: LocalDate) => {
+      add(content, date, userId)
     },
     destroy(id: DocumentId) {
       changeState(s => {

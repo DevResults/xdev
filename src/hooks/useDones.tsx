@@ -22,19 +22,22 @@ export const useDones = () => {
 
   const userId = useSelector(selectUserId)! // at this point we know the user is logged in
 
+  /** load dones as they are added to the state */
   useEffect(() => {
-    const dones = state?.dones ?? []
+    if (state === undefined) return
+    const dones = state.dones ?? []
 
+    // load dones asynchronously
     const getFilteredDones = async () => {
       const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
         repo.find<DoneData>(id).value()
       )
       setDones(loadedDones)
     }
-
     getFilteredDones()
   }, [state])
 
+  /** Add a done for a specified user */
   function addForUser(
     content: string,
     date: LocalDate,

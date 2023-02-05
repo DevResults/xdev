@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom"
 import {
   Avatar,
   Button,
-  DoneImporter,
+  DoneGenerator,
   ShareableLink,
   Toolbar,
 } from "./components"
@@ -58,7 +58,7 @@ export const AppFrame = ({ children }: Props) => {
       <Toolbar />
       {children}
       <div className="flex gap-2 mt-2">
-        <DoneImporter />
+        <DoneGenerator />
         <ShareableLink />
       </div>
     </div>

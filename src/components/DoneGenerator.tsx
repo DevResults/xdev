@@ -6,7 +6,7 @@ import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
 
-export const DoneImporter = ({}) => {
+export const DoneGenerator = ({}) => {
   const [showImporter, setShowImporter] = useState(false)
   const { destroyAll, addForUser } = useDones()
 

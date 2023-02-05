@@ -14,15 +14,17 @@ export const useDones = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
 
+  // `state` is our shared state. `state.dones` is a list of ids
   const [state, changeState] = useDocument<SharedState>(rootDocId)
 
-  // these are the dones that have actually been loaded
-  // (as opposed to state.dones which is just a list of ids)
+  // `dones` is a list of `DoneData` objects
   const [dones, setDones] = useState<DoneData[]>([])
 
-  const userId = useSelector(selectUserId)! // at this point we know the user is logged in
+  // the user id is in local state. we are assured to have it at this point,
+  // because this hook is only called from pages that we get to after signing in
+  const userId = useSelector(selectUserId)!
 
-  // load dones as they are added to the state
+  // any time the state changes (i.e. we have new ids) we update the list of loaded dones
   useEffect(() => {
     if (state === undefined) return
     const dones = state.dones ?? []

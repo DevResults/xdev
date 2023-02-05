@@ -37,13 +37,29 @@ export const useDones = () => {
     getFilteredDones()
   }, [state])
 
+  // READ
+
+  /** Returns all dones we know about  */
+  const all = () => {
+    return dones
+  }
+
+  /** Returns all dones for the given date range */
+  const forDateRange = (start: LocalDate, end: LocalDate) => {
+    const sStart = start.toString()
+    const sEnd = end.toString()
+    return dones.filter(({ date }) => date >= sStart && date <= sEnd)
+  }
+
+  // WRITE
+
   /** Add a done for a specified user */
-  function add(
+  const add = (
     content: string,
     date: LocalDate,
     userId: string,
     likes: string[] = []
-  ) {
+  ) => {
     const handle = repo.create<DoneData>()
     const id = handle.documentId
     handle.change(t => {
@@ -60,33 +76,36 @@ export const useDones = () => {
     })
   }
 
+  /** Add a done for the current user */
+  const addForCurrentUser = (content: string, date: LocalDate) => {
+    add(content, date, userId)
+  }
+
+  /** Remove the done with the given id */
+  const destroy = (id: DocumentId) => {
+    changeState(s => {
+      const dones = s.dones as ExtendedArray<DocumentId>
+      const index = dones.findIndex(_ => _ === id)
+      dones.deleteAt(index)
+    })
+  }
+
+  /** Remove all dones */
+  const destroyAll = () => {
+    changeState(s => {
+      s.dones = []
+    })
+  }
+
   return {
     // read
-    all: () => {
-      return dones
-    },
-    forDateRange: (start: LocalDate, end: LocalDate) => {
-      const sStart = start.toString()
-      const sEnd = end.toString()
-      return dones.filter(({ date }) => date >= sStart && date <= sEnd)
-    },
+    all,
+    forDateRange,
 
     // write
     add,
-    addForCurrentUser: (content: string, date: LocalDate) => {
-      add(content, date, userId)
-    },
-    destroy(id: DocumentId) {
-      changeState(s => {
-        const dones = s.dones as ExtendedArray<DocumentId>
-        const index = dones.findIndex(_ => _ === id)
-        dones.deleteAt(index)
-      })
-    },
-    destroyAll() {
-      changeState(s => {
-        s.dones = []
-      })
-    },
+    addForCurrentUser,
+    destroy,
+    destroyAll,
   }
 }

@@ -2,10 +2,12 @@ import { DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useRef, useState } from "react"
 import TextareaAutosize from "react-textarea-autosize"
+import { useDones } from "../hooks"
 
 import type { DoneData } from "../types"
 
-export const DoneEditable = ({ documentId, onDestroy }: Props) => {
+export const DoneEditable = ({ documentId }: Props) => {
+  const { destroy } = useDones()
   const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
 
   const {
@@ -53,7 +55,7 @@ export const DoneEditable = ({ documentId, onDestroy }: Props) => {
 
           // if user has removed all the content of the done, delete it
           if (newContent.length === 0) {
-            onDestroy(id)
+            destroy(id)
           }
           // otherwise, update the content
           else {
@@ -83,5 +85,4 @@ export const DoneEditable = ({ documentId, onDestroy }: Props) => {
 
 export interface Props {
   documentId: DocumentId
-  onDestroy: (id: DocumentId) => void
 }

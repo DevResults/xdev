@@ -2,9 +2,10 @@ import { LocalDate } from "@js-joda/core"
 import { DocumentId } from "automerge-repo"
 import cx from "classnames"
 
-import { CalendarDay } from "./CalendarDay"
-import { DoneData } from "../types"
-import { getDaysOfWeek } from "../util/getDaysOfWeek"
+import type { DoneData } from "../types"
+
+import { getDaysOfWeek } from "../util"
+import { CalendarDay } from "."
 
 export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
   <div

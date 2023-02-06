@@ -1,5 +1,6 @@
 import { LocalDate } from "@js-joda/core"
-import { formatDate } from "./formatDate"
+
+import { formatDate } from "."
 
 export const getWeekYearDescription = (
   startOfWeek: LocalDate,

@@ -1,4 +1,3 @@
-import { Provider } from "react-redux"
 import { Repo } from "automerge-repo"
 import { BroadcastChannelNetworkAdapter } from "automerge-repo-network-broadcastchannel"
 import { BrowserWebSocketClientAdapter } from "automerge-repo-network-websocket"
@@ -6,12 +5,13 @@ import { RepoContext } from "automerge-repo-react-hooks"
 import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
 import React from "react"
 import ReactDOM from "react-dom/client"
+import { Provider } from "react-redux"
 
+import { App } from "./App"
 import { store } from "./store"
-import { App } from "./App.js"
+import { getRootDocumentId } from "./util"
 
 import "./index.css"
-import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point

@@ -1,9 +1,7 @@
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
-import { AppFrame } from "./AppFrame.js"
-import ErrorPage from "./pages/ErrorPage.js"
-import { MyDones } from "./pages/MyDones.js"
-import { WeeklyDones } from "./pages/TeamDones.js"
+import { AppFrame } from "./AppFrame"
+import { ErrorPage, MyDones, WeeklyDones } from "./pages"
 
 export function AppRoutes() {
   const router = createBrowserRouter([

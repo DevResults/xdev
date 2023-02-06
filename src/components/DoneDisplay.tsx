@@ -1,12 +1,12 @@
 import { DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
-import { useSelector } from "react-redux"
 import cx from "classnames"
+import { useSelector } from "react-redux"
 
 import type { DoneData } from "../types"
 
-import { Likes } from "./Likes.js"
-import { selectUserId } from "../store/selectors.js"
+import { Likes } from "."
+import { selectUserId } from "../store"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
   const userId = useSelector(selectUserId)

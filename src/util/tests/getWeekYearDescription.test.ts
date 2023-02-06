@@ -1,5 +1,6 @@
 import { LocalDate } from "@js-joda/core"
-import { getWeekYearDescription } from "../getWeekYearDescription"
+
+import { getWeekYearDescription } from ".."
 
 describe("getWeekYearDescription", () => {
   const testCase = (

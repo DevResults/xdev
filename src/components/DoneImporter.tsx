@@ -1,8 +1,9 @@
 import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
-import { Button } from "./Button"
-import { useDones } from "../hooks/useDones"
+
+import { useDones } from "../hooks"
 import { USERS } from "../users"
+import { Button } from "."
 
 export const DoneImporter = ({}) => {
   const [showImporter, setShowImporter] = useState(false)

@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux"
-import { selectUserId } from "../store/selectors.js"
-import { likesDescription } from "../util/likesDescription.js"
+
+import { selectUserId } from "../store"
+import { likesDescription } from "../util"
 
 export function Likes({ likes }: Props) {
   const userId = useSelector(selectUserId)

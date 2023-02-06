@@ -1,34 +1,50 @@
 import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
 
-import { Button } from "."
+import { Button, Dialog, RadioGroup } from "."
 import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
-
 export const DoneGenerator = ({}) => {
-  const [showImporter, setShowImporter] = useState(false)
   const { destroyAll, addForUser } = useDones()
+  let [isOpen, setIsOpen] = useState(false)
 
-  // TODO: make these options
-  const weeks = 4
-  const productivity = 1
-  const clearDonesFirst = true
-  const likePropensity = 0.05
+  const weekOptions = ["1", "2", "10", "20"]
+  const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
-  const N = weeks * 7 * productivity * USERS.length
+  const productivityOptions = [
+    { value: ".5", label: "chill" },
+    { value: "1", label: "focused" },
+    { value: "5", label: "workaholic" },
+  ]
+  const [productivity, setProductivity] = useState(
+    Number(productivityOptions[1].value)
+  )
+
+  const enthusiasmOptions = [
+    { value: "0.05", label: <span className="text-xl">🙂</span> },
+    { value: "0.1", label: <span className="text-xl">😃</span> },
+    { value: "0.5", label: <span className="text-xl">🥰</span> },
+  ]
+  const [enthusiasm, setEnthusiasm] = useState(
+    Number(enthusiasmOptions[1].value)
+  )
+
+  const discardOptions = [
+    { value: "true", label: "discard" },
+    { value: "false", label: "keep" },
+  ]
+  const [discard, setDiscard] = useState(true)
 
   const generateDones = () => {
-    if (clearDonesFirst) destroyAll()
+    if (discard) destroyAll()
+    const N = weeks * 7 * productivity * USERS.length
     for (let i = 0; i < N; i++) {
       const { userId } = randomElement(USERS)
-
       const date = getRandomWorkday(weeks)
-
       const content = randomElement(dummyData)
-
       const likes = USERS.map(u => u.userId).filter(
-        () => Math.random() < likePropensity
+        () => Math.random() < enthusiasm
       )
       addForUser(content, date, userId, likes)
     }
@@ -36,30 +52,54 @@ export const DoneGenerator = ({}) => {
 
   return (
     <div>
-      {!showImporter && (
-        <Button size="xs" color="white" onClick={() => setShowImporter(true)}>
-          Generate data
-        </Button>
-      )}
-      {showImporter && (
-        <div className="text-sm py-2 space-y-2">
-          <p>Generate {N} dones</p>
-          <p>For the last {weeks} weeks</p>
-          <p>Clear existing dones first: {clearDonesFirst.toString()}</p>
-          <p className="space-x-2">
-            <Button
-              size="xs"
-              color="white"
-              onClick={() => setShowImporter(false)}
-            >
-              Cancel
-            </Button>
-            <Button size="xs" color="primary" onClick={generateDones}>
-              Generate
-            </Button>
-          </p>
+      <Button size="xs" color="white" onClick={() => setIsOpen(true)}>
+        Generate data
+      </Button>
+      <Dialog
+        isOpen={isOpen}
+        title="Generate dummy data"
+        confirmText="Generate"
+        onConfirm={() => {
+          generateDones()
+          setIsOpen(false)
+        }}
+        onCancel={() => setIsOpen(false)}
+      >
+        <div className="flex flex-col space-y-4">
+          <RadioGroup
+            label="Weeks"
+            initialValue={weeks.toString()}
+            onChange={v => {
+              setWeeks(Number(v))
+            }}
+            options={weekOptions}
+          />
+          <RadioGroup
+            label="Productivity"
+            initialValue={productivity.toString()}
+            onChange={v => {
+              setProductivity(Number(v))
+            }}
+            options={productivityOptions}
+          />{" "}
+          <RadioGroup
+            label="Enthusiasm"
+            initialValue={enthusiasm.toString()}
+            onChange={v => {
+              setEnthusiasm(Number(v))
+            }}
+            options={enthusiasmOptions}
+          />
+          <RadioGroup
+            label="Existing data"
+            initialValue={discard.toString()}
+            onChange={v => {
+              setDiscard(v === "true")
+            }}
+            options={discardOptions}
+          />
         </div>
-      )}
+      </Dialog>
     </div>
   )
 }

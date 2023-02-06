@@ -21,6 +21,7 @@
     "ws": "^8.7.0"
   },
   "devDependencies": {
+    "@headlessui/react": "^1.7.9",
     "@ibm/plex": "^6.1.1",
     "@js-joda/core": "^5.5.2",
     "@js-joda/locale_en-us": "^4.8.6",

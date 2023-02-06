@@ -12,7 +12,7 @@ import { DoneEditable } from "."
 
 export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
   const isToday = date.equals(LocalDate.now())
-  const { add } = useDones()
+  const { addForCurrentUser } = useDones()
 
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
@@ -79,7 +79,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
               const newDoneText = e.target.value.trim()
               // don't create empty dones
               if (newDoneText.length === 0) return
-              add(newDoneText, date)
+              addForCurrentUser(newDoneText, date)
               // clear input
               setTimeout(() => {
                 e.target.value = ""

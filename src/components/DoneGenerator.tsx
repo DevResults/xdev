@@ -6,7 +6,7 @@ import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
 export const DoneGenerator = ({}) => {
-  const { destroyAll, addForUser } = useDones()
+  const { destroyAll, add } = useDones()
   let [isOpen, setIsOpen] = useState(false)
 
   const weekOptions = ["1", "2", "10", "20"]
@@ -41,12 +41,12 @@ export const DoneGenerator = ({}) => {
     const N = weeks * 7 * productivity * USERS.length
     for (let i = 0; i < N; i++) {
       const { userId } = randomElement(USERS)
-      const date = getRandomWorkday(weeks)
+      const date = getRandomWorkday(weeks).toString()
       const content = randomElement(dummyData)
       const likes = USERS.map(u => u.userId).filter(
         () => Math.random() < enthusiasm
       )
-      addForUser(content, date, userId, likes)
+      add({ content, date, userId, likes })
     }
   }
 

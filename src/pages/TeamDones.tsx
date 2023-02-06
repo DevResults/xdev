@@ -14,9 +14,9 @@ export function WeeklyDones() {
 
   const dones = forDateRange(start, end)
 
-  const byUser = dones.reduce((userDones, done) => {
-    if (userDones[done.userId]) userDones[done.userId].push(done)
-    else userDones[done.userId] = [done]
+  const byUser = dones.reduce((userDones, doneData) => {
+    if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
+    else userDones[doneData.userId] = [doneData]
     return userDones
   }, {} as Record<string, DoneData[]>)
 

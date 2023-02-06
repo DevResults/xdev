@@ -5,14 +5,14 @@ import TextareaAutosize from "react-textarea-autosize"
 
 import type { DoneData } from "../types"
 
-export const Done = ({ documentId, onDestroy }: Props) => {
-  const [done, changeDone] = useDocument<DoneData>(documentId)
+export const DoneEditable = ({ documentId, onDestroy }: Props) => {
+  const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
 
   const {
     id = "" as DocumentId, //
     content = "",
     likes = [],
-  } = done ?? {}
+  } = doneData ?? {}
 
   // editing mode
   const [editing, setEditing] = useState(false)
@@ -37,18 +37,8 @@ export const Done = ({ documentId, onDestroy }: Props) => {
     setNewContent(content)
   }, [content])
 
-  // now we can bail, because we've already set up all the hooks
-  if (!done) return null
-
-  // TODO we're going to have to use a noun other than "done" — it's confusing & misleading,
-  // case in point the line above. Ideas:
-  // - post
-  // - note
-  // - item
-  // - entry
-  // - memo
-  // - message
-  // - comment
+  // now we can bail if necessary, because we've already set up all the hooks
+  if (doneData === undefined) return null
 
   return (
     <p className="done-entry">
@@ -67,7 +57,7 @@ export const Done = ({ documentId, onDestroy }: Props) => {
           }
           // otherwise, update the content
           else {
-            changeDone(t => {
+            changeDoneData(t => {
               t.content = newContent
             })
           }

@@ -4,11 +4,11 @@ import { DoneData } from "../types"
 import { USERS } from "../users"
 
 import { Avatar, DoneDisplay } from "../components"
-import { useDones } from "../hooks"
+import { useDonesSlow } from "../hooks"
 import { selectWeek } from "../store"
 
 export function WeeklyDones() {
-  const { forDateRange } = useDones()
+  const { forDateRange } = useDonesSlow()
 
   const { start, end } = useSelector(selectWeek)
 

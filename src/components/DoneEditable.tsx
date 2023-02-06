@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import TextareaAutosize from "react-textarea-autosize"
 
 import type { DoneData } from "../types"
+import { Likes } from "./Likes"
 
 export const DoneEditable = ({ documentId, onDestroy }: Props) => {
   const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
@@ -77,6 +78,8 @@ export const DoneEditable = ({ documentId, onDestroy }: Props) => {
           }
         }}
       />
+      {/* likes */}
+      <Likes likes={likes} />
     </p>
   )
 }

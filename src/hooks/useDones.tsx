@@ -32,9 +32,12 @@ export const useDones = () => {
     const dones = state.dones ?? []
 
     const loadDonesAsynchronously = async () => {
+      const key = `loading ${state.dones.length} dones ${effectCount++} `
+      console.time(key)
       const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
         repo.find<DoneData>(id).value()
       )
+      console.timeEnd(key)
       setDones(loadedDones)
     }
     loadDonesAsynchronously()

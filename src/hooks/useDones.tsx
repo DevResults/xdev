@@ -35,7 +35,12 @@ export const useDones = () => {
     getFilteredDones()
   }, [state])
 
-  function addForUser(content: string, date: LocalDate, userId: string) {
+  function addForUser(
+    content: string,
+    date: LocalDate,
+    userId: string,
+    likes: string[] = []
+  ) {
     const handle = repo.create<DoneData>()
     const id = handle.documentId
     handle.change(t => {
@@ -43,6 +48,7 @@ export const useDones = () => {
       t.content = content
       t.date = date.toString()
       t.userId = userId
+      t.likes = likes
     })
 
     // update state with new done
@@ -73,6 +79,11 @@ export const useDones = () => {
         const dones = s.dones as ExtendedArray<DocumentId>
         const index = dones.findIndex(_ => _ === id)
         dones.deleteAt(index)
+      })
+    },
+    destroyAll() {
+      changeState(s => {
+        s.dones = []
       })
     },
   }

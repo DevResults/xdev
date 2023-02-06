@@ -1,19 +1,9 @@
-import { useSelector } from "react-redux"
-
 import { DoneData } from "../types"
 import { USERS } from "../users"
 
 import { Avatar, DoneDisplay } from "../components"
-import { useDonesSlow } from "../hooks"
-import { selectWeek } from "../store"
 
-export function TeamDones() {
-  const { forDateRange } = useDonesSlow()
-
-  const { start, end } = useSelector(selectWeek)
-
-  const dones = forDateRange(start, end)
-
+export function TeamDones({ dones }: Props) {
   const byUser = dones.reduce((userDones, doneData) => {
     if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
     else userDones[doneData.userId] = [doneData]
@@ -39,4 +29,8 @@ export function TeamDones() {
       ))}
     </div>
   )
+}
+
+interface Props {
+  dones: DoneData[]
 }

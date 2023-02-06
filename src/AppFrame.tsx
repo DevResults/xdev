@@ -6,6 +6,7 @@ import {
   Avatar,
   Button,
   DoneGenerator,
+  DoneImporter,
   ShareableLink,
   Toolbar,
 } from "./components"
@@ -58,6 +59,7 @@ export const AppFrame = ({ children }: Props) => {
       <Toolbar />
       {children}
       <div className="flex gap-2 mt-2">
+        <DoneImporter />
         <DoneGenerator />
         <ShareableLink />
       </div>

@@ -7,7 +7,7 @@ import { Avatar, DoneDisplay } from "../components"
 import { useDonesSlow } from "../hooks"
 import { selectWeek } from "../store"
 
-export function WeeklyDones() {
+export function TeamDones() {
   const { forDateRange } = useDonesSlow()
 
   const { start, end } = useSelector(selectWeek)

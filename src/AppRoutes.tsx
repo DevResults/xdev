@@ -1,7 +1,7 @@
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame"
-import { ErrorPage, MyDones, WeeklyDones } from "./pages"
+import { ErrorPage, MyDones, TeamDones } from "./pages"
 
 export function AppRoutes() {
   const router = createBrowserRouter([
@@ -16,7 +16,7 @@ export function AppRoutes() {
       children: [
         {
           path: "/dones/weekly",
-          element: <WeeklyDones />,
+          element: <TeamDones />,
         },
         {
           // Let MyDones be the default page for now

@@ -7,7 +7,7 @@ import type { DoneData } from "../types"
 import { getDaysOfWeek } from "../util"
 import { CalendarDay } from "."
 
-export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
+export const CalendarWeek = ({ start, dones }: Props) => (
   <div
     className={cx(
       // mobile
@@ -21,12 +21,7 @@ export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
     {getDaysOfWeek(start).map(date => {
       const donesOfDay = dones.filter(d => d.date === date.toString())
       return (
-        <CalendarDay
-          key={date.toString()}
-          date={date}
-          dones={donesOfDay}
-          onDestroyDone={onDestroyDone}
-        />
+        <CalendarDay key={date.toString()} date={date} dones={donesOfDay} />
       )
     })}
   </div>
@@ -35,5 +30,4 @@ export const CalendarWeek = ({ start, dones, onDestroyDone }: Props) => (
 interface Props {
   start: LocalDate
   dones: DoneData[]
-  onDestroyDone: (id: DocumentId) => void
 }

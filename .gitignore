@@ -104,5 +104,6 @@ dist
 .tern-port
 
 # other
-.vscode
+.vscode/settings.json
+.vscode/settings.local.json
 .dev-sync-server-data

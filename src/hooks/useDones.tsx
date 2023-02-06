@@ -15,44 +15,11 @@ let effectCount = 0
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
+  const [state, changeState] = useDocument<SharedState>(rootDocId)
 
   // the user id is in local state. we are assured to have it at this point,
   // because this hook is only called from pages that we get to after signing in
   const userId = useSelector(selectUserId)!
-
-  // `state` is our shared state. `state.dones` is a list of ids
-  const [state, changeState] = useDocument<SharedState>(rootDocId)
-
-  // `dones` is a list of `DoneData` objects
-  const [dones, setDones] = useState<DoneData[]>([])
-
-  // any time the state changes (i.e. we have new ids) we update the list of loaded dones
-  useEffect(() => {
-    if (state === undefined) return
-    const dones = state.dones ?? []
-
-    const loadDonesAsynchronously = async () => {
-      const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
-        repo.find<DoneData>(id).value()
-      )
-      setDones(loadedDones)
-    }
-    loadDonesAsynchronously()
-  }, [state?.dones.length])
-
-  // READ
-
-  /** Returns all dones we know about  */
-  const all = () => {
-    return dones
-  }
-
-  /** Returns all dones for the given date range */
-  const forDateRange = (start: LocalDate, end: LocalDate) => {
-    const sStart = start.toString()
-    const sEnd = end.toString()
-    return dones.filter(({ date }) => date >= sStart && date <= sEnd)
-  }
 
   // WRITE
 
@@ -101,11 +68,6 @@ export const useDones = () => {
   }
 
   return {
-    // read
-    all,
-    forDateRange,
-
-    // write
     add,
     addForCurrentUser,
     destroy,

@@ -7,13 +7,7 @@ import { Avatar, DoneDisplay } from "../components"
 import { useDones } from "../hooks"
 import { selectWeek } from "../store"
 
-export function WeeklyDones() {
-  const { forDateRange } = useDones()
-
-  const { start, end } = useSelector(selectWeek)
-
-  const dones = forDateRange(start, end)
-
+export function WeeklyDones({ dones }: Props) {
   const byUser = dones.reduce((userDones, doneData) => {
     if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
     else userDones[doneData.userId] = [doneData]
@@ -39,4 +33,8 @@ export function WeeklyDones() {
       ))}
     </div>
   )
+}
+
+interface Props {
+  dones: DoneData[]
 }

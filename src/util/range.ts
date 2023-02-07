@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/unified-signatures */
+
 // signature overloads
 
 /** Returns a range from 1 to `stop` */

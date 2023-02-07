@@ -1,14 +1,14 @@
 import { LocalDate } from "@js-joda/core"
 
-import { getWeekYearDescription } from ".."
+import { formatDateRange } from ".."
 
-describe("getWeekYearDescription", () => {
+describe("formatDateRange", () => {
   const testCase = (
     startOfWeek: string,
     endOfWeek: string,
     expected: string
   ): void => {
-    const actual = getWeekYearDescription(
+    const actual = formatDateRange(
       LocalDate.parse(startOfWeek),
       LocalDate.parse(endOfWeek)
     )
@@ -16,10 +16,7 @@ describe("getWeekYearDescription", () => {
   }
   const testCaseThrow = (startOfWeek: string, endOfWeek: string): void => {
     return expect(() => {
-      getWeekYearDescription(
-        LocalDate.parse(startOfWeek),
-        LocalDate.parse(endOfWeek)
-      )
+      formatDateRange(LocalDate.parse(startOfWeek), LocalDate.parse(endOfWeek))
     }).toThrowError()
   }
   describe("Wrong range of dates for a week throws error", () => {

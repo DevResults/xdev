@@ -10,20 +10,24 @@ export const getWeekYearDescription = (
     throw new Error(
       "The range of dates passed does not correspond to a week range"
     )
-  } else if (startOfWeek.year() != endOfWeek.year()) {
+  }
+  if (startOfWeek.year() != endOfWeek.year()) {
     return `${formatDate(
       startOfWeek,
-      "MMM"
-    )} ${startOfWeek.year()} - ${formatDate(
+      "MMMM d"
+    )}, ${startOfWeek.year()} - ${formatDate(
       endOfWeek,
-      "MMM"
-    )} ${endOfWeek.year()}`
+      "MMMM d"
+    )}, ${endOfWeek.year()}`
   } else if (startOfWeek.month() === endOfWeek.month()) {
-    return `${formatDate(startOfWeek, "MMMM")} ${endOfWeek.year()}`
-  } else {
-    return `${formatDate(startOfWeek, "MMM")} - ${formatDate(
+    return `${formatDate(startOfWeek, "MMMM d")} - ${formatDate(
       endOfWeek,
-      "MMM"
-    )} ${endOfWeek.year()}`
+      "d"
+    )}, ${endOfWeek.year()}`
+  } else {
+    return `${formatDate(startOfWeek, "MMMM d")} - ${formatDate(
+      endOfWeek,
+      "MMMM d"
+    )}, ${endOfWeek.year()}`
   }
 }

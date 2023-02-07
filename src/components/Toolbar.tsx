@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 
 import { Button } from "../components"
 import { actions, selectWeek } from "../store"
-import { getSunday, getWeekYearDescription } from "../util"
+import { getSunday, formatDateRange } from "../util"
 
 const { setWeek } = actions
 
@@ -35,7 +35,7 @@ export const Toolbar = () => {
         {">"}
       </Button>
       <span className="mx-2 text-2xl font-medium">
-        {getWeekYearDescription(week.start, week.end)}
+        {formatDateRange(week.start, week.end)}
       </span>
     </div>
   )

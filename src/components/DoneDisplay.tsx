@@ -19,8 +19,7 @@ export function DoneDisplay({ className = "", doneId }: Props) {
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    newLikes.delete(userId)
-    newLikes.add(userId)
+    if (!newLikes.delete(userId)) newLikes.add(userId)
     changeDoneData(d => {
       d.likes = [...newLikes]
     })

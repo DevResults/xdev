@@ -2,27 +2,21 @@ import { LocalDate } from "@js-joda/core"
 
 import { formatDate } from "."
 
-export const formatDateRange = (
-  startOfWeek: LocalDate,
-  endOfWeek: LocalDate
-) => {
-  if (startOfWeek.year() != endOfWeek.year()) {
-    return `${formatDate(
-      startOfWeek,
+export const formatDateRange = (start: LocalDate, end: LocalDate) => {
+  if (start.year() != end.year()) {
+    return `${formatDate(start, "MMMM d")}, ${start.year()} - ${formatDate(
+      end,
       "MMMM d"
-    )}, ${startOfWeek.year()} - ${formatDate(
-      endOfWeek,
-      "MMMM d"
-    )}, ${endOfWeek.year()}`
-  } else if (startOfWeek.month() === endOfWeek.month()) {
-    return `${formatDate(startOfWeek, "MMMM d")} - ${formatDate(
-      endOfWeek,
+    )}, ${end.year()}`
+  } else if (start.month() === end.month()) {
+    return `${formatDate(start, "MMMM d")} - ${formatDate(
+      end,
       "d"
-    )}, ${endOfWeek.year()}`
+    )}, ${end.year()}`
   } else {
-    return `${formatDate(startOfWeek, "MMMM d")} - ${formatDate(
-      endOfWeek,
+    return `${formatDate(start, "MMMM d")} - ${formatDate(
+      end,
       "MMMM d"
-    )}, ${endOfWeek.year()}`
+    )}, ${end.year()}`
   }
 }

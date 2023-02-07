@@ -12,16 +12,13 @@ import { useRootDocumentId } from "."
 
 let effectCount = 0
 
-export const useDones = () => {
+/** temporary read-only hook for doneData (use for prop-drilling to speed things up) */
+export const useDonesSlow = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
 
-  // the user id is in local state. we are assured to have it at this point,
-  // because this hook is only called from pages that we get to after signing in
-  const userId = useSelector(selectUserId)!
-
   // `state` is our shared state. `state.dones` is a list of ids
-  const [state, changeState] = useDocument<SharedState>(rootDocId)
+  const [state] = useDocument<SharedState>(rootDocId)
 
   // `dones` is a list of `DoneData` objects
   const [dones, setDones] = useState<DoneData[]>([])
@@ -32,9 +29,12 @@ export const useDones = () => {
     const dones = state.dones ?? []
 
     const loadDonesAsynchronously = async () => {
+      const key = `loading ${state.dones.length} dones ${effectCount++} `
+      console.time(key)
       const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
         repo.find<DoneData>(id).value()
       )
+      console.timeEnd(key)
       setDones(loadedDones)
     }
     loadDonesAsynchronously()
@@ -53,6 +53,25 @@ export const useDones = () => {
     const sEnd = end.toString()
     return dones.filter(({ date }) => date >= sStart && date <= sEnd)
   }
+
+  return {
+    // read
+    all,
+    forDateRange,
+  }
+}
+
+/** write-only hook for doneData (reading is too slow to use in components) */
+export const useDones = () => {
+  const rootDocId = useRootDocumentId()
+  const repo = useRepo()
+
+  // the user id is in local state. we are assured to have it at this point,
+  // because this hook is only called from pages that we get to after signing in
+  const userId = useSelector(selectUserId)!
+
+  // `state` is our shared state. `state.dones` is a list of ids
+  const [_, changeState] = useDocument<SharedState>(rootDocId)
 
   // WRITE
 
@@ -101,10 +120,6 @@ export const useDones = () => {
   }
 
   return {
-    // read
-    all,
-    forDateRange,
-
     // write
     add,
     addForCurrentUser,

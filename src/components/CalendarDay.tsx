@@ -1,5 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-import { DocumentId } from "automerge-repo"
 import cx from "classnames"
 import { useRef } from "react"
 import TextareaAutosize from "react-textarea-autosize"
@@ -10,9 +9,9 @@ import { useDones } from "../hooks"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util"
 import { DoneEditable } from "."
 
-export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
+export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
-  const { addForCurrentUser } = useDones()
+  const { addForCurrentUser, destroy } = useDones()
 
   const newDoneInput = useRef<HTMLTextAreaElement>(null)
   return (
@@ -43,7 +42,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
         {dones.map(({ id }) => (
           <li key={id} className="relative group py-1">
             {/* editable done */}
-            <DoneEditable documentId={id} onDestroy={onDestroyDone} />
+            <DoneEditable documentId={id} />
             {/* delete button */}
             <button
               className={cx(
@@ -53,7 +52,7 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
                 "font-extrabold text-danger-500",
                 "cursor-pointer"
               )}
-              onClick={e => onDestroyDone(id)}
+              onClick={e => destroy(id)}
             />
           </li>
         ))}
@@ -95,5 +94,4 @@ export const CalendarDay = ({ date, dones, onDestroyDone }: Props) => {
 interface Props {
   date: LocalDate
   dones: DoneData[]
-  onDestroyDone: (id: DocumentId) => void
 }

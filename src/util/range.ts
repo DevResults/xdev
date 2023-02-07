@@ -3,7 +3,7 @@
 /** Returns a range from 1 to `stop` */
 export function range(stop: number): number[]
 /** Returns a range from `start` to `stop` */
-export function range(start: number, stop?: number): number[]
+export function range(start: number, stop: number): number[]
 /** Returns a range from `start` to `stop` with intervals of `step` */
 export function range(props: Props): number[]
 

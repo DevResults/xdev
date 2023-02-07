@@ -30,7 +30,7 @@ const repo = new Repo({
 
 const rootId = getRootDocumentId(repo)
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+ReactDOM.createRoot(document.querySelector("#root")!).render(
   <Provider store={store}>
     <RepoContext.Provider value={repo}>
       <React.StrictMode>

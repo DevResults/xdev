@@ -1,4 +1,4 @@
-import { DocumentId } from "automerge-repo"
+import { type DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useRef, useState } from "react"
 import TextareaAutosize from "react-textarea-autosize"
@@ -50,7 +50,9 @@ export const DoneEditable = ({ documentId }: Props) => {
         ref={doneInput}
         className="w-full resize-none focus:outline-none overflow-hidden"
         value={newContent}
-        onFocus={e => setEditing(true)}
+        onFocus={e => {
+          setEditing(true)
+        }}
         onBlur={e => {
           const newContent = e.target.value.trim()
 
@@ -67,7 +69,9 @@ export const DoneEditable = ({ documentId }: Props) => {
 
           setEditing(false)
         }}
-        onChange={e => setNewContent(e.target.value)}
+        onChange={e => {
+          setNewContent(e.target.value)
+        }}
         onKeyDown={e => {
           if (e.key === "Escape") {
             // restore the original content
@@ -76,7 +80,7 @@ export const DoneEditable = ({ documentId }: Props) => {
           } else if (e.key === "Enter") {
             e.preventDefault()
             setEditing(false)
-            // TODO: would be nice to focus on the next done
+            // LATER: would be nice to focus on the next done
           }
         }}
       />
@@ -86,6 +90,6 @@ export const DoneEditable = ({ documentId }: Props) => {
   )
 }
 
-export interface Props {
+export type Props = {
   documentId: DocumentId
 }

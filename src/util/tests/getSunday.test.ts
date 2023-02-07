@@ -6,7 +6,7 @@ describe("getPreviousSunday", () => {
   const testCase = (date: string, sunday: string): void => {
     const actual = getSunday(LocalDate.parse(date))
     const expected = LocalDate.parse(sunday)
-    return expect(actual).toEqual(expected)
+    expect(actual).toEqual(expected)
   }
 
   describe("straddling a month", () => {

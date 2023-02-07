@@ -1,7 +1,7 @@
 import * as Headless from "@headlessui/react"
 import cx from "classnames"
 import { Fragment, useRef } from "react"
-import { Button } from "."
+import { Button } from "./Button"
 
 export const Dialog = ({
   isOpen,

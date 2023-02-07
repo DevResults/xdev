@@ -1,13 +1,16 @@
 import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
 
-import { Button, Dialog, RadioGroup } from "."
 import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { dummyData, randomElement } from "../util"
-export const DoneGenerator = ({}) => {
+import { Button } from "./Button"
+import { Dialog } from "./Dialog"
+import { RadioGroup } from "./RadioGroup"
+
+export const DoneGenerator = () => {
   const { destroyAll, add } = useDones()
-  let [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   const weekOptions = ["1", "2", "10", "20"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
@@ -52,7 +55,13 @@ export const DoneGenerator = ({}) => {
 
   return (
     <div>
-      <Button size="xs" color="white" onClick={() => setIsOpen(true)}>
+      <Button
+        size="xs"
+        color="white"
+        onClick={() => {
+          setIsOpen(true)
+        }}
+      >
         Generate data
       </Button>
       <Dialog
@@ -63,7 +72,9 @@ export const DoneGenerator = ({}) => {
           generateDones()
           setIsOpen(false)
         }}
-        onCancel={() => setIsOpen(false)}
+        onCancel={() => {
+          setIsOpen(false)
+        }}
       >
         <div className="flex flex-col space-y-4">
           <RadioGroup

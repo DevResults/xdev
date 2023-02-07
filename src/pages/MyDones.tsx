@@ -2,7 +2,7 @@ import { useSelector } from "react-redux"
 
 import { CalendarWeek } from "../components"
 import { selectUserId, selectWeek } from "../store"
-import { DoneData } from "../types"
+import { type DoneData } from "../types"
 
 export function MyDones({ dones }: Props) {
   const userId = useSelector(selectUserId)
@@ -13,6 +13,6 @@ export function MyDones({ dones }: Props) {
   return <CalendarWeek {...{ start, dones: filtereDones }} />
 }
 
-interface Props {
+type Props = {
   dones: DoneData[]
 }

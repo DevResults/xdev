@@ -1,6 +1,6 @@
 import { LocalDate } from "@js-joda/core"
 
-import { getSunday } from "."
+import { getSunday } from "./getSunday"
 
 export const currentWeek = () => {
   const today = LocalDate.now()

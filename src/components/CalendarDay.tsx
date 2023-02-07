@@ -7,7 +7,7 @@ import type { DoneData } from "../types"
 
 import { useDones } from "../hooks"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util"
-import { DoneEditable } from "."
+import { DoneEditable } from "./DoneEditable"
 
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
@@ -52,7 +52,9 @@ export const CalendarDay = ({ date, dones }: Props) => {
                 "font-extrabold text-danger-500",
                 "cursor-pointer"
               )}
-              onClick={e => destroy(id)}
+              onClick={e => {
+                destroy(id)
+              }}
             />
           </li>
         ))}
@@ -91,7 +93,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
   )
 }
 
-interface Props {
+type Props = {
   date: LocalDate
   dones: DoneData[]
 }

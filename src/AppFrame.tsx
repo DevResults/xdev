@@ -67,6 +67,6 @@ export const AppFrame = ({ children }: Props) => {
   )
 }
 
-interface Props {
+type Props = {
   children: React.ReactNode
 }

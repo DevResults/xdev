@@ -1,9 +1,9 @@
 import { LocalDate } from "@js-joda/core"
 import { useDispatch, useSelector } from "react-redux"
 
-import { Button } from "../components"
 import { actions, selectWeek } from "../store"
 import { getSunday, formatDateRange } from "../util"
+import { Button } from "./Button"
 
 const { setWeek } = actions
 

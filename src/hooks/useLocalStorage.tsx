@@ -1,9 +1,10 @@
-import { Dispatch, SetStateAction, useState } from "react"
+import { type Dispatch, type SetStateAction, useState } from "react"
+import { LocalState } from "../types"
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState(() => {
+  const [storedValue, setStoredValue] = useState<T>(() => {
     const storedValue = window.localStorage.getItem(key)
-    return storedValue ? JSON.parse(storedValue) : initialValue
+    return storedValue ? (JSON.parse(storedValue) as T) : initialValue
   })
 
   const setValue = (arg: T | ((s: T) => T)) => {
@@ -14,5 +15,6 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     // Update value in local storage
     window.localStorage.setItem(key, JSON.stringify(newValue))
   }
+
   return [storedValue, setValue] as [T, Dispatch<SetStateAction<T>>]
 }

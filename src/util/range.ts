@@ -3,7 +3,7 @@
 /** Returns a range from 1 to `stop` */
 export function range(stop: number): number[]
 /** Returns a range from `start` to `stop` */
-export function range(start: number, stop: number): number[]
+export function range(start: number, stop?: number): number[]
 /** Returns a range from `start` to `stop` with intervals of `step` */
 export function range(props: Props): number[]
 
@@ -20,12 +20,12 @@ export function range(...args: unknown[]): number[] {
 
   const { start = 1, stop, step = 1 } = props as Props
 
-  return Array(Math.floor((stop - start) / step) + 1)
-    .fill(start)
-    .map((d, i) => d + i * step)
+  const length = Math.floor((stop - start) / step) + 1
+  const emptyArray: number[] = Array.from({ length })
+  return emptyArray.fill(start).map((d, i) => d + i * step)
 }
 
-export interface Props {
+export type Props = {
   start?: number
   stop: number
   step?: number

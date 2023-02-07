@@ -1,10 +1,10 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 import cx from "classnames"
 
 import type { DoneData } from "../types"
 
 import { getDaysOfWeek } from "../util"
-import { CalendarDay } from "."
+import { CalendarDay } from "./CalendarDay"
 
 export const CalendarWeek = ({ start, dones }: Props) => (
   <div
@@ -26,7 +26,7 @@ export const CalendarWeek = ({ start, dones }: Props) => (
   </div>
 )
 
-interface Props {
+type Props = {
   start: LocalDate
   dones: DoneData[]
 }

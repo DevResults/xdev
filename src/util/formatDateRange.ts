@@ -1,6 +1,6 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 
-import { formatDate } from "."
+import { formatDate } from "./formatDate"
 
 export const formatDateRange = (
   startOfWeek: LocalDate,

@@ -1,14 +1,17 @@
-import { DoneData } from "../types"
+import { type DoneData } from "../types"
 import { USERS } from "../users"
 
 import { Avatar, DoneDisplay } from "../components"
 
 export function TeamDones({ dones }: Props) {
-  const byUser = dones.reduce((userDones, doneData) => {
-    if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
-    else userDones[doneData.userId] = [doneData]
-    return userDones
-  }, {} as Record<string, DoneData[]>)
+  const byUser = dones.reduce<Record<string, DoneData[]>>(
+    (userDones, doneData) => {
+      if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
+      else userDones[doneData.userId] = [doneData]
+      return userDones
+    },
+    {}
+  )
 
   return (
     <div className="sm:grid sm:grid-cols-3 lg:grid-cols-5">
@@ -31,6 +34,6 @@ export function TeamDones({ dones }: Props) {
   )
 }
 
-interface Props {
+type Props = {
   dones: DoneData[]
 }

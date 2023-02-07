@@ -1,5 +1,5 @@
-import { LocalDate } from "@js-joda/core"
-import { DocumentId } from "automerge-repo"
+import { type LocalDate } from "@js-joda/core"
+import { type DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
@@ -8,7 +8,7 @@ import type { DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { mapAsync } from "../util"
-import { useRootDocumentId } from "."
+import { useRootDocumentId } from "./useRootDocumentId"
 
 let effectCount = 0
 
@@ -31,13 +31,18 @@ export const useDonesSlow = () => {
     const loadDonesAsynchronously = async () => {
       const key = `loading ${state.dones.length} dones ${effectCount++} `
       console.time(key)
-      const loadedDones = await mapAsync(dones, async (id: DocumentId) =>
-        repo.find<DoneData>(id).value()
-      )
+      const loadedDones = await mapAsync(dones, async (id: DocumentId) => {
+        // (rule is misfiring here, thinking `id` is a function)
+        // eslint-disable-next-line unicorn/no-array-callback-reference
+        const doc = repo.find<DoneData>(id).value()
+        return doc
+      })
       console.timeEnd(key)
       setDones(loadedDones)
     }
-    loadDonesAsynchronously()
+
+    loadDonesAsynchronously() //
+      .catch(console.error)
   }, [state?.dones.length])
 
   // READ
@@ -71,7 +76,7 @@ export const useDones = () => {
   const userId = useSelector(selectUserId)!
 
   // `state` is our shared state. `state.dones` is a list of ids
-  const [_, changeState] = useDocument<SharedState>(rootDocId)
+  const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // WRITE
 
@@ -107,7 +112,7 @@ export const useDones = () => {
   const destroy = (id: DocumentId) => {
     changeState(s => {
       const dones = s.dones as ExtendedArray<DocumentId>
-      const index = dones.findIndex(_ => _ === id)
+      const index = dones.indexOf(id)
       dones.deleteAt(index)
     })
   }

@@ -6,11 +6,6 @@ export const formatDateRange = (
   startOfWeek: LocalDate,
   endOfWeek: LocalDate
 ) => {
-  if (!startOfWeek.plusDays(6).equals(endOfWeek)) {
-    throw new Error(
-      "The range of dates passed does not correspond to a week range"
-    )
-  }
   if (startOfWeek.year() != endOfWeek.year()) {
     return `${formatDate(
       startOfWeek,

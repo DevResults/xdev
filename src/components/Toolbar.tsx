@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux"
 
 import { actions, selectWeek } from "../store"
 import { getSunday, formatDateRange } from "../util"
-import { Button } from "./Button"
 
 const { setWeek } = actions
 

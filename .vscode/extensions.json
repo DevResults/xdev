@@ -1,12 +1,8 @@
 {
   "recommendations": [
-    // Prettier
     "esbenp.prettier-vscode",
-
-    // Tailwind intellisense
     "bradlc.vscode-tailwindcss",
-
-    // Workspace Config Plus -- allows separating shared vs user settings for the workspace
-    "swellaby.workspace-config-plus"
+    "swellaby.workspace-config-plus",
+    "samverschueren.linter-xo"
   ]
 }

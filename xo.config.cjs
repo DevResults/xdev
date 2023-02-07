@@ -28,7 +28,6 @@ module.exports = {
       },
     ],
     "unicorn/no-array-reduce": OFF,
-    "@typescript-eslint/unified-signatures": OFF,
     "@typescript-eslint/no-implicit-any-catch": OFF, // deprecated
   },
 

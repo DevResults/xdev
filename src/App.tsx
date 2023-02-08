@@ -2,7 +2,7 @@ import { useSelector } from "react-redux"
 
 import { AppRoutes } from "./AppRoutes"
 import { UserSelect } from "./components"
-import { SharedStateProvider } from "./hooks/useSharedState"
+import { SharedStateProvider } from "./hooks"
 import { selectUserId } from "./store"
 
 export function App() {

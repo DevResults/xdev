@@ -7,7 +7,7 @@ import type { DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
-import { useSharedState } from "./useSharedStateContext"
+import { useSharedState } from "./useSharedState"
 
 /** write-only hook for doneData (reading is too slow to use in components) */
 export const useDones = () => {

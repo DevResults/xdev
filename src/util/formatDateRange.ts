@@ -2,16 +2,13 @@ import { type LocalDate } from "@js-joda/core"
 
 import { formatDate } from "./formatDate"
 
-export const formatDateRange = (
-  startOfWeek: LocalDate,
-  endOfWeek: LocalDate
-) => {
-  const m1 = formatDate(startOfWeek, "MMMM")
-  const m2 = formatDate(endOfWeek, "MMMM")
-  const d1 = formatDate(startOfWeek, "d")
-  const d2 = formatDate(endOfWeek, "d")
-  const y1 = formatDate(startOfWeek, "yyyy")
-  const y2 = formatDate(endOfWeek, "yyyy")
+export const formatDateRange = (start: LocalDate, end: LocalDate) => {
+  const m1 = formatDate(start, "MMMM")
+  const m2 = formatDate(end, "MMMM")
+  const d1 = formatDate(start, "d")
+  const d2 = formatDate(end, "d")
+  const y1 = formatDate(start, "yyyy")
+  const y2 = formatDate(end, "yyyy")
 
   // straddling two years: December 31, 2023 – January 6, 2024
   if (y1 !== y2) return `${m1} ${d1}, ${y1} – ${m2} ${d2}, ${y2}`

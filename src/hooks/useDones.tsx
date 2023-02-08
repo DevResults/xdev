@@ -1,3 +1,5 @@
+/* eslint-disable unicorn/no-array-callback-reference */ // false positive
+
 import { type LocalDate } from "@js-joda/core"
 import { type DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
@@ -32,8 +34,6 @@ export const useDonesSlow = () => {
       const key = `loading ${state.dones.length} dones ${effectCount++} `
       console.time(key)
       const loadedDones = await mapAsync(dones, async (id: DocumentId) => {
-        // (rule is misfiring here, thinking `id` is a function)
-        // eslint-disable-next-line unicorn/no-array-callback-reference
         const doc = repo.find<DoneData>(id).value()
         return doc
       })

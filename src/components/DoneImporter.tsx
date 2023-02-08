@@ -27,9 +27,8 @@ export const DoneImporter = () => {
         continue
       }
 
-      let parsedDate: LocalDate
       try {
-        parsedDate = LocalDate.parse(date)
+        LocalDate.parse(date)
       } catch {
         console.log(`Skipping entry with invalid date: ${date}`)
         continue

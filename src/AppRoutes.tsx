@@ -2,13 +2,13 @@ import { useSelector } from "react-redux"
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 
 import { AppFrame } from "./AppFrame"
-import { useDonesSlow } from "./hooks"
+import { useDones } from "./hooks"
 import { ErrorPage, MyDones, TeamDones } from "./pages"
 import { selectWeek } from "./store"
 
 export function AppRoutes() {
   // temporary lifted state until we can sort out performance on loading donedata
-  const { forDateRange } = useDonesSlow()
+  const { forDateRange } = useDones()
   const { start, end } = useSelector(selectWeek)
   const filteredDones = forDateRange(start, end)
 

@@ -9,8 +9,18 @@ import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
 import { useSharedState } from "./useSharedStateContext"
 
-/** temporary read-only hook for doneData (use for prop-drilling to speed things up) */
-export const useDonesSlow = () => {
+/** write-only hook for doneData (reading is too slow to use in components) */
+export const useDones = () => {
+  const rootDocId = useRootDocumentId()
+  const repo = useRepo()
+
+  // the user id is in local state. we are assured to have it at this point,
+  // because this hook is only called from pages that we get to after signing in
+  const userId = useSelector(selectUserId)!
+
+  // `state` is our shared state. `state.dones` is a list of ids
+  const [, changeState] = useDocument<SharedState>(rootDocId)
+
   // READ
   const { dones } = useSharedState()
 
@@ -25,25 +35,6 @@ export const useDonesSlow = () => {
     const sEnd = end.toString()
     return dones.filter(({ date }) => date >= sStart && date <= sEnd)
   }
-
-  return {
-    // read
-    all,
-    forDateRange,
-  }
-}
-
-/** write-only hook for doneData (reading is too slow to use in components) */
-export const useDones = () => {
-  const rootDocId = useRootDocumentId()
-  const repo = useRepo()
-
-  // the user id is in local state. we are assured to have it at this point,
-  // because this hook is only called from pages that we get to after signing in
-  const userId = useSelector(selectUserId)!
-
-  // `state` is our shared state. `state.dones` is a list of ids
-  const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // WRITE
 
@@ -92,6 +83,9 @@ export const useDones = () => {
   }
 
   return {
+    // read
+    all,
+    forDateRange,
     // write
     add,
     addForCurrentUser,

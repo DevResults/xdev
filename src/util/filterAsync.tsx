@@ -1,4 +1,4 @@
-import { mapAsync } from "."
+import { mapAsync } from "./mapAsync"
 
 export async function filterAsync<T>(
   array: T[],

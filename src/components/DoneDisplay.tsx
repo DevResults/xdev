@@ -1,25 +1,25 @@
-import { DocumentId } from "automerge-repo"
+import { type DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import cx from "classnames"
 import { useSelector } from "react-redux"
 
 import type { DoneData } from "../types"
 
-import { Likes } from "."
 import { selectUserId } from "../store"
+import { Likes } from "./Likes"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
-  const userId = useSelector(selectUserId)
+  const userId = useSelector(selectUserId)!
   const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 
-  if (doneData == null) return null
+  if (doneData === undefined) return null
+
   const { content, likes } = doneData
-  const numLikes = likes?.length ?? 0
+  const likesCount = likes?.length ?? 0
 
   function toggleLike() {
-    if (userId == null) return
     const newLikes = new Set(likes ?? [])
-    newLikes.delete(userId) || newLikes.add(userId)
+    if (!newLikes.delete(userId)) newLikes.add(userId)
     changeDoneData(d => {
       d.likes = [...newLikes]
     })
@@ -28,14 +28,14 @@ export function DoneDisplay({ className = "", doneId }: Props) {
   return (
     <li
       className={cx(className, "done-entry cursor-pointer hover:bg-white")}
-      onClick={() => toggleLike()}
+      onClick={toggleLike}
     >
-      {content} {!!numLikes && <Likes likes={likes} />}
+      {content} {likesCount ? <Likes likes={likes} /> : null}
     </li>
   )
 }
 
-interface Props {
+type Props = {
   className?: string
   doneId: DocumentId
 }

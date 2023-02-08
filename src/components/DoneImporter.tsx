@@ -3,13 +3,13 @@ import { useState } from "react"
 
 import { useDones } from "../hooks"
 import { USERS } from "../users"
-import { Button } from "."
+import { Button } from "./Button"
 
-export const DoneImporter = ({}) => {
+export const DoneImporter = () => {
   const [showImporter, setShowImporter] = useState(false)
   const [importData, setImportData] = useState("")
   const [importMessage, setImportMessage] = useState("")
-  const { addForUser } = useDones()
+  const { add } = useDones()
 
   function onImportDataChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
     setImportData(event.target.value)
@@ -26,20 +26,23 @@ export const DoneImporter = ({}) => {
         console.log(`Skipping entry with invalid user: ${userId}`)
         continue
       }
-      let parsedDate: LocalDate
+
       try {
-        parsedDate = LocalDate.parse(date)
-      } catch (error) {
+        LocalDate.parse(date)
+      } catch {
         console.log(`Skipping entry with invalid date: ${date}`)
         continue
       }
+
       if (!content) {
         console.log(`Skipping entry with empty content: ${userId} ${date}`)
         continue
       }
-      addForUser(content, parsedDate, userId)
+
+      add({ content, date, userId, likes: [] })
       importCount++
     }
+
     setImportMessage(`Imported ${importCount} dones`)
   }
 

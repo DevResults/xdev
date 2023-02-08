@@ -12,7 +12,7 @@ describe("formatDateRange", () => {
       LocalDate.parse(startOfWeek),
       LocalDate.parse(endOfWeek)
     )
-    return expect(actual).toEqual(expected)
+    expect(actual).toEqual(expected)
   }
 
   describe("Weeks within the same month", () => {

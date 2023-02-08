@@ -1,11 +1,8 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 
-import { formatDate } from "."
+import { formatDate } from "./formatDate"
 
-export const formatDateRange = (
-  start: LocalDate,
-  end: LocalDate
-) => {
+export const formatDateRange = (start: LocalDate, end: LocalDate) => {
   const m1 = formatDate(start, "MMMM")
   const m2 = formatDate(end, "MMMM")
   const d1 = formatDate(start, "d")

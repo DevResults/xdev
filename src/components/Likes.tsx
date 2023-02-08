@@ -18,6 +18,6 @@ export function Likes({ likes }: Props) {
   )
 }
 
-interface Props {
+type Props = {
   likes: string[]
 }

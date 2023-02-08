@@ -1,5 +1,5 @@
 import * as Headless from "@headlessui/react"
-import { ReactNode, useState } from "react"
+import { type ReactNode, useState } from "react"
 import cx from "classnames"
 
 export function RadioGroup<T extends string | number | boolean>({
@@ -64,8 +64,8 @@ type Props<T> = {
 }
 
 type Options<T> =
-  | {
+  | Array<{
       value: T
       label?: ReactNode
-    }[]
+    }>
   | string[]

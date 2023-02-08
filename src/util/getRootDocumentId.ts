@@ -1,13 +1,13 @@
-import { DocumentId, Repo } from "automerge-repo"
+import { type DocumentId, type Repo } from "automerge-repo"
 
-import type { SharedState } from "../types"
+import { type SharedState } from "../types"
 
 export const ROOT_DOC_ID_KEY = "rootDocId"
 
 export const getRootDocumentId = (repo: Repo) => {
   const getHashValue = (key: string) => {
     const { hash } = window.location
-    var matches = hash.match(new RegExp(`${key}=([^&]*)`))
+    const matches = new RegExp(`${key}=([^&]*)`).exec(hash)
     return matches ? matches[1] : undefined
   }
 
@@ -17,6 +17,7 @@ export const getRootDocumentId = (repo: Repo) => {
     // 2. Check for persisted document id in localStorage
     rootDocId = window.localStorage.getItem(ROOT_DOC_ID_KEY) ?? ""
   }
+
   if (!rootDocId) {
     // 3. Create a new root document and use its id
     // create an empty document

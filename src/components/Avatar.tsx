@@ -4,6 +4,7 @@ import { USERS } from "../users"
 
 export const Avatar = ({ className = "", size = "md", userId }: Props) => {
   const user = USERS.find(d => d.userId === userId)
+  if (user === undefined) return null
 
   return (
     <img
@@ -13,7 +14,7 @@ export const Avatar = ({ className = "", size = "md", userId }: Props) => {
         sizeStyles[size],
         className
       )}
-      title={`${user?.firstName} ${user?.lastName}`}
+      title={`${user.firstName} ${user.lastName}`}
     />
   )
 }
@@ -24,7 +25,7 @@ const sizeStyles = {
   lg: "w-12 h-12",
 }
 
-interface Props {
+type Props = {
   className?: string
   size?: keyof typeof sizeStyles
   userId: string

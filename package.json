@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "run-p dev:*",
-    "test": "xo && jest --no-warnings --experimental-specifier-resolution=node",
+    "lint": "xo",
+    "test": "jest --no-warnings --experimental-specifier-resolution=node",
     "dev:start": "vite --open",
     "dev:syncserver": "node ./scripts/syncserver.js",
     "build": "vite build",

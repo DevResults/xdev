@@ -50,7 +50,7 @@ export const DoneEditable = ({ documentId }: Props) => {
         ref={doneInput}
         className="w-full resize-none focus:outline-none overflow-hidden"
         value={newContent}
-        onFocus={e => {
+        onFocus={() => {
           setEditing(true)
         }}
         onBlur={e => {

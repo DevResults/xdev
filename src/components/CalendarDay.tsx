@@ -52,7 +52,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
                 "font-extrabold text-danger-500",
                 "cursor-pointer"
               )}
-              onClick={e => {
+              onClick={() => {
                 destroy(id)
               }}
             />

@@ -5,6 +5,8 @@ const NEVER = "never"
 const ALWAYS = "always"
 
 module.exports = {
+  plugins: ["unused-imports"],
+
   // use existing prettier config
   prettier: true,
 
@@ -12,6 +14,19 @@ module.exports = {
   ignore: ["*.cjs", "*.js"],
 
   rules: {
+    // ADDED RULES
+
+    "unused-imports/no-unused-imports": ERROR,
+    "unused-imports/no-unused-vars": [
+      ERROR,
+      {
+        vars: "all",
+        varsIgnorePattern: "^_",
+        args: "after-used",
+        argsIgnorePattern: "^_",
+      },
+    ],
+
     // DISABLED RULES
 
     "@typescript-eslint/no-empty-function": OFF, // don't see the problem
@@ -29,6 +44,7 @@ module.exports = {
       {
         selector: "variable",
         format: ["camelCase", "PascalCase", "UPPER_CASE"],
+        leadingUnderscore: "allow",
       },
     ],
 

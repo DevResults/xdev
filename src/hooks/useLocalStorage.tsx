@@ -1,5 +1,4 @@
-import { type Dispatch, type SetStateAction, useState } from "react"
-import { LocalState } from "../types"
+import { useState, type Dispatch, type SetStateAction } from "react"
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
   const [storedValue, setStoredValue] = useState<T>(() => {

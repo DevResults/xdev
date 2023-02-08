@@ -28,7 +28,7 @@ const repo = new Repo({
   storage: new LocalForageStorageAdapter(),
 })
 
-const rootId = getRootDocumentId(repo)
+const _rootId = getRootDocumentId(repo)
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <Provider store={store}>

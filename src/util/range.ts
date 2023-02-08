@@ -23,7 +23,7 @@ export function range(...args: unknown[]): number[] {
   const { start = 1, stop, step = 1 } = props as Props
 
   const length = Math.floor((stop - start) / step) + 1
-  const arrayFullOfStartValue = Array.from({ length }).fill(start) as number[]
+  const arrayFullOfStartValue = Array.from<number>({ length }).fill(start)
   return arrayFullOfStartValue.map((d, i) => d + i * step)
 }
 

@@ -28,9 +28,7 @@ export function DoneDisplay({ className = "", doneId }: Props) {
   return (
     <li
       className={cx(className, "done-entry cursor-pointer hover:bg-white")}
-      onClick={() => {
-        toggleLike()
-      }}
+      onClick={toggleLike}
     >
       {content} {likesCount ? <Likes likes={likes} /> : null}
     </li>

@@ -9,7 +9,6 @@ import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
 import { useSharedState } from "./useSharedState"
 
-/** write-only hook for doneData (reading is too slow to use in components) */
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
@@ -21,8 +20,10 @@ export const useDones = () => {
   // `state` is our shared state. `state.dones` is a list of ids
   const [, changeState] = useDocument<SharedState>(rootDocId)
 
-  // READ
+  // `dones` is a list of `DoneData` objects that we have in memory
   const { dones } = useSharedState()
+
+  // READ
 
   /** Returns all dones we know about  */
   const all = () => {

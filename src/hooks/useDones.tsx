@@ -12,6 +12,7 @@ import { useDb } from "./useDb"
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
+  const db = useDb()
 
   // the user id is in local state. we are assured to have it at this point,
   // because this hook is only called from pages that we get to after signing in
@@ -19,9 +20,6 @@ export const useDones = () => {
 
   // `state` is our shared state. `state.dones` is a list of ids
   const [, changeState] = useDocument<SharedState>(rootDocId)
-
-  // `dones` is a list of `DoneData` objects that we have in memory
-  const db = useDb()
 
   // READ
 

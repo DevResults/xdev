@@ -2,14 +2,12 @@ import { useSelector } from "react-redux"
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
 import { AppFrame } from "./AppFrame"
 
-import { UserSelect } from "./components"
 import { useDones } from "./hooks"
-import { selectUserId, selectWeek } from "./store"
 import { ErrorPage, TeamDones, MyDones, Login } from "./pages"
+import { PrivateRoute } from "./PrivateRoute"
+import { selectWeek } from "./store"
 
 export function App() {
-  const userId = useSelector(selectUserId)
-
   const { forDateRange } = useDones()
   const { start, end } = useSelector(selectWeek)
   const filteredDones = forDateRange(start, end)
@@ -22,9 +20,11 @@ export function App() {
     {
       path: "/",
       element: (
-        <AppFrame>
-          <Outlet />
-        </AppFrame>
+        <PrivateRoute>
+          <AppFrame>
+            <Outlet />
+          </AppFrame>
+        </PrivateRoute>
       ),
       errorElement: <ErrorPage />,
       children: [
@@ -43,7 +43,7 @@ export function App() {
 
   return (
     <div className="p-2 h-screen flex">
-      {userId ? <RouterProvider router={router} /> : <UserSelect />}
+      <RouterProvider router={router} />
     </div>
   )
 }

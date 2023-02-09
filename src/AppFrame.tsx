@@ -24,7 +24,7 @@ const getClassName = ({ isActive }: { isActive: boolean }) =>
 
 const navs = [
   { to: "/", label: "Me" },
-  { to: "/dones/weekly", label: "Team" },
+  { to: "/dones/team", label: "Team" },
 ]
 
 export const AppFrame = ({ children }: Props) => {

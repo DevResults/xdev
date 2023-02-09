@@ -7,7 +7,7 @@ import type { DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
-import { useSharedState } from "./useSharedState"
+import { useDb } from "./useDb"
 
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
@@ -21,20 +21,20 @@ export const useDones = () => {
   const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // `dones` is a list of `DoneData` objects that we have in memory
-  const { dones } = useSharedState()
+  const { dones } = useDb()
 
   // READ
 
   /** Returns all dones we know about  */
   const all = () => {
-    return dones
+    return Object.values(dones)
   }
 
   /** Returns all dones for the given date range */
   const forDateRange = (start: LocalDate, end: LocalDate) => {
     const sStart = start.toString()
     const sEnd = end.toString()
-    return dones.filter(({ date }) => date >= sStart && date <= sEnd)
+    return all().filter(({ date }) => date >= sStart && date <= sEnd)
   }
 
   // WRITE

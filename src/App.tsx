@@ -2,7 +2,6 @@ import { useSelector } from "react-redux"
 
 import { AppRoutes } from "./AppRoutes"
 import { UserSelect } from "./components"
-import { SharedStateProvider } from "./hooks"
 import { selectUserId } from "./store"
 
 export function App() {
@@ -10,13 +9,7 @@ export function App() {
 
   return (
     <div className="p-2 h-screen flex">
-      {userId ? (
-        <SharedStateProvider>
-          <AppRoutes />
-        </SharedStateProvider>
-      ) : (
-        <UserSelect />
-      )}
+      {userId ? <RouterProvider router={router} /> : <UserSelect />}
     </div>
   )
 }

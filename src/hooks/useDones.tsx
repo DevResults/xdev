@@ -21,20 +21,20 @@ export const useDones = () => {
   const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // `dones` is a list of `DoneData` objects that we have in memory
-  const { dones } = useDb()
+  const db = useDb()
 
   // READ
 
   /** Returns all dones we know about  */
-  const all = () => {
-    return Object.values(dones)
+  const all = async () => {
+    return db.dones.toArray()
   }
 
   /** Returns all dones for the given date range */
-  const forDateRange = (start: LocalDate, end: LocalDate) => {
+  const forDateRange = async (start: LocalDate, end: LocalDate) => {
     const sStart = start.toString()
     const sEnd = end.toString()
-    return all().filter(({ date }) => date >= sStart && date <= sEnd)
+    return db.dones.where("date").between(sStart, sEnd, true, true).toArray()
   }
 
   // WRITE

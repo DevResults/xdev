@@ -3,9 +3,9 @@
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
 import { type DocumentId } from "automerge-repo"
+import type { IndexableType } from "dexie"
 import { type SharedState, type DoneData } from "../types"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
-
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>
@@ -26,16 +26,23 @@ export const DbProvider = ({ children }: Props) => {
     if (state === undefined) return
 
     const loadDonesAsynchronously = async () => {
-      const dbIds = await db.dones.toCollection().keys()
+      const dbIds = await db.dones.toCollection().primaryKeys()
+      // add new dones to the db
       for (const id of repoIds) {
         if (!dbIds.includes(id)) {
           repo
             .find<DoneData>(id)
             .value()
+            // LATER: Prefer using db.dones.bulkAdd with a list of Dones?
             .then(async doneData => db.dones.add(doneData))
             .catch(console.error)
         }
       }
+
+      // remove deleted dones from the db
+      const repoIdSet = new Set<IndexableType>(repoIds.map(id => id.toString()))
+      const removedIds = dbIds.filter(id => !repoIdSet.has(id))
+      await db.dones.bulkDelete(removedIds)
     }
 
     loadDonesAsynchronously() //

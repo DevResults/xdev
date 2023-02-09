@@ -12,7 +12,7 @@ import { store } from "./store"
 import { getRootDocumentId } from "./util"
 
 import "./index.css"
-import { DbProvider } from "./db/DbProvider"
+import { DbProvider } from "./db"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point

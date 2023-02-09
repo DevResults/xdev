@@ -27,14 +27,14 @@ export const useDones = () => {
 
   /** Returns all dones we know about  */
   const all = () => {
-    return dones
+    return Object.values(dones)
   }
 
   /** Returns all dones for the given date range */
   const forDateRange = (start: LocalDate, end: LocalDate) => {
     const sStart = start.toString()
     const sEnd = end.toString()
-    return dones.filter(({ date }) => date >= sStart && date <= sEnd)
+    return all().filter(({ date }) => date >= sStart && date <= sEnd)
   }
 
   // WRITE

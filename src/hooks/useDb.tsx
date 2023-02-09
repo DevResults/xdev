@@ -4,17 +4,18 @@ import { type DocumentId } from "automerge-repo"
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { createContext, useContext, useEffect, useState } from "react"
 import { type SharedState, type DoneData } from "../types"
-import { mapAsync } from "../util/mapAsync"
 import { useRootDocumentId } from "./useRootDocumentId"
 
+type DoneLookup = Record<DocumentId, DoneData>
+
 // This is the data our context will provide, add new things here and on the `initialValue`
-type SharedStateData = {
-  dones: DoneData[]
+type Db = {
+  dones: DoneLookup
 }
 
-const initialDbValue: SharedStateData = { dones: [] }
+const initialDbValue: Db = { dones: {} }
 
-const DbContext = createContext<SharedStateData>(initialDbValue)
+const DbContext = createContext<Db>(initialDbValue)
 
 // Convenience wrapper around our SharedStateContext for accessing pieces of repo state
 export const useDb = () => useContext(DbContext)
@@ -26,8 +27,8 @@ export const DbProvider = ({ children }: Props) => {
   // `state` is our shared state. `state.dones` is a list of ids
   const [state] = useDocument<SharedState>(rootDocId)
 
-  // `dones` is a list of `DoneData` objects
-  const [dones, setDones] = useState<DoneData[]>([])
+  // `dones` is a lookup of `DoneData` objects
+  const [dones, setDones] = useState<DoneLookup>({})
 
   // any time the state changes (i.e. we have new ids) we update the list of loaded dones
   useEffect(() => {
@@ -35,16 +36,22 @@ export const DbProvider = ({ children }: Props) => {
     const dones = state.dones ?? []
 
     const loadDonesAsynchronously = async () => {
-      const loadedDones = await mapAsync(dones, async (id: DocumentId) => {
-        const doc = repo.find<DoneData>(id).value()
-        return doc
-      })
-      setDones(loadedDones)
+      for (const id of state.dones) {
+        if (!(id in dones)) {
+          repo
+            .find<DoneData>(id)
+            .value()
+            .then(doneData => {
+              setDones(d => ({ ...d, [id]: doneData }))
+            })
+            .catch(console.error)
+        }
+      }
     }
 
     loadDonesAsynchronously() //
       .catch(console.error)
-  }, [state?.dones.length])
+  }, [state?.dones])
 
   return <DbContext.Provider value={{ dones }}>{children}</DbContext.Provider>
 }

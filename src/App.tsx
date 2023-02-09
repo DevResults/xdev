@@ -25,7 +25,7 @@ export function App() {
       errorElement: <ErrorPage />,
       children: [
         {
-          path: "/dones/weekly",
+          path: "/dones/team",
           element: <TeamDones dones={filteredDones} />,
         },
         {

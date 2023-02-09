@@ -4,8 +4,8 @@ import { AppFrame } from "./AppFrame"
 
 import { UserSelect } from "./components"
 import { useDones } from "./hooks"
-import { ErrorPage, TeamDones, MyDones } from "./pages"
 import { selectUserId, selectWeek } from "./store"
+import { ErrorPage, TeamDones, MyDones, Login } from "./pages"
 
 export function App() {
   const userId = useSelector(selectUserId)
@@ -15,6 +15,10 @@ export function App() {
   const filteredDones = forDateRange(start, end)
 
   const router = createBrowserRouter([
+    {
+      path: "/login",
+      element: <Login />,
+    },
     {
       path: "/",
       element: (

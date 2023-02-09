@@ -7,7 +7,7 @@ import type { DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
-import { useSharedState } from "./useSharedState"
+import { useDb } from "./useDb"
 
 export const useDones = () => {
   const rootDocId = useRootDocumentId()
@@ -21,7 +21,7 @@ export const useDones = () => {
   const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // `dones` is a list of `DoneData` objects that we have in memory
-  const { dones } = useSharedState()
+  const { dones } = useDb()
 
   // READ
 

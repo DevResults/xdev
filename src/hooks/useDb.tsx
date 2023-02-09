@@ -12,14 +12,14 @@ type SharedStateData = {
   dones: DoneData[]
 }
 
-const initialValue: SharedStateData = { dones: [] }
+const initialDbValue: SharedStateData = { dones: [] }
 
-const SharedStateContext = createContext<SharedStateData>(initialValue)
+const DbContext = createContext<SharedStateData>(initialDbValue)
 
 // Convenience wrapper around our SharedStateContext for accessing pieces of repo state
-export const useSharedState = () => useContext(SharedStateContext)
+export const useDb = () => useContext(DbContext)
 
-export const SharedStateProvider = ({ children }: Props) => {
+export const DbProvider = ({ children }: Props) => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
 
@@ -46,11 +46,7 @@ export const SharedStateProvider = ({ children }: Props) => {
       .catch(console.error)
   }, [state?.dones.length])
 
-  return (
-    <SharedStateContext.Provider value={{ dones }}>
-      {children}
-    </SharedStateContext.Provider>
-  )
+  return <DbContext.Provider value={{ dones }}>{children}</DbContext.Provider>
 }
 
 type Props = {

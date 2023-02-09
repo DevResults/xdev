@@ -19,8 +19,6 @@ const SharedStateContext = createContext<SharedStateData>(initialValue)
 // Convenience wrapper around our SharedStateContext for accessing pieces of repo state
 export const useSharedState = () => useContext(SharedStateContext)
 
-let effectCount = 0
-
 export const SharedStateProvider = ({ children }: Props) => {
   const rootDocId = useRootDocumentId()
   const repo = useRepo()
@@ -37,13 +35,10 @@ export const SharedStateProvider = ({ children }: Props) => {
     const dones = state.dones ?? []
 
     const loadDonesAsynchronously = async () => {
-      const key = `loading ${state.dones.length} dones ${effectCount++} `
-      console.time(key)
       const loadedDones = await mapAsync(dones, async (id: DocumentId) => {
         const doc = repo.find<DoneData>(id).value()
         return doc
       })
-      console.timeEnd(key)
       setDones(loadedDones)
     }
 

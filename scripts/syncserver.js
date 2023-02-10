@@ -12,7 +12,14 @@ import { NodeFSStorageAdapter } from "automerge-repo-storage-nodefs"
 import os from "os"
 
 const dir = ".dev-sync-server-data"
+
+// in development, clear stored data on startup
+if (process.env.NODE_ENV === "development")
+  fs.rmdirSync(dir, { force: true, recursive: true })
+
 if (!fs.existsSync(dir)) fs.mkdirSync(dir)
+
+console.log(process.env.NODE_ENV)
 
 var hostname = os.hostname()
 
@@ -41,7 +48,7 @@ app.get("/", (_, res) => {
 })
 
 const server = app.listen(PORT, () => {
-  console.log(`sync server listening on port ${PORT}`)
+  console.log(`sync server listening on ${PORT}`)
 })
 
 server.on("upgrade", (request, socket, head) => {

@@ -1,0 +1,130 @@
+import { LocalDate } from "@js-joda/core"
+import { useState } from "react"
+
+import { useDones } from "../hooks"
+import { USERS } from "../users"
+import { dummyData, randomElement } from "../util"
+import { Button } from "./Button"
+import { Dialog } from "./Dialog"
+import { RadioGroup } from "./RadioGroup"
+
+export const DoneGenerator = () => {
+  const { destroyAll, add } = useDones()
+  const [isOpen, setIsOpen] = useState(false)
+
+  const weekOptions = ["1", "2", "10", "20"]
+  const [weeks, setWeeks] = useState(Number(weekOptions[0]))
+
+  const productivityOptions = [
+    { value: ".5", label: "chill" },
+    { value: "1", label: "focused" },
+    { value: "5", label: "workaholic" },
+  ]
+  const [productivity, setProductivity] = useState(
+    Number(productivityOptions[1].value)
+  )
+
+  const enthusiasmOptions = [
+    { value: "0.05", label: <span className="text-xl">🙂</span> },
+    { value: "0.1", label: <span className="text-xl">😃</span> },
+    { value: "0.5", label: <span className="text-xl">🥰</span> },
+  ]
+  const [enthusiasm, setEnthusiasm] = useState(
+    Number(enthusiasmOptions[1].value)
+  )
+
+  const discardOptions = [
+    { value: "true", label: "discard" },
+    { value: "false", label: "keep" },
+  ]
+  const [discard, setDiscard] = useState(true)
+
+  const generateDones = () => {
+    if (discard) destroyAll()
+    const N = weeks * 7 * productivity * USERS.length
+    for (let i = 0; i < N; i++) {
+      const { userId } = randomElement(USERS)
+      const date = getRandomWorkday(weeks).toString()
+      const content = randomElement(dummyData)
+      const likes = USERS.map(u => u.userId).filter(
+        () => Math.random() < enthusiasm
+      )
+      add({ content, date, userId, likes })
+    }
+  }
+
+  return (
+    <div>
+      <Button
+        size="xs"
+        color="white"
+        onClick={() => {
+          setIsOpen(true)
+        }}
+      >
+        Generate data
+      </Button>
+      <Dialog
+        isOpen={isOpen}
+        title="Generate dummy data"
+        confirmText="Generate"
+        onConfirm={() => {
+          generateDones()
+          setIsOpen(false)
+        }}
+        onCancel={() => {
+          setIsOpen(false)
+        }}
+      >
+        <div className="flex flex-col space-y-4">
+          <RadioGroup
+            label="Weeks"
+            initialValue={weeks.toString()}
+            onChange={v => {
+              setWeeks(Number(v))
+            }}
+            options={weekOptions}
+          />
+          <RadioGroup
+            label="Productivity"
+            initialValue={productivity.toString()}
+            onChange={v => {
+              setProductivity(Number(v))
+            }}
+            options={productivityOptions}
+          />{" "}
+          <RadioGroup
+            label="Enthusiasm"
+            initialValue={enthusiasm.toString()}
+            onChange={v => {
+              setEnthusiasm(Number(v))
+            }}
+            options={enthusiasmOptions}
+          />
+          <RadioGroup
+            label="Existing data"
+            initialValue={discard.toString()}
+            onChange={v => {
+              setDiscard(v === "true")
+            }}
+            options={discardOptions}
+          />
+        </div>
+      </Dialog>
+    </div>
+  )
+}
+
+/** choose a random workday in the last n weeks */
+const getRandomWorkday = (weeks: number): LocalDate => {
+  const now = LocalDate.now()
+  const days = weeks * 7
+  const date = now.minusDays(Math.floor(Math.random() * days))
+  return isWeekend(date) ? getRandomWorkday(weeks) : date
+}
+
+/** does the given date fall on a weekend? */
+const isWeekend = (date: LocalDate) => {
+  const dayOfWeek = date.dayOfWeek().value()
+  return dayOfWeek === 6 || dayOfWeek === 7
+}

@@ -1,26 +1,49 @@
-import { useLocalState } from "./hooks/useLocalState"
+import { useSelector } from "react-redux"
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
+import { AppFrame } from "./AppFrame"
 
-import { AppRoutes } from "./AppRoutes.js"
-import { UserSelect } from "./UserSelect.js"
+import { useDones } from "./hooks"
+import { ErrorPage, TeamDones, MyDones, Login } from "./pages"
+import { PrivateRoute } from "./PrivateRoute"
+import { selectWeek } from "./store"
 
 export function App() {
-  const [localState, setLocalState] = useLocalState()
-  const { userId } = localState
+  const { forDateRange } = useDones()
+  const { start, end } = useSelector(selectWeek)
+  const filteredDones = forDateRange(start, end)
 
-  const onLogin = (newValue: string) => {
-    setLocalState(state => ({ ...state, userId: newValue }))
-  }
-  const onLogout = () => {
-    setLocalState(state => ({ ...state, userId: undefined }))
-  }
+  const router = createBrowserRouter([
+    {
+      path: "/login",
+      element: <Login />,
+    },
+    {
+      path: "/",
+      element: (
+        <PrivateRoute>
+          <AppFrame>
+            <Outlet />
+          </AppFrame>
+        </PrivateRoute>
+      ),
+      errorElement: <ErrorPage />,
+      children: [
+        {
+          path: "/dones/team",
+          element: <TeamDones dones={filteredDones} />,
+        },
+        {
+          // Let MyDones be the default page for now
+          index: true,
+          element: <MyDones dones={filteredDones} />,
+        },
+      ],
+    },
+  ])
 
   return (
     <div className="p-2 h-screen flex">
-      {userId ? (
-        <AppRoutes {...{ onLogout, userId }} />
-      ) : (
-        <UserSelect value={userId ?? ""} onChange={onLogin} />
-      )}
+      <RouterProvider router={router} />
     </div>
   )
 }

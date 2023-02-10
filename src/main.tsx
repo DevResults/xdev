@@ -5,11 +5,14 @@ import { RepoContext } from "automerge-repo-react-hooks"
 import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
 import React from "react"
 import ReactDOM from "react-dom/client"
+import { Provider } from "react-redux"
 
-import { App } from "./App.js"
+import { App } from "./App"
+import { store } from "./store"
+import { getRootDocumentId } from "./util"
 
 import "./index.css"
-import { getRootDocumentId, ROOT_DOC_ID_KEY } from "./util/getRootDocumentId.js"
+import { DbProvider } from "./hooks"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point
@@ -26,12 +29,16 @@ const repo = new Repo({
   storage: new LocalForageStorageAdapter(),
 })
 
-const rootId = getRootDocumentId(repo)
+const _rootId = getRootDocumentId(repo)
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <RepoContext.Provider value={repo}>
-    <React.StrictMode>
-      <App rootId={rootId} />
-    </React.StrictMode>
-  </RepoContext.Provider>
+ReactDOM.createRoot(document.querySelector("#root")!).render(
+  <Provider store={store}>
+    <RepoContext.Provider value={repo}>
+      <DbProvider>
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      </DbProvider>
+    </RepoContext.Provider>
+  </Provider>
 )

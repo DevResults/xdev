@@ -1,5 +1,4 @@
-import { LocalDate } from "@js-joda/core"
-import { DateTimeFormatter } from "@js-joda/core"
+import { DateTimeFormatter, type LocalDate } from "@js-joda/core"
 import { Locale } from "@js-joda/locale_en-us"
 
 export const DAY_OF_WEEK = "eee"

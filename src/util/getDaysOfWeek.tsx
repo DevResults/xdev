@@ -1,4 +1,5 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
+
 import { getSunday } from "./getSunday"
 import { range } from "./range"
 

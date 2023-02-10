@@ -1,4 +1,4 @@
-import { LocalDate, TemporalAdjusters, DayOfWeek } from "@js-joda/core"
+import { DayOfWeek, LocalDate, TemporalAdjusters } from "@js-joda/core"
 
 const { previousOrSame } = TemporalAdjusters
 const { SUNDAY } = DayOfWeek

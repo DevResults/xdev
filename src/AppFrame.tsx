@@ -1,18 +1,19 @@
 import cx from "classnames"
-import * as React from "react"
+import { useDispatch, useSelector } from "react-redux"
 import { NavLink } from "react-router-dom"
-import { Avatar } from "./Avatar"
-import { Button } from "./Button"
-import { DoneImporter } from "./DoneImporter"
-import { Toolbar } from "./Toolbar"
 
-interface AppFrameProps {
-  onLogout: () => void
-  children: React.ReactNode
-  week: any // This is been passed only because of Toolbar
-  setWeek: any
-  userId: string
-}
+import {
+  Avatar,
+  Button,
+  DoneGenerator,
+  DoneImporter,
+  ShareableLink,
+  Toolbar,
+} from "./components"
+import { actions, selectUserId } from "./store"
+
+const { logout } = actions
+
 const shared = "whitespace-nowrap py-2 px-1 border-b-2 text-xs mr-4 uppercase"
 const active = "border-black font-extrabold text-black"
 const inactive =
@@ -23,21 +24,18 @@ const getClassName = ({ isActive }: { isActive: boolean }) =>
 
 const navs = [
   { to: "/", label: "Me" },
-  { to: "/dones/weekly", label: "Team" },
+  { to: "/dones/team", label: "Team" },
 ]
 
-export const AppFrame = ({
-  children,
-  onLogout,
-  week,
-  setWeek,
-  userId,
-}: AppFrameProps) => {
+export const AppFrame = ({ children }: Props) => {
+  const userId = useSelector(selectUserId)
+  const dispatch = useDispatch()
+
   return (
     <div className="flex flex-col w-full">
       <div className="flex flex-row gap-2 w-full border-b mb-6">
         {/* navigation */}
-        <div className="flex flex-grow mt-2 -mb-px space-x-8">
+        <div className="flex flex-grow mt-2 -mb-px ">
           {navs.map(({ to, label }) => (
             <NavLink key={to} to={to} className={getClassName}>
               {label}
@@ -46,17 +44,29 @@ export const AppFrame = ({
         </div>
         {/* user tools */}
         <div>
-          <Avatar userId={userId} className="mr-2 h-10 w-10" />
-          <Button onClick={onLogout} size="xs" className="self-end">
+          <Avatar userId={userId!} className="mr-2 h-10 w-10" />
+          <Button
+            onClick={() => dispatch(logout())}
+            size="xs"
+            className="self-end"
+          >
             Log out
           </Button>
         </div>
       </div>
 
       {/* week navigation */}
-      <Toolbar {...{ week, setWeek }} />
+      <Toolbar />
       {children}
-      <DoneImporter />
+      <div className="flex gap-2 mt-2">
+        <DoneImporter />
+        <DoneGenerator />
+        <ShareableLink />
+      </div>
     </div>
   )
+}
+
+type Props = {
+  children: React.ReactNode
 }

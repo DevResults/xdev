@@ -7,7 +7,6 @@ import { useDones } from "./hooks"
 import { ErrorPage, TeamDones, MyDones, Login } from "./pages"
 import { PrivateRoute } from "./PrivateRoute"
 import { selectWeek } from "./store"
-import type { DoneData } from "./types"
 
 export function App() {
   const { forDateRange } = useDones()

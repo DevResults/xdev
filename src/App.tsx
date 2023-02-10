@@ -12,7 +12,7 @@ import type { DoneData } from "./types"
 export function App() {
   const { forDateRange } = useDones()
   const { start, end } = useSelector(selectWeek)
-  const filteredDones = useLiveQuery<DoneData[], DoneData[]>(
+  const filteredDones = useLiveQuery(
     async () => forDateRange(start, end),
     [start, end],
     []

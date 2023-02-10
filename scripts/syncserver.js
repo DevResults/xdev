@@ -20,8 +20,6 @@ if (process.env.NODE_ENV === "development")
 
 if (!fs.existsSync(dir)) fs.mkdirSync(dir)
 
-console.log(process.env.NODE_ENV)
-
 var hostname = os.hostname()
 
 const wsServer = new WebSocketServer({ noServer: true })

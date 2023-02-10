@@ -12,7 +12,7 @@ import { store } from "./store"
 import { getRootDocumentId } from "./util"
 
 import "./index.css"
-import { SharedStateProvider } from "./hooks"
+import { DbProvider } from "./hooks"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point
@@ -34,11 +34,11 @@ const _rootId = getRootDocumentId(repo)
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <Provider store={store}>
     <RepoContext.Provider value={repo}>
-      <SharedStateProvider>
+      <DbProvider>
         <React.StrictMode>
           <App />
         </React.StrictMode>
-      </SharedStateProvider>
+      </DbProvider>
     </RepoContext.Provider>
   </Provider>
 )

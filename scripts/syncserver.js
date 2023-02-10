@@ -5,6 +5,7 @@
 
 import fs from "fs"
 import express from "express"
+import { resolve } from "path"
 import { WebSocketServer } from "ws"
 import { Repo } from "automerge-repo"
 import { NodeWSServerAdapter } from "automerge-repo-network-websocket"
@@ -39,13 +40,21 @@ const config = {
 }
 const serverRepo = new Repo(config)
 
-app.get("/", (_, res) => {
-  if (!fs.existsSync("dist/index.html")) {
+if (!fs.existsSync("dist/index.html")) {
+  // No app to serve so just send back a message that the sync server is up
+  app.get("*", (_req, res) => {
     res.send("👍 automerge-repo-sync-server is running")
-  } else {
-    res.sendFile("dist/index.html")
-  }
-})
+  })
+} else {
+  // Serve static files from the assets folder
+  app.use(express.static(resolve("dist", "assets")))
+
+  // The "catchall" handler: for any request that doesn't
+  // match our assets send our app index.html file.
+  app.get("*", (_req, res) => {
+    res.sendFile(resolve("dist", "index.html"))
+  })
+}
 
 const server = app.listen(PORT, () => {
   console.log(`sync server listening on ${PORT}`)

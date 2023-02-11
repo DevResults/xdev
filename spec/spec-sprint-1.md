@@ -59,11 +59,11 @@ The new tool will replace the current system of writing updates in weekly meetin
 
 My updates screen:
 
-![](img/my-week-view.png)
+![](../img/my-week-view.png)
 
 Study hall view:
 
-![](img/weekly-summary.png)
+![](../img/weekly-summary.png)
 
 ## Details
 

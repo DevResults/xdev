@@ -1,20 +1,27 @@
 import type { DocumentId } from "automerge-repo"
 
-/** Inside an Automerge change function, any arrays found on the document have these utility functions */
+/** Unix timestamp (nominal type) */
+export type Timestamp = number & { __timeStamp: true }
+
+/** ExtendedArray is the type of an array inside an Automerge change function. Automerge adds the
+ * utility functions `insertAt` and `deleteAt`. */
 export type ExtendedArray<T> = {
   insertAt(index: number, ...args: T[]): ExtendedArray<T>
   deleteAt(index: number, numDelete?: number): ExtendedArray<T>
 } & T[]
 
+/** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
   dones: DocumentId[]
 }
 
+/** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
   userId?: string
   week: { start: string; end: string }
 }
 
+/** An individual "done" item. */
 export type DoneData = {
   id: DocumentId
   content: string
@@ -26,6 +33,7 @@ export type DoneData = {
   // clientId: string // subdomain? projectId?
 }
 
+/** An individual user. */
 export type User = {
   userId: string
   avatarUrl: string

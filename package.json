@@ -39,6 +39,8 @@
     "automerge-repo-storage-localforage": "^0.0.11",
     "autoprefixer": "^10.4.13",
     "classnames": "^2.3.2",
+    "dexie": "^3.2.3",
+    "dexie-react-hooks": "^1.1.1",
     "eslint": "^8.33.0",
     "eslint-config-xo": "^0.43.1",
     "eslint-config-xo-react": "^0.27.0",
@@ -64,6 +66,8 @@
     "workbox-core": "^6.5.4",
     "workbox-precaching": "^6.5.4",
     "workbox-routing": "^6.5.4",
+    "vite-plugin-top-level-await": "^1.2.2",
+    "vite-plugin-wasm": "^3.1.0",
     "xo": "^0.53.1"
   }
 }

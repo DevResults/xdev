@@ -19,17 +19,19 @@ export const DbProvider = ({ children }: Props) => {
   // `state` is our shared state. `state.dones` is a list of ids
   const [state] = useDocument<SharedState>(rootDocId)
 
-  const repoIds = state?.dones ?? []
+  const repoIds = new Set(state?.dones ?? [])
 
   // any time the state changes (i.e. we have new ids) we update the list of loaded dones
   useEffect(() => {
     if (state === undefined) return
 
     const syncDbWithRepo = async () => {
-      const dbIds = await db.dones.toCollection().primaryKeys()
+      const dbIds = new Set(
+        (await db.dones.toCollection().primaryKeys()) as DocumentId[]
+      )
       // add new dones to the db
       for (const id of repoIds) {
-        if (!dbIds.includes(id)) {
+        if (!dbIds.has(id)) {
           repo
             .find<DoneData>(id)
             .value()
@@ -40,8 +42,7 @@ export const DbProvider = ({ children }: Props) => {
       }
 
       // remove deleted dones from the db
-      const repoIdSet = new Set<IndexableType>(repoIds.map(id => id.toString()))
-      const removedIds = dbIds.filter(id => !repoIdSet.has(id))
+      const removedIds = Array.from(dbIds).filter(id => !repoIds.has(id))
       await db.dones.bulkDelete(removedIds)
     }
 

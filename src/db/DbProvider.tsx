@@ -43,7 +43,7 @@ export const DbProvider = ({ children }: Props) => {
 
     syncDbWithRepo() //
       .catch(console.error)
-  }, [state?.dones])
+  }, [state])
 
   return <DbContext.Provider value={db}>{children}</DbContext.Provider>
 }

@@ -1,9 +1,8 @@
-/* eslint-disable unicorn/no-array-callback-reference */
+/* eslint-disable unicorn/no-array-callback-reference */ // false positive
 
 import { useRepo, useDocument } from "automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
 import { type DocumentId } from "automerge-repo"
-import type { IndexableType } from "dexie"
 import { type SharedState, type DoneData } from "../types"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import { db } from "./db"
@@ -29,17 +28,13 @@ export const DbProvider = ({ children }: Props) => {
       const dbIds = new Set(
         (await db.dones.toCollection().primaryKeys()) as DocumentId[]
       )
+
       // add new dones to the db
-      for (const id of repoIds) {
-        if (!dbIds.has(id)) {
-          repo
-            .find<DoneData>(id)
-            .value()
-            // LATER: Prefer using db.dones.bulkAdd with a list of Dones?
-            .then(async doneData => db.dones.add(doneData))
-            .catch(console.error)
-        }
-      }
+      const newIds = Array.from(repoIds).filter(id => !dbIds.has(id))
+      const newDones = await Promise.all(
+        newIds.map(async id => repo.find<DoneData>(id).value())
+      )
+      await db.dones.bulkAdd(newDones)
 
       // remove deleted dones from the db
       const removedIds = Array.from(dbIds).filter(id => !repoIds.has(id))

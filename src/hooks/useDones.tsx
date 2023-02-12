@@ -3,7 +3,7 @@ import { type DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 
-import type { DoneData, ExtendedArray, SharedState } from "../types"
+import type { Timestamp, DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
@@ -39,7 +39,12 @@ export const useDones = () => {
   // WRITE
 
   /** Adds a done for a specified user */
-  const add = ({ content, date, userId, likes }: Omit<DoneData, "id">) => {
+  const add = ({
+    content,
+    date,
+    userId,
+    likes,
+  }: Omit<DoneData, "id" | "timestamp">) => {
     const handle = repo.create<DoneData>()
     const id = handle.documentId
     handle.change(t => {
@@ -48,6 +53,7 @@ export const useDones = () => {
       t.date = date
       t.userId = userId
       t.likes = likes
+      t.timestamp = Date.now() as Timestamp
     })
 
     // update state with new done

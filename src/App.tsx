@@ -11,11 +11,7 @@ import { selectWeek } from "./store"
 export function App() {
   const { forDateRange } = useDones()
   const { start, end } = useSelector(selectWeek)
-  const filteredDones = useLiveQuery(
-    async () => forDateRange(start, end),
-    [start, end],
-    []
-  )
+  const filteredDones = useLiveQuery(forDateRange(start, end), [start, end], [])
 
   const router = createBrowserRouter([
     {

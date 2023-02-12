@@ -22,6 +22,7 @@ export const useDones = () => {
   const [, changeState] = useDocument<SharedState>(rootDocId)
 
   // READ
+  // these return dexie queries to be used with useLiveQuery
 
   /** Returns all dones we know about  */
   const all = async () => {
@@ -29,7 +30,7 @@ export const useDones = () => {
   }
 
   /** Returns all dones for the given date range */
-  const forDateRange = async (start: LocalDate, end: LocalDate) => {
+  const forDateRange = (start: LocalDate, end: LocalDate) => async () => {
     const sStart = start.toString()
     const sEnd = end.toString()
     return db.dones.where("date").between(sStart, sEnd, true, true).toArray()

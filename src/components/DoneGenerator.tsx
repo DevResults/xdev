@@ -12,7 +12,7 @@ export const DoneGenerator = () => {
   const { destroyAll, add } = useDones()
   const [isOpen, setIsOpen] = useState(false)
 
-  const weekOptions = ["1", "2", "10", "20"]
+  const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
   const productivityOptions = [
@@ -42,7 +42,16 @@ export const DoneGenerator = () => {
   const generateDones = () => {
     if (discard) destroyAll()
     const N = weeks * 7 * productivity * USERS.length
+    console.log(`Generating ${N} dones...`)
+
+    let percentComplete = 0
     for (let i = 0; i < N; i++) {
+      const currentPercentComplete = Math.floor((i / N) * 10) * 10
+      if (currentPercentComplete > percentComplete) {
+        percentComplete = currentPercentComplete
+        console.log(`${percentComplete}%`)
+      }
+
       const { userId } = randomElement(USERS)
       const date = getRandomWorkday(weeks).toString()
       const content = randomElement(dummyData)
@@ -51,6 +60,8 @@ export const DoneGenerator = () => {
       )
       add({ content, date, userId, likes })
     }
+
+    console.log("Done")
   }
 
   return (

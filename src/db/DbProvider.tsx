@@ -25,7 +25,7 @@ export const DbProvider = ({ children }: Props) => {
   useEffect(() => {
     if (state === undefined) return
 
-    const loadDonesAsynchronously = async () => {
+    const syncDbWithRepo = async () => {
       const dbIds = await db.dones.toCollection().primaryKeys()
       // add new dones to the db
       for (const id of repoIds) {
@@ -45,7 +45,7 @@ export const DbProvider = ({ children }: Props) => {
       await db.dones.bulkDelete(removedIds)
     }
 
-    loadDonesAsynchronously() //
+    syncDbWithRepo() //
       .catch(console.error)
   }, [state?.dones])
 

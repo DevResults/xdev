@@ -33,7 +33,10 @@ export const useDones = () => {
   const forDateRange = (start: LocalDate, end: LocalDate) => async () => {
     const sStart = start.toString()
     const sEnd = end.toString()
-    return db.dones.where("date").between(sStart, sEnd, true, true).toArray()
+    return db.dones
+      .where("date")
+      .between(sStart, sEnd, true, true)
+      .sortBy("timestamp")
   }
 
   // WRITE
@@ -92,6 +95,7 @@ export const useDones = () => {
     // read
     all,
     forDateRange,
+
     // write
     add,
     addForCurrentUser,

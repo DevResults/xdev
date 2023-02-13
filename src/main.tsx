@@ -9,7 +9,6 @@ import { Provider } from "react-redux"
 
 import { App } from "./App"
 import { store } from "./store"
-import { getRootDocumentId } from "./util"
 
 import "./index.css"
 import { DbProvider } from "./db"
@@ -28,8 +27,6 @@ const repo = new Repo({
   ],
   storage: new LocalForageStorageAdapter(),
 })
-
-const _rootId = getRootDocumentId(repo)
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <Provider store={store}>

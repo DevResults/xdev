@@ -1,10 +1,10 @@
 /* eslint-disable unicorn/no-array-callback-reference */ // false positive
 
-import { useRepo, useDocument } from "automerge-repo-react-hooks"
-import { createContext, useEffect } from "react"
 import { type DocumentId } from "automerge-repo"
-import { type SharedState, type DoneData } from "../types"
-import { useRootDocumentId } from "../hooks/useRootDocumentId"
+import { useDocument, useRepo } from "automerge-repo-react-hooks"
+import { createContext, useEffect } from "react"
+import { type DoneData, type SharedState } from "../types"
+import { getRootDocumentId } from "../util"
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>
@@ -12,7 +12,8 @@ export type DoneLookup = Record<DocumentId, DoneData>
 export const DbContext = createContext(db)
 
 export const DbProvider = ({ children }: Props) => {
-  const rootDocId = useRootDocumentId()
+  const rootDocId = getRootDocumentId()
+
   const repo = useRepo()
 
   // `state` is our shared state. `state.dones` is a list of ids

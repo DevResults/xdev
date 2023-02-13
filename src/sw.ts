@@ -26,10 +26,12 @@ self.skipWaiting()
 clientsClaim()
 
 // cache avatars from devresults.com
+// https://stackoverflow.com/questions/51984349/cache-remote-http-asset
 
 const cacheName = "avatar-cache"
-const avatarUrls = USERS.map(user => user.avatarUrl)
+const avatarUrls = USERS.map(user => user.avatarUrl) // e.g. https://www.devresults.com/images/staff/square/herb.jpg
 
+// when the service worker is installed, fetch each avatar and cache it
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(cacheName).then(async cache => {
@@ -41,4 +43,6 @@ self.addEventListener("install", event => {
   )
 })
 
+// use the cache-first strategy for any requests to devresults.com
+// https://developer.chrome.com/docs/workbox/modules/workbox-strategies/#cache-first-cache-falling-back-to-network
 registerRoute(/^https:\/\/www\.devresults\.com/, new CacheFirst({ cacheName }))

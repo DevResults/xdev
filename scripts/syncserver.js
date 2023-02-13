@@ -16,7 +16,7 @@ const dir = ".dev-sync-server-data"
 
 // in development, clear stored data on startup
 if (process.env.NODE_ENV === "development")
-  fs.rmdirSync(dir, { force: true, recursive: true })
+  fs.rmSync(dir, { force: true, recursive: true })
 
 if (!fs.existsSync(dir)) fs.mkdirSync(dir)
 

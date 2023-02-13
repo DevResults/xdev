@@ -59,7 +59,12 @@ const pwaOptions: Partial<VitePWAOptions> = {
 }
 
 export default defineConfig({
-  plugins: [wasm(), topLevelAwait(), react(), vitePWA(pwaOptions)],
+  plugins: [
+    wasm(), //
+    topLevelAwait(),
+    react(),
+    vitePWA(pwaOptions),
+  ],
 
   worker: {
     format: "es",

@@ -34,3 +34,8 @@ export const getRootDocumentId = (repo: Repo) => {
 
   return rootDocId as DocumentId
 }
+
+export const setRootDocumentId = (id?: DocumentId) => {
+  if (id === undefined) window.localStorage.removeItem(ROOT_DOC_ID_KEY)
+  else window.localStorage.setItem(ROOT_DOC_ID_KEY, id)
+}

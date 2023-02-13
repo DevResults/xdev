@@ -3,14 +3,14 @@ import { type DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 
-import type { Timestamp, DoneData, ExtendedArray, SharedState } from "../types"
+import type { DoneData, ExtendedArray, SharedState, Timestamp } from "../types"
 
 import { selectUserId } from "../store"
-import { useRootDocumentId } from "./useRootDocumentId"
+import { getRootDocumentId } from "../util"
 import { useDb } from "./useDb"
 
 export const useDones = () => {
-  const rootDocId = useRootDocumentId()
+  const rootDocId = getRootDocumentId()
   const repo = useRepo()
   const db = useDb()
 

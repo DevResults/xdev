@@ -26,7 +26,7 @@ export function Loading() {
 
         <div className="flex flex-col text-sm space-y-2">
           <p>
-            Looking for a team with the secret code
+            Looking for a team with the following secret code
             <span className="block font-mono font-bold text-black">
               "{rootDocumentId}"
             </span>

@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { Button, UserSelect } from "../components"
 import { type SharedState } from "../types"
 import { getRootDocumentId, setRootDocumentId } from "../util"
+import cx from "classnames"
 
 export function Login() {
   const rootDocumentId = getRootDocumentId()
@@ -41,7 +42,7 @@ export function Login() {
     window.location.hostname === "127.0.0.1"
 
   return (
-    <div className="flex flex-col w-full justify-center items-center pb-96 ">
+    <div className="flex flex-col w-full justify-center items-center pb-24 ">
       <div>
         <img src="/icon-128x128.png" className="w-24" />
       </div>
@@ -66,21 +67,40 @@ export function Login() {
         <>
           {/* if no docId is present, request it */}
           <form
-            className="flex flex-col space-y-4 border rounded-md p-6 m-6 min-w-[30em]"
+            className={cx([
+              "flex flex-col space-y-4 border rounded-md p-6 m-6",
+              "w-full",
+              "sm:w-[30em]",
+            ])}
             onSubmit={joinTeam}
           >
             <p className="text-center text-sm font-bold">
               Enter your team's secret code:
             </p>
-            <div className="flex w-full space-x-2">
+            <div
+              className={cx([
+                "flex w-full ",
+                "flex-col space-y-2",
+                "sm:flex-row sm:space-x-2",
+              ])}
+            >
               <input
                 ref={input}
                 autoFocus={true}
                 type="text"
-                className="border flex-grow py-1 px-3 rounded-md font-mono"
+                className={cx([
+                  "border flex-grow py-1 px-3 rounded-md font-mono",
+                  "text-xs",
+                  "sm:text-sm",
+                ])}
                 placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
               />
-              <Button type="submit" size="xs" color="primary">
+              <Button
+                type="submit"
+                size="xs"
+                color="primary"
+                className="justify-center"
+              >
                 Join
               </Button>
             </div>

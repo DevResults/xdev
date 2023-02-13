@@ -8,7 +8,7 @@ import { Button } from "./Button"
 import { Dialog } from "./Dialog"
 import { RadioGroup } from "./RadioGroup"
 
-export const DoneGenerator = () => {
+export const DoneGenerator = ({ className = "" }: Props) => {
   const { destroyAll, add } = useDones()
   const [isOpen, setIsOpen] = useState(false)
   const okButtonRef = useRef(null)
@@ -76,15 +76,15 @@ export const DoneGenerator = () => {
 
   return (
     <div>
-      <Button
-        size="xs"
-        color="white"
+      <button
+        className={className}
         onClick={() => {
+          console.log("clicked")
           setIsOpen(true)
         }}
       >
         Generate data
-      </Button>
+      </button>
       <Dialog
         isOpen={isOpen}
         title="Generate dummy data"
@@ -152,4 +152,8 @@ const getRandomWorkday = (weeks: number): LocalDate => {
 const isWeekend = (date: LocalDate) => {
   const dayOfWeek = date.dayOfWeek().value()
   return dayOfWeek === 6 || dayOfWeek === 7
+}
+
+type Props = {
+  className?: string
 }

@@ -25,22 +25,25 @@ const pwaOptions: Partial<VitePWAOptions> = {
     display: "standalone",
     icons: [
       {
-        src: "local-128x128.png", // <== don't add slash, for testing
+        src: "icon-128x128.png",
         sizes: "128x128",
         type: "image/png",
+        purpose: "any maskable",
       },
       {
-        src: "local-192x192.png", // <== don't add slash, for testing
+        src: "icon-192x192.png",
         sizes: "192x192",
         type: "image/png",
+        purpose: "any maskable",
       },
       {
-        src: "/local-512x512.png", // <== don't remove slash, for testing
-        sizes: "512x512",
+        src: "icon-256x256.png",
+        sizes: "256x256",
         type: "image/png",
+        purpose: "any maskable",
       },
       {
-        src: "local-512x512.png", // <== don't add slash, for testing
+        src: "icon-512x512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any maskable",

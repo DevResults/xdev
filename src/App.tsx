@@ -1,10 +1,10 @@
+import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
-import { useLiveQuery } from "dexie-react-hooks"
 import { AppFrame } from "./AppFrame"
 
 import { useDones } from "./hooks"
-import { ErrorPage, TeamDones, MyDones, Login } from "./pages"
+import { ErrorPage, MyDones, TeamDones } from "./pages"
 import { PrivateRoute } from "./PrivateRoute"
 import { selectWeek } from "./store"
 
@@ -14,10 +14,6 @@ export function App() {
   const filteredDones = useLiveQuery(forDateRange(start, end), [start, end], [])
 
   const router = createBrowserRouter([
-    {
-      path: "/login",
-      element: <Login />,
-    },
     {
       path: "/",
       element: (

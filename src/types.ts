@@ -31,6 +31,8 @@ export type DoneData = {
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?
+
+  timestamp: Timestamp
 }
 
 /** An individual user. */

@@ -3,7 +3,7 @@ import { type DocumentId } from "automerge-repo"
 import { useDocument, useRepo } from "automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 
-import type { DoneData, ExtendedArray, SharedState } from "../types"
+import type { Timestamp, DoneData, ExtendedArray, SharedState } from "../types"
 
 import { selectUserId } from "../store"
 import { useRootDocumentId } from "./useRootDocumentId"
@@ -33,13 +33,21 @@ export const useDones = () => {
   const forDateRange = (start: LocalDate, end: LocalDate) => async () => {
     const sStart = start.toString()
     const sEnd = end.toString()
-    return db.dones.where("date").between(sStart, sEnd, true, true).toArray()
+    return db.dones
+      .where("date")
+      .between(sStart, sEnd, true, true)
+      .sortBy("timestamp")
   }
 
   // WRITE
 
   /** Adds a done for a specified user */
-  const add = ({ content, date, userId, likes }: Omit<DoneData, "id">) => {
+  const add = ({
+    content,
+    date,
+    userId,
+    likes,
+  }: Omit<DoneData, "id" | "timestamp">) => {
     const handle = repo.create<DoneData>()
     const id = handle.documentId
     handle.change(t => {
@@ -48,6 +56,7 @@ export const useDones = () => {
       t.date = date
       t.userId = userId
       t.likes = likes
+      t.timestamp = Date.now() as Timestamp
     })
 
     // update state with new done
@@ -86,6 +95,7 @@ export const useDones = () => {
     // read
     all,
     forDateRange,
+
     // write
     add,
     addForCurrentUser,

@@ -1,35 +1,46 @@
-import type { ChangeEvent } from "react"
-import { useDispatch, useSelector } from "react-redux"
+import { useDispatch } from "react-redux"
 import { useNavigate } from "react-router-dom"
 
-import { actions, selectUserId } from "../store"
+import { actions } from "../store"
 import { USERS } from "../users"
+import { Listbox } from "./Listbox"
 
 const { login } = actions
 
-export const UserSelect = () => {
-  const userId = useSelector(selectUserId)
+export function UserSelect() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const onLogin = (event: ChangeEvent<HTMLSelectElement>) => {
-    dispatch(login({ userId: event.target.value }))
+  const onLogin = (userId: string) => {
+    dispatch(login({ userId }))
     navigate("/")
   }
 
   return (
-    <div className="block m-auto w-52 p-6 bg-white border border-gray-200 rounded-lg shadow">
-      <select value={userId} onChange={onLogin}>
-        {/* null value/prompt */}
-        <option value="">Sign in...</option>
-
-        {/* users */}
-        {USERS.map(({ userId, firstName, lastName }) => (
-          <option key={userId} value={userId}>
+    <Listbox
+      onChange={onLogin}
+      button={
+        <>
+          <span className="ml-3 block truncate">Sign in...</span>
+          <span className="pointer-events-none absolute inset-y-0 right-0 ml-3 text-lg text-gray-500 flex items-center pr-2">
+            ▾
+          </span>
+        </>
+      }
+      optionData={USERS}
+      value={user => user.userId}
+      renderOption={({ avatarUrl, firstName, lastName }) => (
+        <div className="flex items-center">
+          <img
+            src={avatarUrl}
+            alt="{firstName}"
+            className="h-6 w-6 flex-shrink-0 rounded-full"
+          />
+          <span className="font-normal ml-3 block truncate">
             {firstName} {lastName}
-          </option>
-        ))}
-      </select>
-    </div>
+          </span>
+        </div>
+      )}
+    />
   )
 }

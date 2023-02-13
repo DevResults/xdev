@@ -3,8 +3,10 @@ import { Navigate } from "react-router-dom"
 import { getRootDocumentId } from "./util"
 import { selectUserId } from "./store"
 
-// A wrapper that redirects to the login
-// screen if you're not yet authenticated.
+/**
+ * A wrapper that redirects to the login screen if there's not a root document ID or you haven't
+ * chosen a user
+ */
 export const PrivateRoute = ({ children }: PrivateRoutePropTypes) => {
   const rootDocumentId = getRootDocumentId()
   const userId = useSelector(selectUserId)

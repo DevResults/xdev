@@ -1,10 +1,10 @@
 import { type DocumentId } from "automerge-repo"
 import { useRepo } from "automerge-repo-react-hooks"
 import { useRef } from "react"
+import cx from "classnames"
 import { Button, UserSelect } from "../components"
 import { type SharedState } from "../types"
 import { getRootDocumentId, setRootDocumentId } from "../util"
-import cx from "classnames"
 
 export function Login() {
   const rootDocumentId = getRootDocumentId()

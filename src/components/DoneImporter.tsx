@@ -80,7 +80,7 @@ export const DoneImporter = () => {
         }}
       >
         Import data
-      </Button>
+      </button>
       <Dialog
         isOpen={isOpen}
         title="Import data"

@@ -9,10 +9,8 @@ export function ShareableLink() {
   const shareLink = `${window.location.origin}#id=${rootDocumentId}`
   // LATER: this could open a modal or put the link on your clipboard or whatever
   return (
-    <div>
-      <Button size="xs" tag="a" href={shareLink} target="_blank">
-        Share
-      </Button>
-    </div>
+    <a href={shareLink} target="_blank">
+      Share
+    </a>
   )
 }

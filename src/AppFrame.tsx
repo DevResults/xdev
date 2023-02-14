@@ -8,7 +8,7 @@ import {
   DoneGenerator,
   DoneImporter,
   ShareableLink,
-  Toolbar,
+  WeekNav,
 } from "./components"
 import { actions, selectUserId } from "./store"
 
@@ -56,7 +56,7 @@ export const AppFrame = ({ children }: Props) => {
       </div>
 
       {/* week navigation */}
-      <Toolbar />
+      <WeekNav />
       {children}
       <div className="flex gap-2 mt-2">
         <DoneImporter />

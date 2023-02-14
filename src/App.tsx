@@ -1,6 +1,12 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
-import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom"
 import { AppFrame } from "./AppFrame"
 
 import { useDones } from "./hooks"
@@ -28,11 +34,15 @@ export function App() {
             }
             errorElement={<ErrorPage />}
           >
-            <Route
-              path="/dones/team"
-              element={<TeamDones dones={filteredDones} />}
-            />
-            <Route index element={<MyDones dones={filteredDones} />} />
+            <Route index element={<Navigate to="dones" />} />
+            <Route path="dones" element={<Outlet />}>
+              <Route index element={<Navigate to="me" />} />
+              <Route path="me" element={<MyDones dones={filteredDones} />} />
+              <Route
+                path="team"
+                element={<TeamDones dones={filteredDones} />}
+              />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>

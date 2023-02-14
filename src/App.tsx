@@ -1,6 +1,6 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom"
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"
 import { AppFrame } from "./AppFrame"
 
 import { useDones } from "./hooks"
@@ -13,34 +13,29 @@ export function App() {
   const { start, end } = useSelector(selectWeek)
   const filteredDones = useLiveQuery(forDateRange(start, end), [start, end], [])
 
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: (
-        <PrivateRoute>
-          <AppFrame>
-            <Outlet />
-          </AppFrame>
-        </PrivateRoute>
-      ),
-      errorElement: <ErrorPage />,
-      children: [
-        {
-          path: "/dones/team",
-          element: <TeamDones dones={filteredDones} />,
-        },
-        {
-          // Let MyDones be the default page for now
-          index: true,
-          element: <MyDones dones={filteredDones} />,
-        },
-      ],
-    },
-  ])
-
   return (
     <div className="p-2 h-screen flex">
-      <RouterProvider router={router} />
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <PrivateRoute>
+                <AppFrame>
+                  <Outlet />
+                </AppFrame>
+              </PrivateRoute>
+            }
+            errorElement={<ErrorPage />}
+          >
+            <Route
+              path="/dones/team"
+              element={<TeamDones dones={filteredDones} />}
+            />
+            <Route index element={<MyDones dones={filteredDones} />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </div>
   )
 }

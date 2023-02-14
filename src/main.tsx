@@ -29,13 +29,13 @@ const repo = new Repo({
 })
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
-  <Provider store={store}>
-    <RepoContext.Provider value={repo}>
-      <DbProvider>
-        <React.StrictMode>
+  <React.StrictMode>
+    <Provider store={store}>
+      <RepoContext.Provider value={repo}>
+        <DbProvider>
           <App />
-        </React.StrictMode>
-      </DbProvider>
-    </RepoContext.Provider>
-  </Provider>
+        </DbProvider>
+      </RepoContext.Provider>
+    </Provider>
+  </React.StrictMode>
 )

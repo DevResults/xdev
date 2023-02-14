@@ -1,6 +1,12 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
-import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom"
 import { AppFrame } from "./AppFrame"
 
 import { useDones } from "./hooks"

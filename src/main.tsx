@@ -10,8 +10,8 @@ import { Provider } from "react-redux"
 import { App } from "./App"
 import { store } from "./store"
 
-import "./index.css"
 import { DbProvider } from "./db"
+import "./index.css"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point

@@ -19,21 +19,19 @@ export function App() {
   const { start, end } = useSelector(selectWeek)
   const dones = useLiveQuery(forDateRange(start, end), [start, end], [])
 
+  const root = (
+    <PrivateRoute>
+      <AppFrame>
+        <Outlet />
+      </AppFrame>
+    </PrivateRoute>
+  )
+
   return (
     <div className="p-2 h-screen flex">
       <BrowserRouter>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <PrivateRoute>
-                <AppFrame>
-                  <Outlet />
-                </AppFrame>
-              </PrivateRoute>
-            }
-            errorElement={<ErrorPage />}
-          >
+          <Route path="/" element={root} errorElement={<ErrorPage />}>
             <Route index element={<Navigate to="dones" />} />
             <Route path="dones" element={<Outlet />}>
               <Route index element={<Navigate to="me" />} />

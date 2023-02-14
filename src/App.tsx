@@ -11,7 +11,7 @@ import { selectWeek } from "./store"
 export function App() {
   const { forDateRange } = useDones()
   const { start, end } = useSelector(selectWeek)
-  const filteredDones = useLiveQuery(forDateRange(start, end), [start, end], [])
+  const dones = useLiveQuery(forDateRange(start, end), [start, end], [])
 
   return (
     <div className="p-2 h-screen flex">
@@ -28,11 +28,8 @@ export function App() {
             }
             errorElement={<ErrorPage />}
           >
-            <Route
-              path="/dones/team"
-              element={<TeamDones dones={filteredDones} />}
-            />
-            <Route index element={<MyDones dones={filteredDones} />} />
+            <Route path="/dones/team" element={<TeamDones dones={dones} />} />
+            <Route index element={<MyDones dones={dones} />} />
           </Route>
         </Routes>
       </BrowserRouter>

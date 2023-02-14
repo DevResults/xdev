@@ -8,7 +8,7 @@ import {
   DoneGenerator,
   DoneImporter,
   ShareableLink,
-  Toolbar,
+  WeekNav,
 } from "./components"
 import { actions, selectUserId } from "./store"
 
@@ -23,7 +23,7 @@ const getClassName = ({ isActive }: { isActive: boolean }) =>
   cx([shared, isActive ? active : inactive])
 
 const navs = [
-  { to: "/", label: "Me" },
+  { to: "/dones/me", label: "Me" },
   { to: "/dones/team", label: "Team" },
 ]
 
@@ -46,6 +46,8 @@ export const AppFrame = ({ children }: Props) => {
         <div>
           <Avatar userId={userId!} className="mr-2 h-10 w-10" />
           <Button
+            tag="a"
+            href="/"
             onClick={() => dispatch(logout())}
             size="xs"
             className="self-end"
@@ -56,7 +58,7 @@ export const AppFrame = ({ children }: Props) => {
       </div>
 
       {/* week navigation */}
-      <Toolbar />
+      <WeekNav />
       {children}
       <div className="flex gap-2 mt-2">
         <DoneImporter />

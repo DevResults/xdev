@@ -10,8 +10,8 @@ import { Provider } from "react-redux"
 import { App } from "./App"
 import { store } from "./store"
 
-import "./index.css"
 import { DbProvider } from "./db"
+import "./index.css"
 
 // quick and dirty way to default a sync server based on the current location
 // might need to get fancier at some point
@@ -29,13 +29,13 @@ const repo = new Repo({
 })
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
-  <Provider store={store}>
-    <RepoContext.Provider value={repo}>
-      <DbProvider>
-        <React.StrictMode>
+  <React.StrictMode>
+    <Provider store={store}>
+      <RepoContext.Provider value={repo}>
+        <DbProvider>
           <App />
-        </React.StrictMode>
-      </DbProvider>
-    </RepoContext.Provider>
-  </Provider>
+        </DbProvider>
+      </RepoContext.Provider>
+    </Provider>
+  </React.StrictMode>
 )

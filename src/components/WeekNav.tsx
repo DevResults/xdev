@@ -7,7 +7,7 @@ import { Button } from "./Button"
 
 const { setWeek } = actions
 
-export const Toolbar = () => {
+export const WeekNav = () => {
   const week = useSelector(selectWeek)
   const dispatch = useDispatch()
 

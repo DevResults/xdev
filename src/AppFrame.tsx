@@ -10,6 +10,7 @@ import {
   ShareableLink,
   WeekNav,
 } from "./components"
+import { useSelectedWeek } from "./hooks/useSelectedWeek"
 import { actions, selectUserId } from "./store"
 
 const { logout } = actions
@@ -22,14 +23,15 @@ const inactive =
 const getClassName = ({ isActive }: { isActive: boolean }) =>
   cx([shared, isActive ? active : inactive])
 
-const navs = [
-  { to: "/dones/me", label: "Me" },
-  { to: "/dones/team", label: "Team" },
-]
-
 export const AppFrame = ({ children }: Props) => {
   const userId = useSelector(selectUserId)
+  const start = useSelectedWeek().start.toString()
   const dispatch = useDispatch()
+
+  const navs = [
+    { to: `/dones/me/${start}`, label: "Me" },
+    { to: `/dones/team/${start}`, label: "Team" },
+  ]
 
   return (
     <div className="flex flex-col w-full">

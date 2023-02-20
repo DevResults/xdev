@@ -6,6 +6,8 @@
   @apply block font-serif text-sm leading-tight;
 }
 
+/* Buttons */
+
 .button {
   @apply inline-flex items-center rounded border border-transparent;
   @apply font-medium focus:outline-none focus:ring-2;

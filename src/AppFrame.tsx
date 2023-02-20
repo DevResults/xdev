@@ -9,7 +9,6 @@ import {
   WeekNav,
 } from "./components"
 import { Nav } from "./Nav"
-import { useSelectedWeek } from "./hooks/useSelectedWeek"
 import { actions, selectUserId } from "./store"
 
 const { logout } = actions

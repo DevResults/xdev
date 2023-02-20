@@ -1,13 +1,12 @@
-import { LocalDate } from "@js-joda/core"
 import { Link } from "react-router-dom"
 
-import { formatDateRange, getSunday } from "../util"
 import { useSelectedWeek } from "../hooks/useSelectedWeek"
+import { formatDateRange, getSunday } from "../util"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()
 
-  const current = getSunday(LocalDate.now()).toString()
+  const current = getSunday().toString()
   const prev = week.start.minusWeeks(1).toString()
   const next = week.start.plusWeeks(1).toString()
 

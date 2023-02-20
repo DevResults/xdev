@@ -1,6 +1,3 @@
-import { LocalDate } from "@js-joda/core"
-import { useLiveQuery } from "dexie-react-hooks"
-import { useSelector } from "react-redux"
 import {
   BrowserRouter,
   Navigate,
@@ -12,9 +9,10 @@ import { AppFrame } from "./AppFrame"
 
 import { ErrorPage, MyDones, TeamDones } from "./pages"
 import { PrivateRoute } from "./PrivateRoute"
+import { getSunday } from "./util"
 
 export function App() {
-  const today = LocalDate.now().toString()
+  const currentWeek = getSunday().toString()
 
   const root = (
     <PrivateRoute>
@@ -33,11 +31,11 @@ export function App() {
             <Route path="dones" element={<Outlet />}>
               <Route index element={<Navigate to={`me`} />} />
               <Route path="me">
-                <Route index element={<Navigate to={today} />} />
+                <Route index element={<Navigate to={currentWeek} />} />
                 <Route path=":date" element={<MyDones />} />
               </Route>
               <Route path="team">
-                <Route index element={<Navigate to={today} />} />
+                <Route index element={<Navigate to={currentWeek} />} />
                 <Route path=":date" element={<TeamDones />} />
               </Route>
             </Route>

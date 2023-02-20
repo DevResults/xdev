@@ -1,4 +1,10 @@
-import { Navigate, Outlet, Route, Routes } from "react-router-dom"
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom"
 import { AppFrame } from "./AppFrame"
 
 import { ErrorPage, MyDones, TeamDones } from "./pages"

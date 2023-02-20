@@ -52,19 +52,6 @@ export const AppFrame = ({ children }: Props) => {
             ]}
           />
         </div>
-        {/* user tools */}
-        {/* <div>
-          <Avatar userId={userId} className="mr-2 h-10 w-10" />
-          <Button
-            tag="a"
-            href="/"
-            onClick={() => dispatch(logout())}
-            size="xs"
-            className="self-end"
-          >
-            Log out
-          </Button>
-        </div> */}
       </div>
 
       {/* week navigation */}

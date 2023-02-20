@@ -1,9 +1,21 @@
+import { useLiveQuery } from "dexie-react-hooks"
+
+import { Avatar, DoneDisplay } from "../components"
+import { useDones } from "../hooks"
+import { useSelectedWeek } from "../hooks/useSelectedWeek"
 import { type DoneData } from "../types"
 import { USERS } from "../users"
 
-import { Avatar, DoneDisplay } from "../components"
+export function TeamDones() {
+  const { start, end } = useSelectedWeek()
+  const { forDateRange } = useDones()
 
-export function TeamDones({ dones }: Props) {
+  const dones = useLiveQuery(
+    forDateRange(start, end),
+    [start, end],
+    []
+  ) as DoneData[]
+
   const byUser = dones.reduce<Record<string, DoneData[]>>(
     (userDones, doneData) => {
       if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
@@ -32,8 +44,4 @@ export function TeamDones({ dones }: Props) {
       ))}
     </div>
   )
-}
-
-type Props = {
-  dones: DoneData[]
 }

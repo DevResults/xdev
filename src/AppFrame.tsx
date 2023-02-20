@@ -57,7 +57,6 @@ export const AppFrame = ({ children }: Props) => {
       {/* week navigation */}
       <WeekNav />
       {children}
-      <DoneGenerator className="Button Button--default" />
     </div>
   )
 }

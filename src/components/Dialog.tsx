@@ -1,26 +1,22 @@
 import * as Headless from "@headlessui/react"
 import cx from "classnames"
-import { Fragment, useRef } from "react"
-import { Button } from "./Button"
+import { Fragment } from "react"
 
 export const Dialog = ({
   isOpen,
   title,
-  confirmText = "OK",
-  cancelText = "Cancel",
-  onConfirm = () => {},
-  onCancel = () => {},
+  onClose = () => {},
   children,
+  buttons,
+  initialFocus,
 }: Props) => {
-  const confirmButtonRef = useRef(null)
-
   return (
     <Headless.Transition.Root show={isOpen} as={Fragment}>
       <Headless.Dialog
         as="div"
         className="relative z-10"
-        onClose={onCancel}
-        initialFocus={confirmButtonRef}
+        onClose={onClose}
+        initialFocus={initialFocus}
       >
         <Backdrop />
         <div className="fixed inset-0 z-10 overflow-y-auto">
@@ -44,29 +40,12 @@ export const Dialog = ({
                   <Headless.Dialog.Title
                     as="h3"
                     className="text-lg font-medium leading-6 text-gray-900 border-b pb-4 -mx-6 px-6"
-                  >
-                    {title}
-                  </Headless.Dialog.Title>
+                    children={title}
+                  />
                   <div className="mt-4 text-sm text-gray-500">{children}</div>
                 </div>
                 <div className="mt-5 flex flex-row justify-end space-x-2">
-                  <Button
-                    color="white"
-                    onClick={() => {
-                      onCancel()
-                    }}
-                  >
-                    {cancelText}
-                  </Button>
-                  <Button
-                    ref={confirmButtonRef}
-                    color="primary"
-                    onClick={() => {
-                      onConfirm()
-                    }}
-                  >
-                    {confirmText}
-                  </Button>
+                  {buttons}
                 </div>
               </Headless.Dialog.Panel>
             </Headless.Transition.Child>
@@ -80,11 +59,10 @@ export const Dialog = ({
 type Props = {
   isOpen: boolean
   title: string
-  confirmText?: string
-  cancelText?: string
-  onConfirm?: () => void
-  onCancel?: () => void
-  children?: React.ReactNode
+  onClose?: () => void
+  children: React.ReactNode
+  buttons: React.ReactNode
+  initialFocus?: React.RefObject<HTMLElement>
 }
 
 const Backdrop = () => {

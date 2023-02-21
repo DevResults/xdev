@@ -88,6 +88,7 @@ export const DoneGenerator = () => {
       <Dialog
         isOpen={isOpen}
         title="Generate dummy data"
+        onClose={onCancel}
         children={
           <div className="flex flex-col space-y-4">
             <RadioGroup

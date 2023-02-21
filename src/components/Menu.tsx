@@ -26,9 +26,8 @@ export default function Menu({ button, header, items }: Props) {
               {({ active }) => (
                 <span
                   className={cx(
-                    "MenuItem",
-                    active ? "bg-gray-100 text-gray-900" : "text-gray-700",
-                    "block cursor-pointer px-4 py-2 text-sm"
+                    "MenuItem block",
+                    active ? "bg-gray-100 text-gray-900" : "text-gray-700"
                   )}
                 >
                   {item}

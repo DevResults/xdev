@@ -12,13 +12,25 @@ export const WeekNav = () => {
 
   return (
     <div className="flex flex-row my-2 gap-1 items-center">
-      <Button size="xs" onClick={navigateToToday}>
+      <Link
+        className="button button-xs button-white"
+        relative="path"
+        to={`../${current}`}
+      >
         Today
-      </Button>
-      <Button size="xs" onClick={navigateTo(-1)}>
+      </Link>
+      <Link
+        className="button button-xs button-white"
+        relative="path"
+        to={`../${prev}`}
+      >
         {"<"}
-      </Button>
-      <Button size="xs" onClick={navigateTo(+1)}>
+      </Link>
+      <Link
+        className="button button-xs button-white"
+        relative="path"
+        to={`../${next}`}
+      >
         {">"}
       </Link>
       <span className="mx-2 text-2xl font-medium">
@@ -27,5 +39,3 @@ export const WeekNav = () => {
     </div>
   )
 }
-
-// TODO: format links as buttons

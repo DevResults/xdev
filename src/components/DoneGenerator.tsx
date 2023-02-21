@@ -1,5 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { useDones } from "../hooks"
 import { USERS } from "../users"
@@ -11,6 +11,7 @@ import { RadioGroup } from "./RadioGroup"
 export const DoneGenerator = () => {
   const { destroyAll, add } = useDones()
   const [isOpen, setIsOpen] = useState(false)
+  const okButtonRef = useRef(null)
 
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
@@ -64,6 +65,15 @@ export const DoneGenerator = () => {
     console.log("Done")
   }
 
+  const onConfirm = () => {
+    generateDones()
+    setIsOpen(false)
+  }
+
+  const onCancel = () => {
+    setIsOpen(false)
+  }
+
   return (
     <div>
       <Button
@@ -78,50 +88,53 @@ export const DoneGenerator = () => {
       <Dialog
         isOpen={isOpen}
         title="Generate dummy data"
-        confirmText="Generate"
-        onConfirm={() => {
-          generateDones()
-          setIsOpen(false)
-        }}
-        onCancel={() => {
-          setIsOpen(false)
-        }}
-      >
-        <div className="flex flex-col space-y-4">
-          <RadioGroup
-            label="Weeks"
-            initialValue={weeks.toString()}
-            onChange={v => {
-              setWeeks(Number(v))
-            }}
-            options={weekOptions}
-          />
-          <RadioGroup
-            label="Productivity"
-            initialValue={productivity.toString()}
-            onChange={v => {
-              setProductivity(Number(v))
-            }}
-            options={productivityOptions}
-          />{" "}
-          <RadioGroup
-            label="Enthusiasm"
-            initialValue={enthusiasm.toString()}
-            onChange={v => {
-              setEnthusiasm(Number(v))
-            }}
-            options={enthusiasmOptions}
-          />
-          <RadioGroup
-            label="Existing data"
-            initialValue={discard.toString()}
-            onChange={v => {
-              setDiscard(v === "true")
-            }}
-            options={discardOptions}
-          />
-        </div>
-      </Dialog>
+        children={
+          <div className="flex flex-col space-y-4">
+            <RadioGroup
+              label="Weeks"
+              initialValue={weeks.toString()}
+              onChange={v => {
+                setWeeks(Number(v))
+              }}
+              options={weekOptions}
+            />
+            <RadioGroup
+              label="Productivity"
+              initialValue={productivity.toString()}
+              onChange={v => {
+                setProductivity(Number(v))
+              }}
+              options={productivityOptions}
+            />{" "}
+            <RadioGroup
+              label="Enthusiasm"
+              initialValue={enthusiasm.toString()}
+              onChange={v => {
+                setEnthusiasm(Number(v))
+              }}
+              options={enthusiasmOptions}
+            />
+            <RadioGroup
+              label="Existing data"
+              initialValue={discard.toString()}
+              onChange={v => {
+                setDiscard(v === "true")
+              }}
+              options={discardOptions}
+            />
+          </div>
+        }
+        buttons={
+          <>
+            <Button color="white" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button ref={okButtonRef} color="primary" onClick={onConfirm}>
+              OK
+            </Button>
+          </>
+        }
+      />
     </div>
   )
 }

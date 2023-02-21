@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 
-import { useSelectedWeek } from "../hooks/useSelectedWeek"
 import { formatDateRange, getSunday } from "../util"
+import { useSelectedWeek } from "../hooks/useSelectedWeek"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()

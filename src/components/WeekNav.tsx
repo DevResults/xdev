@@ -1,27 +1,15 @@
 import { LocalDate } from "@js-joda/core"
-import { useDispatch, useSelector } from "react-redux"
+import { Link } from "react-router-dom"
 
-import { actions, selectWeek } from "../store"
 import { formatDateRange, getSunday } from "../util"
-import { Button } from "./Button"
-
-const { setWeek } = actions
+import { useSelectedWeek } from "../hooks/useSelectedWeek"
 
 export const WeekNav = () => {
-  const week = useSelector(selectWeek)
-  const dispatch = useDispatch()
+  const week = useSelectedWeek()
 
-  const navigateTo = (weekDiff: number) => () => {
-    const dayDiff = weekDiff * 7
-    const start = week.start.plusDays(dayDiff).toString()
-    dispatch(setWeek({ start }))
-  }
-
-  const navigateToToday = () => {
-    const today = LocalDate.now()
-    const start = getSunday(today).toString()
-    dispatch(setWeek({ start }))
-  }
+  const current = getSunday(LocalDate.now()).toString()
+  const prev = week.start.minusWeeks(1).toString()
+  const next = week.start.plusWeeks(1).toString()
 
   return (
     <div className="flex flex-row my-2 gap-1 items-center">
@@ -33,10 +21,12 @@ export const WeekNav = () => {
       </Button>
       <Button size="xs" onClick={navigateTo(+1)}>
         {">"}
-      </Button>
+      </Link>
       <span className="mx-2 text-2xl font-medium">
         {formatDateRange(week.start, week.end)}
       </span>
     </div>
   )
 }
+
+// TODO: format links as buttons

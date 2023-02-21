@@ -4,9 +4,10 @@ import { useState } from "react"
 import { useDones } from "../hooks"
 import { USERS } from "../users"
 import { Button } from "./Button"
+import { Dialog } from "./Dialog"
 
-export const DoneImporter = () => {
-  const [showImporter, setShowImporter] = useState(false)
+export const DoneImporter = ({ className = "" }: Props) => {
+  const [isOpen, setIsOpen] = useState(false)
   const [importData, setImportData] = useState("")
   const [importMessage, setImportMessage] = useState("")
   const { add } = useDones()
@@ -47,32 +48,44 @@ export const DoneImporter = () => {
   }
 
   return (
-    <div>
+    <>
       <Button
         size="xs"
         color="white"
         onClick={() => {
-          setImportMessage("")
-          setImportData("")
-          setShowImporter(!showImporter)
+          console.log("clicked")
+          setIsOpen(true)
         }}
       >
-        Import dones
+        Import data
       </Button>
-      {showImporter && (
-        <div>
+      <Dialog
+        isOpen={isOpen}
+        title="Import data"
+        confirmText="Done"
+        onConfirm={() => {
+          setIsOpen(false)
+        }}
+      >
+        <div className="flex flex-col space-y-4">
           <textarea
-            className="p-1 block"
+            className="p-2 block border text-xs font-mono"
             value={importData}
             onChange={onImportDataChange}
             rows={20}
             cols={200}
-            placeholder="Enter comma-delimited entries, one per line in this format: &#10; userId,date,content &#10; Example: &#10; brent,2023-01-27,Added feature X"
+            placeholder="Enter comma-delimited entries, one per line in this format: &#10;userId,date,content &#10;&#10;Example: &#10;brent,2023-01-27,Added feature X"
           ></textarea>
           <Button onClick={importDones}>Import</Button>
           {importMessage && <span className="ml-3">{importMessage}</span>}
         </div>
-      )}
-    </div>
+      </Dialog>
+    </>
   )
 }
+
+type Props = {
+  className?: string
+}
+
+// TODO: figure out how to show feedback after import within the dialog

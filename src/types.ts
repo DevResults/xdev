@@ -35,6 +35,19 @@ export type DoneData = {
   timestamp: Timestamp
 }
 
+/**
+ * To add a Done, you need content, date and userId.
+ */
+export type PartialDoneData = Omit<
+  Optional<
+    DoneData,
+    // Likes are optional (defaults to empty array)
+    "likes"
+  >,
+  // You don't provide id or timestamp, because those are generated
+  "id" | "timestamp"
+>
+
 /** An individual user. */
 export type User = {
   userId: string

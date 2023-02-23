@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from "react-redux"
-
 import {
   Avatar,
   // Button,
@@ -30,12 +29,8 @@ export const AppFrame = ({ children }: Props) => {
         </div>
         <div>
           <Menu
-            button={
-              <div className="flex items-center space-x-1 text-sm font-extrabold">
-                <Avatar userId={userId} className="mr-2 h-10 w-10" />
-                <span>{firstName}</span>
-              </div>
-            }
+            button={<Avatar userId={userId} />}
+            buttonStyles="rounded-full"
             header={
               <>
                 <p className="text-sm">Signed in as</p>

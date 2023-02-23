@@ -72,15 +72,13 @@ export const DoneImporter = () => {
 
   return (
     <>
-      <Button
-        size="xs"
-        color="white"
+      <button
         onClick={() => {
           setIsOpen(true)
         }}
       >
         Import data
-      </Button>
+      </button>
       <Dialog
         isOpen={isOpen}
         title="Import data"

@@ -2,8 +2,8 @@ import { type DocumentId } from "automerge-repo"
 import { useDocument } from "automerge-repo-react-hooks"
 import { useEffect, useRef, useState } from "react"
 import TextareaAutosize from "react-textarea-autosize"
-import { useDones } from "../hooks"
 
+import { useDones } from "../hooks"
 import type { DoneData } from "../types"
 import { Likes } from "./Likes"
 
@@ -20,7 +20,7 @@ export const DoneEditable = ({ documentId }: Props) => {
   // editing mode
   const [editing, setEditing] = useState(false)
 
-  // the content of the done when editing
+  // the content of the done while editing
   const [newContent, setNewContent] = useState(content)
 
   // the input element for editing the done content

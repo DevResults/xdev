@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 .done-entry {
-  @apply block break-words font-normal text-sm leading-tight;
+  @apply block w-full resize-none overflow-hidden break-words font-normal text-sm leading-tight;
+  @apply focus:outline-none;
 }
 
 /* Buttons */

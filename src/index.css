@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 .done-entry {
-  @apply block font-serif text-sm leading-tight;
+  @apply block text-sm leading-tight;
 }
 
 /* Buttons */

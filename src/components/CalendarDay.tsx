@@ -18,12 +18,11 @@ export const CalendarDay = ({ date, dones }: Props) => {
     <>
       <h2
         className={cx([
+          "items-center text-center p-2 tracking-tight",
           // mobile: dark line to right, day & date horizontal
           "flex border-r border-r-black border-b ",
           // desktop: dark line below, day & date vertical
           "sm:flex-col sm:border-r-0  sm:border-b-black",
-          // common
-          "items-center text-center p-2 tracking-tight",
         ])}
       >
         <span className="block flex-1 text-xs font-normal uppercase p-1 text-gray-500">

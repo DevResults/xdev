@@ -1,38 +1,42 @@
 import { Link } from "react-router-dom"
 
-import { useSelectedWeek } from "../hooks/useSelectedWeek"
+import { useNavigationHotkey, useSelectedWeek } from "../hooks"
 import { formatDateRange, getSunday } from "../util"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()
 
-  const current = getSunday().toString()
-  const prev = week.start.minusWeeks(1).toString()
-  const next = week.start.plusWeeks(1).toString()
+  const current = `../${getSunday().toString()}`
+  const prev = `../${week.start.minusWeeks(1).toString()}`
+  const next = `../${week.start.plusWeeks(1).toString()}`
+
+  useNavigationHotkey("t", current)
+  useNavigationHotkey("p,j,pageup", prev)
+  useNavigationHotkey("n,k,pagedown", next)
 
   return (
     <div className="flex flex-row my-2 gap-1 items-center">
       <Link
         className="button button-xs button-white"
+        title="Today (t)"
         relative="path"
-        to={`../${current}`}
-      >
-        Today
-      </Link>
+        to={current}
+        children="Today"
+      />
       <Link
         className="button button-xs button-white"
+        title="Previous week (p)"
         relative="path"
-        to={`../${prev}`}
-      >
-        {"<"}
-      </Link>
+        to={prev}
+        children="<"
+      />
       <Link
         className="button button-xs button-white"
+        title="Next week (n)"
         relative="path"
-        to={`../${next}`}
-      >
-        {">"}
-      </Link>
+        to={next}
+        children=">"
+      />
       <span className="mx-2 text-2xl font-medium">
         {formatDateRange(week.start, week.end)}
       </span>

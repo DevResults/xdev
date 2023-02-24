@@ -11,6 +11,7 @@
 .button {
   @apply inline-flex items-center rounded border border-transparent;
   @apply font-medium focus:outline-none focus:ring-2;
+  @apply disabled:opacity-40;
 }
 
 .button-xs {
@@ -46,4 +47,11 @@
 }
 .button-warning {
   @apply bg-warning-600 hover:bg-warning-700 focus:ring-warning-500 text-white border-transparent;
+}
+
+/* Menus */
+
+.MenuItem a,
+.MenuItem button {
+  @apply w-full text-left block cursor-pointer text-sm px-4 py-2 bg-transparent;
 }

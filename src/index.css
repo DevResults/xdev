@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 .done-entry {
-  @apply block break-words text-sm leading-tight;
+  @apply block break-words font-normal text-sm leading-tight;
 }
 
 /* Buttons */

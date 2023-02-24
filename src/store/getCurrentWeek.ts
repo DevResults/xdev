@@ -1,15 +1,15 @@
 import { LocalDate } from "@js-joda/core"
 import { getSunday } from "../util"
 
-export function getCurrentWeek() {
-  const today = LocalDate.now()
-
-  const start = getSunday(today)
+export function getWeek(date: LocalDate) {
+  const start = getSunday(date)
   const end = start.plusDays(6)
 
-  const currentWeek = {
-    start: start.toString(),
-    end: end.toString(),
-  }
-  return currentWeek
+  const week = { start, end }
+  return week
+}
+
+export function getCurrentWeek() {
+  const date = LocalDate.now()
+  return getWeek(date)
 }

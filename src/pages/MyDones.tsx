@@ -1,18 +1,18 @@
+import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
 
 import { CalendarWeek } from "../components"
-import { selectUserId, selectWeek } from "../store"
-import { type DoneData } from "../types"
+import { useDones } from "../hooks"
+import { useSelectedWeek } from "../hooks/useSelectedWeek"
+import { selectUserId } from "../store"
 
-export function MyDones({ dones }: Props) {
+export function MyDones() {
   const userId = useSelector(selectUserId)
-  const { start } = useSelector(selectWeek)
+  const { start, end } = useSelectedWeek()
+  const { forDateRange } = useDones()
 
-  const filtereDones = dones.filter(d => d.userId === userId)
+  const dones = useLiveQuery(forDateRange(start, end), [start, end], []) //
+    .filter(d => d.userId === userId)
 
-  return <CalendarWeek {...{ start, dones: filtereDones }} />
-}
-
-type Props = {
-  dones: DoneData[]
+  return <CalendarWeek start={start} dones={dones} />
 }

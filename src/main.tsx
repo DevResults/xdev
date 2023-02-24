@@ -8,9 +8,10 @@ import ReactDOM from "react-dom/client"
 import { Provider } from "react-redux"
 
 import { App } from "./App"
+import { DbProvider } from "./db"
 import { store } from "./store"
 
-import { DbProvider } from "./db"
+import "@ibm/plex/css/ibm-plex.css"
 import "./index.css"
 
 // quick and dirty way to default a sync server based on the current location

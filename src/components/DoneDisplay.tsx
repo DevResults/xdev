@@ -30,7 +30,8 @@ export function DoneDisplay({ className = "", doneId }: Props) {
       className={cx(className, "done-entry cursor-pointer hover:bg-white")}
       onClick={toggleLike}
     >
-      {content} {likesCount ? <Likes likes={likes} /> : null}
+      <span className="whitespace-pre-line">{content}</span>
+      {likesCount ? <Likes likes={likes} /> : null}
     </li>
   )
 }

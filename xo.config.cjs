@@ -38,6 +38,13 @@ module.exports = {
 
     // MODIFIED RULES
 
+    // default makes us wrap every arrow function shorthand expression with braces,
+    // which spreads a single line out to 3 lines
+    "@typescript-eslint/no-confusing-void-expression": [
+      WARN,
+      { ignoreArrowShorthand: true },
+    ],
+
     // default is camelCase only. We want PascalCase for React components, and UPPER_CASE for constants.
     "@typescript-eslint/naming-convention": [
       ERROR,

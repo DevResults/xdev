@@ -56,12 +56,6 @@ export const USERS: User[] = [
     avatarUrl: "https://www.devresults.com/images/staff/square/fred.jpg",
   },
   {
-    userId: "sam",
-    firstName: "Sam",
-    lastName: "Sesay",
-    avatarUrl: "https://www.devresults.com/images/staff/square/sam.jpg",
-  },
-  {
     userId: "colleen",
     firstName: "Colleen",
     lastName: "Williams",

@@ -50,7 +50,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
         {dones.map(({ id }, index) => (
           <li key={id}>
             <DoneEditable
-              documentId={id}
+              id={id}
               index={index}
               isFocused={focus === index}
               onFocus={setFocus}

@@ -7,9 +7,9 @@ import fs from "fs"
 import express from "express"
 import { resolve } from "path"
 import { WebSocketServer } from "ws"
-import { Repo } from "automerge-repo"
-import { NodeWSServerAdapter } from "automerge-repo-network-websocket"
-import { NodeFSStorageAdapter } from "automerge-repo-storage-nodefs"
+import { Repo } from "@automerge/automerge-repo"
+import { NodeWSServerAdapter } from "@automerge/automerge-repo-network-websocket"
+import { NodeFSStorageAdapter } from "@automerge/automerge-repo-storage-nodefs"
 import os from "os"
 
 const dir = ".dev-sync-server-data"
@@ -34,7 +34,7 @@ const config = {
 
   // Since this is a server, we don't share generously — meaning we only sync documents they already
   // know about and can ask for by ID.
-  sharePolicy: peerId => false,
+  sharePolicy: async peerId => false,
 }
 const serverRepo = new Repo(config)
 

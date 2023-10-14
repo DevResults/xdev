@@ -1,5 +1,4 @@
 import { useLiveQuery } from "dexie-react-hooks"
-
 import { Avatar, DoneDisplay } from "../components"
 import { useDones } from "../hooks"
 import { useSelectedWeek } from "../hooks/useSelectedWeek"
@@ -8,6 +7,7 @@ import { USERS } from "../users"
 
 export function TeamDones() {
   const { start, end } = useSelectedWeek()
+
   const { forDateRange } = useDones()
 
   const dones = useLiveQuery(
@@ -36,7 +36,7 @@ export function TeamDones() {
           </h2>
           {/* user's dones */}
           <ul className="flex flex-col font-normal text-gray-700 dark:text-gray-400 divide-y">
-            {byUser[userId]?.map(({ id }) => (
+            {byUser[userId]?.map(({ id: id }) => (
               <DoneDisplay key={id} doneId={id} className="py-1" />
             ))}
           </ul>

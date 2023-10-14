@@ -1,7 +1,10 @@
-import { type DocumentId } from "automerge-repo"
-import { useRepo } from "automerge-repo-react-hooks"
-import { useRef } from "react"
+import {
+  stringifyAutomergeUrl,
+  type DocumentId,
+} from "@automerge/automerge-repo"
+import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
+import { useRef } from "react"
 import { Button, UserSelect } from "../components"
 import { type SharedState } from "../types"
 import { getRootDocumentId, setRootDocumentId } from "../util"
@@ -18,19 +21,21 @@ export function Login() {
     const handle = repo.create<SharedState>()
 
     // set its initial state
-    handle.change(s => {
-      s.dones = []
-    })
+    handle.change(s => (s.dones = []))
 
     // get the document id
-    const id = handle.documentId
+    const id = handle.url
 
     setRootDocumentId(id)
   }
 
   const joinTeam = () => {
     const id = input.current?.value as DocumentId
-    if (id && id.length > 0) setRootDocumentId(id)
+
+    if (id && id.length > 0) {
+      const url = stringifyAutomergeUrl({ documentId: id })
+      setRootDocumentId(url)
+    }
   }
 
   const clearTeam = () => {
@@ -93,7 +98,7 @@ export function Login() {
                   "text-xs",
                   "sm:text-sm",
                 ])}
-                placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                placeholder="xxxxxxxxxxxxxxxxxxxxxx"
               />
               <Button
                 type="submit"

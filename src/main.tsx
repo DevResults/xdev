@@ -1,8 +1,8 @@
-import { Repo } from "automerge-repo"
-import { BroadcastChannelNetworkAdapter } from "automerge-repo-network-broadcastchannel"
-import { BrowserWebSocketClientAdapter } from "automerge-repo-network-websocket"
-import { RepoContext } from "automerge-repo-react-hooks"
-import { LocalForageStorageAdapter } from "automerge-repo-storage-localforage"
+import { Repo } from "@automerge/automerge-repo"
+import { BroadcastChannelNetworkAdapter } from "@automerge/automerge-repo-network-broadcastchannel"
+import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
+import { RepoContext } from "@automerge/automerge-repo-react-hooks"
+import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import React from "react"
 import ReactDOM from "react-dom/client"
 import { Provider } from "react-redux"
@@ -26,7 +26,7 @@ const repo = new Repo({
     new BroadcastChannelNetworkAdapter(),
     new BrowserWebSocketClientAdapter(getPeerUrl()),
   ],
-  storage: new LocalForageStorageAdapter(),
+  storage: new IndexedDBStorageAdapter(),
 })
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(

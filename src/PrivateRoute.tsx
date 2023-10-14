@@ -1,4 +1,4 @@
-import { useDocument } from "automerge-repo-react-hooks"
+import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 import { Loading, Login } from "./pages"
 import { selectUserId } from "./store"

@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom"
-
+import { LocalDate } from "@js-joda/core"
 import { useNavigationHotkey, useSelectedWeek } from "../hooks"
 import { formatDateRange, getSunday } from "../util"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()
-
+  const start = LocalDate.parse(week.start)
+  const end = LocalDate.parse(week.end)
   const current = `../${getSunday().toString()}`
-  const prev = `../${week.start.minusWeeks(1).toString()}`
-  const next = `../${week.start.plusWeeks(1).toString()}`
+  const prev = `../${start.minusWeeks(1).toString()}`
+  const next = `../${start.plusWeeks(1).toString()}`
 
   useNavigationHotkey("t", current)
   useNavigationHotkey("p,j,pageup", prev)
@@ -38,7 +39,7 @@ export const WeekNav = () => {
         children=">"
       />
       <span className="mx-2 text-2xl font-medium">
-        {formatDateRange(week.start, week.end)}
+        {formatDateRange(start, end)}
       </span>
     </div>
   )

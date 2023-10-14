@@ -1,6 +1,6 @@
 import { type LocalDate } from "@js-joda/core"
-import { type DocumentId } from "automerge-repo"
-import { useDocument, useRepo } from "automerge-repo-react-hooks"
+import { AutomergeUrl, type DocumentId } from "@automerge/automerge-repo"
+import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 
 import type {
@@ -36,21 +36,22 @@ export const useDones = () => {
   }
 
   /** Returns all dones for the given date range */
-  const forDateRange = (start: LocalDate, end: LocalDate) => async () => {
-    const sStart = start.toString()
-    const sEnd = end.toString()
-    return db.dones
-      .where("date")
-      .between(sStart, sEnd, true, true)
-      .sortBy("timestamp")
-  }
+  const forDateRange =
+    (start: LocalDate | string, end: LocalDate | string) => async () => {
+      const sStart = start.toString()
+      const sEnd = end.toString()
+      return db.dones
+        .where("date")
+        .between(sStart, sEnd, true, true)
+        .sortBy("timestamp")
+    }
 
   // WRITE
 
   /** Adds a done for a specified user */
   const add = ({ content, date, userId, likes = [] }: PartialDoneData) => {
     const handle = repo.create<DoneData>()
-    const id = handle.documentId
+    const id = handle.url
 
     handle.change(t => {
       t.id = id
@@ -78,9 +79,9 @@ export const useDones = () => {
   }
 
   /** Removes the done with the given id */
-  const destroy = (id: DocumentId) => {
+  const destroy = (id: AutomergeUrl) => {
     changeState(s => {
-      const dones = s.dones as ExtendedArray<DocumentId>
+      const dones = s.dones as ExtendedArray<AutomergeUrl>
       const index = dones.indexOf(id)
       dones.deleteAt(index)
     })

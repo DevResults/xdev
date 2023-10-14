@@ -27,11 +27,11 @@ under active development and that we are contributing to. To link to a local cop
 you'll first need to run the following commands in the root directory of `automerge-repo`:
 
 ```bash
-yarn workspace automerge-repo link
-yarn workspace automerge-repo-storage-localforage link
-yarn workspace automerge-repo-react-hooks link
-yarn workspace automerge-repo-network-websocket link
-yarn workspace automerge-repo-network-messagechannel link
+yarn workspace @automerge/automerge-repo link
+yarn workspace @automerge/automerge-repo-storage-indexeddb link
+yarn workspace @automerge/automerge-repo-react-hooks link
+yarn workspace @automerge/automerge-repo-network-websocket link
+yarn workspace @automerge/automerge-repo-network-messagechannel link
 ```
 
 Then in the root directory of this repository, you can run `yarn linklocal` to link to your local

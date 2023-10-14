@@ -1,4 +1,4 @@
-import type { DocumentId } from "automerge-repo"
+import { AutomergeUrl } from "@automerge/automerge-repo"
 
 /** Unix timestamp (nominal type) */
 export type Timestamp = number & { __timeStamp: true }
@@ -12,7 +12,7 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: DocumentId[]
+  dones: AutomergeUrl[]
 }
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
@@ -23,11 +23,11 @@ export type LocalState = {
 
 /** An individual "done" item. */
 export type DoneData = {
-  id: DocumentId
+  id: AutomergeUrl
   content: string
   userId: string
   date: string
-  likes: string[] // userId is string right now (will be documentId eventually)
+  likes: string[] // userId is string right now (will be AutomergeUrl eventually)
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?
@@ -39,12 +39,9 @@ export type DoneData = {
  * To add a Done, you need content, date and userId.
  */
 export type PartialDoneData = Omit<
-  Optional<
-    DoneData,
-    // Likes are optional (defaults to empty array)
-    "likes"
-  >,
-  // You don't provide id or timestamp, because those are generated
+  // Likes are optional (defaults to empty array)
+  Optional<DoneData, "likes">,
+  // You don't provide url or timestamp, because those are generated
   "id" | "timestamp"
 >
 

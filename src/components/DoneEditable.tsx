@@ -1,5 +1,5 @@
-import { type DocumentId } from "automerge-repo"
-import { useDocument } from "automerge-repo-react-hooks"
+import { type AutomergeUrl } from "@automerge/automerge-repo"
+import { useDocument } from "@automerge/automerge-repo-react-hooks"
 
 import { useDones } from "../hooks"
 import type { DoneData } from "../types"
@@ -7,12 +7,12 @@ import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
 
-export const DoneEditable = ({ documentId, ...passthruProps }: Props) => {
+export const DoneEditable = ({ id, ...passthruProps }: Props) => {
   const { destroy } = useDones()
 
-  const [doneData, changeDoneData] = useDocument<DoneData>(documentId)
+  const [doneData, changeDoneData] = useDocument<DoneData>(id)
   if (doneData === undefined) return null
-  const { id, content, likes = [] } = doneData
+  const { content, likes = [] } = doneData
 
   const onDestroy = () => {
     destroy(id)
@@ -44,6 +44,6 @@ type PassthruProps = Pick<
 >
 
 export type Props = {
-  documentId: DocumentId
+  id: AutomergeUrl
   index: number
 } & PassthruProps

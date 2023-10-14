@@ -1,5 +1,5 @@
-import { type DocumentId } from "automerge-repo"
-import { useDocument } from "automerge-repo-react-hooks"
+import { type AutomergeUrl } from "@automerge/automerge-repo"
+import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
 import { useSelector } from "react-redux"
 
@@ -38,5 +38,5 @@ export function DoneDisplay({ className = "", doneId }: Props) {
 
 type Props = {
   className?: string
-  doneId: DocumentId
+  doneId: AutomergeUrl
 }

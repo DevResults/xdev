@@ -11,6 +11,7 @@ import { getRootDocumentId, setRootDocumentId } from "../util"
 
 export function Login() {
   const rootDocumentId = getRootDocumentId()
+  console.log({ rootDocumentId })
   const repo = useRepo()
 
   const input = useRef<HTMLInputElement>(null)
@@ -32,10 +33,7 @@ export function Login() {
   const joinTeam = () => {
     const id = input.current?.value as DocumentId
 
-    if (id && id.length > 0) {
-      const url = stringifyAutomergeUrl({ documentId: id })
-      setRootDocumentId(url)
-    }
+    if (id && id.length > 0) setRootDocumentId(id)
   }
 
   const clearTeam = () => {

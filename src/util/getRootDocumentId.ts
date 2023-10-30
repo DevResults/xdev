@@ -5,7 +5,7 @@ import {
   isValidAutomergeUrl,
 } from "@automerge/automerge-repo"
 
-export const ROOT_DOC_ID_KEY = "rootDocUrl"
+export const ROOT_DOC_ID_KEY = "rootDocumentId"
 
 export const getRootDocumentId = () => {
   const getHashValue = (key: string) => {
@@ -28,6 +28,7 @@ export const getRootDocumentId = () => {
 }
 
 export const setRootDocumentId = (id?: AutomergeUrl) => {
+  console.log("setRootDocumentId", id)
   if (id === undefined) window.localStorage.removeItem(ROOT_DOC_ID_KEY)
   else window.localStorage.setItem(ROOT_DOC_ID_KEY, id)
 }

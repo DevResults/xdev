@@ -3,6 +3,7 @@ import {
   Avatar,
   DoneGenerator,
   DoneImporter,
+  DoneExporter,
   ShareableLink,
   WeekNav,
 } from "./components"
@@ -41,6 +42,7 @@ export const AppFrame = ({ children }: Props) => {
             items={[
               <DoneImporter />,
               <DoneGenerator />,
+              <DoneExporter />,
               <ShareableLink />,
               <button onClick={() => dispatch(logout())}>Sign out</button>,
             ]}

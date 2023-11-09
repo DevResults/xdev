@@ -18,6 +18,7 @@ export type SharedState = {
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
   userId?: string
+  deviceId?: string
   week: { start: string; end: string }
 }
 

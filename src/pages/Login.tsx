@@ -3,13 +3,16 @@ import {
   type DocumentId,
 } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
+import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useRef } from "react"
 import { Button, UserSelect } from "../components"
 import { type SharedState } from "../types"
 import { getRootDocumentId, setRootDocumentId } from "../util"
+import { useAuth } from "../hooks/useAuth"
 
 export function Login() {
+  const { authState, setAuthState } = useAuth()
   const rootDocumentId = getRootDocumentId()
   console.log({ rootDocumentId })
   const repo = useRepo()
@@ -18,23 +21,44 @@ export function Login() {
   const inputTeamName = useRef<HTMLInputElement>(null)
 
   /** Create a new root document and use its id  */
-  const createTeam = () => {
-    // create an empty document
-    const handle = repo.create<SharedState>()
+  const createTeam = async () => {
+    const teamName = inputTeamName.current?.value
+    if (teamName === undefined) return
 
-    // set its initial state
-    handle.change(s => (s.dones = []))
+    // create a new team
+    const team = Auth.createTeam(teamName, {
+      user: authState.user,
+      device: authState.device,
+    })
+    // add new team to authProvider & AuthState
+    await authState.authProvider?.addTeam(team)
+    setAuthState(prev => ({
+      ...prev,
+      team,
+    }))
+    // TODO: add sync server to team (before or after adding team to authProvider?)
 
-    // get the document id
-    const id = handle.url
+    // TODO: figure out how the team equates to the SharedState/rootDocumentId
 
-    setRootDocumentId(id)
+    // // create an empty document
+    // const handle = repo.create<SharedState>()
+
+    // // set its initial state
+    // handle.change(s => (s.dones = []))
+
+    // // get the document id
+    // const id = handle.url
+
+    // setRootDocumentId(id)
   }
 
   const joinTeam = () => {
     const id = input.current?.value as DocumentId
 
-    if (id && id.length > 0) setRootDocumentId(id)
+    // TODO: call Auth.joinTeam
+    // TODO: add team to authProvider & AuthState
+
+    // if (id && id.length > 0) setRootDocumentId(id)
   }
 
   const clearTeam = () => {
@@ -141,7 +165,7 @@ export function Login() {
                 className="justify-center"
               >
                 Create
-            </Button>
+              </Button>
             </div>
           </form>
         </>

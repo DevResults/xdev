@@ -54,9 +54,7 @@ export function Login() {
       {rootDocumentId ? (
         <>
           {/* if docId is present, "log in" by choosing a user */}
-          <div>
-            <UserSelect />
-          </div>
+          <div>{/* <UserSelect /> */}</div>
 
           {/* in development, expose option to clear docId */}
           {isDevelopment ? (

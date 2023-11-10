@@ -8,6 +8,7 @@ import { ConnectionBoundary } from "./ConnectionBoundary"
 
 import "@ibm/plex/css/ibm-plex.css"
 import "./index.css"
+import { AuthProvider } from "./auth/AuthProvider"
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
@@ -24,5 +25,9 @@ function StoreBoundary() {
   const deviceId = useSelector(selectDeviceId)
   if (userId === undefined || deviceId === undefined) return <Welcome />
 
-  return <ConnectionBoundary />
+  return (
+    <AuthProvider deviceId={deviceId} userId={userId}>
+      <ConnectionBoundary />
+    </AuthProvider>
+  )
 }

@@ -1,4 +1,6 @@
 import { AutomergeUrl } from "@automerge/automerge-repo"
+import { type LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
+import * as Auth from "@localfirst/auth"
 
 /** Unix timestamp (nominal type) */
 export type Timestamp = number & { __timeStamp: true }
@@ -14,6 +16,22 @@ export type ExtendedArray<T> = {
 export type SharedState = {
   dones: AutomergeUrl[]
 }
+
+/** AuthState contains data about our @localfirst/auth user, device, and team */
+export type AuthState = {
+  userName: string
+  userId: string
+  user?: Auth.UserWithSecrets
+  deviceName: string
+  device?: Auth.DeviceWithSecrets
+  team?: Auth.Team
+  teamState?: Auth.TeamState
+  authProvider?: LocalFirstAuthProvider
+}
+
+export type AuthContextPayload =
+  | [AuthState, React.Dispatch<React.SetStateAction<AuthState>>]
+  | undefined
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {

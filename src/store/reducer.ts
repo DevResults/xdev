@@ -6,7 +6,10 @@ const slice = createSlice({
   name: "reducer",
   initialState,
   reducers: {
-    login(state, action: PayloadAction<{ deviceId: string; userId: string }>) {
+    createUserWithDevice(
+      state,
+      action: PayloadAction<{ deviceId: string; userId: string }>
+    ) {
       state.deviceId = action.payload.deviceId
       state.userId = action.payload.userId
     },

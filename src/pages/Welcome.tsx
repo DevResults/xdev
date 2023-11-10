@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux"
 import { Button } from "../components"
 import { actions } from "../store"
 
-const { login } = actions
+const { createUserWithDevice } = actions
 
 export function Welcome() {
   const dispatch = useDispatch()
@@ -14,10 +14,7 @@ export function Welcome() {
 
   /** Create a new user and device for use with @localfirst/auth  */
   const createDevice = () => {
-    console.log(`Creating user: ${userName}:${deviceName}`)
-    // TODO: create user and device and store them in a non-serialized state, but put the strings in the serialized state to move on with app flow?
-
-    dispatch(login({ deviceId: deviceName, userId: userName }))
+    dispatch(createUserWithDevice({ deviceId: deviceName, userId: userName }))
   }
 
   return (

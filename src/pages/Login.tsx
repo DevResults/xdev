@@ -15,6 +15,7 @@ export function Login() {
   const repo = useRepo()
 
   const input = useRef<HTMLInputElement>(null)
+  const inputTeamName = useRef<HTMLInputElement>(null)
 
   /** Create a new root document and use its id  */
   const createTeam = () => {
@@ -109,10 +110,41 @@ export function Login() {
             </div>
           </form>
           <div className="p-3 text-xs">OR</div>
-          <form>
-            <Button type="submit" size="xs" onClick={createTeam}>
-              Create a new team
+          <form
+            className={cx([
+              "flex flex-col space-y-4 border rounded-md p-6 m-6",
+              "w-full",
+              "sm:w-[30em]",
+            ])}
+            onSubmit={createTeam}
+          >
+            <p className="text-center text-sm font-bold">Create a new team:</p>
+            <div
+              className={cx([
+                "flex w-full ",
+                "flex-col space-y-2",
+                "sm:flex-row sm:space-x-2",
+              ])}
+            >
+              <input
+                ref={inputTeamName}
+                type="text"
+                className={cx([
+                  "border flex-grow py-1 px-3 rounded-md font-mono",
+                  "text-xs",
+                  "sm:text-sm",
+                ])}
+                placeholder="e.g. DevResults"
+              />
+              <Button
+                type="submit"
+                size="xs"
+                color="primary"
+                className="justify-center"
+              >
+                Create
             </Button>
+            </div>
           </form>
         </>
       )}

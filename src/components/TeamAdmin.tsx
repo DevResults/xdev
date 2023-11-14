@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Button } from "./Button"
 import { Dialog } from "./Dialog"
 import { useAuth } from "../hooks/useAuth"
+import { TeamMembers } from "./TeamMembers"
 
 export const TeamAdmin = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -30,6 +31,8 @@ export const TeamAdmin = () => {
         children={
           <div className="flex flex-col space-y-4">
             <p>Team: {authState.team?.teamName}</p>
+            <p>Members:</p>
+            <TeamMembers />
           </div>
         }
         buttons={

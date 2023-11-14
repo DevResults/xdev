@@ -30,6 +30,20 @@ export const AuthProvider = ({ children }: Props) => {
     const storage = new IndexedDBStorageAdapter()
     const authProvider = new LocalFirstAuthProvider({ user, device, storage })
 
+    let team: Auth.Team = undefined
+    let teamGraph: string | undefined = undefined
+    let teamKeys: Auth.KeysetWithSecrets = undefined
+    if (localState.teamGraph !== undefined) {
+      // rehydrate team
+      teamGraph = localState.teamGraph
+      teamKeys = localState.teamKeys
+      team =
+        user && teamGraph && teamKeys
+          ? Auth.loadTeam(teamGraph, { device, user }, teamKeys)
+          : undefined
+      authProvider.addTeam(team)
+    }
+
     return {
       userId: user.userId,
       userName: localState.userName ?? "",
@@ -37,6 +51,9 @@ export const AuthProvider = ({ children }: Props) => {
       user,
       device,
       authProvider,
+      team,
+      teamGraph,
+      teamKeys,
     }
   })
 

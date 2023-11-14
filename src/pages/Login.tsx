@@ -57,26 +57,29 @@ export function Login() {
 
     // add new team to authProvider & AuthState
     await authState.authProvider?.addTeam(team)
-    setAuthState(prev => ({
-      ...prev,
-      team,
-    }))
 
     // TODO: add sync server to team (before or after adding team to authProvider?)
     await addServerToTeam(team)
 
-    // TODO: figure out how the team equates to the SharedState/rootDocumentId
+    // create an empty document
+    const handle = repo.create<SharedState>()
 
-    // // create an empty document
-    // const handle = repo.create<SharedState>()
+    // set its initial state
+    handle.change(s => (s.dones = []))
 
-    // // set its initial state
-    // handle.change(s => (s.dones = []))
+    // get the document id
+    const id = handle.documentId
 
-    // // get the document id
-    // const id = handle.url
+    team.addMessage({ type: "ROOT_DOCUMENT_ID", payload: id })
 
-    // setRootDocumentId(id)
+    console.log("team messages", team.messages())
+
+    setRootDocumentId(id)
+
+    setAuthState(prev => ({
+      ...prev,
+      team,
+    }))
   }
 
   const joinTeam = () => {

@@ -14,7 +14,7 @@ export function Welcome() {
 
   /** Create a new user and device for use with @localfirst/auth  */
   const createDevice = () => {
-    dispatch(createUserWithDevice({ deviceId: deviceName, userId: userName }))
+    dispatch(createUserWithDevice({ deviceName, userName }))
   }
 
   return (

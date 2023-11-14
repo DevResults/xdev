@@ -8,15 +8,17 @@ const slice = createSlice({
   reducers: {
     createUserWithDevice(
       state,
-      action: PayloadAction<{ deviceId: string; userId: string }>
+      action: PayloadAction<{ deviceName: string; userName: string }>
     ) {
-      state.deviceId = action.payload.deviceId
-      state.userId = action.payload.userId
+      state.deviceName = action.payload.deviceName
+      state.userName = action.payload.userName
+    },
     },
 
     logout(state) {
-      state.userId = undefined
-      state.deviceId = undefined
+      state.deviceName = undefined
+      state.userName = undefined
+      // TODO: clear all auth state
     },
   },
 })

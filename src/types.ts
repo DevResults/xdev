@@ -35,9 +35,10 @@ export type AuthContextPayload =
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
-  userId?: string
-  deviceId?: string
   week: { start: string; end: string }
+  userId?: string // @localfirst/auth user.userId
+  userName?: string // @localfirst/auth user.userName
+  deviceName?: string // @localfirst/auth device.deviceName
 }
 
 /** An individual "done" item. */

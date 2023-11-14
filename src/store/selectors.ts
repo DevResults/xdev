@@ -4,9 +4,12 @@ import type { LocalState } from "../types"
 
 import { currentWeek } from "../util"
 
-export const selectUserId = (s: LocalState) => s.userId
+// legacy selector, keeping temporarily but returns the name of the user, not the generated ID
+export const selectUserId = (s: LocalState) => s.userName
 
-export const selectDeviceId = (s: LocalState) => s.deviceId
+export const selectUserName = (s: LocalState) => s.userName
+
+export const selectDeviceName = (s: LocalState) => s.deviceName
 
 export const selectWeek = (s: LocalState) => {
   const { start, end } = s.week ?? currentWeek()

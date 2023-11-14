@@ -2,7 +2,7 @@ import type { LocalState } from "../types"
 import { getCurrentWeek } from "./getCurrentWeek"
 
 export const initialState: LocalState = {
-  userId: "brent",
-  deviceId: "laptop",
+  userName: "brent",
+  deviceName: "laptop",
   week: getCurrentWeek(),
 }

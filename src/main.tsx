@@ -2,7 +2,7 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 import { Provider, useSelector } from "react-redux"
 
-import { selectDeviceId, selectUserId, store } from "./store"
+import { store } from "./store"
 import { Welcome } from "./pages/Welcome"
 
 import "@ibm/plex/css/ibm-plex.css"
@@ -12,8 +12,7 @@ import { AuthProvider } from "./auth/AuthProvider"
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
     <Provider store={store}>
-      <AuthProvider deviceId="laptop" userId="brent">
-      </AuthProvider>
+      <AuthProvider />
     </Provider>
   </React.StrictMode>
 )

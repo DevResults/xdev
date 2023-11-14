@@ -10,15 +10,19 @@ import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network
 import { App } from "../App"
 import { DbProvider } from "../db"
 
-import { AuthContextPayload, AuthState } from "../types"
+import { AuthContextPayload, AuthState, LocalState } from "../types"
+import { useSelector } from "react-redux"
 
 export const authContext = createContext<AuthContextPayload>(undefined)
 
-export const AuthProvider = ({ userId, deviceId, children }: Props) => {
+export const AuthProvider = ({ children }: Props) => {
+  const localState = useSelector<LocalState>(s => s) as LocalState
+  console.log("localState", localState)
   const [authState, setAuthState] = useState<AuthState>(() => {
     // create user and device
-    const user = Auth.createUser(userId)
-    const device = Auth.createDevice(user.userId, deviceId)
+    // TODO: rehydrate user and device from LocalState data, but I don't know what to use for the seed in createUser or createDevice (or if we even need it)
+    const user = Auth.createUser(localState.userName, localState.userId)
+    const device = Auth.createDevice(user.userId, localState.deviceName)
 
     console.log("creating user", user.userId, device.deviceName)
 
@@ -27,9 +31,9 @@ export const AuthProvider = ({ userId, deviceId, children }: Props) => {
     const authProvider = new LocalFirstAuthProvider({ user, device, storage })
 
     return {
-      userId,
-      userName: userId,
-      deviceName: deviceId,
+      userId: user.userId,
+      userName: localState.userName ?? "",
+      deviceName: localState.deviceName ?? "",
       user,
       device,
       authProvider,
@@ -78,7 +82,7 @@ export const AuthProvider = ({ userId, deviceId, children }: Props) => {
 }
 
 type Props = {
-  userId: string
-  deviceId: string
-  children: React.ReactNode
+  userName?: string
+  deviceName?: string
+  children?: React.ReactNode
 }

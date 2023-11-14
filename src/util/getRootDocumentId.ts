@@ -1,8 +1,6 @@
 import {
-  stringifyAutomergeUrl,
-  type AutomergeUrl,
   type DocumentId,
-  isValidAutomergeUrl,
+  interpretAsDocumentId,
 } from "@automerge/automerge-repo"
 
 export const ROOT_DOC_ID_KEY = "rootDocumentId"
@@ -23,11 +21,11 @@ export const getRootDocumentId = () => {
     undefined
 
   if (value === undefined) return undefined
-  if (isValidAutomergeUrl(value)) return value as AutomergeUrl
-  return stringifyAutomergeUrl({ documentId: value as DocumentId })
+
+  return interpretAsDocumentId(value)
 }
 
-export const setRootDocumentId = (id?: AutomergeUrl) => {
+export const setRootDocumentId = (id?: DocumentId) => {
   console.log("setRootDocumentId", id)
   if (id === undefined) window.localStorage.removeItem(ROOT_DOC_ID_KEY)
   else window.localStorage.setItem(ROOT_DOC_ID_KEY, id)

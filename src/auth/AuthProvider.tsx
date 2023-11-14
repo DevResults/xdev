@@ -18,7 +18,7 @@ export const AuthProvider = ({ userId, deviceId, children }: Props) => {
   const [authState, setAuthState] = useState<AuthState>(() => {
     // create user and device
     const user = Auth.createUser(userId)
-    const device = Auth.createDevice(userId, deviceId)
+    const device = Auth.createDevice(user.userId, deviceId)
 
     console.log("creating user", user.userId, device.deviceName)
 

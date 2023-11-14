@@ -47,7 +47,8 @@ export const AuthProvider = ({ userId, deviceId, children }: Props) => {
     }
     // Create and wrap network adapter for authenticated peer communication
     // do not auto-reconnect
-    const socketAdapter = authState.authProvider?.wrap(
+
+    const socketAdapter = authState.authProvider!.wrap(
       new BrowserWebSocketClientAdapter(getPeerUrl(), false)
     )
 

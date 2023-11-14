@@ -6,12 +6,18 @@ import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useRef } from "react"
-import { Button, UserSelect } from "../components"
+import { Button } from "../components"
 import { type SharedState } from "../types"
 import { getRootDocumentId, setRootDocumentId } from "../util"
 import { useAuth } from "../hooks/useAuth"
+import { useDispatch } from "react-redux"
+
+import { actions } from "../store"
+
+const { saveAuthData } = actions
 
 export function Login() {
+  const dispatch = useDispatch()
   const { authState, setAuthState } = useAuth()
   const rootDocumentId = getRootDocumentId()
   console.log({ rootDocumentId })
@@ -80,6 +86,9 @@ export function Login() {
       ...prev,
       team,
     }))
+
+    // update LocalState
+    dispatch(saveAuthData({ ...authState, team }))
   }
 
   const joinTeam = () => {

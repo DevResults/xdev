@@ -19,10 +19,10 @@ export type SharedState = {
 
 /** AuthState contains data about our @localfirst/auth user, device, and team */
 export type AuthState = {
-  userName: string
-  userId: string
+  userId: string // @localfirst/auth user.userId
+  userName: string // @localfirst/auth user.userName
   user?: Auth.UserWithSecrets
-  deviceName: string
+  deviceName: string // @localfirst/auth device.deviceName
   device?: Auth.DeviceWithSecrets
   team?: Auth.Team
   teamState?: Auth.TeamState
@@ -39,6 +39,8 @@ export type LocalState = {
   userId?: string // @localfirst/auth user.userId
   userName?: string // @localfirst/auth user.userName
   deviceName?: string // @localfirst/auth device.deviceName
+  teamGraph?: string
+  teamKeys?: Auth.KeysetWithSecrets
 }
 
 /** An individual "done" item. */

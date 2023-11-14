@@ -4,7 +4,6 @@ import { Provider, useSelector } from "react-redux"
 
 import { selectDeviceId, selectUserId, store } from "./store"
 import { Welcome } from "./pages/Welcome"
-// import { ConnectionBoundary } from "./ConnectionBoundary"
 
 import "@ibm/plex/css/ibm-plex.css"
 import "./index.css"
@@ -14,7 +13,6 @@ ReactDOM.createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
     <Provider store={store}>
       <AuthProvider deviceId="laptop" userId="brent">
-        {/* <ConnectionBoundary /> */}
       </AuthProvider>
     </Provider>
   </React.StrictMode>

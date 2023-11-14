@@ -20,9 +20,32 @@ export function Login() {
   const input = useRef<HTMLInputElement>(null)
   const inputTeamName = useRef<HTMLInputElement>(null)
 
+  const addServerToTeam = async (team: Auth.Team) => {
+    const urlBase = `${window.location.protocol}//${window.location.hostname}:3030`
+    console.log(urlBase)
+    // get the server's public keys
+    const response = await fetch(`${urlBase}/keys`)
+    const keys = await response.json()
+
+    // add the server's public keys to the team
+    team.addServer({ host: window.location.hostname, keys })
+
+    // register the team with the server
+    await fetch(`${urlBase}/teams`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        serializedGraph: team.save(),
+        teamKeyring: team.teamKeyring(),
+      }),
+    })
+  }
+
   /** Create a new root document and use its id  */
   const createTeam = async () => {
     const teamName = inputTeamName.current?.value
+    console.log("createTeam", teamName)
+
     if (teamName === undefined) return
 
     // create a new team
@@ -30,13 +53,17 @@ export function Login() {
       user: authState.user,
       device: authState.device,
     })
+    console.log("new team", team.id)
+
     // add new team to authProvider & AuthState
     await authState.authProvider?.addTeam(team)
     setAuthState(prev => ({
       ...prev,
       team,
     }))
+
     // TODO: add sync server to team (before or after adding team to authProvider?)
+    await addServerToTeam(team)
 
     // TODO: figure out how the team equates to the SharedState/rootDocumentId
 
@@ -98,7 +125,6 @@ export function Login() {
               "w-full",
               "sm:w-[30em]",
             ])}
-            onSubmit={joinTeam}
           >
             <p className="text-center text-sm font-bold">
               Enter your team's secret code:
@@ -122,10 +148,11 @@ export function Login() {
                 placeholder="xxxxxxxxxxxxxxxxxxxxxx"
               />
               <Button
-                type="submit"
+                type="button"
                 size="xs"
                 color="primary"
                 className="justify-center"
+                onClick={joinTeam}
               >
                 Join
               </Button>
@@ -138,7 +165,6 @@ export function Login() {
               "w-full",
               "sm:w-[30em]",
             ])}
-            onSubmit={createTeam}
           >
             <p className="text-center text-sm font-bold">Create a new team:</p>
             <div
@@ -159,7 +185,8 @@ export function Login() {
                 placeholder="e.g. DevResults"
               />
               <Button
-                type="submit"
+                type="button"
+                onClick={createTeam}
                 size="xs"
                 color="primary"
                 className="justify-center"

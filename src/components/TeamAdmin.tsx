@@ -1,0 +1,45 @@
+import { useState } from "react"
+
+import { Button } from "./Button"
+import { Dialog } from "./Dialog"
+import { useAuth } from "../hooks/useAuth"
+
+export const TeamAdmin = () => {
+  const [isOpen, setIsOpen] = useState(false)
+  const { authState } = useAuth()
+
+  console.log("auth", authState)
+
+  const onCancel = () => {
+    setIsOpen(false)
+  }
+
+  return (
+    <>
+      <button
+        onClick={() => {
+          setIsOpen(true)
+        }}
+      >
+        Manage team
+      </button>
+      <Dialog
+        isOpen={isOpen}
+        title="Manage Team"
+        onClose={onCancel}
+        children={
+          <div className="flex flex-col space-y-4">
+            <p>Team: {authState.team?.teamName}</p>
+          </div>
+        }
+        buttons={
+          <>
+            <Button onClick={onCancel} color="white">
+              Done
+            </Button>
+          </>
+        }
+      />
+    </>
+  )
+}

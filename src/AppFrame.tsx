@@ -7,6 +7,7 @@ import {
   WeekNav,
 } from "./components"
 import Menu from "./components/Menu"
+import { TeamAdmin } from "./components/TeamAdmin"
 import { getUser } from "./util/getUser"
 import { Nav } from "./Nav"
 import { actions, selectUserId } from "./store"
@@ -41,6 +42,7 @@ export const AppFrame = ({ children }: Props) => {
             items={[
               <DoneImporter />,
               <DoneGenerator />,
+              <TeamAdmin />,
               <ShareableLink />,
               <button onClick={() => dispatch(logout())}>Sign out</button>,
             ]}

@@ -1,22 +1,18 @@
-/* eslint-disable unicorn/no-array-callback-reference */ // false positive
-import { type DocumentId, AutomergeUrl } from "@automerge/automerge-repo"
+import { AutomergeUrl, type DocumentId } from "@automerge/automerge-repo"
 import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
 import type { DoneData, SharedState } from "../types"
-import { getRootDocumentId } from "../util"
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>
 
 export const DbContext = createContext(db)
 
-export const DbProvider = ({ children }: Props) => {
-  const rootDocId = getRootDocumentId()
-
+export const DbProvider = ({ children, rootDocumentId }: Props) => {
   const repo = useRepo()
 
   // `state` is our shared state. `state.dones` is a list of ids
-  const [state] = useDocument<SharedState>(rootDocId)
+  const [state] = useDocument<SharedState>(rootDocumentId)
   const repoIds = new Set(state?.dones ?? [])
 
   // any time the state changes (i.e. we have new ids) we update the list of loaded dones
@@ -49,6 +45,5 @@ export const DbProvider = ({ children }: Props) => {
 
 type Props = {
   children: React.ReactNode
+  rootDocumentId: DocumentId
 }
-
-const notUndefined = (done: DoneData | undefined) => done !== undefined

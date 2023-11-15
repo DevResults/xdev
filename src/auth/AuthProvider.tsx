@@ -1,96 +1,154 @@
-import { createContext, useState } from "react"
+import { DocumentId, PeerId, Repo } from "@automerge/automerge-repo"
 import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
+import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
+import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
-import { PeerId, Repo } from "@automerge/automerge-repo"
-import { RepoContext } from "@automerge/automerge-repo-react-hooks"
-import { BroadcastChannelNetworkAdapter } from "@automerge/automerge-repo-network-broadcastchannel"
-import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
-
+import { createContext, useState, useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
 import { App } from "../App"
 import { DbProvider } from "../db"
+import { actions, selectDevice, selectTeamId, selectUser } from "../store"
+import { AuthState } from "../types"
+import { FirstUseSetup } from "./FirstUseSetup"
+import { RequestUserName } from "./RequestUserName"
+import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
 
-import { AuthContextPayload, AuthState, LocalState } from "../types"
-import { useSelector } from "react-redux"
+const { setDevice, setUser, setTeamId } = actions
 
-export const authContext = createContext<AuthContextPayload>(undefined)
+const storage = new IndexedDBStorageAdapter()
+
+export const authContext = createContext<AuthState | null>(null)
 
 export const AuthProvider = ({ children }: Props) => {
-  const localState = useSelector<LocalState>(s => s) as LocalState
-  console.log("localState", localState)
-  const [authState, setAuthState] = useState<AuthState>(() => {
-    // create user and device
-    // TODO: rehydrate user and device from LocalState data, but I don't know what to use for the seed in createUser or createDevice (or if we even need it)
-    const user = Auth.createUser(localState.userName, localState.userId)
-    const device = Auth.createDevice(user.userId, localState.deviceName)
+  const [userName, setUserName] = useState<string>()
 
-    console.log("creating user", user.userId, device.deviceName)
+  const dispatch = useDispatch()
+  const device = useSelector(selectDevice)
+  const user = useSelector(selectUser)
+  const teamId = useSelector(selectTeamId)
 
-    // Create authProvider
-    const storage = new IndexedDBStorageAdapter()
-    const authProvider = new LocalFirstAuthProvider({ user, device, storage })
+  // next: store rootDocumentId in the redux store
+  const rootDocumentId = useSelector(selectRootDocumentId)
 
-    let team: Auth.Team = undefined
-    let teamGraph: string | undefined = undefined
-    let teamKeys: Auth.KeysetWithSecrets = undefined
-    if (localState.teamGraph !== undefined) {
-      // rehydrate team
-      teamGraph = localState.teamGraph
-      teamKeys = localState.teamKeys
-      team =
-        user && teamGraph && teamKeys
-          ? Auth.loadTeam(teamGraph, { device, user }, teamKeys)
-          : undefined
-      authProvider.addTeam(team)
+  const [team, setTeam] = useState<Auth.Team>()
+  const [auth, setAuth] = useState<LocalFirstAuthProvider>()
+  const [repo, setRepo] = useState<Repo>()
+  // const [rootDocumentId, setRootDocumentId] = useState<DocumentId>()
+
+  const [serverReady, setServerReady] = useState(false)
+
+  useEffect(() => {
+    if (team === undefined) return
+    const ensureServerIsOnTeam = async () => {
+      // if the server is not already on the team, add it
+      const serverOnTeam = team
+        .servers() //
+        .find(server => server.host === getSyncServerDomain())
+      if (serverOnTeam === undefined) {
+        console.log("adding server to team")
+        await addServerToTeam(team)
+        setServerReady(true)
+        console.log("done adding server to team")
+
+        // what shouldn't we do while awaiting this?
+
+        // TODO: make sure that we're not getting into a race condition here between the server
+        // having the team and the client starting to try to connect to it
+      } else {
+        console.log("server already on team")
+      }
     }
 
-    return {
-      userId: user.userId,
-      userName: localState.userName ?? "",
-      deviceName: localState.deviceName ?? "",
-      user,
-      device,
-      authProvider,
-      team,
-      teamGraph,
-      teamKeys,
-    }
+    ensureServerIsOnTeam()
+  }, [team])
+
+  console.log("AuthProvider: %o", {
+    userName: !!userName,
+    device: !!device,
+    user: !!user,
+    teamId: !!teamId,
+    team: !!team,
+    auth: !!auth,
+    repo: !!repo,
   })
 
-  const [repo] = useState(() => {
-    // quick and dirty way to default a sync server based on the current location
-    // might need to get fancier at some point
-    function getPeerUrl() {
-      const { protocol, hostname, port } = window.location
-      return `${protocol.replace("http", "ws")}//${hostname}${
-        port ? ":3030" : ""
-      }`
-    }
-    // Create and wrap network adapter for authenticated peer communication
-    // do not auto-reconnect
-
-    const socketAdapter = authState.authProvider!.wrap(
-      new BrowserWebSocketClientAdapter(getPeerUrl(), false)
+  if (userName === undefined)
+    return (
+      <RequestUserName onSubmit={(userName: string) => setUserName(userName)} />
     )
 
-    // Create new automerge-repo with broadcast channel and websocket adapters
-    const repo = new Repo({
-      peerId: authState.device?.deviceName as PeerId,
-      // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
-      network: [socketAdapter],
-      storage: authState.authProvider?.storage,
-    })
-    console.log("creating new Repo", authState.device?.deviceName)
-    return repo
-  })
+  if (device === undefined) {
+    const deviceName = getDeviceNameFromUA()
+    const device = Auth.createDevice(userName, deviceName)
+    dispatch(setDevice(device))
+    return <p>Creating device...</p>
+  }
 
-  if (authState.user === undefined) return null
+  if (user === undefined || teamId === undefined) {
+    return (
+      <FirstUseSetup
+        userName={userName}
+        onSetup={(user: Auth.UserWithSecrets, _team: Auth.Team) => {
+          dispatch(setUser(user))
+
+          console.log({ user, _team })
+          dispatch(setTeamId(_team.id))
+          const auth = new LocalFirstAuthProvider({ user, device, storage })
+          auth.addTeam(_team)
+          setAuth(auth)
+          setTeam(_team)
+        }}
+      />
+    )
+  }
+
+  if (auth === undefined) {
+    const auth = new LocalFirstAuthProvider({ user, device, storage })
+    setAuth(auth)
+    return <p>Creating auth provider...</p>
+  }
+
+  if (team === undefined) {
+    return <p>Creating team...</p>
+  }
+
+  if (repo === undefined) {
+    // Create and wrap network adapter for authenticated peer communication
+    const shouldAutoReconnect = false
+    const socketAdapter = auth.wrap(
+      new BrowserWebSocketClientAdapter(
+        getSyncServerWebsocketUrl(),
+        shouldAutoReconnect
+      )
+    )
+
+    if (serverReady) {
+      // Create new automerge-repo with broadcast channel and websocket adapters
+      setRepo(
+        new Repo({
+          peerId: device.deviceName as PeerId,
+          // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
+          network: [socketAdapter],
+          storage: storage,
+        })
+      )
+      return <p>Creating repo...</p>
+    } else {
+      return <p>Waiting for server...</p>
+    }
+  }
+
+  if (rootDocumentId === undefined) {
+    const rootDocumentId = getRootDocumentId(team, repo)
+    setRootDocumentId(rootDocumentId)
+    return <p>Creating rootDocumentId...</p>
+  }
 
   return (
-    <authContext.Provider value={[authState, setAuthState]}>
-      {/* {children} */}
+    <authContext.Provider value={{ device, user, team, auth }}>
       <RepoContext.Provider value={repo}>
-        <DbProvider>
+        <DbProvider rootDocumentId={rootDocumentId}>
           <App />
         </DbProvider>
       </RepoContext.Provider>
@@ -98,8 +156,88 @@ export const AuthProvider = ({ children }: Props) => {
   )
 }
 
+const getSyncServerWebsocketUrl = () => {
+  const protocol = window.location.protocol.replace("http", "ws")
+  return `${protocol}//${getSyncServerDomain()}${getSyncServerPort()}`
+}
+
+const getSyncServerUrl = () => {
+  const protocol = window.location.protocol
+  return `${protocol}//${getSyncServerDomain()}${getSyncServerPort()}`
+}
+
+const getSyncServerDomain = () => {
+  if (process.env.NODE_ENV === "production") {
+    // TODO: get this from an env variable or something
+    return "sync.xdev.devresults.com"
+  } else {
+    return window.location.hostname
+  }
+}
+
+const getSyncServerPort = () => {
+  if (process.env.NODE_ENV === "production") {
+    // TODO: get this from an env variable or something
+    return ""
+  } else {
+    return window.location.port ? ":3030" : ""
+  }
+}
+
+const getRootDocumentId = (team: Auth.Team, repo: Repo): DocumentId => {
+  // If this team already existed, it will have a rootDocumentId recorded on it.
+  // If not, getRootDocumentId will return undefined and we'll create a new one.
+  const existingRootDocumentId = getRootDocumentIdFromTeam(team)
+  if (existingRootDocumentId !== undefined) {
+    return existingRootDocumentId
+  } else {
+    const handle = repo.create()
+    const newRootDocumentId = handle.documentId
+
+    setRootDocumentId(team, newRootDocumentId)
+    return newRootDocumentId
+  }
+}
+
+const getRootDocumentIdFromTeam = (team: Auth.Team): DocumentId | undefined => {
+  // find the last message of type ROOT_DOCUMENT_ID
+  return team
+    .messages<TeamMessage>()
+    .filter(message => message.type === "ROOT_DOCUMENT_ID")
+    .pop()?.payload
+}
+
+const setRootDocumentId = (team: Auth.Team, id: DocumentId) => {
+  team.addMessage({ type: "ROOT_DOCUMENT_ID", payload: id })
+}
+
+const addServerToTeam = async (team: Auth.Team) => {
+  const url = getSyncServerUrl()
+  // get the server's public keys
+  const response = await fetch(`${url}/keys`)
+  const keys = await response.json()
+
+  // add the server's public keys to the team
+  team.addServer({ host: getSyncServerDomain(), keys })
+
+  // register the team with the server
+  await fetch(`${url}/teams`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      serializedGraph: team.save(),
+      teamKeyring: team.teamKeyring(),
+    }),
+  })
+}
+
 type Props = {
   userName?: string
   deviceName?: string
   children?: React.ReactNode
 }
+
+type TeamMessage = {
+  type: "ROOT_DOCUMENT_ID"
+  payload: DocumentId
+} // | { type: "OTHER_TYPE"; payload: {...}}

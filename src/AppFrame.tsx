@@ -10,15 +10,15 @@ import Menu from "./components/Menu"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { getUser } from "./util/getUser"
 import { Nav } from "./Nav"
-import { actions, selectUserId } from "./store"
+import { actions, selectUserName } from "./store"
 
 const { logout } = actions
 
 export const AppFrame = ({ children }: Props) => {
-  const userId = useSelector(selectUserId)
-  if (userId === undefined) return null
+  const userName = useSelector(selectUserName)
+  if (userName === undefined) return null
 
-  const { firstName, lastName } = getUser(userId)
+  const { firstName, lastName } = getUser(userName)
   const dispatch = useDispatch()
   return (
     <div className="flex flex-col w-full">
@@ -29,7 +29,7 @@ export const AppFrame = ({ children }: Props) => {
         </div>
         <div>
           <Menu
-            button={<Avatar userId={userId} />}
+            button={<Avatar userId={userName} />}
             buttonStyles="rounded-full"
             header={
               <>

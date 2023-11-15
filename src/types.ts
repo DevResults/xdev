@@ -1,5 +1,8 @@
 import { AutomergeUrl } from "@automerge/automerge-repo"
-import { type LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
+import type {
+  LocalFirstAuthProvider,
+  ShareId,
+} from "@automerge/automerge-repo-auth-localfirst"
 import * as Auth from "@localfirst/auth"
 
 /** Unix timestamp (nominal type) */
@@ -19,28 +22,21 @@ export type SharedState = {
 
 /** AuthState contains data about our @localfirst/auth user, device, and team */
 export type AuthState = {
-  userId: string // @localfirst/auth user.userId
-  userName: string // @localfirst/auth user.userName
-  user?: Auth.UserWithSecrets
-  deviceName: string // @localfirst/auth device.deviceName
-  device?: Auth.DeviceWithSecrets
-  team?: Auth.Team
-  teamState?: Auth.TeamState
-  authProvider?: LocalFirstAuthProvider
+  device: Auth.DeviceWithSecrets
+  user: Auth.UserWithSecrets
+  team: Auth.Team
+  auth: LocalFirstAuthProvider
 }
-
-export type AuthContextPayload =
-  | [AuthState, React.Dispatch<React.SetStateAction<AuthState>>]
-  | undefined
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
+  // auth state:
+  device?: Auth.DeviceWithSecrets // the local lf/auth device
+  user?: Auth.UserWithSecrets // the local lf/auth user
+  teamId?: ShareId // the local lf/auth team's id
+
+  // dones state:
   week: { start: string; end: string }
-  userId?: string // @localfirst/auth user.userId
-  userName?: string // @localfirst/auth user.userName
-  deviceName?: string // @localfirst/auth device.deviceName
-  teamGraph?: string
-  teamKeys?: Auth.KeysetWithSecrets
 }
 
 /** An individual "done" item. */

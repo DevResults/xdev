@@ -1,33 +1,17 @@
 import React from "react"
 import ReactDOM from "react-dom/client"
-import { Provider, useSelector } from "react-redux"
+import { Provider as StoreProvider } from "react-redux"
 
 import { store } from "./store"
-import { Welcome } from "./pages/Welcome"
 
 import "@ibm/plex/css/ibm-plex.css"
-import "./index.css"
 import { AuthProvider } from "./auth/AuthProvider"
+import "./index.css"
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <React.StrictMode>
-    <Provider store={store}>
+    <StoreProvider store={store}>
       <AuthProvider />
-    </Provider>
+    </StoreProvider>
   </React.StrictMode>
 )
-
-// Temporarily removed to simplify debugging but we'll eventually want to have the user set a user/device name to get started
-// // A container component that gives us access to the LocalState so we can
-// // determine whether we already have a user context available
-// function StoreBoundary() {
-//   const userId = useSelector(selectUserId)
-//   const deviceId = useSelector(selectDeviceId)
-//   if (userId === undefined || deviceId === undefined) return <Welcome />
-
-//   return (
-//     <AuthProvider deviceId={deviceId} userId={userId}>
-//       <ConnectionBoundary />
-//     </AuthProvider>
-//   )
-// }

@@ -3,11 +3,11 @@ import { useState } from "react"
 import { useSelector } from "react-redux"
 import { selectDevice } from "../store"
 import { SetupCallback } from "./FirstUseSetup"
-import { assertIsDefined } from "./assertIsDefined"
+import { assert } from "./assert"
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {
   const device = useSelector(selectDevice)
-  assertIsDefined(device, "Should have a device at this point")
+  assert(device, "Should have a device at this point")
 
   const [teamName, setTeamName] = useState<string>("")
 

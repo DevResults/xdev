@@ -3,6 +3,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
 import { initialState } from "./initialState"
 import * as Auth from "@localfirst/auth"
 import { ShareId } from "@automerge/automerge-repo-auth-localfirst"
+import { DocumentId } from "@automerge/automerge-repo"
 
 const slice = createSlice({
   name: "reducer",
@@ -18,6 +19,10 @@ const slice = createSlice({
 
     setTeamId(state, action: PayloadAction<ShareId>) {
       state.teamId = action.payload
+    },
+
+    setRootDocumentId(state, action: PayloadAction<DocumentId>) {
+      state.rootDocumentId = action.payload
     },
 
     // provided for debugging purposes - in normal use this would basically never happen, as it

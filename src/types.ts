@@ -1,4 +1,4 @@
-import { AutomergeUrl } from "@automerge/automerge-repo"
+import { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
 import type {
   LocalFirstAuthProvider,
   ShareId,
@@ -34,6 +34,7 @@ export type LocalState = {
   device?: Auth.DeviceWithSecrets // the local lf/auth device
   user?: Auth.UserWithSecrets // the local lf/auth user
   teamId?: ShareId // the local lf/auth team's id
+  rootDocumentId?: DocumentId
 
   // dones state:
   week: { start: string; end: string }

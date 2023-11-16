@@ -8,13 +8,20 @@ import { createContext, useState, useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { App } from "../App"
 import { DbProvider } from "../db"
-import { actions, selectDevice, selectTeamId, selectUser } from "../store"
+import {
+  actions,
+  selectDevice,
+  selectRootDocumentId,
+  selectTeamId,
+  selectUser,
+} from "../store"
 import { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { RequestUserName } from "./RequestUserName"
 import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
+import { assert } from "./assert"
 
-const { setDevice, setUser, setTeamId } = actions
+const { setDevice, setUser, setTeamId, setRootDocumentId } = actions
 
 const storage = new IndexedDBStorageAdapter()
 
@@ -28,19 +35,18 @@ export const AuthProvider = ({ children }: Props) => {
   const user = useSelector(selectUser)
   const teamId = useSelector(selectTeamId)
 
-  // next: store rootDocumentId in the redux store
   const rootDocumentId = useSelector(selectRootDocumentId)
 
   const [team, setTeam] = useState<Auth.Team>()
   const [auth, setAuth] = useState<LocalFirstAuthProvider>()
   const [repo, setRepo] = useState<Repo>()
-  // const [rootDocumentId, setRootDocumentId] = useState<DocumentId>()
 
   const [serverReady, setServerReady] = useState(false)
 
   useEffect(() => {
     if (team === undefined) return
     const ensureServerIsOnTeam = async () => {
+      console.log("ensuring server is on team")
       // if the server is not already on the team, add it
       const serverOnTeam = team
         .servers() //
@@ -50,8 +56,6 @@ export const AuthProvider = ({ children }: Props) => {
         await addServerToTeam(team)
         setServerReady(true)
         console.log("done adding server to team")
-
-        // what shouldn't we do while awaiting this?
 
         // TODO: make sure that we're not getting into a race condition here between the server
         // having the team and the client starting to try to connect to it
@@ -63,97 +67,97 @@ export const AuthProvider = ({ children }: Props) => {
     ensureServerIsOnTeam()
   }, [team])
 
-  console.log("AuthProvider: %o", {
-    userName: !!userName,
-    device: !!device,
-    user: !!user,
-    teamId: !!teamId,
-    team: !!team,
-    auth: !!auth,
-    repo: !!repo,
-  })
+  useEffect(() => {
+    if (device === undefined || team === undefined) return
+    if (auth === undefined) {
+      const auth = new LocalFirstAuthProvider({ user, device, storage })
+      console.log("created auth")
+      setAuth(auth)
+      return
+    }
 
-  if (userName === undefined)
+    if (repo === undefined) {
+      // Create and wrap network adapter for authenticated peer communication
+      if (serverReady) {
+        console.log("serverReady")
+        const shouldAutoReconnect = true
+        const socketAdapter = auth.wrap(
+          new BrowserWebSocketClientAdapter(
+            getSyncServerWebsocketUrl(),
+            shouldAutoReconnect
+          )
+        )
+
+        // Create new automerge-repo with broadcast channel and websocket adapters
+        setRepo(
+          new Repo({
+            peerId: device.deviceName as PeerId,
+            // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
+            network: [socketAdapter],
+            storage: storage,
+          })
+        )
+        console.log("created repo")
+      }
+    }
+  }, [team, serverReady, auth, repo])
+
+  console.log(
+    "Rendering AuthProvider",
+    check({ userName, device, user, team, teamId, auth, repo })
+  )
+
+  if (userName === undefined || device === undefined)
     return (
-      <RequestUserName onSubmit={(userName: string) => setUserName(userName)} />
-    )
+      <RequestUserName
+        onSubmit={(userName: string) => {
+          setUserName(userName)
+          console.log("setUserName", userName)
 
-  if (device === undefined) {
-    const deviceName = getDeviceNameFromUA()
-    const device = Auth.createDevice(userName, deviceName)
-    dispatch(setDevice(device))
-    return <p>Creating device...</p>
-  }
+          const deviceName = getDeviceNameFromUA()
+          const device = Auth.createDevice(userName, deviceName)
+          dispatch(setDevice(device))
+        }}
+      />
+    )
 
   if (user === undefined || teamId === undefined) {
     return (
       <FirstUseSetup
         userName={userName}
-        onSetup={(user: Auth.UserWithSecrets, _team: Auth.Team) => {
-          dispatch(setUser(user))
-
-          console.log({ user, _team })
-          dispatch(setTeamId(_team.id))
-          const auth = new LocalFirstAuthProvider({ user, device, storage })
-          auth.addTeam(_team)
+        onSetup={(newUser: Auth.UserWithSecrets, newTeam: Auth.Team) => {
+          dispatch(setUser(newUser))
+          dispatch(setTeamId(newTeam.id))
+          console.log("got team and user, creating auth %o", { newUser })
+          const auth = new LocalFirstAuthProvider({
+            user: newUser,
+            device,
+            storage,
+          })
+          auth.addTeam(newTeam)
           setAuth(auth)
-          setTeam(_team)
+          setTeam(newTeam)
         }}
       />
     )
   }
 
-  if (auth === undefined) {
-    const auth = new LocalFirstAuthProvider({ user, device, storage })
-    setAuth(auth)
-    return <p>Creating auth provider...</p>
-  }
+  // if (rootDocumentId === undefined) {
+  //   const rootDocumentId = getRootDocumentId(team, repo)
+  //   dispatch(setRootDocumentId(rootDocumentId))
+  //   return <p>Creating rootDocumentId...</p>
+  // }
 
-  if (team === undefined) {
-    return <p>Creating team...</p>
-  }
-
-  if (repo === undefined) {
-    // Create and wrap network adapter for authenticated peer communication
-    const shouldAutoReconnect = false
-    const socketAdapter = auth.wrap(
-      new BrowserWebSocketClientAdapter(
-        getSyncServerWebsocketUrl(),
-        shouldAutoReconnect
-      )
-    )
-
-    if (serverReady) {
-      // Create new automerge-repo with broadcast channel and websocket adapters
-      setRepo(
-        new Repo({
-          peerId: device.deviceName as PeerId,
-          // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
-          network: [socketAdapter],
-          storage: storage,
-        })
-      )
-      return <p>Creating repo...</p>
-    } else {
-      return <p>Waiting for server...</p>
-    }
-  }
-
-  if (rootDocumentId === undefined) {
-    const rootDocumentId = getRootDocumentId(team, repo)
-    setRootDocumentId(rootDocumentId)
-    return <p>Creating rootDocumentId...</p>
-  }
-
-  return (
-    <authContext.Provider value={{ device, user, team, auth }}>
-      <RepoContext.Provider value={repo}>
-        <DbProvider rootDocumentId={rootDocumentId}>
-          <App />
-        </DbProvider>
-      </RepoContext.Provider>
-    </authContext.Provider>
-  )
+  return "Success!"
+  // return (
+  //   <authContext.Provider value={{ device, user, team, auth }}>
+  //     <RepoContext.Provider value={repo}>
+  //       <DbProvider rootDocumentId={rootDocumentId}>
+  //         <App />
+  //       </DbProvider>
+  //     </RepoContext.Provider>
+  //   </authContext.Provider>
+  // )
 }
 
 const getSyncServerWebsocketUrl = () => {
@@ -194,7 +198,7 @@ const getRootDocumentId = (team: Auth.Team, repo: Repo): DocumentId => {
     const handle = repo.create()
     const newRootDocumentId = handle.documentId
 
-    setRootDocumentId(team, newRootDocumentId)
+    storeRootDocumentIdOnTeam(team, newRootDocumentId)
     return newRootDocumentId
   }
 }
@@ -207,7 +211,7 @@ const getRootDocumentIdFromTeam = (team: Auth.Team): DocumentId | undefined => {
     .pop()?.payload
 }
 
-const setRootDocumentId = (team: Auth.Team, id: DocumentId) => {
+const storeRootDocumentIdOnTeam = (team: Auth.Team, id: DocumentId) => {
   team.addMessage({ type: "ROOT_DOCUMENT_ID", payload: id })
 }
 
@@ -241,3 +245,9 @@ type TeamMessage = {
   type: "ROOT_DOCUMENT_ID"
   payload: DocumentId
 } // | { type: "OTHER_TYPE"; payload: {...}}
+
+const check = (obj: object) => {
+  return Object.entries(obj)
+    .map(([key, value]) => `${value ? "✅" : "☐"}${key}`)
+    .join(" ")
+}

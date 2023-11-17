@@ -128,6 +128,10 @@ export const AuthProvider = ({ children }: Props) => {
         onSetup={(newUser: Auth.UserWithSecrets, newTeam: Auth.Team) => {
           dispatch(setUser(newUser))
           dispatch(setTeamId(newTeam.id))
+
+          // TODO: when adding a device for an existing user, we won't have the user info until
+          // we connect and get the team.
+
           console.log("got team and user, creating auth %o", { newUser })
           const auth = new LocalFirstAuthProvider({
             user: newUser,

@@ -11,21 +11,22 @@ import type {
   Timestamp,
 } from "../types"
 
-import { selectUserId } from "../store"
-import { getRootDocumentId } from "../util"
+import { selectUser } from "../store"
 import { useDb } from "./useDb"
+import { useRootDocumentId } from "./useRootDocumentId"
 
 export const useDones = () => {
-  const rootDocId = getRootDocumentId()
+  const rootDocumentId = useRootDocumentId()
   const repo = useRepo()
   const db = useDb()
 
   // the user id is in local state. we are assured to have it at this point,
   // because this hook is only called from pages that we get to after signing in
-  const userId = useSelector(selectUserId)!
+  const user = useSelector(selectUser)!
+  const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids
-  const [, changeState] = useDocument<SharedState>(rootDocId)
+  const [, changeState] = useDocument<SharedState>(rootDocumentId)
 
   // READ
   // these return dexie queries to be used with useLiveQuery

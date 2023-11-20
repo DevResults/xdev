@@ -1,27 +1,23 @@
 import { DocumentId, PeerId, Repo } from "@automerge/automerge-repo"
 import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
-import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
-import { createContext, useState, useEffect } from "react"
+import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { App } from "../App"
-import { DbProvider } from "../db"
 import {
   actions,
   selectDevice,
-  selectRootDocumentId,
   selectTeamId,
-  selectUserName,
   selectUser,
+  selectUserName,
 } from "../store"
 import { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
+import { FirstUseWrapper } from "./FirstUseWrapper"
 import { RequestUserName } from "./RequestUserName"
 import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
-import { assert } from "./assert"
-import { FirstUseWrapper } from "./FirstUseWrapper"
+import { useRootDocumentId } from "../hooks/useRootDocumentId"
 
 const { setDevice, setUser, setTeamId, setUserName } = actions
 
@@ -35,7 +31,7 @@ export const AuthProvider = ({ children }: Props) => {
   const userName = useSelector(selectUserName)
   const user = useSelector(selectUser)
   const teamId = useSelector(selectTeamId)
-  const rootDocumentId = useSelector(selectRootDocumentId)
+  const rootDocumentId = useRootDocumentId()
 
   const [team, setTeam] = useState<Auth.Team>()
   const [auth, setAuth] = useState<LocalFirstAuthProvider>()
@@ -116,6 +112,8 @@ export const AuthProvider = ({ children }: Props) => {
 
             const deviceName = getDeviceNameFromUA()
             const device = Auth.createDevice(userName, deviceName)
+
+            console.log("created device", device)
             dispatch(setDevice(device))
           }}
         />

@@ -1,14 +1,14 @@
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
+import { useRootDocumentId } from "./hooks/useRootDocumentId"
 import { Loading, Login } from "./pages"
 import { type SharedState } from "./types"
-import { getRootDocumentId } from "./util"
 
 /**
  * A wrapper that redirects to the login screen if there's not a root document ID or you haven't
  * chosen a user
  */
 export const PrivateRoute = ({ children }: PrivateRoutePropTypes) => {
-  const rootDocumentId = getRootDocumentId()
+  const rootDocumentId = useRootDocumentId()
   const [state] = useDocument<SharedState>(rootDocumentId)
 
   // If we don't have a root id, we need to get one

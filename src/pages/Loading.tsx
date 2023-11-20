@@ -3,7 +3,6 @@ import { Button } from "../components"
 import { getRootDocumentId, setRootDocumentId } from "../util"
 
 export function Loading() {
-  const rootDocumentId = getRootDocumentId()
   const [hung, setHung] = useState(false)
 
   useEffect(() => {

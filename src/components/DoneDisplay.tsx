@@ -5,11 +5,11 @@ import { useSelector } from "react-redux"
 
 import type { DoneData } from "../types"
 
-import { selectUserId } from "../store"
+import { selectUser } from "../store"
 import { Likes } from "./Likes"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
-  const userId = useSelector(selectUserId)!
+  const { userId } = useSelector(selectUser)!
   const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 
   if (doneData === undefined) return null

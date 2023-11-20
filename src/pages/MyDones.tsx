@@ -4,11 +4,11 @@ import { useSelector } from "react-redux"
 import { CalendarWeek } from "../components"
 import { useDones } from "../hooks"
 import { useSelectedWeek } from "../hooks/useSelectedWeek"
-import { selectUserId } from "../store"
+import { selectUser } from "../store"
 import { LocalDate } from "@js-joda/core"
 
 export function MyDones() {
-  const userId = useSelector(selectUserId)
+  const { userId } = useSelector(selectUser)
   const { start, end } = useSelectedWeek()
   const { forDateRange } = useDones()
 

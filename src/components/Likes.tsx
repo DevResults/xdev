@@ -1,10 +1,10 @@
 import { useSelector } from "react-redux"
 
-import { selectUserId } from "../store"
+import { selectUser } from "../store"
 import { likesDescription } from "../util"
 
 export function Likes({ likes }: Props) {
-  const userId = useSelector(selectUserId)
+  const { userId } = useSelector(selectUser)
   const numLikes = likes?.length ?? 0
   if (numLikes === 0) return null
 

@@ -1,11 +1,10 @@
-import { parseAutomergeUrl } from "@automerge/automerge-repo"
-import { getRootDocumentId } from "../util"
+import { useRootDocumentId } from "../hooks/useRootDocumentId"
 
 /**
  * A link to the root page with the root documentID. You can copy the link or open it in a new tab.
  */
 export function ShareableLink() {
-  const rootDocumentId = getRootDocumentId()!
+  const rootDocumentId = useRootDocumentId()
 
   const shareLink = `${window.location.origin}#id=${rootDocumentId}`
 

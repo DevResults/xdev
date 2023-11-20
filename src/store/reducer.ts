@@ -9,6 +9,10 @@ const slice = createSlice({
   name: "reducer",
   initialState,
   reducers: {
+    setUserName(state, action: PayloadAction<string>) {
+      state.userName = action.payload
+    },
+
     setDevice(state, action: PayloadAction<Auth.DeviceWithSecrets>) {
       state.device = action.payload
     },

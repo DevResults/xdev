@@ -13,6 +13,7 @@ import {
   selectDevice,
   selectRootDocumentId,
   selectTeamId,
+  selectUserName,
   selectUser,
 } from "../store"
 import { AuthState } from "../types"
@@ -20,27 +21,25 @@ import { FirstUseSetup } from "./FirstUseSetup"
 import { RequestUserName } from "./RequestUserName"
 import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
 import { assert } from "./assert"
+import { FirstUseWrapper } from "./FirstUseWrapper"
 
-const { setDevice, setUser, setTeamId, setRootDocumentId } = actions
+const { setDevice, setUser, setTeamId, setUserName } = actions
 
 const storage = new IndexedDBStorageAdapter()
 
 export const authContext = createContext<AuthState | null>(null)
 
 export const AuthProvider = ({ children }: Props) => {
-  const [userName, setUserName] = useState<string>()
-
   const dispatch = useDispatch()
   const device = useSelector(selectDevice)
+  const userName = useSelector(selectUserName)
   const user = useSelector(selectUser)
   const teamId = useSelector(selectTeamId)
-
   const rootDocumentId = useSelector(selectRootDocumentId)
 
   const [team, setTeam] = useState<Auth.Team>()
   const [auth, setAuth] = useState<LocalFirstAuthProvider>()
   const [repo, setRepo] = useState<Repo>()
-
   const [serverReady, setServerReady] = useState(false)
 
   useEffect(() => {
@@ -107,42 +106,47 @@ export const AuthProvider = ({ children }: Props) => {
     check({ userName, device, user, team, teamId, auth, repo })
   )
 
-  if (userName === undefined || device === undefined)
+  if (userName === undefined || device === undefined) {
     return (
-      <RequestUserName
-        onSubmit={(userName: string) => {
-          setUserName(userName)
-          console.log("setUserName", userName)
+      <FirstUseWrapper>
+        <RequestUserName
+          onSubmit={(userName: string) => {
+            dispatch(setUserName(userName))
+            console.log("setUserName", userName)
 
-          const deviceName = getDeviceNameFromUA()
-          const device = Auth.createDevice(userName, deviceName)
-          dispatch(setDevice(device))
-        }}
-      />
+            const deviceName = getDeviceNameFromUA()
+            const device = Auth.createDevice(userName, deviceName)
+            dispatch(setDevice(device))
+          }}
+        />
+      </FirstUseWrapper>
     )
+  }
 
   if (user === undefined || teamId === undefined) {
     return (
-      <FirstUseSetup
-        userName={userName}
-        onSetup={(newUser: Auth.UserWithSecrets, newTeam: Auth.Team) => {
-          dispatch(setUser(newUser))
-          dispatch(setTeamId(newTeam.id))
+      <FirstUseWrapper>
+        <FirstUseSetup
+          userName={userName}
+          onSetup={(newUser: Auth.UserWithSecrets, newTeam: Auth.Team) => {
+            dispatch(setUser(newUser))
+            dispatch(setTeamId(newTeam.id))
 
-          // TODO: when adding a device for an existing user, we won't have the user info until
-          // we connect and get the team.
+            // TODO: when adding a device for an existing user, we won't have the user info until
+            // we connect and get the team.
 
-          console.log("got team and user, creating auth %o", { newUser })
-          const auth = new LocalFirstAuthProvider({
-            user: newUser,
-            device,
-            storage,
-          })
-          auth.addTeam(newTeam)
-          setAuth(auth)
-          setTeam(newTeam)
-        }}
-      />
+            console.log("got team and user, creating auth %o", { newUser })
+            const auth = new LocalFirstAuthProvider({
+              user: newUser,
+              device,
+              storage,
+            })
+            auth.addTeam(newTeam)
+            setAuth(auth)
+            setTeam(newTeam)
+          }}
+        />
+      </FirstUseWrapper>
     )
   }
 
@@ -193,12 +197,12 @@ const getSyncServerPort = () => {
 }
 
 const getRootDocumentId = (team: Auth.Team, repo: Repo): DocumentId => {
-  // If this team already existed, it will have a rootDocumentId recorded on it.
-  // If not, getRootDocumentId will return undefined and we'll create a new one.
   const existingRootDocumentId = getRootDocumentIdFromTeam(team)
+  // If this team already existed, it will have a rootDocumentId recorded on it.
   if (existingRootDocumentId !== undefined) {
     return existingRootDocumentId
   } else {
+    // This is a new team, so create a new create a new rootDocumentId
     const handle = repo.create()
     const newRootDocumentId = handle.documentId
 
@@ -252,6 +256,6 @@ type TeamMessage = {
 
 const check = (obj: object) => {
   return Object.entries(obj)
-    .map(([key, value]) => `${value ? "✅" : "☐"}${key}`)
+    .map(([key, value]) => `${value ? "■" : "□"} ${key}`)
     .join(" ")
 }

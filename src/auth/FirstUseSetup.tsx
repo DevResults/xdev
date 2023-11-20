@@ -3,23 +3,60 @@ import { useState } from "react"
 import { JoinAsDevice } from "./JoinAsDevice"
 import { CreateTeam } from "./CreateTeam"
 import { JoinAsMember } from "./JoinAsMember"
+import { Button } from "../components"
 
 export const FirstUseSetup = ({ userName, onSetup }: Props) => {
   const [state, setState] = useState<State>("INITIAL")
 
+  const Card = ({
+    icon,
+    label,
+    buttonText,
+    state,
+    className,
+  }: {
+    icon: string
+    label: React.ReactNode
+    buttonText: string
+    state: State
+    className?: string
+  }) => (
+    <div className={`rounded-xl p-6 border-b ${className}`}>
+      <div className="text-center basis-1/3">
+        <span className="text-4xl">{icon}</span>
+        <p>{label}</p>
+        <Button
+          className="w-full text-center"
+          size="md"
+          onClick={() => setState(state)}
+        >
+          {buttonText}
+        </Button>
+      </div>
+    </div>
+  )
+
   if (state === "INITIAL") {
     return (
-      <div>
-        <button onClick={() => setState("JOIN_AS_MEMBER")}>
-          💌 I have an invitation to join a team
-        </button>
-        <button onClick={() => setState("JOIN_AS_DEVICE")}>
-          📱 I'm already on a team on another device
-        </button>
-        <p>OR</p>
-        <button onClick={() => setState("CREATE_TEAM")}>
-          🙋 I'm starting a new team
-        </button>
+      <div className="flex my-8 gap-8 content-center items-center">
+        <Card
+          icon="💌"
+          label="Have an invitation code?"
+          buttonText="Join a team"
+          state="JOIN_AS_MEMBER"
+        />
+        <Card
+          icon="📱"
+          label="Already joined on another device?"
+          buttonText="Authorize this device"
+          state="JOIN_AS_DEVICE"
+        />
+        <Card
+          icon="🙋"
+          label="Starting something new?"
+          buttonText="Create a team"
+          state="CREATE_TEAM"
+        />
       </div>
     )
   } else if (state === "JOIN_AS_MEMBER") {

@@ -5,6 +5,7 @@ export const Button = forwardRef(
   <T extends ButtonTag>(
     {
       children,
+      icon,
       size = "sm",
       color = "white",
       className = "",
@@ -26,7 +27,14 @@ export const Button = forwardRef(
       // pass on any other button or anchor props provided
       ...remainingProps,
     }
-    return createElement(tag, props, children)
+    return createElement(
+      tag,
+      props,
+      <span className="flex">
+        {icon ? <span className="text-[1.5em] mr-2">{icon}</span> : null}
+        {children}
+      </span>
+    )
   }
 )
 
@@ -38,6 +46,7 @@ type Props<T extends ButtonTag> =
     size?: "xs" | "sm" | "md" | "lg" | "xl"
     color?: "primary" | "secondary" | "white" | "neutral" | "danger" | "warning"
     tag?: T
+    icon?: string
   }
 
 type ElementType<T extends ButtonTag> = //

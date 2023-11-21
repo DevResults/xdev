@@ -1,9 +1,15 @@
 import { useState, useEffect } from "react"
 import { Button } from "../components"
-import { getRootDocumentId, setRootDocumentId } from "../util"
+import { useRootDocumentId } from "../hooks/useRootDocumentId"
+import { actions } from "../store"
+import { useDispatch } from "react-redux"
+import { DocumentId } from "@automerge/automerge-repo"
+const { setRootDocumentId } = actions
 
 export function Loading() {
+  const dispatch = useDispatch()
   const [hung, setHung] = useState(false)
+  const rootDocumentId = useRootDocumentId()
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -36,7 +42,7 @@ export function Loading() {
           </ul>
           <form
             onSubmit={() => {
-              setRootDocumentId(undefined)
+              dispatch(setRootDocumentId("undefined" as DocumentId))
             }}
           >
             <Button size="xs" type="submit">

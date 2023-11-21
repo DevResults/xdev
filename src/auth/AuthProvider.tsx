@@ -12,13 +12,17 @@ import {
   selectUser,
   selectUserName,
 } from "../store"
-import { AuthState } from "../types"
+import { AuthState, SharedState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { RequestUserName } from "./RequestUserName"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
+import { App } from "../App"
+import { RepoContext } from "@automerge/automerge-repo-react-hooks"
+import { DbProvider } from "../db"
 
-const { setDevice, setUser, setTeamId, setUserName } = actions
+const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
+  actions
 
 const storage = new IndexedDBStorageAdapter()
 
@@ -96,6 +100,7 @@ export const AuthProvider = ({ children }: Props) => {
 
             console.log("adding auth to team")
             auth.addTeam(newTeam)
+            setTeam(newTeam)
             console.log("done adding auth to team")
           }}
         />
@@ -103,22 +108,37 @@ export const AuthProvider = ({ children }: Props) => {
     )
   }
 
-  // if (rootDocumentId === undefined) {
-  //   const rootDocumentId = getRootDocumentId(team, repo)
-  //   dispatch(setRootDocumentId(rootDocumentId))
-  //   return <p>Creating rootDocumentId...</p>
-  // }
+  if (rootDocumentId === undefined && repo && team) {
+    // create an empty document
+    const handle = repo.create<SharedState>()
 
-  return "Success!"
-  // return (
-  //   <authContext.Provider value={{ device, user, team, auth }}>
-  //     <RepoContext.Provider value={repo}>
-  //       <DbProvider rootDocumentId={rootDocumentId}>
-  //         <App />
-  //       </DbProvider>
-  //     </RepoContext.Provider>
-  //   </authContext.Provider>
-  // )
+    // set its initial state
+    handle.change(s => (s.dones = []))
+
+    // get the document id
+    const id = handle.documentId
+
+    storeRootDocumentIdOnTeam(team, id)
+    dispatch(setRootDocumentId(id))
+  }
+
+  if (rootDocumentId && repo && team && auth && device) {
+    //This will work for now if we define the user as an existing user on USERS
+    //If not this will be a blank page.
+    //TODO: Add users list to the redux store and add new users to the USERS list
+    return (
+      <authContext.Provider value={{ device, user, team, auth }}>
+        <RepoContext.Provider value={repo}>
+          <DbProvider rootDocumentId={rootDocumentId!}>
+            <App />
+          </DbProvider>
+        </RepoContext.Provider>
+      </authContext.Provider>
+    )
+  } else {
+    //This will possibly be some error page we would like to show in the future
+    return "Something is not quite right!"
+  }
 }
 
 const getSyncServerWebsocketUrl = () => {

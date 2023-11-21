@@ -86,7 +86,7 @@ export const AuthProvider = ({ children }: Props) => {
         // Create new automerge-repo with broadcast channel and websocket adapters
         setRepo(
           new Repo({
-            peerId: device.deviceName as PeerId,
+            peerId: device.deviceId as PeerId,
             // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
             network: [socketAdapter],
             storage: storage,

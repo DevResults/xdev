@@ -1,6 +1,5 @@
-import { useRef } from "react"
-import { FirstUseWrapper } from "./FirstUseWrapper"
 import cx from "classnames"
+import { useRef } from "react"
 import { Button } from "../components"
 
 export const RequestUserName = ({

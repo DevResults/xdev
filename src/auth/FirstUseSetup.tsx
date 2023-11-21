@@ -28,6 +28,7 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
         <Button
           className="w-full text-center"
           size="md"
+          autoFocus={true}
           onClick={() => setState(state)}
         >
           {buttonText}

@@ -3,8 +3,9 @@ import { useAuth } from "../hooks/useAuth"
 import { User } from "../types"
 
 export function TeamMembers() {
-  const { authState } = useAuth()
-  const { device, userId, team } = authState
+  const authState = useAuth()
+  const { device, user, team } = authState
+  const { userId } = user
 
   const userBelongsToTeam = team.has(userId)
   const userIsAdmin = userBelongsToTeam && team.memberIsAdmin(userId)

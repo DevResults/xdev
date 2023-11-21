@@ -10,7 +10,8 @@ export function TeamMembers() {
   const userBelongsToTeam = team.has(userId)
   const userIsAdmin = userBelongsToTeam && team.memberIsAdmin(userId)
   const adminCount = () =>
-    team.members().filter((m: User) => team.memberIsAdmin(m.userId)).length
+    team.members().filter((m: Auth.Member) => team.memberIsAdmin(m.userId))
+      .length
 
   return (
     <table className="MemberTable w-full border-collapse text-sm my-3">

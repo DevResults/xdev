@@ -7,16 +7,14 @@ import { useDispatch } from "react-redux"
 import { Button } from "../components"
 import { useAuth } from "../hooks/useAuth"
 import { type SharedState } from "../types"
-import { setRootDocumentId } from "../util"
 
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import { actions } from "../store"
-
-const { saveAuthData } = actions
+const { setRootDocumentId } = actions
 
 export function Login() {
   const dispatch = useDispatch()
-  const { authState, setAuthState } = useAuth()
+  const authState = useAuth()
   const rootDocumentId = useRootDocumentId()
   console.log({ rootDocumentId })
   const repo = useRepo()
@@ -60,7 +58,7 @@ export function Login() {
     console.log("new team", team.id)
 
     // add new team to authProvider & AuthState
-    await authState.authProvider?.addTeam(team)
+    await authState.auth?.addTeam(team)
 
     // TODO: add sync server to team (before or after adding team to authProvider?)
     await addServerToTeam(team)
@@ -78,15 +76,15 @@ export function Login() {
 
     console.log("team messages", team.messages())
 
-    setRootDocumentId(id)
+    dispatch(setRootDocumentId(id))
 
-    setAuthState(prev => ({
-      ...prev,
-      team,
-    }))
+    // setAuthState((prev: any) => ({
+    //   ...prev,
+    //   team,
+    // }))
 
     // update LocalState
-    dispatch(saveAuthData({ ...authState, team }))
+    //dispatch(saveAuthData({ ...authState, team }))
   }
 
   const joinTeam = () => {
@@ -99,7 +97,7 @@ export function Login() {
   }
 
   const clearTeam = () => {
-    setRootDocumentId(undefined)
+    dispatch(setRootDocumentId("undefined" as DocumentId))
   }
 
   const isDevelopment =

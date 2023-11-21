@@ -7,7 +7,7 @@ import { TeamMembers } from "./TeamMembers"
 
 export const TeamAdmin = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const { authState } = useAuth()
+  const authState = useAuth()
 
   console.log("auth", authState)
 

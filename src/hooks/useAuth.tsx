@@ -7,6 +7,10 @@ export const useAuth = () => {
   if (context === undefined)
     throw Error("useAuth must be used within an AuthProvider")
 
-  const [authState, setAuthState] = context
-  return { authState, setAuthState }
+  return {
+    device: context!.device,
+    user: context!.user,
+    team: context!.team,
+    auth: context!.auth,
+  }
 }

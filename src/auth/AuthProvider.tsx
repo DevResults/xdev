@@ -3,7 +3,7 @@ import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirs
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
-import { createContext, useEffect, useState } from "react"
+import { createContext, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import {
   actions,

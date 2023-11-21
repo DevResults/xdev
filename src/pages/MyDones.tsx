@@ -8,7 +8,8 @@ import { selectUser } from "../store"
 import { LocalDate } from "@js-joda/core"
 
 export function MyDones() {
-  const { userId } = useSelector(selectUser)
+  const user = useSelector(selectUser)
+  const { userId } = user!
   const { start, end } = useSelectedWeek()
   const { forDateRange } = useDones()
 

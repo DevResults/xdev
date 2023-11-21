@@ -16,7 +16,6 @@ import { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { RequestUserName } from "./RequestUserName"
-import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 
 const { setDevice, setUser, setTeamId, setUserName } = actions
@@ -38,85 +37,14 @@ export const AuthProvider = ({ children }: Props) => {
   const [repo, setRepo] = useState<Repo>()
   const [serverReady, setServerReady] = useState(false)
 
-  useEffect(() => {
-    if (team === undefined) return
-    const ensureServerIsOnTeam = async () => {
-      console.log("ensuring server is on team")
-      // if the server is not already on the team, add it
-      const serverOnTeam = team
-        .servers() //
-        .find(server => server.host === getSyncServerDomain())
-      if (serverOnTeam === undefined) {
-        console.log("adding server to team")
-        await addServerToTeam(team)
-        setServerReady(true)
-        console.log("done adding server to team")
-
-        // TODO: make sure that we're not getting into a race condition here between the server
-        // having the team and the client starting to try to connect to it
-      } else {
-        console.log("server already on team")
-      }
+  if (userName === undefined) {
+    const onSubmit = (userName: string) => {
+      dispatch(setUserName(userName))
+      console.log("setUserName", userName)
     }
-
-    ensureServerIsOnTeam()
-  }, [team])
-
-  useEffect(() => {
-    if (device === undefined || team === undefined) return
-    if (auth === undefined) {
-      const auth = new LocalFirstAuthProvider({ user, device, storage })
-      console.log("created auth")
-      setAuth(auth)
-      return
-    }
-
-    if (repo === undefined) {
-      // Create and wrap network adapter for authenticated peer communication
-      if (serverReady) {
-        console.log("serverReady")
-        const shouldAutoReconnect = true
-        const socketAdapter = auth.wrap(
-          new BrowserWebSocketClientAdapter(
-            getSyncServerWebsocketUrl(),
-            shouldAutoReconnect
-          )
-        )
-
-        // Create new automerge-repo with broadcast channel and websocket adapters
-        setRepo(
-          new Repo({
-            peerId: device.deviceId as PeerId,
-            // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
-            network: [socketAdapter],
-            storage: storage,
-          })
-        )
-        console.log("created repo")
-      }
-    }
-  }, [team, serverReady, auth, repo])
-
-  console.log(
-    "Rendering AuthProvider",
-    check({ userName, device, user, team, teamId, auth, repo })
-  )
-
-  if (userName === undefined || device === undefined) {
     return (
       <FirstUseWrapper>
-        <RequestUserName
-          onSubmit={(userName: string) => {
-            dispatch(setUserName(userName))
-            console.log("setUserName", userName)
-
-            const deviceName = getDeviceNameFromUA()
-            const device = Auth.createDevice(userName, deviceName)
-
-            console.log("created device", device)
-            dispatch(setDevice(device))
-          }}
-        />
+        <RequestUserName onSubmit={onSubmit} />
       </FirstUseWrapper>
     )
   }
@@ -126,22 +54,49 @@ export const AuthProvider = ({ children }: Props) => {
       <FirstUseWrapper>
         <FirstUseSetup
           userName={userName}
-          onSetup={(newUser: Auth.UserWithSecrets, newTeam: Auth.Team) => {
+          onSetup={async (newDevice, newUser, newTeam) => {
             dispatch(setUser(newUser))
+            dispatch(setDevice(newDevice))
             dispatch(setTeamId(newTeam.id))
 
-            // TODO: when adding a device for an existing user, we won't have the user info until
-            // we connect and get the team.
-
+            console.log(newTeam.members(newUser.userId))
+            setTeam(newTeam)
             console.log("got team and user, creating auth %o", { newUser })
             const auth = new LocalFirstAuthProvider({
               user: newUser,
-              device,
+              device: newDevice,
               storage,
             })
-            auth.addTeam(newTeam)
             setAuth(auth)
-            setTeam(newTeam)
+
+            const shouldReconnect = true
+            const url = getSyncServerWebsocketUrl()
+            const adapter = new BrowserWebSocketClientAdapter(
+              url,
+              shouldReconnect
+            )
+            const authenticatedAdapter = auth.wrap(adapter)
+
+            // Create new automerge-repo with broadcast channel and websocket adapters
+            setRepo(
+              new Repo({
+                peerId: newDevice.deviceId as PeerId,
+                // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
+                network: [authenticatedAdapter],
+                storage: storage,
+              })
+            )
+            console.log("created repo")
+
+            await eventPromise(authenticatedAdapter, "ready")
+
+            console.log("adding server to team")
+            await addServerToTeam(newTeam)
+            console.log("done adding server to team")
+
+            console.log("adding auth to team")
+            auth.addTeam(newTeam)
+            console.log("done adding auth to team")
           }}
         />
       </FirstUseWrapper>
@@ -257,3 +212,6 @@ const check = (obj: object) => {
     .map(([key, value]) => `${value ? "■" : "□"} ${key}`)
     .join(" ")
 }
+
+export const eventPromise = (emitter: any, event: string) =>
+  new Promise<any>(resolve => emitter.once(event, (d: any) => resolve(d)))

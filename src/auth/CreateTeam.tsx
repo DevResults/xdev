@@ -1,24 +1,20 @@
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useState } from "react"
-import { useSelector } from "react-redux"
-import { selectDevice } from "../store"
-import { SetupCallback } from "./FirstUseSetup"
-import { assert } from "./assert"
 import { Button } from "../components"
+import { SetupCallback } from "./FirstUseSetup"
+import { createDevice } from "./createDevice"
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {
-  const device = useSelector(selectDevice)
-  assert(device, "Should have a device at this point")
-
   const [teamName, setTeamName] = useState<string>("")
 
   const createTeam = () => {
     if (!teamName || teamName.length === 0) return
+
     const user = Auth.createUser(userName)
+    const device = createDevice(user)
     const team = Auth.createTeam(teamName, { user, device })
-    console.log("created team", team)
-    onSetup(user, team)
+    onSetup(device, user, team)
   }
 
   return (
@@ -31,7 +27,7 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
       onSubmit={createTeam}
     >
       <p className="text-center">
-        <label htmlFor="userName">Enter a name for your team:</label>
+        <label htmlFor="teamName">Enter a name for your team:</label>
       </p>
 
       <div
@@ -53,6 +49,7 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
             "text-sm",
             "sm:text-base",
           ])}
+          placeholder=""
         />
         <Button
           type="button"

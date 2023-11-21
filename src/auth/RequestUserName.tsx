@@ -1,18 +1,13 @@
 import cx from "classnames"
 import { useRef } from "react"
 import { Button } from "../components"
+import { useState } from "react"
 
-export const RequestUserName = ({
-  onSubmit,
-}: {
-  onSubmit: (userName: string) => void
-}) => {
-  const userNameRef = useRef<HTMLInputElement>(null)
-  const submit = () => {
-    const userName = userNameRef.current?.value
-    if (userName !== undefined && userName !== "") {
-      onSubmit(userName)
-    }
+export const RequestUserName = ({ onSubmit }: Props) => {
+  const [userName, setUserName] = useState<string>("")
+  const submitUserName = () => {
+    if (userName === undefined || userName.length === 0) return
+    onSubmit(userName)
   }
   return (
     <form
@@ -21,7 +16,7 @@ export const RequestUserName = ({
         "w-full",
         "sm:w-[25em]",
       ])}
-      onSubmit={submit}
+      onSubmit={submitUserName}
     >
       <p className="text-center">
         <label htmlFor="userName">Enter your first name to get started:</label>
@@ -36,14 +31,10 @@ export const RequestUserName = ({
         <input
           id="userName"
           name="userName"
-          ref={userNameRef}
           type="text"
           autoFocus={true}
-          // prevent onepassword from autocompleting
-          readOnly
-          onFocus={e => e.target.removeAttribute("readOnly")}
-          onBlur={e => e.target.setAttribute("readOnly", "true")}
-          //
+          value={userName}
+          onChange={e => setUserName(e.target.value)}
           className={cx([
             "border py-1 px-3 flex-grow rounded-md font-bold",
             "text-sm",
@@ -56,11 +47,15 @@ export const RequestUserName = ({
           size="sm"
           color="primary"
           className="justify-center"
-          onClick={submit}
+          onClick={submitUserName}
         >
           Continue
         </Button>
       </div>
     </form>
   )
+}
+
+type Props = {
+  onSubmit: (userName: string) => void
 }

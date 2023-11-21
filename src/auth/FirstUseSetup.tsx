@@ -81,6 +81,7 @@ export type State =
   | "CREATE_TEAM"
 
 export type SetupCallback = (
+  device: Auth.DeviceWithSecrets,
   user: Auth.UserWithSecrets,
   team: Auth.Team
 ) => void

@@ -73,7 +73,6 @@ export default defineConfig({
     // wrapper has a module level variable to track JS side heap
     // allocations, and initializing this twice causes horrible breakage
     exclude: [
-      "@automerge/automerge-wasm",
       "@automerge/automerge-wasm/bundler/bindgen_bg.wasm",
       "@syntect/wasm",
     ],

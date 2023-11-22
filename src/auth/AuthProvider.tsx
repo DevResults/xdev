@@ -72,9 +72,9 @@ export const AuthProvider = ({ children }: Props) => {
             })
             setAuth(auth)
 
-            const reconnect = true
+            // const reconnect = true
             const url = getSyncServerWebsocketUrl()
-            const adapter = new BrowserWebSocketClientAdapter(url, reconnect)
+            const adapter = new BrowserWebSocketClientAdapter(url)
             const authenticatedAdapter = auth.wrap(adapter)
 
             // Create new automerge-repo with broadcast channel and websocket adapters

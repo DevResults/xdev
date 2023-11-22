@@ -82,14 +82,13 @@ export const AuthProvider = ({ children }: Props) => {
             const authenticatedAdapter = auth.wrap(adapter)
 
             // Create new automerge-repo with broadcast channel and websocket adapters
-            setRepo(
-              new Repo({
-                peerId: newDevice.deviceId as PeerId,
-                // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
-                network: [authenticatedAdapter],
-                storage: storage,
-              })
-            )
+            const repo = new Repo({
+              peerId: newDevice.deviceId as PeerId,
+              // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
+              network: [authenticatedAdapter],
+              storage: storage,
+            })
+            setRepo(repo)
             console.log("created repo")
 
             await eventPromise(authenticatedAdapter, "ready")
@@ -102,24 +101,16 @@ export const AuthProvider = ({ children }: Props) => {
             auth.addTeam(newTeam)
             setTeam(newTeam)
             console.log("done adding auth to team")
+
+            console.log("creating new root Document Id")
+            const id = getRootDocumentId(newTeam, repo)
+            console.log("done creating new root Document Id")
+
+            dispatch(setRootDocumentId(id))
           }}
         />
       </FirstUseWrapper>
     )
-  }
-
-  if (rootDocumentId === undefined && repo && team) {
-    // create an empty document
-    const handle = repo.create<SharedState>()
-
-    // set its initial state
-    handle.change(s => (s.dones = []))
-
-    // get the document id
-    const id = handle.documentId
-
-    storeRootDocumentIdOnTeam(team, id)
-    dispatch(setRootDocumentId(id))
   }
 
   if (rootDocumentId && repo && team && auth && device) {

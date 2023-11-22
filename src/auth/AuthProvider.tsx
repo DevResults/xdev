@@ -1,10 +1,14 @@
 import { DocumentId, PeerId, Repo } from "@automerge/automerge-repo"
 import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
+import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
 import { createContext, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
+import { App } from "../App"
+import { DbProvider } from "../db"
+import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import {
   actions,
   selectDevice,
@@ -12,14 +16,10 @@ import {
   selectUser,
   selectUserName,
 } from "../store"
-import { AuthState, SharedState } from "../types"
+import { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { RequestUserName } from "./RequestUserName"
-import { useRootDocumentId } from "../hooks/useRootDocumentId"
-import { App } from "../App"
-import { RepoContext } from "@automerge/automerge-repo-react-hooks"
-import { DbProvider } from "../db"
 
 const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
   actions
@@ -44,7 +44,6 @@ export const AuthProvider = ({ children }: Props) => {
   if (userName === undefined) {
     const onSubmit = (userName: string) => {
       dispatch(setUserName(userName))
-      console.log("setUserName", userName)
     }
     return (
       <FirstUseWrapper>
@@ -63,9 +62,9 @@ export const AuthProvider = ({ children }: Props) => {
             dispatch(setDevice(newDevice))
             dispatch(setTeamId(newTeam.id))
 
-            console.log(newTeam.members(newUser.userId))
             setTeam(newTeam)
-            console.log("got team and user, creating auth %o", { newUser })
+
+            // create lf/auth adapter for automerge-repo
             const auth = new LocalFirstAuthProvider({
               user: newUser,
               device: newDevice,
@@ -73,12 +72,9 @@ export const AuthProvider = ({ children }: Props) => {
             })
             setAuth(auth)
 
-            const shouldReconnect = true
+            const reconnect = true
             const url = getSyncServerWebsocketUrl()
-            const adapter = new BrowserWebSocketClientAdapter(
-              url,
-              shouldReconnect
-            )
+            const adapter = new BrowserWebSocketClientAdapter(url, reconnect)
             const authenticatedAdapter = auth.wrap(adapter)
 
             // Create new automerge-repo with broadcast channel and websocket adapters
@@ -89,22 +85,14 @@ export const AuthProvider = ({ children }: Props) => {
               storage: storage,
             })
             setRepo(repo)
-            console.log("created repo")
 
             await eventPromise(authenticatedAdapter, "ready")
 
-            console.log("adding server to team")
             await addServerToTeam(newTeam)
-            console.log("done adding server to team")
 
-            console.log("adding auth to team")
             auth.addTeam(newTeam)
-            setTeam(newTeam)
-            console.log("done adding auth to team")
 
-            console.log("creating new root Document Id")
             const id = getRootDocumentId(newTeam, repo)
-            console.log("done creating new root Document Id")
 
             dispatch(setRootDocumentId(id))
           }}

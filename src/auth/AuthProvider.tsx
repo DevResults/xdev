@@ -102,9 +102,6 @@ export const AuthProvider = ({ children }: Props) => {
   }
 
   if (rootDocumentId && repo && team && auth && device) {
-    //This will work for now if we define the user as an existing user on USERS
-    //If not this will be a blank page.
-    //TODO: Add users list to the redux store and add new users to the USERS list
     return (
       <authContext.Provider value={{ device, user, team, auth }}>
         <RepoContext.Provider value={repo}>
@@ -114,10 +111,9 @@ export const AuthProvider = ({ children }: Props) => {
         </RepoContext.Provider>
       </authContext.Provider>
     )
-  } else {
-    //This will possibly be some error page we would like to show in the future
-    return "Something is not quite right!"
   }
+
+  return null
 }
 
 const getSyncServerWebsocketUrl = () => {

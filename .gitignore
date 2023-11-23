@@ -107,3 +107,7 @@ dist
 .vscode/settings.json
 .vscode/settings.local.json
 .dev-sync-server-data
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

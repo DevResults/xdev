@@ -37,20 +37,20 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
     </div>
   )
 
-  if (state === "INITIAL") {
-    return (
-      <div className="flex my-8 gap-8 content-center items-center">
-        <Card
-          icon="💌"
-          label="Have an invitation code?"
-          buttonText="Join a team"
-          state="JOIN_AS_MEMBER"
-        />
-        <Card
-          icon="📱"
-          label="Already joined on another device?"
-          buttonText="Authorize this device"
-          state="JOIN_AS_DEVICE"
+    if (state === "INITIAL") {
+      return (
+        <div className="flex my-8 gap-8 content-center items-center">
+          <Card
+            icon="💌"
+            label="Have an invitation code?"
+            buttonText="Join a team"
+            state="JOIN_AS_MEMBER"
+          />
+          <Card
+            icon="📱"
+            label="Already joined on another device?"
+            buttonText="Authorize this device"
+            state="JOIN_AS_DEVICE"
         />
         <Card
           icon="🙋"

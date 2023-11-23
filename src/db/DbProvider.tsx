@@ -3,13 +3,15 @@ import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
 import type { DoneData, SharedState } from "../types"
 import { db } from "./db"
+import { useRootDocumentId } from "../hooks/useRootDocumentId"
 
 export type DoneLookup = Record<DocumentId, DoneData>
 
 export const DbContext = createContext(db)
 
-export const DbProvider = ({ children, rootDocumentId }: Props) => {
+export const DbProvider = ({ children }: Props) => {
   const repo = useRepo()
+  const rootDocumentId = useRootDocumentId()
 
   // `state` is our shared state. `state.dones` is a list of ids
   const [state] = useDocument<SharedState>(rootDocumentId)
@@ -45,5 +47,4 @@ export const DbProvider = ({ children, rootDocumentId }: Props) => {
 
 type Props = {
   children: React.ReactNode
-  rootDocumentId: DocumentId
 }

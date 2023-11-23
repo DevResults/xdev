@@ -104,11 +104,7 @@ export const AuthProvider = ({ children }: Props) => {
   if (rootDocumentId && repo && team && auth && device) {
     return (
       <authContext.Provider value={{ device, user, team, auth }}>
-        <RepoContext.Provider value={repo}>
-          <DbProvider rootDocumentId={rootDocumentId!}>
-            <App />
-          </DbProvider>
-        </RepoContext.Provider>
+        <RepoContext.Provider value={repo}>{children}</RepoContext.Provider>
       </authContext.Provider>
     )
   }

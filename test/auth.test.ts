@@ -24,4 +24,29 @@ describe("Create team", () => {
     // check for user name
     await expect(page.getByText("Herb Caudill")).toBeVisible()
   })
+
+  test("persists the newly created team", async ({ page }) => {
+    // provide first name
+    await page.getByRole("textbox").fill("herb")
+    await page.getByRole("button").click()
+
+    // press "create a team"
+    await page.getByRole("button", { name: "Create" }).click()
+
+    // provide team name
+    await page.getByRole("textbox").fill("DevResults")
+    await page.getByRole("button").click()
+
+    // click on user menu
+    await page.getByRole("button", { name: "Herb Caudill" }).click()
+    // check for user name
+    await expect(page.getByText("Herb Caudill")).toBeVisible()
+
+    await page.reload()
+
+    // click on user menu
+    await page.getByRole("button", { name: "Herb Caudill" }).click()
+    // check for user name
+    await expect(page.getByText("Herb Caudill")).toBeVisible()
+  })
 })

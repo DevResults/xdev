@@ -1,13 +1,9 @@
-import { DocumentId, PeerId, Repo } from "@automerge/automerge-repo"
+import { Repo } from "@automerge/automerge-repo"
 import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
-import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
-import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
-import { createContext, useState } from "react"
+import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { App } from "../App"
-import { DbProvider } from "../db"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import {
   actions,
@@ -19,12 +15,14 @@ import {
 import { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
+import { LoadStatus } from "./LoadStatus"
 import { RequestUserName } from "./RequestUserName"
+import { addServerToTeam } from "./addServerToTeam"
+import { createRepoWithAuth } from "./createRepoWithAuth"
+import { getRootDocumentId } from "./getRootDocumentId"
 
 const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
   actions
-
-const storage = new IndexedDBStorageAdapter()
 
 export const authContext = createContext<AuthState | null>(null)
 
@@ -39,152 +37,75 @@ export const AuthProvider = ({ children }: Props) => {
   const [team, setTeam] = useState<Auth.Team>()
   const [auth, setAuth] = useState<LocalFirstAuthProvider>()
   const [repo, setRepo] = useState<Repo>()
-  const [serverReady, setServerReady] = useState(false)
 
-  if (userName === undefined) {
-    const onSubmit = (userName: string) => {
-      dispatch(setUserName(userName))
-    }
+  useEffect(
+    () => {
+      if (device && user && teamId && (!auth || !repo)) {
+        // We've used the app before. Instantiate the auth provider and the repo, get the team from the auth provider's storage.
+        createRepoWithAuth(user, device).then(({ auth, repo }) => {
+          const team = auth.getTeam(teamId)
+          const rootDocumentId = getRootDocumentId(team, repo)
+          dispatch(setRootDocumentId(rootDocumentId))
+          setTeam(team)
+          setAuth(auth)
+          setRepo(repo)
+        })
+      }
+    },
+    [] // only run this effect on first render
+  )
+
+  if (!userName)
     return (
       <FirstUseWrapper>
-        <RequestUserName onSubmit={onSubmit} />
+        <RequestUserName
+          onSubmit={(userName: string) => {
+            dispatch(setUserName(userName))
+          }}
+        />
       </FirstUseWrapper>
     )
-  }
 
-  if (user === undefined || teamId === undefined) {
+  // scenarios:
+
+  if (!device || !user || !teamId) {
+    // first time using the app: obtain device, user, and team
     return (
       <FirstUseWrapper>
         <FirstUseSetup
           userName={userName}
-          onSetup={async (newDevice, newUser, newTeam) => {
-            dispatch(setUser(newUser))
-            dispatch(setDevice(newDevice))
-            dispatch(setTeamId(newTeam.id))
+          onSetup={async (device, user, team) => {
+            const { auth, repo } = await createRepoWithAuth(user, device)
+            await addServerToTeam(team)
+            auth.addTeam(team)
+            const rootDocumentId = getRootDocumentId(team, repo)
 
-            setTeam(newTeam)
+            // Store these in local storage
+            dispatch(setUser(user))
+            dispatch(setDevice(device))
+            dispatch(setTeamId(team.id))
+            dispatch(setRootDocumentId(rootDocumentId))
 
-            // create lf/auth adapter for automerge-repo
-            const auth = new LocalFirstAuthProvider({
-              user: newUser,
-              device: newDevice,
-              storage,
-            })
+            // Store these in component state
+            setTeam(team)
             setAuth(auth)
-
-            // const reconnect = true
-            const url = getSyncServerWebsocketUrl()
-            const adapter = new BrowserWebSocketClientAdapter(url)
-            const authenticatedAdapter = auth.wrap(adapter)
-
-            // Create new automerge-repo with broadcast channel and websocket adapters
-            const repo = new Repo({
-              peerId: newDevice.deviceId as PeerId,
-              // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
-              network: [authenticatedAdapter],
-              storage: storage,
-            })
             setRepo(repo)
-
-            await eventPromise(authenticatedAdapter, "ready")
-
-            await addServerToTeam(newTeam)
-
-            auth.addTeam(newTeam)
-
-            const id = getRootDocumentId(newTeam, repo)
-
-            dispatch(setRootDocumentId(id))
           }}
         />
       </FirstUseWrapper>
     )
   }
 
-  if (rootDocumentId && repo && team && auth && device) {
+  if (rootDocumentId && repo && team && auth) {
     return (
       <authContext.Provider value={{ device, user, team, auth }}>
         <RepoContext.Provider value={repo}>{children}</RepoContext.Provider>
       </authContext.Provider>
     )
   }
-
-  return null
-}
-
-const getSyncServerWebsocketUrl = () => {
-  const protocol = window.location.protocol.replace("http", "ws")
-  return `${protocol}//${getSyncServerDomain()}${getSyncServerPort()}`
-}
-
-const getSyncServerUrl = () => {
-  const protocol = window.location.protocol
-  return `${protocol}//${getSyncServerDomain()}${getSyncServerPort()}`
-}
-
-const getSyncServerDomain = () => {
-  if (process.env.NODE_ENV === "production") {
-    // TODO: get this from an env variable or something
-    return "sync.xdev.devresults.com"
-  } else {
-    return window.location.hostname
-  }
-}
-
-const getSyncServerPort = () => {
-  if (process.env.NODE_ENV === "production") {
-    // TODO: get this from an env variable or something
-    return ""
-  } else {
-    return window.location.port ? ":3030" : ""
-  }
-}
-
-const getRootDocumentId = (team: Auth.Team, repo: Repo): DocumentId => {
-  const existingRootDocumentId = getRootDocumentIdFromTeam(team)
-  // If this team already existed, it will have a rootDocumentId recorded on it.
-  if (existingRootDocumentId !== undefined) {
-    return existingRootDocumentId
-  } else {
-    // This is a new team, so create a new create a new rootDocumentId
-    const handle = repo.create()
-    const newRootDocumentId = handle.documentId
-
-    storeRootDocumentIdOnTeam(team, newRootDocumentId)
-    return newRootDocumentId
-  }
-}
-
-const getRootDocumentIdFromTeam = (team: Auth.Team): DocumentId | undefined => {
-  // find the last message of type ROOT_DOCUMENT_ID
-  return team
-    .messages<TeamMessage>()
-    .filter(message => message.type === "ROOT_DOCUMENT_ID")
-    .pop()?.payload
-}
-
-const storeRootDocumentIdOnTeam = (team: Auth.Team, id: DocumentId) => {
-  team.addMessage({ type: "ROOT_DOCUMENT_ID", payload: id })
-}
-
-const addServerToTeam = async (team: Auth.Team) => {
-  const url = getSyncServerUrl()
-  // get the server's public keys
-  const response = await fetch(`${url}/keys`)
-  const keys = await response.json()
-
-  // add the server's public keys to the team
-  team.addServer({ host: getSyncServerDomain(), keys })
-
-  // register the team with the server
-  await fetch(`${url}/teams`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      serializedGraph: team.save(),
-      teamKeyring: team.teamKeyring(),
-    }),
-  })
+  return (
+    <LoadStatus objects={{ user, device, team, auth, repo, rootDocumentId }} />
+  )
 }
 
 type Props = {
@@ -192,17 +113,3 @@ type Props = {
   deviceName?: string
   children?: React.ReactNode
 }
-
-type TeamMessage = {
-  type: "ROOT_DOCUMENT_ID"
-  payload: DocumentId
-} // | { type: "OTHER_TYPE"; payload: {...}}
-
-const check = (obj: object) => {
-  return Object.entries(obj)
-    .map(([key, value]) => `${value ? "■" : "□"} ${key}`)
-    .join(" ")
-}
-
-export const eventPromise = (emitter: any, event: string) =>
-  new Promise<any>(resolve => emitter.once(event, (d: any) => resolve(d)))

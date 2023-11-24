@@ -4,6 +4,7 @@ import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import { actions } from "../store"
 import { useDispatch } from "react-redux"
 import { DocumentId } from "@automerge/automerge-repo"
+import { Spinner } from "../components/Spinner"
 const { setRootDocumentId } = actions
 
 export function Loading() {
@@ -25,7 +26,7 @@ export function Loading() {
     <div className="flex flex-col w-full mt-24 items-center">
       <div className="flex flex-col space-y-3 w-[20em]">
         <h1 className="text-lg font-bold flex items-center space-x-2">
-          <span className="block animate-spin rounded-full h-4 w-4 border-2 border-black border-r-gray-200"></span>
+          <Spinner />
           <span>Loading...</span>
         </h1>
 

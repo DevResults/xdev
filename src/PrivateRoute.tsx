@@ -9,6 +9,7 @@ import { type SharedState } from "./types"
  */
 export const PrivateRoute = ({ children }: PrivateRoutePropTypes) => {
   const rootDocumentId = useRootDocumentId()
+  // TODO: does useDocument need an AutomergeUrl?
   const [state] = useDocument<SharedState>(rootDocumentId)
 
   // If we don't have a root id, we need to get one

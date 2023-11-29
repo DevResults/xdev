@@ -1,8 +1,8 @@
 import { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
 import type {
-  LocalFirstAuthProvider,
+  AuthProvider,
   ShareId,
-} from "@automerge/automerge-repo-auth-localfirst"
+} from "@localfirst/auth-provider-automerge-repo"
 import * as Auth from "@localfirst/auth"
 
 /** Unix timestamp (nominal type) */
@@ -25,7 +25,7 @@ export type AuthState = {
   device: Auth.DeviceWithSecrets
   user: Auth.UserWithSecrets
   team: Auth.Team
-  auth: LocalFirstAuthProvider
+  auth: AuthProvider
 }
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */

@@ -1,5 +1,5 @@
 import fs from "fs"
-import { LocalFirstAuthSyncServer } from "@automerge/automerge-repo-auth-localfirst-syncserver"
+import { LocalFirstAuthSyncServer } from "@localfirst/auth-syncserver"
 
 const storageDir = ".dev-sync-server-data"
 

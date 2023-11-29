@@ -5,6 +5,6 @@ import { authContext } from "../auth"
 export const useAuth = () => {
   const context = useContext(authContext)
   if (context === null)
-    throw Error("useAuth must be used within an AuthProvider")
+    throw Error("useAuth must be used within a LocalFirstAuthProvider")
   return context
 }

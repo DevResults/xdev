@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
 
 import { initialState } from "./initialState"
 import * as Auth from "@localfirst/auth"
-import { ShareId } from "@automerge/automerge-repo-auth-localfirst"
+import { ShareId } from "@localfirst/auth-provider-automerge-repo"
 import { DocumentId } from "@automerge/automerge-repo"
 
 const slice = createSlice({

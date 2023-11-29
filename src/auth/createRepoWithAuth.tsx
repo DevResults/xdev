@@ -1,5 +1,5 @@
 import { PeerId, Repo } from "@automerge/automerge-repo"
-import { LocalFirstAuthProvider } from "@automerge/automerge-repo-auth-localfirst"
+import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
@@ -11,7 +11,7 @@ export async function createRepoWithAuth(
   device: Auth.DeviceWithSecrets
 ) {
   const storage = new IndexedDBStorageAdapter()
-  const auth = new LocalFirstAuthProvider({ user, device, storage })
+  const auth = new AuthProvider({ user, device, storage })
 
   const url = getSyncServerWebsocketUrl()
   const adapter = new BrowserWebSocketClientAdapter(url)

@@ -27,7 +27,7 @@
     "@automerge/automerge": "^2.1.7",
     "@localfirst/auth-provider-automerge-repo": "link:../../local-first-web/auth/packages/auth-provider-automerge-repo",
     "@localfirst/auth-syncserver": "link:../../local-first-web/auth/packages/auth-syncserver",
-    "@localfirst/auth": "^5.0.0",
+    "@localfirst/auth": "link:../../local-first-web/auth/packages/auth",
     "express": "^4.18.1",
     "ua-parser-js": "^1.0.37",
     "ws": "^8.7.0"

@@ -13,13 +13,13 @@ import {
   selectUserName,
 } from "../store"
 import { AuthState } from "../types"
-// import { FirstUseSetup } from "./FirstUseSetup"
-// import { FirstUseWrapper } from "./FirstUseWrapper"
-// import { LoadStatus } from "./LoadStatus"
-// import { RequestUserName } from "./RequestUserName"
-// import { addServerToTeam } from "./addServerToTeam"
-// import { createRepoWithAuth } from "./createRepoWithAuth"
-// import { getRootDocumentId } from "./getRootDocumentId"
+import { FirstUseSetup } from "./FirstUseSetup"
+import { FirstUseWrapper } from "./FirstUseWrapper"
+import { LoadStatus } from "./LoadStatus"
+import { RequestUserName } from "./RequestUserName"
+import { addServerToTeam } from "./addServerToTeam"
+import { createRepoWithAuth } from "./createRepoWithAuth"
+import { getRootDocumentId } from "./getRootDocumentId"
 
 const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
   actions
@@ -38,76 +38,74 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
   const [auth, setAuth] = useState<AuthProvider>()
   const [repo, setRepo] = useState<Repo>()
 
-  // useEffect(
-  //   () => {
-  //     if (device && user && teamId && (!auth || !repo)) {
-  //       // We've used the app before. Instantiate the auth provider and the repo, get the team from the auth provider's storage.
-  //       createRepoWithAuth(user, device).then(({ auth, repo }) => {
-  //         const team = auth.getTeam(teamId)
-  //         const rootDocumentId = getRootDocumentId(team, repo)
-  //         dispatch(setRootDocumentId(rootDocumentId))
-  //         setTeam(team)
-  //         setAuth(auth)
-  //         setRepo(repo)
-  //       })
-  //     }
-  //   },
-  //   [] // only run this effect on first render
-  // )
+  useEffect(
+    () => {
+      if (device && user && teamId && (!auth || !repo)) {
+        // We've used the app before. Instantiate the auth provider and the repo, get the team from the auth provider's storage.
+        createRepoWithAuth(user, device).then(({ auth, repo }) => {
+          const team = auth.getTeam(teamId)
+          const rootDocumentId = getRootDocumentId(team, repo)
+          dispatch(setRootDocumentId(rootDocumentId))
+          setTeam(team)
+          setAuth(auth)
+          setRepo(repo)
+        })
+      }
+    },
+    [] // only run this effect on first render
+  )
 
-  // if (!userName)
-  //   return (
-  //     <FirstUseWrapper>
-  //       <RequestUserName
-  //         onSubmit={(userName: string) => {
-  //           dispatch(setUserName(userName))
-  //         }}
-  //       />
-  //     </FirstUseWrapper>
-  //   )
+  if (!userName)
+    return (
+      <FirstUseWrapper>
+        <RequestUserName
+          onSubmit={(userName: string) => {
+            dispatch(setUserName(userName))
+          }}
+        />
+      </FirstUseWrapper>
+    )
 
-  // // scenarios:
+  // scenarios:
 
-  // if (!device || !user || !teamId) {
-  //   // first time using the app: obtain device, user, and team
-  //   return (
-  //     <FirstUseWrapper>
-  //       <FirstUseSetup
-  //         userName={userName}
-  //         onSetup={async (device, user, team) => {
-  //           const { auth, repo } = await createRepoWithAuth(user, device)
-  //           await addServerToTeam(team)
-  //           auth.addTeam(team)
-  //           const rootDocumentId = getRootDocumentId(team, repo)
+  if (!device || !user || !teamId) {
+    // first time using the app: obtain device, user, and team
+    return (
+      <FirstUseWrapper>
+        <FirstUseSetup
+          userName={userName}
+          onSetup={async (device, user, team) => {
+            const { auth, repo } = await createRepoWithAuth(user, device)
+            await addServerToTeam(team)
+            auth.addTeam(team)
+            const rootDocumentId = getRootDocumentId(team, repo)
 
-  //           // Store these in local storage
-  //           dispatch(setUser(user))
-  //           dispatch(setDevice(device))
-  //           dispatch(setTeamId(team.id))
-  //           dispatch(setRootDocumentId(rootDocumentId))
+            // Store these in local storage
+            dispatch(setUser(user))
+            dispatch(setDevice(device))
+            dispatch(setTeamId(team.id))
+            dispatch(setRootDocumentId(rootDocumentId))
 
-  //           // Store these in component state
-  //           setTeam(team)
-  //           setAuth(auth)
-  //           setRepo(repo)
-  //         }}
-  //       />
-  //     </FirstUseWrapper>
-  //   )
-  // }
+            // Store these in component state
+            setTeam(team)
+            setAuth(auth)
+            setRepo(repo)
+          }}
+        />
+      </FirstUseWrapper>
+    )
+  }
 
-  // if (rootDocumentId && repo && team && auth) {
-  //   return (
-  //     <authContext.Provider value={{ device, user, team, auth }}>
-  //       <RepoContext.Provider value={repo}>{children}</RepoContext.Provider>
-  //     </authContext.Provider>
-  //   )
-  // }
-  // return (
-  //   <LoadStatus objects={{ user, device, team, auth, repo, rootDocumentId }} />
-  // )
-
-  return null
+  if (rootDocumentId && repo && team && auth) {
+    return (
+      <authContext.Provider value={{ device, user, team, auth }}>
+        <RepoContext.Provider value={repo}>{children}</RepoContext.Provider>
+      </authContext.Provider>
+    )
+  }
+  return (
+    <LoadStatus objects={{ user, device, team, auth, repo, rootDocumentId }} />
+  )
 }
 
 type Props = {

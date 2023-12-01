@@ -1,52 +1,25 @@
-import { test, expect, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
+import { XdevPage } from "./helpers/xdevPage"
+import "./helpers/toBeLoggedIn"
 
 const { describe } = test
 
-test.beforeEach(async ({ page }) => {
-  await page.goto("/")
-})
-
 describe("Create team", () => {
-  test("signs user in", async ({ page }) => {
-    // provide first name
-    await page.getByRole("textbox").fill("herb")
-    await page.getByRole("button").click()
-
-    // press "create a team"
-    await page.getByRole("button", { name: "Create" }).click()
-
-    // provide team name
-    await page.getByRole("textbox").fill("DevResults")
-    await page.getByRole("button").click()
-
-    // click on user menu
-    await page.getByRole("button", { name: "Herb Caudill" }).click()
-    // check for user name
-    await expect(page.getByText("Herb Caudill")).toBeVisible()
+  test("creates a team", async ({ page }) => {
+    const xdev = new XdevPage(page)
+    await xdev.goto()
+    await xdev.createTeam()
+    await expect(page).toBeLoggedIn()
   })
 
   test("persists the newly created team", async ({ page }) => {
-    // provide first name
-    await page.getByRole("textbox").fill("herb")
-    await page.getByRole("button").click()
-
-    // press "create a team"
-    await page.getByRole("button", { name: "Create" }).click()
-
-    // provide team name
-    await page.getByRole("textbox").fill("DevResults")
-    await page.getByRole("button").click()
-
-    // click on user menu
-    await page.getByRole("button", { name: "Herb Caudill" }).click()
-    // check for user name
-    await expect(page.getByText("Herb Caudill")).toBeVisible()
+    const xdev = new XdevPage(page)
+    await xdev.goto()
+    await xdev.createTeam()
+    await expect(page).toBeLoggedIn()
 
     await page.reload()
 
-    // click on user menu
-    await page.getByRole("button", { name: "Herb Caudill" }).click()
-    // check for user name
-    await expect(page.getByText("Herb Caudill")).toBeVisible()
+    await expect(page).toBeLoggedIn()
   })
 })

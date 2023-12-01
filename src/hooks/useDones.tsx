@@ -1,5 +1,9 @@
 import { type LocalDate } from "@js-joda/core"
-import { AutomergeUrl, type DocumentId } from "@automerge/automerge-repo"
+import {
+  AutomergeUrl,
+  stringifyAutomergeUrl,
+  type DocumentId,
+} from "@automerge/automerge-repo"
 import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
 
@@ -14,6 +18,7 @@ import type {
 import { selectUser } from "../store"
 import { useDb } from "./useDb"
 import { useRootDocumentId } from "./useRootDocumentId"
+import { assert } from "../auth/assert"
 
 export const useDones = () => {
   const rootDocumentId = useRootDocumentId()
@@ -26,7 +31,10 @@ export const useDones = () => {
   const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids
-  const [, changeState] = useDocument<SharedState>(rootDocumentId)
+  assert(rootDocumentId)
+  const [, changeState] = useDocument<SharedState>(
+    stringifyAutomergeUrl({ documentId: rootDocumentId })
+  )
 
   // READ
   // these return dexie queries to be used with useLiveQuery
@@ -62,6 +70,8 @@ export const useDones = () => {
       t.likes = likes
       t.timestamp = Date.now() as Timestamp
     })
+
+    console.log("adding done", content)
 
     // update state with new done
     changeState(s => {

@@ -77,7 +77,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
           onSetup={async (device, user, team) => {
             const { auth, repo } = await createRepoWithAuth(user, device)
             await addServerToTeam(team)
-            auth.addTeam(team)
+            await auth.addTeam(team)
             const rootDocumentId = getRootDocumentId(team, repo)
 
             // Store these in local storage

@@ -1,7 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit"
-
 import type { LocalState } from "../types"
-
 import { initialState } from "./initialState"
 import { reducer } from "./reducer"
 

@@ -36,7 +36,7 @@ export function TeamDones() {
           </h2>
           {/* user's dones */}
           <ul className="flex flex-col font-normal text-gray-700 dark:text-gray-400 divide-y">
-            {byUser[userId]?.map(({ id: id }) => (
+            {byUser[userId]?.map(({ id }) => (
               <DoneDisplay key={id} doneId={id} className="py-1" />
             ))}
           </ul>

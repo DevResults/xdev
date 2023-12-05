@@ -5,9 +5,7 @@ import {
   Route,
   Routes,
 } from "react-router-dom"
-
 import { AppFrame } from "./AppFrame"
-
 import { ErrorPage, MyDones, TeamDones } from "./pages"
 import { PrivateRoute } from "./PrivateRoute"
 import { getSunday } from "./util"

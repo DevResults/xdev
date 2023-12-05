@@ -1,3 +1,4 @@
+import process from "node:process"
 import { defineConfig, devices } from "@playwright/test"
 
 const isPlaywrightUI = process.env.PLAYWRIGHT_UI === "1"

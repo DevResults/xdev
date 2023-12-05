@@ -1,13 +1,13 @@
 import cx from "classnames"
 import { useState } from "react"
-import { useDispatch } from "react-redux"
+// import { useDispatch } from "react-redux"
 import { Button } from "../components"
 // import { actions } from "../store"
 
 // const { createUserWithDevice } = actions
 
 export function Welcome() {
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
   const [userName, setUserName] = useState("")
   const [deviceName, setDeviceName] = useState("")
 

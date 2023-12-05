@@ -1,9 +1,8 @@
 import { LocalDate } from "@js-joda/core"
 import { parse } from "csv-parse/sync"
 import { useState } from "react"
-
 import { useDones } from "../hooks"
-import { type DoneData } from "../types"
+import type { DoneData } from "../types"
 import { USERS } from "../users"
 import { Button } from "./Button"
 import { Dialog } from "./Dialog"

@@ -1,9 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 
 export class XdevPage {
-  readonly page: Page
-
-  constructor(page: Page) {
+  constructor(readonly page: Page) {
     this.page = page
   }
 

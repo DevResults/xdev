@@ -6,7 +6,7 @@ export const addServerToTeam = async (team: Auth.Team) => {
 
   // get the server's public keys
   const response = await fetch(`${url}/keys`)
-  const keys = await response.json()
+  const keys = (await response.json()) as Auth.Keyset
 
   // add the server's public keys to the team
   team.addServer({ host: getSyncServerDomain(), keys })

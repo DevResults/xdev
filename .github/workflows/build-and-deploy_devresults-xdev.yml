@@ -18,10 +18,11 @@ jobs:
 
       - name: install dependencies, test, and build
         run: |
-          yarn install
-          yarn lint 
-          yarn test 
-          yarn build
+          pnpm install
+          pnpm lint
+          pnpm test
+          pnpm test:pw
+          pnpm build
 
       - name: delete node modules for speedier deploys
         run: |

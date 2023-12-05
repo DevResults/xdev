@@ -2,9 +2,7 @@ import { type AutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
 import { useSelector } from "react-redux"
-
 import type { DoneData } from "../types"
-
 import { selectUser } from "../store"
 import { Likes } from "./Likes"
 

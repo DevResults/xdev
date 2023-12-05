@@ -1,5 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-
 import { formatDateRange } from ".."
 
 describe("formatDateRange", () => {

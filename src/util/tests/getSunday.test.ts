@@ -1,5 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-
 import { getSunday } from ".."
 
 describe("getPreviousSunday", () => {

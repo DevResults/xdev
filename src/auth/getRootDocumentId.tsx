@@ -1,8 +1,8 @@
-import { DocumentId, Repo } from "@automerge/automerge-repo"
-import * as Auth from "@localfirst/auth"
+import type { DocumentId, Repo } from "@automerge/automerge-repo"
+import type * as Auth from "@localfirst/auth"
+import type { SharedState } from "../types"
 import { storeRootDocumentIdOnTeam } from "./storeRootDocumentIdOnTeam"
 import { getRootDocumentIdFromTeam } from "./getRootDocumentIdFromTeam"
-import { SharedState } from "../types"
 
 export const getRootDocumentId = (team: Auth.Team, repo: Repo): DocumentId => {
   const existingRootDocumentId = getRootDocumentIdFromTeam(team)

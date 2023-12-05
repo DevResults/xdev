@@ -17,6 +17,8 @@ jobs:
           node-version: "18.x"
       
       - uses: pnpm/action-setup@v2
+        with:
+            version: 8
       
       - name: install dependencies, test, and build
         run: |

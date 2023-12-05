@@ -37,7 +37,8 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
     </div>
   )
 
-    if (state === "INITIAL") {
+  switch (state) {
+    case "INITIAL": {
       return (
         <div className="flex my-8 gap-8 content-center items-center">
           <Card
@@ -51,21 +52,29 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
             label="Already joined on another device?"
             buttonText="Authorize this device"
             state="JOIN_AS_DEVICE"
-        />
-        <Card
-          icon="🙋"
-          label="Starting something new?"
-          buttonText="Create a team"
-          state="CREATE_TEAM"
-        />
-      </div>
-    )
-  } else if (state === "JOIN_AS_MEMBER") {
-    return <JoinAsMember userName={userName} onSetup={onSetup} />
-  } else if (state === "JOIN_AS_DEVICE") {
-    return <JoinAsDevice userName={userName} onSetup={onSetup} />
-  } else if (state === "CREATE_TEAM") {
-    return <CreateTeam userName={userName} onSetup={onSetup} />
+          />
+          <Card
+            icon="🙋"
+            label="Starting something new?"
+            buttonText="Create a team"
+            state="CREATE_TEAM"
+          />
+        </div>
+      )
+    }
+
+    case "JOIN_AS_MEMBER": {
+      return <JoinAsMember userName={userName} onSetup={onSetup} />
+    }
+
+    case "JOIN_AS_DEVICE": {
+      return <JoinAsDevice userName={userName} onSetup={onSetup} />
+    }
+
+    case "CREATE_TEAM": {
+      return <CreateTeam userName={userName} onSetup={onSetup} />
+    }
+    // No default
   }
 }
 

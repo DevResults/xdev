@@ -6,6 +6,6 @@ export function assert<T>(
 
 export function assert(value: any, message?: string) {
   if (value === false || value === null || value === undefined) {
-    throw new Error(message || "Assertion failed")
+    throw new Error(message ?? "Assertion failed")
   }
 }

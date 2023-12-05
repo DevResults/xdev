@@ -1,8 +1,7 @@
 import { useState } from "react"
-
+import { useAuth } from "../hooks/useAuth"
 import { Button } from "./Button"
 import { Dialog } from "./Dialog"
-import { useAuth } from "../hooks/useAuth"
 import { TeamMembers } from "./TeamMembers"
 
 export const TeamAdmin = () => {
@@ -30,7 +29,7 @@ export const TeamAdmin = () => {
         onClose={onCancel}
         children={
           <div className="flex flex-col space-y-4">
-            <p>Team: {authState.team?.teamName}</p>
+            <p>Team: {authState?.team?.teamName}</p>
             <p>Members:</p>
             <TeamMembers />
           </div>

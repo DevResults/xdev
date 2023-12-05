@@ -18,12 +18,12 @@
     "test:pw:ui": "pnpm test:pw --ui"
   },
   "dependencies": {
-    "@automerge/automerge-repo-network-broadcastchannel": "^1.0.17",
-    "@automerge/automerge-repo-network-websocket": "^1.0.17",
-    "@automerge/automerge-repo-react-hooks": "^1.0.17",
-    "@automerge/automerge-repo-storage-indexeddb": "^1.0.17",
-    "@automerge/automerge-repo-storage-nodefs": "^1.0.17",
-    "@automerge/automerge-repo": "^1.0.17",
+    "@automerge/automerge-repo-network-broadcastchannel": "link:../../automerge/automerge-repo/packages/automerge-repo-network-broadcastchannel",
+    "@automerge/automerge-repo-network-websocket": "link:../../automerge/automerge-repo/packages/automerge-repo-network-websocket",
+    "@automerge/automerge-repo-react-hooks": "link:../../automerge/automerge-repo/packages/automerge-repo-react-hooks",
+    "@automerge/automerge-repo-storage-indexeddb": "link:../../automerge/automerge-repo/packages/automerge-repo-storage-indexeddb",
+    "@automerge/automerge-repo-storage-nodefs": "link:../../automerge/automerge-repo/packages/automerge-repo-storage-nodefs",
+    "@automerge/automerge-repo": "link:../../automerge/automerge-repo/packages/automerge-repo",
     "@automerge/automerge": "^2.1.7",
     "@localfirst/auth-provider-automerge-repo": "link:../../local-first-web/auth/packages/auth-provider-automerge-repo",
     "@localfirst/auth-syncserver": "link:../../local-first-web/auth/packages/auth-syncserver",

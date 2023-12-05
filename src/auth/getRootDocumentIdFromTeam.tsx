@@ -1,5 +1,5 @@
-import { DocumentId } from "@automerge/automerge-repo"
-import * as Auth from "@localfirst/auth"
+import type { DocumentId } from "@automerge/automerge-repo"
+import type * as Auth from "@localfirst/auth"
 
 export const getRootDocumentIdFromTeam = (
   team: Auth.Team

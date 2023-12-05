@@ -1,8 +1,6 @@
 import { type LocalDate } from "@js-joda/core"
 import cx from "classnames"
-
 import type { DoneData } from "../types"
-
 import { getDaysOfWeek } from "../util"
 import { CalendarDay } from "./CalendarDay"
 

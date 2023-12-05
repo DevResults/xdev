@@ -67,7 +67,9 @@ export function Login() {
     const handle = repo.create<SharedState>()
 
     // set its initial state
-    handle.change(s => (s.dones = []))
+    handle.change(s => {
+      s.dones = []
+    })
 
     // get the document id
     const id = handle.documentId
@@ -84,7 +86,7 @@ export function Login() {
     // }))
 
     // update LocalState
-    //dispatch(saveAuthData({ ...authState, team }))
+    // dispatch(saveAuthData({ ...authState, team }))
   }
 
   const joinTeam = () => {
@@ -93,7 +95,7 @@ export function Login() {
     // TODO: call Auth.joinTeam
     // TODO: add team to authProvider & AuthState
 
-    // if (id && id.length > 0) setRootDocumentId(id)
+    if (id && id.length > 0) setRootDocumentId(id)
   }
 
   const clearTeam = () => {

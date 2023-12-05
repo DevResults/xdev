@@ -6,10 +6,10 @@ import { useRef } from "react"
 import { useDispatch } from "react-redux"
 import { Button } from "../components"
 import { useAuth } from "../hooks/useAuth"
-import { type SharedState } from "../types"
-
+import type { SharedState } from "../types"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import { actions } from "../store"
+
 const { setRootDocumentId } = actions
 
 export function Login() {

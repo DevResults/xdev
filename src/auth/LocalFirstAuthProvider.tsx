@@ -27,7 +27,7 @@ import { getRootDocumentId } from "./getRootDocumentId"
 const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
   actions
 
-export const authContext = createContext<AuthState | null>(null)
+export const authContext = createContext<AuthState | undefined>(undefined)
 
 export const LocalFirstAuthProvider = ({ children }: Props) => {
   const dispatch = useDispatch()
@@ -45,14 +45,18 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
     () => {
       if (device && user && teamId && (!auth || !repo)) {
         // We've used the app before. Instantiate the auth provider and the repo, get the team from the auth provider's storage.
-        createRepoWithAuth(user, device).then(({ auth, repo }) => {
-          const team = auth.getTeam(teamId)
-          const rootDocumentId = getRootDocumentId(team, repo)
-          dispatch(setRootDocumentId(rootDocumentId))
-          setTeam(team)
-          setAuth(auth)
-          setRepo(repo)
-        })
+        createRepoWithAuth(user, device)
+          .then(({ auth, repo }) => {
+            const team = auth.getTeam(teamId)
+            const rootDocumentId = getRootDocumentId(team, repo)
+            dispatch(setRootDocumentId(rootDocumentId))
+            setTeam(team)
+            setAuth(auth)
+            setRepo(repo)
+          })
+          .catch(() => {
+            console.log("Something went wrong on createRepoWithAuth")
+          })
       }
     },
     [] // only run this effect on first render
@@ -86,7 +90,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
             // Store these in local storage
             dispatch(setUser(user))
             dispatch(setDevice(device))
-            dispatch(setTeamId(team.id))
+            dispatch(setTeamId(team.id as ShareId))
             dispatch(setRootDocumentId(rootDocumentId))
 
             // Store these in component state
@@ -106,6 +110,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
       </authContext.Provider>
     )
   }
+
   return (
     <LoadStatus objects={{ user, device, team, auth, repo, rootDocumentId }} />
   )

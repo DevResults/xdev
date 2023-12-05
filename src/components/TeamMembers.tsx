@@ -19,12 +19,16 @@ export function TeamMembers() {
         {team.members()?.map(m => {
           const memberIsAdmin = team.memberIsAdmin(m.userId)
           const memberIsOnlyAdmin = memberIsAdmin && adminCount() === 1
+          let message = ""
+          if (memberIsOnlyAdmin) {
+            message = `Can't remove the only admin`
+          } else {
+            message = memberIsAdmin
+              ? "Team admin (click to remove)"
+              : "Click to make team admin"
+          }
 
-          const adminToggleTitle = memberIsOnlyAdmin
-            ? `Can't remove the only admin`
-            : memberIsAdmin
-            ? "Team admin (click to remove)"
-            : "Click to make team admin"
+          const adminToggleTitle = message
 
           return (
             <tr

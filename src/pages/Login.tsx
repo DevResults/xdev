@@ -52,13 +52,13 @@ export function Login() {
 
     // create a new team
     const team = Auth.createTeam(teamName, {
-      user: authState.user,
-      device: authState.device,
+      user: authState?.user,
+      device: authState?.device,
     }) as Auth.Team
     console.log("new team", team.id)
 
     // add new team to authProvider & AuthState
-    await authState.auth?.addTeam(team)
+    await authState?.auth?.addTeam(team)
 
     // TODO: add sync server to team (before or after adding team to authProvider?)
     await addServerToTeam(team)

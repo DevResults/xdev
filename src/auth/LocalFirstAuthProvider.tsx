@@ -1,7 +1,10 @@
-import { Repo } from "@automerge/automerge-repo"
+import type { Repo } from "@automerge/automerge-repo"
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
-import * as Auth from "@localfirst/auth"
-import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
+import type * as Auth from "@localfirst/auth"
+import type {
+  AuthProvider,
+  ShareId,
+} from "@localfirst/auth-provider-automerge-repo"
 import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
@@ -12,7 +15,7 @@ import {
   selectUser,
   selectUserName,
 } from "../store"
-import { AuthState } from "../types"
+import type { AuthState } from "../types"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { LoadStatus } from "./LoadStatus"

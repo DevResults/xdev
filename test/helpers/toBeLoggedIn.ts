@@ -1,4 +1,4 @@
-import { Page, expect } from "@playwright/test"
+import { expect, type Page } from "@playwright/test"
 
 expect.extend({
   async toBeLoggedIn(page: Page) {
@@ -14,11 +14,11 @@ expect.extend({
         message: () => "user is logged in",
         pass: true,
       }
-    } else {
-      return {
-        message: () => `user is not logged in`,
-        pass: false,
-      }
+    }
+
+    return {
+      message: () => `user is not logged in`,
+      pass: false,
     }
   },
 })

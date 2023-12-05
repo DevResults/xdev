@@ -4,20 +4,19 @@ export const getSyncServerUrl = () => {
 }
 
 export const getSyncServerDomain = () => {
-  if (process.env.NODE_ENV === "production") {
-    // TODO: get this from an env variable or something
-    return "sync.xdev.devresults.com"
-  } else {
-    return window.location.hostname
-  }
+  // TODO: get this from an env variable or something
+  return process.env.NODE_ENV === "production"
+    ? "sync.xdev.devresults.com"
+    : window.location.hostname
 }
+
 export const getSyncServerPort = () => {
   if (process.env.NODE_ENV === "production") {
     // TODO: get this from an env variable or something
     return ""
-  } else {
-    return window.location.port ? ":3030" : ""
   }
+
+  return window.location.port ? ":3030" : ""
 }
 
 export const getSyncServerWebsocketUrl = () => {

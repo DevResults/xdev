@@ -27,7 +27,7 @@ export function Login() {
     console.log(urlBase)
     // get the server's public keys
     const response = await fetch(`${urlBase}/keys`)
-    const keys = await response.json()
+    const keys = (await response.json()) as Auth.Keyset
 
     // add the server's public keys to the team
     team.addServer({ host: window.location.hostname, keys })
@@ -54,7 +54,7 @@ export function Login() {
     const team = Auth.createTeam(teamName, {
       user: authState.user,
       device: authState.device,
-    })
+    }) as Auth.Team
     console.log("new team", team.id)
 
     // add new team to authProvider & AuthState

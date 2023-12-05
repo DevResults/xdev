@@ -1,17 +1,19 @@
 import { defineConfig, devices } from "@playwright/test"
 
+const isPlaywrightUI = process.env.PLAYWRIGHT_UI === "1"
+
 /** https://playwright.dev/docs/test-configuration */
 export default defineConfig({
   testDir: "./test",
   testMatch: "*.test.ts",
 
-  timeout: 15000,
+  timeout: 15_000,
 
   /* Run tests in files in parallel */
   fullyParallel: true,
 
   /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
+  forbidOnly: Boolean(process.env.CI),
 
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
@@ -37,16 +39,18 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
 
-  webServer: [
-    {
-      command: "pnpm dev:start",
-      url: "http://localhost:3000",
-      reuseExistingServer: !process.env.ci,
-    },
-    {
-      command: "pnpm dev:syncserver",
-      url: "http://localhost:3030",
-      reuseExistingServer: !process.env.ci,
-    },
-  ],
+  webServer: isPlaywrightUI
+    ? []
+    : [
+        {
+          command: "pnpm dev:start",
+          url: "http://localhost:3000",
+          reuseExistingServer: false,
+        },
+        {
+          command: "pnpm dev:syncserver",
+          url: "http://localhost:3030",
+          reuseExistingServer: false,
+        },
+      ],
 })

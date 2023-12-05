@@ -2,7 +2,7 @@ import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useState } from "react"
 import { Button } from "../components"
-import { SetupCallback } from "./FirstUseSetup"
+import type { SetupCallback } from "./FirstUseSetup"
 import { createDevice } from "./createDevice"
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {

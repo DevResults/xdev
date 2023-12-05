@@ -1,6 +1,5 @@
 import { type AutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
-
 import { useDones } from "../hooks"
 import type { DoneData } from "../types"
 import { DeleteButton } from "./DeleteButton"

@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
+import { useDispatch } from "react-redux"
+import type { DocumentId } from "@automerge/automerge-repo"
 import { Button } from "../components"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
 import { actions } from "../store"
-import { useDispatch } from "react-redux"
-import { DocumentId } from "@automerge/automerge-repo"
 import { Spinner } from "../components/Spinner"
+
 const { setRootDocumentId } = actions
 
 export function Loading() {

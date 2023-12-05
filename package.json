@@ -14,8 +14,10 @@
     "lint": "xo",
     "preview": "vite preview",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
-    "test:pw": "pnpm exec playwright test --project=chromium",
-    "test:pw:ui": "pnpm test:pw --ui"
+    "test:pw": "run-p dev:start dev:syncserver test:pw:exec",
+    "test:pw:exec": "cross-env PLAYWRIGHT_UI=1 pnpm exec playwright test --project=chromium",
+    "test:pw:ui": "run-p dev:start dev:syncserver test:pw:exec:ui",
+    "test:pw:exec:ui": "pnpm test:pw:exec --ui"
   },
   "dependencies": {
     "@automerge/automerge-repo-network-broadcastchannel": "link:../../automerge/automerge-repo/packages/automerge-repo-network-broadcastchannel",

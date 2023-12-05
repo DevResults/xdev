@@ -1,12 +1,10 @@
 import { type LocalDate } from "@js-joda/core"
 import {
-  AutomergeUrl,
+  type AutomergeUrl,
   stringifyAutomergeUrl,
-  type DocumentId,
 } from "@automerge/automerge-repo"
 import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { useSelector } from "react-redux"
-
 import type {
   DoneData,
   ExtendedArray,
@@ -14,11 +12,10 @@ import type {
   SharedState,
   Timestamp,
 } from "../types"
-
 import { selectUser } from "../store"
+import { assert } from "../auth/assert"
 import { useDb } from "./useDb"
 import { useRootDocumentId } from "./useRootDocumentId"
-import { assert } from "../auth/assert"
 
 export const useDones = () => {
   const rootDocumentId = useRootDocumentId()

@@ -1,3 +1,5 @@
+import process from "node:process"
+
 export const getSyncServerUrl = () => {
   const protocol = window.location.protocol
   return `${protocol}//${getSyncServerDomain()}${getSyncServerPort()}`

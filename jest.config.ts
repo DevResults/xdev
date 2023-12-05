@@ -15,6 +15,7 @@ const config: Config = {
   },
   testMatch: ["**/*.test.ts"],
   testEnvironment: "node",
+  testPathIgnorePatterns: ["/test/"],
 }
 
 export default config

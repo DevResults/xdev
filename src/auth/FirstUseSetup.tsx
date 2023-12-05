@@ -1,9 +1,9 @@
-import * as Auth from "@localfirst/auth"
+import type * as Auth from "@localfirst/auth"
 import { useState } from "react"
+import { Button } from "../components"
 import { JoinAsDevice } from "./JoinAsDevice"
 import { CreateTeam } from "./CreateTeam"
 import { JoinAsMember } from "./JoinAsMember"
-import { Button } from "../components"
 
 export const FirstUseSetup = ({ userName, onSetup }: Props) => {
   const [state, setState] = useState<State>("INITIAL")

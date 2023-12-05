@@ -1,11 +1,10 @@
 import cx from "classnames"
 import { useState } from "react"
 import { useDispatch } from "react-redux"
-
 import { Button } from "../components"
-import { actions } from "../store"
+// import { actions } from "../store"
 
-const { createUserWithDevice } = actions
+// const { createUserWithDevice } = actions
 
 export function Welcome() {
   const dispatch = useDispatch()
@@ -14,7 +13,8 @@ export function Welcome() {
 
   /** Create a new user and device for use with @localfirst/auth  */
   const createDevice = () => {
-    dispatch(createUserWithDevice({ deviceName, userName }))
+    throw new Error("Not implemented")
+    // dispatch(createUserWithDevice({ deviceName, userName }))
   }
 
   return (

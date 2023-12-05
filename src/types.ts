@@ -1,9 +1,9 @@
-import { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
+import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
 import type {
   AuthProvider,
   ShareId,
 } from "@localfirst/auth-provider-automerge-repo"
-import * as Auth from "@localfirst/auth"
+import type * as Auth from "@localfirst/auth"
 
 /** Unix timestamp (nominal type) */
 export type Timestamp = number & { __timeStamp: true }

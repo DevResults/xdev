@@ -30,7 +30,6 @@ module.exports = {
     // DISABLED RULES
 
     "@typescript-eslint/no-empty-function": OFF, // don't see the problem
-    "@typescript-eslint/no-implicit-any-catch": OFF, // deprecated
     "capitalized-comments": OFF, // case in point this comment
     "n/file-extension-in-import": OFF, // duplicate of import/extensions
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce

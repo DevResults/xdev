@@ -1,6 +1,6 @@
 import cx from "classnames"
-import { Button } from "../components"
 import { useState } from "react"
+import { Button } from "../components"
 
 export const RequestUserName = ({ onSubmit }: Props) => {
   const [userName, setUserName] = useState<string>("")
@@ -8,6 +8,7 @@ export const RequestUserName = ({ onSubmit }: Props) => {
     if (userName === undefined || userName.length === 0) return
     onSubmit(userName)
   }
+
   return (
     <form
       className={cx([

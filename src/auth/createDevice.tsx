@@ -1,8 +1,8 @@
 import * as Auth from "@localfirst/auth"
-import { getDeviceNameFromUA } from "./getDeviceNameFromUA"
+import { getDeviceNameFromUa } from "./getDeviceNameFromUa"
 
 export const createDevice = (user: Auth.User) => {
-  const deviceName = getDeviceNameFromUA()
+  const deviceName = getDeviceNameFromUa()
   const device = Auth.createDevice(user.userId, deviceName)
   return device
 }

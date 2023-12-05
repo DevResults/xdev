@@ -1,4 +1,4 @@
-import * as Auth from "@localfirst/auth"
+import type * as Auth from "@localfirst/auth"
 import { getSyncServerUrl, getSyncServerDomain } from "./getSyncServer"
 
 export const addServerToTeam = async (team: Auth.Team) => {

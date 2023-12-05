@@ -15,7 +15,7 @@ export async function createRepoWithAuth(
 
   const url = getSyncServerWebsocketUrl()
   // const reconnect = false
-  const adapter = new BrowserWebSocketClientAdapter(url) //, reconnect)
+  const adapter = new BrowserWebSocketClientAdapter(url) // , reconnect)
   const authAdapter = auth.wrap(adapter)
 
   // Create new automerge-repo with broadcast channel and websocket adapters
@@ -23,7 +23,7 @@ export async function createRepoWithAuth(
     peerId: device.deviceId as PeerId,
     // network: [new BroadcastChannelNetworkAdapter(), socketAdapter],
     network: [authAdapter],
-    storage: storage,
+    storage,
   })
 
   await Promise.all([

@@ -1,4 +1,4 @@
-import { useDispatch } from "react-redux"
+// import { useDispatch } from "react-redux"
 import { useNavigate } from "react-router-dom"
 // import { actions } from "../store"
 import { USERS } from "../users"
@@ -7,10 +7,11 @@ import { Listbox } from "./Listbox"
 // const { login } = actions
 
 export function UserSelect() {
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const onLogin = (userId: string) => {
+  const onLogin = () => {
+    // userId: string) => {
     // dispatch(login({ userId }))
     navigate("/")
   }

@@ -11,7 +11,7 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
     if (!teamName || teamName.length === 0) return
 
     const user = Auth.createUser(userName) as Auth.UserWithSecrets
-    const device = Auth.createDevice(userName, "device")
+    const device = Auth.createDevice(user.userId, "device")
     const team = Auth.createTeam(teamName, { user, device }) as Auth.Team
     onSetup(device, user, team)
   }

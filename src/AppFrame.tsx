@@ -17,8 +17,6 @@ export const AppFrame = ({ children }: Props) => {
   const userName = useSelector(selectUserName)
   if (userName === undefined) return null
 
-  // const { firstName, lastName } = getUser(userName)
-
   const firstName = userName
   const lastName = ""
 

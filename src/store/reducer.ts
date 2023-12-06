@@ -28,8 +28,10 @@ const slice = createSlice({
       state.rootDocumentId = action.payload
     },
 
-    // provided for debugging purposes - in normal use this would basically never happen, as it
-    // would require the user to re-authorize the device from another device
+    /**
+     * Provided for debugging purposes - in normal use this would basically never happen, as it
+     * would require the user to re-authorize the device from another device.
+     */
     logout(state) {
       state.device = undefined
       state.user = undefined

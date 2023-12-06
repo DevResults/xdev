@@ -54,8 +54,8 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
             setAuth(auth)
             setRepo(repo)
           })
-          .catch(() => {
-            console.log("Something went wrong on createRepoWithAuth")
+          .catch(error => {
+            throw error as Error
           })
       }
     },

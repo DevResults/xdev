@@ -1,4 +1,5 @@
 import { test } from "@playwright/test"
+import { pause } from "../src/util/pause"
 import { XdevPage } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
 
@@ -29,13 +30,8 @@ describe("Dones", () => {
     await expect(doneEntry).toContainText(doneText)
 
     await pause(500)
-
     await page.reload()
+
     await expect(doneEntry).toContainText(doneText)
   })
 })
-
-const pause = async (ms: number) =>
-  new Promise(resolve => {
-    setTimeout(resolve, ms)
-  })

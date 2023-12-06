@@ -7,14 +7,19 @@ import Menu from "./components/Menu"
 import { ShareableLink } from "./components/ShareableLink"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
+import { useRootDocument } from "./hooks/useRootDocument"
+import { Loading } from "./pages/Loading"
 import { actions } from "./store/reducer"
 import { selectUserName } from "./store/selectors"
 
 const { logout } = actions
 
 export const App = ({ children }: Props) => {
+  const [state] = useRootDocument()
   const userName = useSelector(selectUserName)
-  if (userName === undefined) return null
+
+  if (!userName) return null
+  if (state === undefined) return <Loading />
 
   const firstName = userName
   const lastName = ""

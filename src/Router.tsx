@@ -5,22 +5,19 @@ import {
   Route,
   Routes,
 } from "react-router-dom"
-import { App } from "./App"
-import { PrivateRoute } from "./PrivateRoute"
 import { ErrorPage } from "./pages/ErrorPage"
 import { MyDones } from "./pages/MyDones"
 import { TeamDones } from "./pages/TeamDones"
 import { getSunday } from "./util/getSunday"
+import { App } from "./App"
 
 export function Router() {
   const currentWeek = getSunday().toString()
 
   const root = (
-    <PrivateRoute>
-      <App>
-        <Outlet />
-      </App>
-    </PrivateRoute>
+    <App>
+      <Outlet />
+    </App>
   )
 
   return (

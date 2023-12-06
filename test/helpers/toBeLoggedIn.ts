@@ -1,6 +1,6 @@
-import { expect, type Page } from "@playwright/test"
+import { expect as baseExpect, type Page } from "@playwright/test"
 
-expect.extend({
+export const expect = baseExpect.extend({
   async toBeLoggedIn(page: Page) {
     // click on user menu
     await page.getByRole("button", { name: "Herb Caudill" }).click()
@@ -22,11 +22,3 @@ expect.extend({
     }
   },
 })
-
-declare global {
-  namespace PlaywrightTest {
-    interface Matchers<R> {
-      toBeLoggedIn(): Promise<R>
-    }
-  }
-}

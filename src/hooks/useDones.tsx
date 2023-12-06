@@ -13,7 +13,7 @@ import type {
   Timestamp,
 } from "../types"
 import { selectUser } from "../store"
-import { assert } from "../auth/assert"
+import { assert } from "../util/assert"
 import { useDb } from "./useDb"
 import { useRootDocumentId } from "./useRootDocumentId"
 

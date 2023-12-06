@@ -7,7 +7,7 @@ import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
 import type { DoneData, SharedState } from "../types"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
-import { assert } from "../auth/assert"
+import { assert } from "../util/assert"
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>

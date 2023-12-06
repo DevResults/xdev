@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux"
 import { selectUser } from "../store"
 import { likesDescription } from "../util"
-import { assert } from "../auth/assert"
+import { assert } from "../util/assert"
 
 export function Likes({ likes }: Props) {
   const user = useSelector(selectUser)

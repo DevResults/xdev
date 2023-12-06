@@ -1,6 +1,6 @@
 import { stringifyAutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
-import { assert } from "./auth/assert"
+import { assert } from "./util/assert"
 import { useRootDocumentId } from "./hooks/useRootDocumentId"
 import { Loading } from "./pages"
 import { type SharedState } from "./types"

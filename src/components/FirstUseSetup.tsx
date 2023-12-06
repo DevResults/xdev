@@ -21,12 +21,13 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
     state: State
     className?: string
   }) => (
-    <div className={`rounded-xl p-6 border-b ${className}`}>
+    <div className={` p-6 ${className}`}>
       <div className="text-center basis-1/3">
-        <span className="text-4xl">{icon}</span>
+        <span className="text-6xl">{icon}</span>
         <p>{label}</p>
         <Button
-          className="w-full text-center"
+          center
+          className="my-4 w-full text-center"
           size="md"
           autoFocus={true}
           onClick={() => setState(state)}

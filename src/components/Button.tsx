@@ -9,6 +9,7 @@ export const Button = forwardRef(
       size = "sm",
       color = "white",
       className = "",
+      center = false,
       tag = "button" as T,
       ...remainingProps
     }: Props<T>,
@@ -19,7 +20,9 @@ export const Button = forwardRef(
       ref,
 
       // add button styles to any classes provided
-      className: cx(className, `button button-${size} button-${color}`),
+      className: cx(className, `button button-${size} button-${color}`, {
+        "flex justify-center": center,
+      }),
 
       // for buttons, default to type="button" (can be overridden)
       ...(tag === "button" ? { type: "button" } : {}),
@@ -49,6 +52,7 @@ type Props<T extends ButtonTag> =
     color?: "primary" | "secondary" | "white" | "neutral" | "danger" | "warning"
     tag?: T
     icon?: string
+    center?: boolean
   }
 
 type ElementType<T extends ButtonTag> = //

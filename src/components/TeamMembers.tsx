@@ -22,8 +22,9 @@ export function TeamMembers() {
           if (memberIsOnlyAdmin) {
             message = `Can't remove the only admin`
           } else {
-            message = memberIsAdmin
-              ? "Team admin (click to remove)"
+            message =
+              memberIsAdmin ?
+                "Team admin (click to remove)"
               : "Click to make team admin"
           }
 
@@ -36,7 +37,7 @@ export function TeamMembers() {
             >
               {/* Admin icon */}
               <td className="w-2">
-                {userIsAdmin ? (
+                {userIsAdmin ?
                   <button
                     disabled={!userIsAdmin || memberIsOnlyAdmin}
                     onClick={() => {
@@ -46,15 +47,15 @@ export function TeamMembers() {
                     }}
                     title={adminToggleTitle}
                     className={`px-1 m-1 hover:opacity-25 cursor-pointer ${
-                      memberIsAdmin
-                        ? "opacity-100"
-                        : "opacity-0 disabled:opacity-0"
+                      memberIsAdmin ? "opacity-100" : (
+                        "opacity-0 disabled:opacity-0"
+                      )
                     }`}
                     children="👑"
                   />
-                ) : memberIsAdmin ? (
+                : memberIsAdmin ?
                   <span title="Member is admin">👑</span>
-                ) : null}
+                : null}
               </td>
 
               {/* Name & emoji */}
@@ -85,7 +86,7 @@ export function TeamMembers() {
 
               {/* Remove Button */}
               <td>
-                {userIsAdmin && !memberIsOnlyAdmin ? (
+                {userIsAdmin && !memberIsOnlyAdmin ?
                   <button
                     title="Remove member from team"
                     className="hover:opacity-100 opacity-10 font-bold text-xs text-white bg-red-500 rounded-full w-4 h-4 "
@@ -94,7 +95,7 @@ export function TeamMembers() {
                     }}
                     children="⨉"
                   />
-                ) : null}
+                : null}
               </td>
             </tr>
           )

@@ -31,7 +31,9 @@ export const Button = forwardRef(
       tag,
       props,
       <span className="flex">
-        {icon ? <span className="text-[1.5em] mr-2">{icon}</span> : null}
+        {icon ?
+          <span className="text-[1.5em] mr-2">{icon}</span>
+        : null}
         {children}
       </span>
     )

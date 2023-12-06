@@ -29,7 +29,9 @@ export function DoneDisplay({ className = "", doneId }: Props) {
       onClick={toggleLike}
     >
       <span className="whitespace-pre-line">{content}</span>
-      {likesCount ? <Likes likes={likes} /> : null}
+      {likesCount ?
+        <Likes likes={likes} />
+      : null}
     </li>
   )
 }

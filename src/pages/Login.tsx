@@ -112,22 +112,21 @@ export function Login() {
         <img src="/icon-128x128.png" className="w-24" />
       </div>
       <h1 className="text-xl font-extrabold p-3">Welcome to XDev</h1>
-      {rootDocumentId ? (
+      {rootDocumentId ?
         <>
           {/* if docId is present, "log in" by choosing a user */}
           <div>{/* <UserSelect /> */}</div>
 
           {/* in development, expose option to clear docId */}
-          {isDevelopment ? (
+          {isDevelopment ?
             <form className="mt-8">
               <Button type="submit" size="xs" onClick={clearTeam}>
                 Reset
               </Button>
             </form>
-          ) : null}
+          : null}
         </>
-      ) : (
-        <>
+      : <>
           {/* if no docId is present, request it */}
           <form
             className={cx([
@@ -206,7 +205,7 @@ export function Login() {
             </div>
           </form>
         </>
-      )}
+      }
     </div>
   )
 }

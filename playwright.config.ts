@@ -40,8 +40,9 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
 
-  webServer: isPlaywrightUI
-    ? []
+  webServer:
+    isPlaywrightUI ?
+      []
     : [
         {
           command: "pnpm dev:start",

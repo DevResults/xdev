@@ -93,7 +93,7 @@ export const DoneImporter = () => {
               placeholder="Enter comma-delimited entries, one per line in this format: &#10;userId,date,content &#10;&#10;Example: &#10;brent,2023-01-27,Added feature X"
             ></textarea>
             <span className="ml-3">
-              {errors.length > 0 ? (
+              {errors.length > 0 ?
                 <>
                   <p>⚠️ These lines can't be imported:</p>
                   <ul>
@@ -102,9 +102,9 @@ export const DoneImporter = () => {
                     ))}
                   </ul>
                 </>
-              ) : dones.length > 0 ? (
+              : dones.length > 0 ?
                 <p>✅ {dones.length} dones will be imported.</p>
-              ) : null}
+              : null}
             </span>
           </div>
         }

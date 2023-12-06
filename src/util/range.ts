@@ -8,12 +8,13 @@ export function range(start: number, stop: number): number[]
 export function range(props: Props): number[]
 
 export function range(...args: unknown[]): number[] {
-  const props = Object.getOwnPropertyNames(args[0]).includes("stop")
-    ? args[0] // range({start: 2, stop:5}) = 2..5
-    : args.length === 2
-    ? { start: args[0], stop: args[1] } // range(0,5) = 0..5
-    : args.length === 1
-    ? { stop: args[0] } // range(5) = 1..5
+  const props =
+    Object.getOwnPropertyNames(args[0]).includes("stop") ?
+      args[0] // range({start: 2, stop:5}) = 2..5
+    : args.length === 2 ?
+      { start: args[0], stop: args[1] } // range(0,5) = 0..5
+    : args.length === 1 ?
+      { stop: args[0] } // range(5) = 1..5
     : undefined
   if (props === undefined)
     throw new Error("Incorrect arguments for the range function")

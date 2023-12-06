@@ -7,9 +7,8 @@ const KEY = "localState"
 
 // Load the state from local storage
 const serializedState = window.localStorage.getItem(KEY)
-const preloadedState = serializedState
-  ? (JSON.parse(serializedState) as LocalState)
-  : initialState
+const preloadedState =
+  serializedState ? (JSON.parse(serializedState) as LocalState) : initialState
 
 export const store = configureStore<LocalState>({ reducer, preloadedState })
 

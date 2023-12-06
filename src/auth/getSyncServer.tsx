@@ -7,8 +7,8 @@ export const getSyncServerUrl = () => {
 
 export const getSyncServerDomain = () => {
   // TODO: get this from an env variable or something
-  return process.env.NODE_ENV === "production"
-    ? "sync.xdev.devresults.com"
+  return process.env.NODE_ENV === "production" ?
+      "sync.xdev.devresults.com"
     : window.location.hostname
 }
 

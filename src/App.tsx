@@ -21,7 +21,7 @@ export const App = ({ children }: Props) => {
 
   const dispatch = useDispatch()
   return (
-    <div className="flex flex-col w-full">
+    <div className="p-2 h-screen flex flex-col w-full">
       <div className="flex flex-row gap-2 w-full border-b mb-6">
         {/* navigation */}
         <div className="flex flex-grow mt-2 -mb-px ">

@@ -24,25 +24,23 @@ export function Router() {
   )
 
   return (
-    <div className="p-2 h-screen flex">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={root} errorElement={<ErrorPage />}>
-            <Route index element={<Navigate to="dones" />} />
-            <Route path="dones" element={<Outlet />}>
-              <Route index element={<Navigate to={`me`} />} />
-              <Route path="me">
-                <Route index element={<Navigate to={currentWeek} />} />
-                <Route path=":date" element={<MyDones />} />
-              </Route>
-              <Route path="team">
-                <Route index element={<Navigate to={currentWeek} />} />
-                <Route path=":date" element={<TeamDones />} />
-              </Route>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={root} errorElement={<ErrorPage />}>
+          <Route index element={<Navigate to="dones" />} />
+          <Route path="dones" element={<Outlet />}>
+            <Route index element={<Navigate to={`me`} />} />
+            <Route path="me">
+              <Route index element={<Navigate to={currentWeek} />} />
+              <Route path=":date" element={<MyDones />} />
+            </Route>
+            <Route path="team">
+              <Route index element={<Navigate to={currentWeek} />} />
+              <Route path=":date" element={<TeamDones />} />
             </Route>
           </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

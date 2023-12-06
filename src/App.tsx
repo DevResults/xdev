@@ -44,5 +44,3 @@ export function App() {
     </div>
   )
 }
-
-// TODO: extract "Dones" component out of AppFrame

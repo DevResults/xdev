@@ -26,7 +26,14 @@ describe("Dones", () => {
     await doneEntry.press("Tab")
     await expect(doneEntry).toContainText("asdf")
 
+    await pause(500)
+
     await page.reload()
     await expect(doneEntry).toContainText("asdf")
   })
 })
+
+const pause = async (ms: number) =>
+  new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })

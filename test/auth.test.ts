@@ -60,12 +60,19 @@ describe("Create invitation", () => {
     return xdev
   }
 
-  test("creates an invitation", async ({ page }) => {
+  test("creates a member invitation", async ({ page }) => {
     await setup(page)
     await page.getByTitle(name).click()
     await page.getByRole("button", { name: "Manage team" }).click()
-    await expect(
-      page.getByRole("heading", { name: "Manage Team" })
-    ).toBeVisible()
+    await page.getByRole("button", { name: "Invite members" }).click()
+    await page.getByRole("button", { name: "Invite" }).click()
+    await page.getByRole("button", { name: "Copy" }).click()
+    await page.keyboard.press("Escape")
+    const invitationCode: string = await getClipboard(page)
+    expect(invitationCode.length).toBeGreaterThan(50)
+    expect(invitationCode).toContain("_")
   })
 })
+
+const getClipboard = async (page: Page) =>
+  page.evaluate<string>("navigator.clipboard.readText()")

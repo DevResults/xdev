@@ -18,6 +18,8 @@ const ADDING_DEVICE = "ADDING_DEVICE"
 const INVITING_MEMBERS = "INVITING_MEMBERS"
 const SHOWING_MEMBER_INVITE = "SHOWING_MEMBER_INVITE"
 
+const randomSeed = () => randomKey(6)
+
 export const Invite = () => {
   type State =
     | typeof INACTIVE
@@ -115,29 +117,27 @@ export const Invite = () => {
       return (
         <div>
           <h4>Add a device</h4>
-          <label>
-            <p>Scan this code on your device to join.</p>
-            <div className="m-12 flex justify-center">
-              <QRCode value={invitationCode!} size={128} />
-            </div>
-            <p>Or, enter this code on your device.</p>
-            <pre
-              className="InvitationCode my-2 p-3 
+          <p>Scan this code on your device to join.</p>
+          <div className="m-12 flex justify-center">
+            <QRCode value={invitationCode!} size={128} />
+          </div>
+          <p>Or, enter this code on your device.</p>
+          <pre
+            className="InvitationCode my-2 p-3 
               border border-gray-200 rounded-md bg-gray-100 
               text-xs whitespace-pre-wrap"
-              children={invitationCode}
-            />
-            <div className="mt-1 text-right">
-              <Button
-                color="primary"
-                ref={copyInvitationCodeButton}
-                onClick={() => setState(INACTIVE)}
-                data-clipboard-text={invitationCode}
-              >
-                Copy
-              </Button>
-            </div>
-          </label>
+            children={invitationCode}
+          />
+          <div className="mt-1 text-right">
+            <Button
+              color="primary"
+              ref={copyInvitationCodeButton}
+              onClick={() => setState(INACTIVE)}
+              data-clipboard-text={invitationCode}
+            >
+              Copy
+            </Button>
+          </div>
         </div>
       )
     }
@@ -205,30 +205,28 @@ export const Invite = () => {
       return (
         <>
           <p className="my-2 font-bold">Here's the invite!</p>
-          <label>
-            <p>Send this code to whoever you want to invite.</p>
-            <pre
-              className="InvitationCode my-2 p-3 
+          <p>Send this code to whoever you want to invite.</p>
+          <pre
+            className="InvitationCode my-2 p-3 
               border border-gray-200 rounded-md bg-gray-100 
               text-xs whitespace-pre-wrap"
-              children={invitationCode}
-            />
-            <div className="mt-1 text-right">
-              <Button
-                ref={copyInvitationCodeButton}
-                onClick={() => setState(INACTIVE)}
-                data-clipboard-text={invitationCode}
-                color="primary"
-              >
-                Copy
-              </Button>
-            </div>
+            children={invitationCode}
+          />
+          <div className="mt-1 text-right">
+            <Button
+              ref={copyInvitationCodeButton}
+              onClick={() => setState(INACTIVE)}
+              data-clipboard-text={invitationCode}
+              color="primary"
+            >
+              Copy
+            </Button>
+          </div>
 
-            <p>Or, have them scan this code.</p>
-            <div className="m-12 flex justify-center">
-              <QRCode value={invitationCode!} size={128} />
-            </div>
-          </label>
+          <p>Or, have them scan this code.</p>
+          <div className="m-12 flex justify-center">
+            <QRCode value={invitationCode!} size={128} />
+          </div>
         </>
       )
     }
@@ -238,5 +236,3 @@ export const Invite = () => {
     }
   }
 }
-6
-const randomSeed = () => randomKey(6)

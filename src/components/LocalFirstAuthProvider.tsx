@@ -44,9 +44,10 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
   useEffect(
     () => {
       if (device && user && teamId && (!auth || !repo)) {
-        // We've used the app before. Instantiate the auth provider and the repo, get the team from the auth provider's storage.
+        // We've used the app before - instantiate the auth provider and the repo.
         createRepoWithAuth(user, device)
           .then(({ auth, repo }) => {
+            // Get the team from the auth provider's storage.
             const team = auth.getTeam(teamId)
             const rootDocumentId = getRootDocumentId(team, repo)
             dispatch(setRootDocumentId(rootDocumentId))
@@ -72,8 +73,6 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
         />
       </FirstUseWrapper>
     )
-
-  // scenarios:
 
   if (!device || !user || !teamId) {
     // first time using the app: obtain device, user, and team

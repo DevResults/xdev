@@ -12,7 +12,22 @@ describe("Create team", () => {
     await expect(page).toBeLoggedIn()
   })
 
-  test("persists the newly created team", async ({ page }) => {
+  test("can use the enter key to submit", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("textbox").fill("herb")
+    await page.keyboard.press("Enter")
+
+    // press "create a team"
+    await page.getByRole("button", { name: "Create" }).click()
+
+    // provide team name
+    await page.getByRole("textbox").fill("DevResults")
+    await page.keyboard.press("Enter")
+
+    await expect(page).toBeLoggedIn()
+  })
+
+  test("team is persisted", async ({ page }) => {
     const xdev = new XdevPage(page)
     await xdev.goto()
     await xdev.createTeam("herb", "DevResults")
@@ -23,7 +38,7 @@ describe("Create team", () => {
     await expect(page).toBeLoggedIn()
   })
 
-  test("lets me log in with an arbitrary name", async ({ page }) => {
+  test("logs in with an arbitrary name", async ({ page }) => {
     const xdev = new XdevPage(page)
     await xdev.goto()
     await xdev.createTeam("reginald", "DevResults")

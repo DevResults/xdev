@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test"
+import { test } from "@playwright/test"
 import { XdevPage } from "./helpers/xdevPage"
-import "./helpers/toBeLoggedIn"
+import { expect } from "./helpers/toBeLoggedIn"
 
 const { describe } = test
 

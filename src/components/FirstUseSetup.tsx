@@ -1,6 +1,6 @@
 import type * as Auth from "@localfirst/auth"
 import { useState } from "react"
-import { Button } from "../components"
+import { Button } from "./Button"
 import { JoinAsDevice } from "./JoinAsDevice"
 import { CreateTeam } from "./CreateTeam"
 import { JoinAsMember } from "./JoinAsMember"

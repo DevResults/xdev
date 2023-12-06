@@ -8,21 +8,21 @@ import type {
 import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { useRootDocumentId } from "../hooks/useRootDocumentId"
+import { actions } from "../store/reducer"
 import {
-  actions,
   selectDevice,
   selectTeamId,
   selectUser,
   selectUserName,
-} from "../store"
+} from "../store/selectors"
 import type { AuthState } from "../types"
+import { addServerToTeam } from "../util/addServerToTeam"
+import { createRepoWithAuth } from "../util/createRepoWithAuth"
+import { getRootDocumentId } from "../util/getRootDocumentId"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { LoadStatus } from "./LoadStatus"
 import { RequestUserName } from "./RequestUserName"
-import { addServerToTeam } from "./addServerToTeam"
-import { createRepoWithAuth } from "./createRepoWithAuth"
-import { getRootDocumentId } from "./getRootDocumentId"
 
 const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
   actions

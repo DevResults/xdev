@@ -1,10 +1,10 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelector } from "react-redux"
 import { LocalDate } from "@js-joda/core"
-import { CalendarWeek } from "../components"
-import { useDones } from "../hooks"
+import { CalendarWeek } from "../components/CalendarWeek"
+import { useDones } from "../hooks/useDones"
 import { useSelectedWeek } from "../hooks/useSelectedWeek"
-import { selectUser } from "../store"
+import { selectUser } from "../store/selectors"
 
 export function MyDones() {
   const user = useSelector(selectUser)

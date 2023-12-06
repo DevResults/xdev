@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 import TextareaAutosize from "react-textarea-autosize"
-import { Keys } from "../util"
+import { Keys } from "../util/keys"
 
 const { enter, escape, up, down, left, right } = Keys
 

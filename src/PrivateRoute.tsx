@@ -2,8 +2,8 @@ import { stringifyAutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { assert } from "./util/assert"
 import { useRootDocumentId } from "./hooks/useRootDocumentId"
-import { Loading } from "./pages"
 import { type SharedState } from "./types"
+import { Loading } from "./pages/Loading"
 
 /**
  * A wrapper that redirects to the login screen if there's not a root document ID or you haven't

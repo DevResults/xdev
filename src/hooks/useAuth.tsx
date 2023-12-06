@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import { authContext } from "../auth"
+import { authContext } from "../components/LocalFirstAuthProvider"
 
 // Convenience wrapper around our authContext for accessing the auth data and provider
 export const useAuth = () => {

@@ -1,4 +1,4 @@
-import { likesDescription } from ".."
+import { likesDescription } from "../likesDescription"
 
 describe("likesDescription", () => {
   test("sorts names", () => {

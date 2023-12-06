@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom"
 import { LocalDate } from "@js-joda/core"
-import { useNavigationHotkey, useSelectedWeek } from "../hooks"
-import { formatDateRange, getSunday } from "../util"
+import { Link } from "react-router-dom"
+import { useNavigationHotkey } from "../hooks/useNavigationHotkey"
+import { useSelectedWeek } from "../hooks/useSelectedWeek"
+import { formatDateRange } from "../util/formatDateRange"
+import { getSunday } from "../util/getSunday"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()

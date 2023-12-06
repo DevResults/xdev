@@ -1,6 +1,6 @@
 import cx from "classnames"
 import { useState } from "react"
-import { Button } from "../components"
+import { Button } from "./Button"
 
 export const RequestUserName = ({ onSubmit }: Props) => {
   const [userName, setUserName] = useState<string>("")

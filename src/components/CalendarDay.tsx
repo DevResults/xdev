@@ -1,9 +1,9 @@
 import { LocalDate } from "@js-joda/core"
 import cx from "classnames"
 import { useEffect, useState } from "react"
-import { useDones } from "../hooks"
+import { useDones } from "../hooks/useDones"
 import type { DoneData } from "../types"
-import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util"
+import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "../util/formatDate"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 

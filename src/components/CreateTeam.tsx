@@ -1,9 +1,8 @@
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useState } from "react"
-import { Button } from "../components"
-import type { SetupCallback } from "./FirstUseSetup"
-import { createDevice } from "./createDevice"
+import { Button } from "./Button"
+import { type SetupCallback } from "./FirstUseSetup"
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {
   const [teamName, setTeamName] = useState<string>("")
@@ -12,7 +11,7 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
     if (!teamName || teamName.length === 0) return
 
     const user = Auth.createUser(userName) as Auth.UserWithSecrets
-    const device = createDevice(user)
+    const device = Auth.createDevice(userName, "device")
     const team = Auth.createTeam(teamName, { user, device }) as Auth.Team
     onSetup(device, user, team)
   }

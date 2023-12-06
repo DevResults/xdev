@@ -1,15 +1,14 @@
 import { useDispatch, useSelector } from "react-redux"
-import {
-  Avatar,
-  DoneGenerator,
-  DoneImporter,
-  ShareableLink,
-  WeekNav,
-} from "./components"
-import Menu from "./components/Menu"
-import { TeamAdmin } from "./components/TeamAdmin"
 import { Nav } from "./Nav"
-import { actions, selectUserName } from "./store"
+import { Avatar } from "./components/Avatar"
+import { DoneGenerator } from "./components/DoneGenerator"
+import { DoneImporter } from "./components/DoneImporter"
+import Menu from "./components/Menu"
+import { ShareableLink } from "./components/ShareableLink"
+import { TeamAdmin } from "./components/TeamAdmin"
+import { WeekNav } from "./components/WeekNav"
+import { actions } from "./store/reducer"
+import { selectUserName } from "./store/selectors"
 
 const { logout } = actions
 

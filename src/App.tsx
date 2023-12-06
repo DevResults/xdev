@@ -6,9 +6,11 @@ import {
   Routes,
 } from "react-router-dom"
 import { AppFrame } from "./AppFrame"
-import { ErrorPage, MyDones, TeamDones } from "./pages"
 import { PrivateRoute } from "./PrivateRoute"
-import { getSunday } from "./util"
+import { ErrorPage } from "./pages/ErrorPage"
+import { MyDones } from "./pages/MyDones"
+import { TeamDones } from "./pages/TeamDones"
+import { getSunday } from "./util/getSunday"
 
 export function App() {
   const currentWeek = getSunday().toString()

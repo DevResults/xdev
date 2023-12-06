@@ -3,7 +3,7 @@ import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import type * as Auth from "@localfirst/auth"
-import { eventPromise } from "../util/eventPromise"
+import { eventPromise } from "./eventPromise"
 import { getSyncServerWebsocketUrl } from "./getSyncServer"
 
 export async function createRepoWithAuth(

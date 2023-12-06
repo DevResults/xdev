@@ -8,7 +8,6 @@ import {
 } from "./components"
 import Menu from "./components/Menu"
 import { TeamAdmin } from "./components/TeamAdmin"
-import { getUser } from "./util/getUser"
 import { Nav } from "./Nav"
 import { actions, selectUserName } from "./store"
 
@@ -18,7 +17,11 @@ export const AppFrame = ({ children }: Props) => {
   const userName = useSelector(selectUserName)
   if (userName === undefined) return null
 
-  const { firstName, lastName } = getUser(userName)
+  // const { firstName, lastName } = getUser(userName)
+
+  const firstName = userName
+  const lastName = ""
+
   const dispatch = useDispatch()
   return (
     <div className="flex flex-col w-full">

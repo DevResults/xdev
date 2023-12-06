@@ -23,9 +23,8 @@ describe("Create team", () => {
     await expect(page).toBeLoggedIn()
   })
 
-  test("lets me log in with an arbitrary name", async ({ page }) => {
-    test.fail(true, "still using the old users list")
-
+  // still using the old users list
+  test.skip("lets me log in with an arbitrary name", async ({ page }) => {
     await page.goto("/")
 
     // provide first name

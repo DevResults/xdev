@@ -16,6 +16,3 @@ ReactDOM.createRoot(document.querySelector("#root")!).render(
     </LocalFirstAuthProvider>
   </StoreProvider>
 )
-
-// <React.StrictMode>
-// </React.StrictMode>

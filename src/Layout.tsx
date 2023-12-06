@@ -14,7 +14,7 @@ import { selectUserName } from "./store/selectors"
 
 const { logout } = actions
 
-export const App = ({ children }: Props) => {
+export const Layout = ({ children }: Props) => {
   const [state] = useRootDocument()
   const userName = useSelector(selectUserName)
 

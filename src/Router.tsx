@@ -6,7 +6,7 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom"
-import { App } from "./App"
+import { Layout } from "./Layout"
 import { ErrorPage } from "./pages/ErrorPage"
 import { MyDones } from "./pages/MyDones"
 import { TeamDones } from "./pages/TeamDones"
@@ -16,9 +16,9 @@ export function Router() {
   const currentWeek = getSunday().toString()
 
   const AppOutlet = (
-    <App>
+    <Layout>
       <Outlet />
-    </App>
+    </Layout>
   )
 
   const router = createBrowserRouter(

@@ -17,6 +17,7 @@ const { logout } = actions
 export const Layout = ({ children }: Props) => {
   const [state] = useRootDocument()
   const userName = useSelector(selectUserName)
+  const dispatch = useDispatch()
 
   if (!userName) return null
   if (state === undefined) return <Loading />
@@ -24,7 +25,6 @@ export const Layout = ({ children }: Props) => {
   const firstName = userName
   const lastName = ""
 
-  const dispatch = useDispatch()
   return (
     <div className="p-2 h-screen flex flex-col w-full">
       <div className="flex flex-row gap-2 w-full border-b mb-6">

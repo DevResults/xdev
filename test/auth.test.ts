@@ -1,36 +1,43 @@
-import { test } from "@playwright/test"
+import { test, type Page } from "@playwright/test"
 import { XdevPage } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
 
 const { describe } = test
 
+const name = "herb"
+const teamName = "DevResults"
+
 describe("Create team", () => {
-  test("creates a team", async ({ page }) => {
+  const setup = async (page: Page) => {
     const xdev = new XdevPage(page)
     await xdev.goto()
-    await xdev.createTeam("herb", "DevResults")
+    return xdev
+  }
+
+  test("creates a team", async ({ page }) => {
+    const xdev = await setup(page)
+    await xdev.createTeam(name, teamName)
     await expect(page).toBeLoggedIn()
   })
 
   test("can use the enter key to submit", async ({ page }) => {
-    await page.goto("/")
-    await page.getByRole("textbox").fill("herb")
+    await setup(page)
+    await page.getByRole("textbox").fill(name)
     await page.keyboard.press("Enter")
 
     // press "create a team"
     await page.getByRole("button", { name: "Create" }).click()
 
     // provide team name
-    await page.getByRole("textbox").fill("DevResults")
+    await page.getByRole("textbox").fill(teamName)
     await page.keyboard.press("Enter")
 
     await expect(page).toBeLoggedIn()
   })
 
   test("team is persisted", async ({ page }) => {
-    const xdev = new XdevPage(page)
-    await xdev.goto()
-    await xdev.createTeam("herb", "DevResults")
+    const xdev = await setup(page)
+    await xdev.createTeam(name, teamName)
     await expect(page).toBeLoggedIn()
 
     await page.reload()
@@ -39,9 +46,26 @@ describe("Create team", () => {
   })
 
   test("logs in with an arbitrary name", async ({ page }) => {
+    const xdev = await setup(page)
+    await xdev.createTeam("reginald", teamName)
+    await expect(page).toBeLoggedIn("reginald")
+  })
+})
+
+describe("Create invitation", () => {
+  const setup = async (page: Page) => {
     const xdev = new XdevPage(page)
     await xdev.goto()
-    await xdev.createTeam("reginald", "DevResults")
-    await expect(page).toBeLoggedIn("reginald")
+    await xdev.createTeam(name, teamName)
+    return xdev
+  }
+
+  test("creates an invitation", async ({ page }) => {
+    await setup(page)
+    await page.getByTitle(name).click()
+    await page.getByRole("button", { name: "Manage team" }).click()
+    await expect(
+      page.getByRole("heading", { name: "Manage Team" })
+    ).toBeVisible()
   })
 })

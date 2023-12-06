@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Typography */
+
+p {
+  @apply my-2;
+}
+h4 {
+  @apply text-sm font-bold text-black mb-2;
+}
+
+/* Dones */
+
 .done-entry {
   @apply block w-full resize-none overflow-hidden break-words font-normal text-sm leading-tight;
   @apply focus:outline-none;

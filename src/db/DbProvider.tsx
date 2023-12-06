@@ -1,13 +1,8 @@
-import {
-  type AutomergeUrl,
-  stringifyAutomergeUrl,
-  type DocumentId,
-} from "@automerge/automerge-repo"
-import { useDocument, useRepo } from "@automerge/automerge-repo-react-hooks"
+import { type AutomergeUrl, type DocumentId } from "@automerge/automerge-repo"
+import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import { createContext, useEffect } from "react"
-import type { DoneData, SharedState } from "../types"
-import { useRootDocumentId } from "../hooks/useRootDocumentId"
-import { assert } from "../util/assert"
+import { useRootDocument } from "../hooks/useRootDocument"
+import type { DoneData } from "../types"
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>
@@ -16,12 +11,9 @@ export const DbContext = createContext(db)
 
 export const DbProvider = ({ children }: Props) => {
   const repo = useRepo()
-  const rootDocumentId = useRootDocumentId()
-  assert(rootDocumentId)
   // `state` is our shared state. `state.dones` is a list of ids
-  const [state] = useDocument<SharedState>(
-    stringifyAutomergeUrl({ documentId: rootDocumentId })
-  )
+  const [state] = useRootDocument()
+
   const repoIds = new Set(state?.dones ?? [])
 
   // any time the state changes (i.e. we have new ids) we update the list of loaded dones

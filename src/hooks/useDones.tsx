@@ -1,12 +1,13 @@
-import { type AutomergeUrl } from "@automerge/automerge-repo"
+import type { AutomergeUrl } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
-import { type LocalDate } from "@js-joda/core"
+import type { LocalDate } from "@js-joda/core"
 import { useSelector } from "react-redux"
 import { selectUser } from "../store/selectors"
 import type {
   DoneData,
   ExtendedArray,
   PartialDoneData,
+  SharedState,
   Timestamp,
 } from "../types"
 import { useDb } from "./useDb"
@@ -62,7 +63,7 @@ export const useDones = () => {
     console.log("adding done", content)
 
     // update state with new done
-    changeState(s => {
+    changeState((s: SharedState) => {
       s.dones.push(id)
     })
   }
@@ -79,7 +80,7 @@ export const useDones = () => {
 
   /** Removes the done with the given id */
   const destroy = (id: AutomergeUrl) => {
-    changeState(s => {
+    changeState((s: SharedState) => {
       const dones = s.dones as ExtendedArray<AutomergeUrl>
       const index = dones.indexOf(id)
       dones.deleteAt(index)
@@ -88,7 +89,7 @@ export const useDones = () => {
 
   /** Removes all dones */
   const destroyAll = () => {
-    changeState(s => {
+    changeState((s: SharedState) => {
       s.dones = []
     })
   }

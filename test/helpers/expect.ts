@@ -4,10 +4,10 @@ import { expect as baseExpect, type Page } from "@playwright/test"
 export const expect = baseExpect.extend({
   async toBeLoggedIn(page: Page, name: string = "Herb") {
     // click on user menu
-    await page.getByRole("button", { name }).click()
+    await page.getByTitle(name).click()
+
     // check for user name
     const userNameText = page.getByText(name)
-
     const check = await userNameText.isVisible()
 
     if (check) {

@@ -2,19 +2,26 @@ import cx from "classnames"
 import { USERS } from "../users"
 
 export const Avatar = ({ className = "", size = "md", userId }: Props) => {
-  const user = USERS.find(d => d.userId === userId)
-  if (user === undefined) return null
-
   return (
-    <img
-      src={user?.avatarUrl}
+    // <img
+    //   src={user?.avatarUrl}
+    //   className={cx(
+    //     "inline-block rounded-full border border-white",
+    //     sizeStyles[size],
+    //     className
+    //   )}
+    //   title={`${user.firstName} ${user.lastName}`}
+    // />
+    <div
       className={cx(
-        "inline-block rounded-full border border-white",
+        "rounded-full border border-white bg-gray-500 text-white font-extrabold flex content-center justify-center items-center",
         sizeStyles[size],
         className
       )}
-      title={`${user.firstName} ${user.lastName}`}
-    />
+      title={userId}
+    >
+      {userId.slice(0, 1).toLocaleUpperCase()}
+    </div>
   )
 }
 

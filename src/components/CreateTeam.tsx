@@ -23,7 +23,10 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
         "w-full",
         "sm:w-[25em]",
       ])}
-      onSubmit={createTeam}
+      onSubmit={e => {
+        e.preventDefault()
+        createTeam()
+      }}
     >
       <p className="text-center">
         <label htmlFor="teamName">Enter a name for your team:</label>

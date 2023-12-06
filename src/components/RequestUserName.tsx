@@ -16,7 +16,10 @@ export const RequestUserName = ({ onSubmit }: Props) => {
         "w-full",
         "sm:w-[25em]",
       ])}
-      onSubmit={submitUserName}
+      onSubmit={e => {
+        e.preventDefault()
+        submitUserName()
+      }}
     >
       <p className="text-center">
         <label htmlFor="userName">Enter your first name to get started:</label>

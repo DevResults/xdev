@@ -13,9 +13,8 @@ export const PrivateRoute = ({ children }: PrivateRoutePropTypes) => {
   const rootDocumentId = useRootDocumentId()
   assert(rootDocumentId)
 
-  const [state] = useDocument<SharedState>(
-    stringifyAutomergeUrl({ documentId: rootDocumentId })
-  )
+  const rootDocumentUrl = stringifyAutomergeUrl({ documentId: rootDocumentId })
+  const [state] = useDocument<SharedState>(rootDocumentUrl)
 
   // If we have a root id but no state, it might need to load, or it might not exist
   if (state === undefined) return <Loading />

@@ -1,7 +1,7 @@
 import "@ibm/plex/css/ibm-plex.css"
 import ReactDOM from "react-dom/client"
 import { Provider as StoreProvider } from "react-redux"
-import { App } from "./App"
+import { Router } from "./Router"
 import { LocalFirstAuthProvider } from "./components/LocalFirstAuthProvider"
 import { DbProvider } from "./db"
 import "./index.css"
@@ -11,7 +11,7 @@ ReactDOM.createRoot(document.querySelector("#root")!).render(
   <StoreProvider store={store}>
     <LocalFirstAuthProvider>
       <DbProvider>
-        <App />
+        <Router />
       </DbProvider>
     </LocalFirstAuthProvider>
   </StoreProvider>

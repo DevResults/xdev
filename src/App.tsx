@@ -1,48 +1,62 @@
-import {
-  BrowserRouter,
-  Navigate,
-  Outlet,
-  Route,
-  Routes,
-} from "react-router-dom"
-import { AppFrame } from "./AppFrame"
-import { PrivateRoute } from "./PrivateRoute"
-import { ErrorPage } from "./pages/ErrorPage"
-import { MyDones } from "./pages/MyDones"
-import { TeamDones } from "./pages/TeamDones"
-import { getSunday } from "./util/getSunday"
+import { useDispatch, useSelector } from "react-redux"
+import { Nav } from "./Nav"
+import { Avatar } from "./components/Avatar"
+import { DoneGenerator } from "./components/DoneGenerator"
+import { DoneImporter } from "./components/DoneImporter"
+import Menu from "./components/Menu"
+import { ShareableLink } from "./components/ShareableLink"
+import { TeamAdmin } from "./components/TeamAdmin"
+import { WeekNav } from "./components/WeekNav"
+import { actions } from "./store/reducer"
+import { selectUserName } from "./store/selectors"
 
-export function App() {
-  const currentWeek = getSunday().toString()
+const { logout } = actions
 
-  const root = (
-    <PrivateRoute>
-      <AppFrame>
-        <Outlet />
-      </AppFrame>
-    </PrivateRoute>
-  )
+export const App = ({ children }: Props) => {
+  const userName = useSelector(selectUserName)
+  if (userName === undefined) return null
 
+  const firstName = userName
+  const lastName = ""
+
+  const dispatch = useDispatch()
   return (
-    <div className="p-2 h-screen flex">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={root} errorElement={<ErrorPage />}>
-            <Route index element={<Navigate to="dones" />} />
-            <Route path="dones" element={<Outlet />}>
-              <Route index element={<Navigate to={`me`} />} />
-              <Route path="me">
-                <Route index element={<Navigate to={currentWeek} />} />
-                <Route path=":date" element={<MyDones />} />
-              </Route>
-              <Route path="team">
-                <Route index element={<Navigate to={currentWeek} />} />
-                <Route path=":date" element={<TeamDones />} />
-              </Route>
-            </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="flex flex-col w-full">
+      <div className="flex flex-row gap-2 w-full border-b mb-6">
+        {/* navigation */}
+        <div className="flex flex-grow mt-2 -mb-px ">
+          <Nav />
+        </div>
+        <div>
+          <Menu
+            button={<Avatar userId={userName} />}
+            buttonStyles="rounded-full"
+            header={
+              <>
+                <p className="text-sm">Signed in as</p>
+                <p className="truncate text-sm font-extrabold text-black">
+                  {firstName} {lastName}
+                </p>
+              </>
+            }
+            items={[
+              <DoneImporter />,
+              <DoneGenerator />,
+              <TeamAdmin />,
+              <ShareableLink />,
+              <button onClick={() => dispatch(logout())}>Sign out</button>,
+            ]}
+          />
+        </div>
+      </div>
+
+      {/* week navigation */}
+      <WeekNav />
+      {children}
     </div>
   )
+}
+
+type Props = {
+  children: React.ReactNode
 }

@@ -22,4 +22,27 @@ describe("Create team", () => {
 
     await expect(page).toBeLoggedIn()
   })
+
+  test("lets me log in with an arbitrary name", async ({ page }) => {
+    test.fail(true, "still using the old users list")
+
+    await page.goto("/")
+
+    // provide first name
+    await page.getByRole("textbox").fill("Reginald")
+    await page.getByRole("button").click()
+
+    // press "create a team"
+    await page.getByRole("button", { name: "Create" }).click()
+
+    // provide team name
+    await page.getByRole("textbox").fill("DevResults")
+    await page.getByRole("button").click()
+
+    await expect(page).toBeLoggedIn()
+
+    await page.reload()
+
+    await expect(page).toBeLoggedIn()
+  })
 })

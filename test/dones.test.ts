@@ -4,6 +4,8 @@ import { expect } from "./helpers/expect"
 
 const { describe } = test
 
+const doneText = "Completed terabytes of coding and compiling"
+
 describe("Dones", () => {
   test("creates a done", async ({ page }) => {
     const xdev = new XdevPage(page)
@@ -11,9 +13,9 @@ describe("Dones", () => {
     await xdev.createTeam()
     const doneEntry = page.locator(".done-entry").first()
     await doneEntry.click()
-    await doneEntry.fill("asdf")
+    await doneEntry.fill(doneText)
     await doneEntry.press("Tab")
-    await expect(doneEntry).toContainText("asdf")
+    await expect(doneEntry).toContainText(doneText)
   })
 
   test("persists a done", async ({ page }) => {
@@ -22,14 +24,14 @@ describe("Dones", () => {
     await xdev.createTeam()
     const doneEntry = page.locator(".done-entry").first()
     await doneEntry.click()
-    await doneEntry.fill("asdf")
+    await doneEntry.fill(doneText)
     await doneEntry.press("Tab")
-    await expect(doneEntry).toContainText("asdf")
+    await expect(doneEntry).toContainText(doneText)
 
     await pause(500)
 
     await page.reload()
-    await expect(doneEntry).toContainText("asdf")
+    await expect(doneEntry).toContainText(doneText)
   })
 })
 

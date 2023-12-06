@@ -5,7 +5,7 @@ import { App } from "./App"
 import { LocalFirstAuthProvider } from "./components/LocalFirstAuthProvider"
 import { DbProvider } from "./db"
 import "./index.css"
-import { store } from "./store/store"
+import { store } from "./store"
 
 ReactDOM.createRoot(document.querySelector("#root")!).render(
   <StoreProvider store={store}>

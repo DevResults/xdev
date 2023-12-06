@@ -4,7 +4,7 @@ import type { ShareId } from "@localfirst/auth-provider-automerge-repo"
 import type { DocumentId } from "@automerge/automerge-repo"
 import { initialState } from "./initialState"
 
-const slice = createSlice({
+export const { reducer, actions } = createSlice({
   name: "reducer",
   initialState,
   reducers: {
@@ -39,5 +39,3 @@ const slice = createSlice({
     },
   },
 })
-
-export const { reducer, actions } = slice

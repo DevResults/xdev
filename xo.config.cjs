@@ -34,6 +34,7 @@ module.exports = {
     "n/file-extension-in-import": OFF, // duplicate of import/extensions
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce
     "unicorn/prevent-abbreviations": OFF, // gets mad about "numLikes" etc.
+    "n/prefer-global/process": OFF, // not helpful for browser code
 
     // MODIFIED RULES
 

@@ -24,7 +24,7 @@ describe("Create team", () => {
   })
 
   // still using the old users list
-  test.skip("lets me log in with an arbitrary name", async ({ page }) => {
+  test("lets me log in with an arbitrary name", async ({ page }) => {
     await page.goto("/")
 
     // provide first name
@@ -38,10 +38,10 @@ describe("Create team", () => {
     await page.getByRole("textbox").fill("DevResults")
     await page.getByRole("button").click()
 
-    await expect(page).toBeLoggedIn()
+    await expect(page).toBeLoggedIn("Reginald")
 
     await page.reload()
 
-    await expect(page).toBeLoggedIn()
+    await expect(page).toBeLoggedIn("Reginald")
   })
 })

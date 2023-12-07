@@ -80,8 +80,8 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
       <FirstUseWrapper>
         <FirstUseSetup
           userName={userName}
-          onSetup={async (device, user, team) => {
-            const { auth, repo } = await createRepoWithAuth(user, device)
+          onSetup={async ({ device, user, team, auth, repo }) => {
+            console.log({ device, user, team, auth, repo })
             await addServerToTeam(team)
             await auth.addTeam(team)
             const rootDocumentId = getRootDocumentId(team, repo)

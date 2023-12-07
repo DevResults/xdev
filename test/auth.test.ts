@@ -1,78 +1,70 @@
-import { test, type Page } from "@playwright/test"
-import { XdevPage } from "./helpers/basePage"
+import { test, type BrowserContext } from "@playwright/test"
+import { BasePage, newBrowser } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
 
 const { describe } = test
 
-const name = "herb"
+const userName = "herb"
 const teamName = "DevResults"
 
 describe("Create team", () => {
-  const setup = async (page: Page) => {
-    const xdev = new XdevPage(page)
-    await xdev.goto()
-    return xdev
-  }
-
   test("creates a team", async ({ page }) => {
-    const xdev = await setup(page)
-    await xdev.createTeam(name, teamName)
-    await expect(page).toBeLoggedIn()
+    const xdev = await new BasePage(page).start()
+    await xdev.createTeam(userName, teamName)
+    await xdev.expect.toBeLoggedIn()
   })
 
   test("can use the enter key to submit", async ({ page }) => {
-    await setup(page)
-    await page.getByRole("textbox").fill(name)
-    await page.keyboard.press("Enter")
+    const xdev = await new BasePage(page).start()
+    await xdev.enterFirstName(userName)
+    await xdev.pressEnter()
 
     // press "create a team"
-    await page.getByRole("button", { name: "Create" }).click()
+
+    await xdev.pressButton("Create")
 
     // provide team name
-    await page.getByRole("textbox").fill(teamName)
-    await page.keyboard.press("Enter")
+    await xdev.enterTeamName(teamName)
+    await xdev.pressEnter()
 
-    await expect(page).toBeLoggedIn()
+    await xdev.expect.toBeLoggedIn()
   })
 
   test("team is persisted", async ({ page }) => {
-    const xdev = await setup(page)
-    await xdev.createTeam(name, teamName)
-    await expect(page).toBeLoggedIn()
+    const xdev = await new BasePage(page).start()
+    await xdev.createTeam(userName, teamName)
+    await xdev.expect.toBeLoggedIn()
 
     await page.reload()
 
-    await expect(page).toBeLoggedIn()
+    await xdev.expect.toBeLoggedIn()
   })
 
   test("logs in with an arbitrary name", async ({ page }) => {
-    const xdev = await setup(page)
+    const xdev = await new BasePage(page).start()
     await xdev.createTeam("reginald", teamName)
-    await expect(page).toBeLoggedIn("reginald")
+    await xdev.expect.toBeLoggedIn("reginald")
   })
 })
 
-describe("Create invitation", () => {
-  const setup = async (page: Page) => {
-    const xdev = new XdevPage(page)
-    await xdev.goto()
-    await xdev.createTeam(name, teamName)
-    return xdev
-  }
-
+describe("Invitations", () => {
   test("creates a member invitation", async ({ page }) => {
-    await setup(page)
-    await page.getByTitle(name).click()
-    await page.getByRole("button", { name: "Manage team" }).click()
-    await page.getByRole("button", { name: "Invite members" }).click()
-    await page.getByRole("button", { name: "Invite" }).click()
-    await page.getByRole("button", { name: "Copy" }).click()
-    await page.keyboard.press("Escape")
-    const invitationCode: string = await getClipboard(page)
+    const alice = await new BasePage(page).start()
+    await alice.createTeam(userName, teamName)
+    const invitationCode = await alice.createMemberInvitation()
+
     expect(invitationCode.length).toBeGreaterThan(50)
     expect(invitationCode).toContain("_")
   })
-})
 
-const getClipboard = async (page: Page) =>
-  page.evaluate<string>("navigator.clipboard.readText()")
+  test("uses an invitation", async ({ context }) => {
+    const alice = await newBrowser(context)
+    await alice.createTeam(userName, teamName)
+    const invitationCode = await alice.createMemberInvitation()
+
+    const bob = await newBrowser(context)
+    await bob.enterFirstName("bob")
+    await bob.pressButton()
+    await bob.pressButton("Join")
+  })
+})

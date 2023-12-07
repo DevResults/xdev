@@ -1,17 +1,18 @@
 import { test } from "@playwright/test"
 import { pause } from "../src/util/pause"
-import { XdevPage } from "./helpers/basePage"
+import { BasePage } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
 
 const { describe } = test
 
+const userName = "herb"
+const teamName = "DevResults"
 const doneText = "Completed terabytes of coding and compiling"
 
 describe("Dones", () => {
   test("creates a done", async ({ page }) => {
-    const xdev = new XdevPage(page)
-    await xdev.goto()
-    await xdev.createTeam("herb", "DevResults")
+    const xdev = await new BasePage(page).start()
+    await xdev.createTeam(userName, teamName)
     const doneEntry = page.locator(".done-entry").first()
     await doneEntry.click()
     await doneEntry.fill(doneText)
@@ -20,9 +21,8 @@ describe("Dones", () => {
   })
 
   test("persists a done", async ({ page }) => {
-    const xdev = new XdevPage(page)
-    await xdev.goto()
-    await xdev.createTeam("herb", "DevResults")
+    const xdev = await new BasePage(page).start()
+    await xdev.createTeam(userName, teamName)
     const doneEntry = page.locator(".done-entry").first()
     await doneEntry.click()
     await doneEntry.fill(doneText)

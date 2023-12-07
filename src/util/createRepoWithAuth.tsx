@@ -17,7 +17,7 @@ export async function createRepoWithAuth(
   const adapter = new BrowserWebSocketClientAdapter(url)
   const authAdapter = auth.wrap(adapter)
 
-  // Create new automerge-repo with broadcast channel and websocket adapters
+  // Create new automerge-repo with websocket adapter
   const repo = new Repo({
     peerId: device.deviceId as PeerId,
     network: [authAdapter],

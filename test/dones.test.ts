@@ -13,25 +13,24 @@ describe("Dones", () => {
   test("creates a done", async ({ page }) => {
     const xdev = await new BasePage(page).start()
     await xdev.createTeam(userName, teamName)
-    const doneEntry = page.locator(".done-entry").first()
-    await doneEntry.click()
-    await doneEntry.fill(doneText)
-    await doneEntry.press("Tab")
+
+    await xdev.createDone(doneText)
+    const doneEntry = await xdev.firstDoneEntry()
     await expect(doneEntry).toContainText(doneText)
   })
 
   test("persists a done", async ({ page }) => {
     const xdev = await new BasePage(page).start()
     await xdev.createTeam(userName, teamName)
-    const doneEntry = page.locator(".done-entry").first()
-    await doneEntry.click()
-    await doneEntry.fill(doneText)
-    await doneEntry.press("Tab")
+
+    await xdev.createDone(doneText)
+    const doneEntry = await xdev.firstDoneEntry()
     await expect(doneEntry).toContainText(doneText)
 
     await pause(500)
     await page.reload()
 
-    await expect(doneEntry).toContainText(doneText)
+    const doneEntryAfterReload = await xdev.firstDoneEntry()
+    await expect(doneEntryAfterReload).toContainText(doneText)
   })
 })

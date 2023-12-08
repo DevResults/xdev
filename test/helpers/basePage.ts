@@ -16,21 +16,18 @@ export class BasePage {
     this.page = page
   }
 
+  // GENERAL
+
   async start() {
     await this.page.goto("/")
+    // enable debug logging
+    await this.page.evaluate(`window.localStorage.setItem('debug', '*')`)
+
     return this
   }
 
   get expect() {
     return expect(this.page)
-  }
-
-  async enterFirstName(firstName: string) {
-    await this.page.getByLabel("first name").fill(firstName)
-  }
-
-  async enterTeamName(teamName: string) {
-    await this.page.getByLabel("name for your team").fill(teamName)
   }
 
   async pressButton(name?: string) {
@@ -41,19 +38,13 @@ export class BasePage {
     await this.page.keyboard.press("Enter")
   }
 
-  async createTeam(userName: string, teamName: string) {
-    // provide first name
-    await this.enterFirstName(userName)
-    await this.pressButton()
+  async enterFirstName(firstName: string) {
+    await this.page.getByLabel("first name").fill(firstName)
+    this.userName = firstName
+  }
 
-    // press "create a team"
-    await this.pressButton("Create")
-
-    // provide team name
-    await this.enterTeamName(teamName)
-    await this.pressButton()
-
-    this.userName = userName
+  async enterTeamName(teamName: string) {
+    await this.page.getByLabel("name for your team").fill(teamName)
     this.teamName = teamName
   }
 
@@ -66,6 +57,21 @@ export class BasePage {
     return this.page.evaluate<string>("navigator.clipboard.readText()")
   }
 
+  // AUTH
+
+  async createTeam(userName: string, teamName: string) {
+    // provide first name
+    await this.enterFirstName(userName)
+    await this.pressButton("Continue")
+
+    // press "create a team"
+    await this.pressButton("Create")
+
+    // provide team name
+    await this.enterTeamName(teamName)
+    await this.pressButton()
+  }
+
   async createMemberInvitation() {
     await this.clickUserMenu()
     await this.pressButton("Manage team")
@@ -75,5 +81,28 @@ export class BasePage {
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
     return invitationCode
+  }
+
+  async joinAsMember(userName: string, invitationCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton()
+
+    await this.pressButton("Join")
+
+    await this.page.getByLabel("Invitation code").fill(invitationCode)
+    await this.pressButton("Join")
+  }
+
+  // DONES
+
+  async firstDoneEntry() {
+    return this.page.locator(".done-entry").first()
+  }
+
+  async createDone(doneText: string) {
+    const doneEntry = await this.firstDoneEntry()
+    await doneEntry.click()
+    await doneEntry.fill(doneText)
+    await doneEntry.press("Tab")
   }
 }

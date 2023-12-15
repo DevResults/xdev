@@ -1,11 +1,13 @@
-import { test, type BrowserContext } from "@playwright/test"
+import { test } from "@playwright/test"
 import { BasePage, newBrowser } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
+import { pause } from "../src/util/pause"
 
 const { describe } = test
 
 const userName = "herb"
 const teamName = "DevResults"
+const doneText = "Completed terabytes of coding and compiling"
 
 describe("Create team", () => {
   test("creates a team", async ({ page }) => {
@@ -35,7 +37,7 @@ describe("Create team", () => {
     await xdev.createTeam(userName, teamName)
     await xdev.expect.toBeLoggedIn()
 
-    await page.reload()
+    await xdev.reload()
 
     await xdev.expect.toBeLoggedIn()
   })
@@ -57,14 +59,16 @@ describe("Invitations", () => {
     expect(invitationCode).toContain("_")
   })
 
-  test("uses an invitation", async ({ context }) => {
+  test("uses an invitation", async ({ page, context }) => {
     const alice = await newBrowser(context)
-    await alice.createTeam(userName, teamName)
+    await alice.createTeam("alice", teamName)
     const invitationCode = await alice.createMemberInvitation()
 
+    await pause(100)
+
     const bob = await newBrowser(context)
-    await bob.enterFirstName("bob")
-    await bob.pressButton()
-    await bob.pressButton("Join")
+    await bob.joinAsMember("bob", invitationCode)
+
+    await bob.expect.toBeLoggedIn("bob")
   })
 })

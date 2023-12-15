@@ -6,7 +6,6 @@ import { createRepoWithAuth } from "../util/createRepoWithAuth"
 import { eventPromise } from "../util/eventPromise"
 import { Button } from "./Button"
 import type { SetupCallback } from "./FirstUseSetup"
-import { useLoaderData } from "react-router-dom"
 
 export const JoinAsMember = ({ userName, onSetup }: Props) => {
   const [invitationCode, setInvitationCode] = useState<string>("")
@@ -14,13 +13,16 @@ export const JoinAsMember = ({ userName, onSetup }: Props) => {
   const joinTeam = async () => {
     // TODO: validate invitation code format
 
+    // First use - create new user and device
     const user = Auth.createUser(userName) as Auth.UserWithSecrets
     const device = Auth.createDevice(user.userId, "device")
+
     const { auth, repo } = await createRepoWithAuth(user, device)
     const [teamId, invitationSeed] = invitationCode.split("_")
     const shareId = teamId as ShareId
     await auth.addInvitation({ shareId, invitationSeed })
     await eventPromise(auth, "connected")
+
     const team = auth.getTeam(shareId)
     onSetup({ device, user, team, auth, repo })
   }
@@ -30,7 +32,7 @@ export const JoinAsMember = ({ userName, onSetup }: Props) => {
       className={cx([
         "flex flex-col space-y-4 border rounded-md p-6 m-6",
         "w-full",
-        "sm:w-[25em]",
+        "sm:w-[35em]",
       ])}
       onSubmit={async e => {
         e.preventDefault()
@@ -56,9 +58,8 @@ export const JoinAsMember = ({ userName, onSetup }: Props) => {
           value={invitationCode}
           onChange={e => setInvitationCode(e.target.value)}
           className={cx([
-            "border py-1 px-3 flex-grow rounded-md font-bold",
-            "text-sm",
-            "sm:text-base",
+            "border px-3 flex-grow rounded-md font-mono",
+            "text-xs",
           ])}
           placeholder=""
         />

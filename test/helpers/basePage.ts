@@ -1,5 +1,6 @@
-import type { BrowserContext, Page } from "@playwright/test"
+import { type BrowserContext, type Page } from "@playwright/test"
 import { assert } from "../../src/util/assert"
+import { pause } from "../../src/util/pause"
 import { expect } from "../helpers/expect"
 
 export const newBrowser = async (context: BrowserContext) => {
@@ -22,7 +23,12 @@ export class BasePage {
     await this.page.goto("/")
     // enable debug logging
     await this.page.evaluate(`window.localStorage.setItem('debug', '*')`)
+    return this
+  }
 
+  async reload() {
+    await pause(100) // give storage etc. time to finish
+    await this.page.reload()
     return this
   }
 

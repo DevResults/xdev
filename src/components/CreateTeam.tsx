@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button } from "./Button"
 import { type SetupCallback } from "./FirstUseSetup"
 import { createRepoWithAuth } from "../util/createRepoWithAuth"
+import { addServerToTeam } from "../util/addServerToTeam"
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {
   const [teamName, setTeamName] = useState<string>("")
@@ -15,6 +16,8 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
     const device = Auth.createDevice(user.userId, "device")
     const team = Auth.createTeam(teamName, { user, device }) as Auth.Team
     const { auth, repo } = await createRepoWithAuth(user, device)
+    await addServerToTeam(team)
+    await auth.addTeam(team)
     onSetup({ device, user, team, auth, repo })
   }
 

@@ -81,9 +81,6 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
         <FirstUseSetup
           userName={userName}
           onSetup={async ({ device, user, team, auth, repo }) => {
-            console.log({ device, user, team, auth, repo })
-            await addServerToTeam(team)
-            await auth.addTeam(team)
             const rootDocumentId = getRootDocumentId(team, repo)
 
             // Store these in local storage
@@ -105,7 +102,10 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
   if (rootDocumentId && repo && team && auth) {
     return (
       <authContext.Provider value={{ device, user, team, auth }}>
-        <RepoContext.Provider value={repo}>{children}</RepoContext.Provider>
+        <RepoContext.Provider value={repo}>
+          {/**/}
+          {children}
+        </RepoContext.Provider>
       </authContext.Provider>
     )
   }

@@ -10,7 +10,7 @@
     "dev": "run-p dev:open dev:syncserver",
     "dev:start": "vite --port 3000",
     "dev:open": "pnpm dev:start --open",
-    "dev:syncserver": "cross-env DEBUG=localfirst* NODE_ENV=development node ./scripts/syncserver.js",
+    "dev:syncserver": "cross-env DEBUG=localfirst*,automerge* NODE_ENV=development node ./scripts/syncserver.js",
     "lint": "xo",
     "preview": "vite preview",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",

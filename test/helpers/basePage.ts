@@ -1,4 +1,8 @@
-import { type BrowserContext, type Page } from "@playwright/test"
+import {
+  type BrowserContext,
+  type ConsoleMessage,
+  type Page,
+} from "@playwright/test"
 import { assert } from "../../src/util/assert"
 import { pause } from "../../src/util/pause"
 import { expect } from "../helpers/expect"
@@ -19,10 +23,26 @@ export class BasePage {
 
   // GENERAL
 
+  log(msg: ConsoleMessage) {
+    const source: string = msg.location().url
+    if (!source.includes("debug.js")) return
+    const text: string = msg
+      .text()
+      .replace(/(color: #([0-9A-F]{6}))|(color: inherit)|%c/g, "")
+    console.log(text)
+  }
+
   async start() {
     await this.page.goto("/")
+
+    // feed browser logs to test output
+    this.page.on("console", msg => this.log(msg))
+
     // enable debug logging
     await this.page.evaluate(`window.localStorage.setItem('debug', '*')`)
+    // reload so these take effect
+    await pause(500)
+    await this.page.reload()
     return this
   }
 

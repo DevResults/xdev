@@ -1,7 +1,6 @@
 import { test } from "@playwright/test"
-import { BasePage, newBrowser } from "./helpers/basePage"
+import { newBrowser } from "./helpers/basePage"
 import { expect } from "./helpers/expect"
-import { pause } from "../src/util/pause"
 
 const { describe } = test
 
@@ -10,14 +9,14 @@ const teamName = "DevResults"
 const doneText = "Completed terabytes of coding and compiling"
 
 describe("Create team", () => {
-  test("creates a team", async ({ page }) => {
-    const xdev = await new BasePage(page).start()
+  test("creates a team", async ({ context }) => {
+    const xdev = await newBrowser(context)
     await xdev.createTeam(userName, teamName)
     await xdev.expect.toBeLoggedIn()
   })
 
-  test("can use the enter key to submit", async ({ page }) => {
-    const xdev = await new BasePage(page).start()
+  test("can use the enter key to submit", async ({ context }) => {
+    const xdev = await newBrowser(context)
     await xdev.enterFirstName(userName)
     await xdev.pressEnter()
 
@@ -32,8 +31,8 @@ describe("Create team", () => {
     await xdev.expect.toBeLoggedIn()
   })
 
-  test("team is persisted", async ({ page }) => {
-    const xdev = await new BasePage(page).start()
+  test("team is persisted", async ({ context }) => {
+    const xdev = await newBrowser(context)
     await xdev.createTeam(userName, teamName)
     await xdev.expect.toBeLoggedIn()
 
@@ -42,29 +41,55 @@ describe("Create team", () => {
     await xdev.expect.toBeLoggedIn()
   })
 
-  test("logs in with an arbitrary name", async ({ page }) => {
-    const xdev = await new BasePage(page).start()
+  test("logs in with an arbitrary name", async ({ context }) => {
+    const xdev = await newBrowser(context)
     await xdev.createTeam("reginald", teamName)
     await xdev.expect.toBeLoggedIn("reginald")
   })
 })
 
 describe("Invitations", () => {
-  test("creates a member invitation", async ({ page }) => {
-    const alice = await new BasePage(page).start()
-    await alice.createTeam(userName, teamName)
-    const invitationCode = await alice.createMemberInvitation()
-
-    expect(invitationCode.length).toBeGreaterThan(50)
-    expect(invitationCode).toContain("_")
-  })
-
-  test("uses an invitation", async ({ page, context }) => {
+  test("creates a member invitation", async ({ context }) => {
     const alice = await newBrowser(context)
     await alice.createTeam("alice", teamName)
     const invitationCode = await alice.createMemberInvitation()
 
-    await pause(100)
+    expect(invitationCode.length).toBeGreaterThan(50)
+    expect(invitationCode).toContain("_")
+
+    await alice.reload()
+    await alice.expect.toBeLoggedIn("alice")
+  })
+
+  /*
+  This test:
+  - always passes when run in isolation
+  - fails about half the time when run with other tests
+
+  When the test succeeds, the sync server gets two sync messages from Alice: One immediately after
+  the document is created, and the other after it is changed.
+
+  When the test fails, the sync server only gets the first message.
+
+  The issue has nothing to do with invitations per se; what's failing has to do with the
+  automerge-repo sync process.
+
+  Questions:
+
+  - What is it about having other tests running that causes Alice's second sync message to either
+    not go out, or not be received?
+
+  */
+  test("uses an invitation", async ({ context }) => {
+    // This noise causes the test to fail intermittently when run in isolation
+    const name = Math.random().toString(36).substring(7)
+    const noise = await newBrowser(context)
+    noise.createTeam(name, `noise ${name}`)
+
+    const alice = await newBrowser(context)
+    await alice.createTeam("alice", teamName)
+
+    const invitationCode = await alice.createMemberInvitation()
 
     const bob = await newBrowser(context)
     await bob.joinAsMember("bob", invitationCode)

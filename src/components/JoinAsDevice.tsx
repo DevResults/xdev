@@ -2,9 +2,6 @@ import type { SetupCallback } from "./FirstUseSetup"
 
 export const JoinAsDevice = ({ userName, onSetup }: Props) => {
   // TODO: Remove these console logs when the flow is implemented
-  console.log("JoinAsDevice component")
-  console.log(userName)
-  console.log(onSetup)
   return (
     <div>
       <p>Enter your invitation code:</p>

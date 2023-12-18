@@ -8,7 +8,7 @@ import { assert } from "../util/assert"
 import { useRootDocumentId } from "./useRootDocumentId"
 
 export const useRootDocument = () => {
-  const rootDocumentId = useRootDocumentId()!
+  const rootDocumentId = useRootDocumentId()
   assert(rootDocumentId)
   const rootDocumentUrl: AutomergeUrl = stringifyAutomergeUrl({
     documentId: rootDocumentId,

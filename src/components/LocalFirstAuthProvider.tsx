@@ -16,9 +16,8 @@ import {
   selectUserName,
 } from "../store/selectors"
 import type { AuthState } from "../types"
-import { addServerToTeam } from "../util/addServerToTeam"
 import { createRepoWithAuth } from "../util/createRepoWithAuth"
-import { getRootDocumentId } from "../util/getRootDocumentId"
+import { getRootDocumentIdFromTeam } from "../util/getRootDocumentIdFromTeam"
 import { FirstUseSetup } from "./FirstUseSetup"
 import { FirstUseWrapper } from "./FirstUseWrapper"
 import { LoadStatus } from "./LoadStatus"
@@ -43,13 +42,17 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
 
   useEffect(
     () => {
-      if (device && user && teamId && (!auth || !repo)) {
+      if (device && user && teamId && rootDocumentId && (!auth || !repo)) {
         // We've used the app before - instantiate the auth provider and the repo.
         createRepoWithAuth(user, device)
           .then(({ auth, repo }) => {
             // Get the team from the auth provider's storage.
             const team = auth.getTeam(teamId)
-            const rootDocumentId = getRootDocumentId(team, repo)
+
+            const rootDocumentIdFromTeam = getRootDocumentIdFromTeam(team)
+            if (rootDocumentIdFromTeam !== rootDocumentId) {
+              throw new Error("team has a different rootDocumentId")
+            }
             dispatch(setRootDocumentId(rootDocumentId))
             setTeam(team)
             setAuth(auth)
@@ -80,9 +83,14 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
       <FirstUseWrapper>
         <FirstUseSetup
           userName={userName}
-          onSetup={async ({ device, user, team, auth, repo }) => {
-            const rootDocumentId = getRootDocumentId(team, repo)
-
+          onSetup={async ({
+            device,
+            user,
+            team,
+            auth,
+            repo,
+            rootDocumentId,
+          }) => {
             // Store these in local storage
             dispatch(setUser(user))
             dispatch(setDevice(device))

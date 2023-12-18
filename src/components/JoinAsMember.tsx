@@ -6,6 +6,7 @@ import { createRepoWithAuth } from "../util/createRepoWithAuth"
 import { eventPromise } from "../util/eventPromise"
 import { Button } from "./Button"
 import type { SetupCallback } from "./FirstUseSetup"
+import { getRootDocumentIdFromTeam } from "../util/getRootDocumentIdFromTeam"
 
 export const JoinAsMember = ({ userName, onSetup }: Props) => {
   const [invitationCode, setInvitationCode] = useState<string>("")
@@ -24,7 +25,10 @@ export const JoinAsMember = ({ userName, onSetup }: Props) => {
     await eventPromise(auth, "connected")
 
     const team = auth.getTeam(shareId)
-    onSetup({ device, user, team, auth, repo })
+    const rootDocumentId = getRootDocumentIdFromTeam(team)
+    if (!rootDocumentId) throw new Error("No root document ID found on team")
+
+    onSetup({ device, user, team, auth, repo, rootDocumentId })
   }
 
   return (

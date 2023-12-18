@@ -4,7 +4,7 @@ import { Button } from "./Button"
 import { JoinAsDevice } from "./JoinAsDevice"
 import { CreateTeam } from "./CreateTeam"
 import { JoinAsMember } from "./JoinAsMember"
-import type { Repo } from "@automerge/automerge-repo"
+import type { DocumentId, Repo } from "@automerge/automerge-repo"
 import type { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 
 export const FirstUseSetup = ({ userName, onSetup }: Props) => {
@@ -98,4 +98,5 @@ export type SetupCallback = (args: {
   team: Auth.Team
   auth: AuthProvider
   repo: Repo
+  rootDocumentId: DocumentId
 }) => void

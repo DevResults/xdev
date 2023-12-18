@@ -1,24 +1,37 @@
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useState } from "react"
+import type { SharedState } from "../types"
+import { addServerToTeam } from "../util/addServerToTeam"
+import { createRepoWithAuth } from "../util/createRepoWithAuth"
+import { pause } from "../util/pause"
+import { storeRootDocumentIdOnTeam } from "../util/storeRootDocumentIdOnTeam"
 import { Button } from "./Button"
 import { type SetupCallback } from "./FirstUseSetup"
-import { createRepoWithAuth } from "../util/createRepoWithAuth"
-import { addServerToTeam } from "../util/addServerToTeam"
+import { debug } from "../util/debug"
+
+const log = debug.extend("create-team")
 
 export const CreateTeam = ({ userName, onSetup }: Props) => {
   const [teamName, setTeamName] = useState<string>("")
 
   const createTeam = async () => {
     if (!teamName || teamName.length === 0) return
-
-    const user = Auth.createUser(userName) as Auth.UserWithSecrets
+    const user = Auth.createUser(userName)
     const device = Auth.createDevice(user.userId, "device")
-    const team = Auth.createTeam(teamName, { user, device }) as Auth.Team
+    const team = Auth.createTeam(teamName, { user, device })
     const { auth, repo } = await createRepoWithAuth(user, device)
     await addServerToTeam(team)
     await auth.addTeam(team)
-    onSetup({ device, user, team, auth, repo })
+    const handle = repo.create<SharedState>()
+    const rootDocumentId = handle.documentId
+
+    handle.change(s => {
+      s.dones = []
+    })
+
+    storeRootDocumentIdOnTeam(team, rootDocumentId)
+    onSetup({ device, user, team, auth, repo, rootDocumentId })
   }
 
   return (

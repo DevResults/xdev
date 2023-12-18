@@ -32,6 +32,7 @@
     "@localfirst/auth-syncserver": "link:../../local-first-web/auth/packages/auth-syncserver",
     "@localfirst/crypto": "link:../../local-first-web/auth/packages/crypto",
     "clipboard": "^2.0.11",
+    "debug": "^4.3.4",
     "express": "^4.18.1",
     "react-qr-code": "^2.0.12",
     "ua-parser-js": "^1.0.37",

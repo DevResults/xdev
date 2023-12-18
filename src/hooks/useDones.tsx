@@ -60,8 +60,6 @@ export const useDones = () => {
       t.timestamp = Date.now() as Timestamp
     })
 
-    console.log("adding done", content)
-
     // update state with new done
     changeState((s: SharedState) => {
       s.dones.push(id)

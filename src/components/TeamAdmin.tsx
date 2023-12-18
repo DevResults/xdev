@@ -9,8 +9,6 @@ export const TeamAdmin = () => {
   const [isOpen, setIsOpen] = useState(false)
   const authState = useAuth()
 
-  console.log("auth", authState)
-
   const onCancel = () => {
     setIsOpen(false)
   }

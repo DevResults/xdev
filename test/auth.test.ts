@@ -81,10 +81,12 @@ describe("Invitations", () => {
 
   */
   test("uses an invitation", async ({ context }) => {
-    // This noise causes the test to fail intermittently when run in isolation
-    const name = Math.random().toString(36).substring(7)
-    const noise = await newBrowser(context)
-    noise.createTeam(name, `noise ${name}`)
+    // This just creates another simultaneous connection to the same sync server, which causes the
+    // test to fail intermittently even when run in isolation
+    {
+      const noise = await newBrowser(context)
+      noise.createTeam("noise", `noise team`)
+    }
 
     const alice = await newBrowser(context)
     await alice.createTeam("alice", teamName)

@@ -49,7 +49,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
             // Get the team from the auth provider's storage.
             const team = auth.getTeam(teamId)
 
-            const rootDocumentIdFromTeam = getRootDocumentIdFromTeam(team)
+            const rootDocumentIdFromTeam = getRootDocumentIdFromTeam(team!)
             if (rootDocumentIdFromTeam !== rootDocumentId) {
               throw new Error("team has a different rootDocumentId")
             }

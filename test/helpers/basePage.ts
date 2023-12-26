@@ -24,8 +24,6 @@ export class BasePage {
   // GENERAL
 
   log(msg: ConsoleMessage) {
-    const source: string = msg.location().url
-    if (!source.includes("debug.js")) return
     const text: string = msg
       .text()
       .replace(/(color: #([0-9A-F]{6}))|(color: inherit)|%c/g, "")

@@ -2,10 +2,8 @@ import { type UnixTimestamp } from "@localfirst/auth"
 import { randomKey } from "@localfirst/crypto"
 import ClipboardJS from "clipboard"
 import { useEffect, useRef, useState, type MutableRefObject } from "react"
-import QRCode from "react-qr-code"
 import { useAuth } from "../hooks/useAuth"
 import { assert } from "../util/assert"
-import { Button } from "./Button"
 
 const SECOND = 1
 const MINUTE = 60 * SECOND
@@ -87,26 +85,19 @@ export const Invite = () => {
         <div>
           <div className="Invite flex gap-2">
             {/* anyone can "invite" a device */}
-            <Button
-              size="sm"
-              color="primary"
-              className="my-2 mr-2"
-              onClick={inviteDevice}
-            >
+            <button className="my-2 mr-2" onClick={inviteDevice}>
               Add a device
-            </Button>
+            </button>
             {/* only admins can invite users */}
             {userIsAdmin ?
-              <Button
-                size="sm"
-                color="primary"
+              <button
                 className="my-2 mr-2"
                 onClick={() => {
                   setState(INVITING_MEMBERS)
                 }}
               >
                 Invite members
-              </Button>
+              </button>
             : null}
           </div>
         </div>
@@ -117,11 +108,7 @@ export const Invite = () => {
       return (
         <div>
           <h4>Add a device</h4>
-          <p>Scan this code on your device to join.</p>
-          <div className="m-12 flex justify-center">
-            <QRCode value={invitationCode!} size={128} />
-          </div>
-          <p>Or, enter this code on your device.</p>
+          <p>Enter this code on your device.</p>
           <pre
             className="InvitationCode my-2 p-3 
               border border-gray-200 rounded-md bg-gray-100 
@@ -129,14 +116,13 @@ export const Invite = () => {
             children={invitationCode}
           />
           <div className="mt-1 text-right">
-            <Button
-              color="primary"
+            <button
               ref={copyInvitationCodeButton}
               onClick={() => setState(INACTIVE)}
               data-clipboard-text={invitationCode}
             >
               Copy
-            </Button>
+            </button>
           </div>
         </div>
       )
@@ -177,23 +163,19 @@ export const Invite = () => {
 
             <div className="flex gap-12">
               <div className="flex-grow">
-                <Button
+                <button
                   className="CancelButton mt-1"
                   onClick={() => {
                     setState(INACTIVE)
                   }}
                 >
                   Cancel
-                </Button>
+                </button>
               </div>
               <div>
-                <Button
-                  className="InviteButton mt-1"
-                  color="primary"
-                  onClick={inviteMembers}
-                >
+                <button className="InviteButton mt-1" onClick={inviteMembers}>
                   Invite
-                </Button>
+                </button>
               </div>
             </div>
           </div>
@@ -213,19 +195,13 @@ export const Invite = () => {
             children={invitationCode}
           />
           <div className="mt-1 text-right">
-            <Button
+            <button
               ref={copyInvitationCodeButton}
               onClick={() => setState(INACTIVE)}
               data-clipboard-text={invitationCode}
-              color="primary"
             >
               Copy
-            </Button>
-          </div>
-
-          <p>Or, have them scan this code.</p>
-          <div className="m-12 flex justify-center">
-            <QRCode value={invitationCode!} size={128} />
+            </button>
           </div>
         </>
       )

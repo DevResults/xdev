@@ -1,15 +1,9 @@
-import { Repo, type PeerId } from "@automerge/automerge-repo"
-import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
-import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import * as Auth from "@localfirst/auth"
-import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import cx from "classnames"
 import { useState } from "react"
 import type { SharedState } from "../types"
-import { addServerToTeam } from "../util/addServerToTeam"
+import { createRepoWithAuth } from "../util/createRepoWithAuth"
 import { debug } from "../util/debug"
-import { eventPromise } from "../util/eventPromise"
-import { getSyncServerWebsocketUrl } from "../util/getSyncServer"
 import { storeRootDocumentIdOnTeam } from "../util/storeRootDocumentIdOnTeam"
 import { Button } from "./Button"
 import { type SetupCallback } from "./FirstUseSetup"
@@ -20,45 +14,23 @@ export const CreateTeam = ({ userName, onSetup }: Props) => {
 
   const createTeam = async () => {
     if (!teamName || teamName.length === 0) return
+
+    // Create user and device
     const user = Auth.createUser(userName)
     const device = Auth.createDevice(user.userId, "device")
-    const team = Auth.createTeam(teamName, { user, device })
+    log("created user", { user: userName, deviceId: device.deviceId })
 
-    log({ user: userName, deviceId: device.deviceId })
+    // Create repo and auth provider
+    const { auth, repo } = await createRepoWithAuth(user, device)
 
-    const storage = new IndexedDBStorageAdapter()
-    const auth = new AuthProvider({ user, device, storage })
+    // Create team, register it with server, and wait for connection
+    const team = await auth.createTeam(teamName)
 
-    const url = getSyncServerWebsocketUrl()
-    const adapter = new BrowserWebSocketClientAdapter(url)
-    const authAdapter = auth.wrap(adapter)
-
-    // Create new automerge-repo with websocket adapter
-    const repo = new Repo({
-      peerId: device.deviceId as PeerId,
-      network: [authAdapter],
-      storage,
-    })
-
-    await Promise.all([
-      eventPromise(authAdapter, "ready"),
-      eventPromise(auth, "ready"),
-      eventPromise(repo.networkSubsystem, "ready"),
-    ])
-
-    await addServerToTeam(team)
-    await auth.addTeam(team)
-
-    await eventPromise(auth, "connected")
-
+    // Create root document
     const handle = repo.create<SharedState>()
     const rootDocumentId = handle.documentId
-
+    handle.change(s => (s.dones = []))
     log(`created root document ${rootDocumentId}`)
-
-    handle.change(s => {
-      s.dones = []
-    })
 
     storeRootDocumentIdOnTeam(team, rootDocumentId)
     onSetup({ device, user, team, auth, repo, rootDocumentId })

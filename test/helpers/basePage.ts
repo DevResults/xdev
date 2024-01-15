@@ -3,9 +3,9 @@ import {
   type ConsoleMessage,
   type Page,
 } from "@playwright/test"
-import { assert } from "../../src/util/assert"
-import { pause } from "../../src/util/pause"
 import { expect } from "../helpers/expect"
+import { pause } from "../../src/util/pause"
+import { assert } from "../../src/util/assert"
 
 export const newBrowser = async (context: BrowserContext) => {
   const browser = await context.browser()!.newContext()
@@ -33,14 +33,19 @@ export class BasePage {
   async start() {
     await this.page.goto("/")
 
-    // feed browser logs to test output
-    this.page.on("console", msg => this.log(msg))
+    const debug = process.env.DEBUG
+    if (debug) {
+      // feed browser logs to test output
+      this.page.on("console", msg => this.log(msg))
 
-    // enable debug logging
-    await this.page.evaluate(`window.localStorage.setItem('debug', '*')`)
-    // reload so these take effect
-    await pause(500)
-    await this.page.reload()
+      // enable debug logging
+      await this.page.evaluate(
+        `window.localStorage.setItem('debug', '${debug}')`
+      )
+      // reload so these take effect
+      await pause(500)
+      await this.page.reload()
+    }
     return this
   }
 
@@ -53,7 +58,6 @@ export class BasePage {
   get expect() {
     return expect(this.page)
   }
-
   async pressButton(name?: string) {
     await this.page.getByRole("button", { name }).click()
   }

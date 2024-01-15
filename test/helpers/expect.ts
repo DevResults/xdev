@@ -2,12 +2,13 @@
 import { expect as baseExpect, type Page } from "@playwright/test"
 
 export const expect = baseExpect.extend({
-  async toBeLoggedIn(page: Page, name: string = "Herb") {
+  async toBeLoggedIn(page: Page, name: string) {
     // click on user menu
     await page.getByTitle(name).click()
 
     // check for user name
-    const userNameText = page.getByText(name)
+    const userNameText = page.locator("p").filter({ hasText: name })
+    await userNameText.click()
     const check = await userNameText.isVisible()
 
     if (check) {

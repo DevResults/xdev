@@ -1,7 +1,7 @@
-import type { SetupCallback } from "./FirstUseSetup"
+import type { SetupCallback } from './FirstUseSetup'
 
+// TODO
 export const JoinAsDevice = ({ userName, onSetup }: Props) => {
-  // TODO: Remove these console logs when the flow is implemented
   return (
     <div>
       <p>Enter your invitation code:</p>

@@ -4,7 +4,6 @@ import cx from "classnames"
 import { useState } from "react"
 import { createRepoWithAuth } from "../util/createRepoWithAuth"
 import { eventPromise } from "../util/eventPromise"
-import { Button } from "./Button"
 import type { SetupCallback } from "./FirstUseSetup"
 import { getRootDocumentIdFromTeam } from "../util/getRootDocumentIdFromTeam"
 
@@ -67,15 +66,9 @@ export const JoinAsMember = ({ userName, onSetup }: Props) => {
           ])}
           placeholder=""
         />
-        <Button
-          type="button"
-          size="sm"
-          color="primary"
-          className="justify-center"
-          onClick={joinTeam}
-        >
+        <button type="button" className="justify-center" onClick={joinTeam}>
           Join team
-        </Button>
+        </button>
       </div>
     </form>
   )

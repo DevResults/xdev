@@ -4,20 +4,18 @@ import { expect } from "./helpers/expect"
 
 const { describe } = test
 
-const userName = "herb"
-const teamName = "DevResults"
 const doneText = "Completed terabytes of coding and compiling"
 
 describe("Create team", () => {
   test("creates a team", async ({ context }) => {
     const xdev = await newBrowser(context)
-    await xdev.createTeam(userName, teamName)
-    await xdev.expect.toBeLoggedIn()
+    await xdev.createTeam("alice", "alice & friends")
+    await xdev.expect.toBeLoggedIn("alice")
   })
 
   test("can use the enter key to submit", async ({ context }) => {
     const xdev = await newBrowser(context)
-    await xdev.enterFirstName(userName)
+    await xdev.enterFirstName("alice")
     await xdev.pressEnter()
 
     // press "create a team"
@@ -25,25 +23,25 @@ describe("Create team", () => {
     await xdev.pressButton("Create")
 
     // provide team name
-    await xdev.enterTeamName(teamName)
+    await xdev.enterTeamName("alice & friends")
     await xdev.pressEnter()
 
-    await xdev.expect.toBeLoggedIn()
+    await xdev.expect.toBeLoggedIn("alice")
   })
 
   test("team is persisted", async ({ context }) => {
     const xdev = await newBrowser(context)
-    await xdev.createTeam(userName, teamName)
-    await xdev.expect.toBeLoggedIn()
+    await xdev.createTeam("alice", "alice & friends")
+    await xdev.expect.toBeLoggedIn("alice")
 
     await xdev.reload()
 
-    await xdev.expect.toBeLoggedIn()
+    await xdev.expect.toBeLoggedIn("alice")
   })
 
   test("logs in with an arbitrary name", async ({ context }) => {
     const xdev = await newBrowser(context)
-    await xdev.createTeam("reginald", teamName)
+    await xdev.createTeam("reginald", "alice & friends")
     await xdev.expect.toBeLoggedIn("reginald")
   })
 })
@@ -51,7 +49,7 @@ describe("Create team", () => {
 describe("Invitations", () => {
   test("creates a member invitation", async ({ context }) => {
     const alice = await newBrowser(context)
-    await alice.createTeam("alice", teamName)
+    await alice.createTeam("alice", "alice & friends")
     const invitationCode = await alice.createMemberInvitation()
 
     expect(invitationCode.length).toBeGreaterThan(50)
@@ -89,7 +87,7 @@ describe("Invitations", () => {
     }
 
     const alice = await newBrowser(context)
-    await alice.createTeam("alice", teamName)
+    await alice.createTeam("alice", "alice & friends")
 
     const invitationCode = await alice.createMemberInvitation()
 

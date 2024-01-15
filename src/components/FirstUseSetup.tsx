@@ -1,14 +1,13 @@
-import type * as Auth from "@localfirst/auth"
-import { useState } from "react"
-import { Button } from "./Button"
-import { JoinAsDevice } from "./JoinAsDevice"
-import { CreateTeam } from "./CreateTeam"
-import { JoinAsMember } from "./JoinAsMember"
-import type { DocumentId, Repo } from "@automerge/automerge-repo"
-import type { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
+import type * as Auth from '@localfirst/auth'
+import { useState } from 'react'
+import { JoinAsDevice } from './JoinAsDevice'
+import { CreateTeam } from './CreateTeam'
+import { JoinAsMember } from './JoinAsMember'
+import type { DocumentId, Repo } from '@automerge/automerge-repo'
+import type { AuthProvider } from '@localfirst/auth-provider-automerge-repo'
 
 export const FirstUseSetup = ({ userName, onSetup }: Props) => {
-  const [state, setState] = useState<State>("INITIAL")
+  const [state, setState] = useState<State>('INITIAL')
 
   const Card = ({
     icon,
@@ -27,21 +26,19 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
       <div className="text-center basis-1/3">
         <span className="text-6xl">{icon}</span>
         <p>{label}</p>
-        <Button
-          center
+        <button
           className="my-4 w-full text-center"
-          size="md"
           autoFocus={true}
           onClick={() => setState(state)}
         >
           {buttonText}
-        </Button>
+        </button>
       </div>
     </div>
   )
 
   switch (state) {
-    case "INITIAL": {
+    case 'INITIAL': {
       return (
         <div className="flex my-8 gap-8 content-center items-center">
           <Card
@@ -66,15 +63,15 @@ export const FirstUseSetup = ({ userName, onSetup }: Props) => {
       )
     }
 
-    case "JOIN_AS_MEMBER": {
+    case 'JOIN_AS_MEMBER': {
       return <JoinAsMember userName={userName} onSetup={onSetup} />
     }
 
-    case "JOIN_AS_DEVICE": {
+    case 'JOIN_AS_DEVICE': {
       return <JoinAsDevice userName={userName} onSetup={onSetup} />
     }
 
-    case "CREATE_TEAM": {
+    case 'CREATE_TEAM': {
       return <CreateTeam userName={userName} onSetup={onSetup} />
     }
     // No default
@@ -86,11 +83,7 @@ type Props = {
   onSetup: SetupCallback
 }
 
-export type State =
-  | "INITIAL"
-  | "JOIN_AS_MEMBER"
-  | "JOIN_AS_DEVICE"
-  | "CREATE_TEAM"
+export type State = 'INITIAL' | 'JOIN_AS_MEMBER' | 'JOIN_AS_DEVICE' | 'CREATE_TEAM'
 
 export type SetupCallback = (args: {
   device: Auth.DeviceWithSecrets

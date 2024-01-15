@@ -1,30 +1,20 @@
-import type { Repo } from "@automerge/automerge-repo"
-import { RepoContext } from "@automerge/automerge-repo-react-hooks"
-import type * as Auth from "@localfirst/auth"
-import type {
-  AuthProvider,
-  ShareId,
-} from "@localfirst/auth-provider-automerge-repo"
-import { createContext, useEffect, useState } from "react"
-import { useDispatch, useSelector } from "react-redux"
-import { useRootDocumentId } from "../hooks/useRootDocumentId"
-import { actions } from "../store/reducer"
-import {
-  selectDevice,
-  selectTeamId,
-  selectUser,
-  selectUserName,
-} from "../store/selectors"
-import type { AuthState } from "../types"
-import { createRepoWithAuth } from "../util/createRepoWithAuth"
-import { getRootDocumentIdFromTeam } from "../util/getRootDocumentIdFromTeam"
-import { FirstUseSetup } from "./FirstUseSetup"
-import { FirstUseWrapper } from "./FirstUseWrapper"
-import { LoadStatus } from "./LoadStatus"
-import { RequestUserName } from "./RequestUserName"
+import type { Repo } from '@automerge/automerge-repo'
+import { RepoContext } from '@automerge/automerge-repo-react-hooks'
+import type * as Auth from '@localfirst/auth'
+import type { AuthProvider, ShareId } from '@localfirst/auth-provider-automerge-repo'
+import { createContext, useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useRootDocumentId } from '../hooks/useRootDocument'
+import { actions } from '../store/reducer'
+import { selectDevice, selectTeamId, selectUser, selectUserName } from '../store/selectors'
+import type { AuthState } from '../types'
+import { createRepoWithAuth } from '../util/createRepoWithAuth'
+import { getRootDocumentIdFromTeam } from '../util/getRootDocumentIdFromTeam'
+import { FirstUseSetup } from './FirstUseSetup'
+import { FirstUseWrapper } from './FirstUseWrapper'
+import { RequestUserName } from './RequestUserName'
 
-const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } =
-  actions
+const { setDevice, setUser, setTeamId, setUserName, setRootDocumentId } = actions
 
 export const authContext = createContext<AuthState | undefined>(undefined)
 
@@ -51,7 +41,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
 
             const rootDocumentIdFromTeam = getRootDocumentIdFromTeam(team!)
             if (rootDocumentIdFromTeam !== rootDocumentId) {
-              throw new Error("team has a different rootDocumentId")
+              throw new Error('team has a different rootDocumentId')
             }
             dispatch(setRootDocumentId(rootDocumentId))
             setTeam(team)
@@ -83,14 +73,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
       <FirstUseWrapper>
         <FirstUseSetup
           userName={userName}
-          onSetup={async ({
-            device,
-            user,
-            team,
-            auth,
-            repo,
-            rootDocumentId,
-          }) => {
+          onSetup={async ({ device, user, team, auth, repo, rootDocumentId }) => {
             // Store these in local storage
             dispatch(setUser(user))
             dispatch(setDevice(device))
@@ -118,9 +101,7 @@ export const LocalFirstAuthProvider = ({ children }: Props) => {
     )
   }
 
-  return (
-    <LoadStatus objects={{ user, device, team, auth, repo, rootDocumentId }} />
-  )
+  return <div>Loading...</div>
 }
 
 type Props = {

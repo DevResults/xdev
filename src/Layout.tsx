@@ -3,7 +3,6 @@ import { Avatar } from "./components/Avatar"
 import { DoneGenerator } from "./components/DoneGenerator"
 import { DoneImporter } from "./components/DoneImporter"
 import Menu from "./components/Menu"
-import { ShareableLink } from "./components/ShareableLink"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
 import { useAuth } from "./hooks/useAuth"
@@ -46,7 +45,6 @@ export const Layout = ({ children }: Props) => {
               <DoneImporter />,
               <DoneGenerator />,
               <TeamAdmin />,
-              <ShareableLink />,
               <button onClick={() => signOut()}>Sign out</button>,
             ]}
           />

@@ -30,15 +30,11 @@ export type AuthState = {
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
-  // auth state:
   userName?: string // the user's name (not the same as the user's id)
   device?: Auth.DeviceWithSecrets // the local lf/auth device
   user?: Auth.UserWithSecrets // the local lf/auth user
-  teamId?: ShareId // the local lf/auth team's id
+  shareId?: ShareId // truncated lf/auth team id
   rootDocumentId?: DocumentId
-
-  // dones state:
-  week: { start: string; end: string }
 }
 
 /** An individual "done" item. */

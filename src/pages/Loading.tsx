@@ -1,14 +1,10 @@
-import type { DocumentId } from "@automerge/automerge-repo"
 import { useEffect, useState } from "react"
-import { useDispatch } from "react-redux"
 import { Button } from "../components/Button"
 import { Spinner } from "../components/Spinner"
-import { actions } from "../store/reducer"
-
-const { setRootDocumentId } = actions
+import { useLocalState } from "../hooks/useLocalState"
 
 export function Loading() {
-  const dispatch = useDispatch()
+  const { signOut } = useLocalState()
   const [hung, setHung] = useState(false)
 
   useEffect(() => {
@@ -29,11 +25,7 @@ export function Loading() {
           <span>Loading...</span>
         </h1>
         <div className="flex flex-col text-sm space-y-2">
-          <form
-            onSubmit={() => {
-              dispatch(setRootDocumentId("undefined" as DocumentId))
-            }}
-          >
+          <form onSubmit={() => signOut()}>
             <Button size="xs" type="submit">
               Go back
             </Button>

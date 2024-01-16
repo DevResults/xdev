@@ -1,4 +1,4 @@
-export const pause = async (ms: number) =>
-  new Promise(resolve => {
-    setTimeout(resolve, ms)
+export const pause = async (t = 0) =>
+  new Promise<void>(resolve => {
+    setTimeout(() => resolve(), t)
   })

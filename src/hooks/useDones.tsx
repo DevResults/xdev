@@ -2,7 +2,6 @@ import type { AutomergeUrl } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import type { LocalDate } from "@js-joda/core"
 import { useSelector } from "react-redux"
-import { selectUser } from "../store/selectors"
 import type {
   DoneData,
   ExtendedArray,
@@ -12,14 +11,12 @@ import type {
 } from "../types"
 import { useDb } from "./useDb"
 import { useRootDocument } from "./useRootDocument"
+import { useAuth } from "./useAuth"
 
 export const useDones = () => {
   const repo = useRepo()
   const db = useDb()
-
-  // the user id is in local state. we are assured to have it at this point,
-  // because this hook is only called from pages that we get to after signing in
-  const user = useSelector(selectUser)!
+  const { user } = useAuth()
   const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids

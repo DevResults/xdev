@@ -2,12 +2,13 @@ import { type AutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
 import { useSelector } from "react-redux"
-import { selectUser } from "../store/selectors"
 import type { DoneData } from "../types"
 import { Likes } from "./Likes"
+import { useAuth } from "../hooks/useAuth"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
-  const { userId } = useSelector(selectUser)!
+  const { user } = useAuth()
+  const { userId } = user
   const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 
   if (doneData === undefined) return null

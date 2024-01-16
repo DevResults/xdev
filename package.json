@@ -31,6 +31,7 @@
     "@localfirst/auth-provider-automerge-repo": "link:../../local-first-web/auth/packages/auth-provider-automerge-repo",
     "@localfirst/auth-syncserver": "link:../../local-first-web/auth/packages/auth-syncserver",
     "@localfirst/crypto": "link:../../local-first-web/auth/packages/crypto",
+    "@uidotdev/usehooks": "^2.4.1",
     "clipboard": "^2.0.11",
     "debug": "^4.3.4",
     "express": "^4.18.1",

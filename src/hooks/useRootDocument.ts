@@ -4,14 +4,11 @@ import {
 } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { assert } from "../util/assert"
-import { useSelector } from "react-redux"
-import { selectRootDocumentId } from "../store/selectors"
 import { type SharedState } from "../types"
-
-export const useRootDocumentId = () => useSelector(selectRootDocumentId)
+import { useLocalState } from "./useLocalState"
 
 export const useRootDocument = () => {
-  const rootDocumentId = useRootDocumentId()
+  const { rootDocumentId } = useLocalState()
   assert(rootDocumentId)
   const rootDocumentUrl: AutomergeUrl = stringifyAutomergeUrl({
     documentId: rootDocumentId,

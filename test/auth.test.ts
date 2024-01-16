@@ -1,99 +1,94 @@
-import { test } from "@playwright/test"
-import { newBrowser } from "./helpers/basePage"
-import { expect } from "./helpers/expect"
+import { expect, test } from '@playwright/test'
+import { newBrowser } from './helpers/App'
 
-const { describe } = test
-
-const doneText = "Completed terabytes of coding and compiling"
-
-describe("Create team", () => {
-  test("creates a team", async ({ context }) => {
-    const xdev = await newBrowser(context)
-    await xdev.createTeam("alice", "alice & friends")
-    await xdev.expect.toBeLoggedIn("alice")
-  })
-
-  test("can use the enter key to submit", async ({ context }) => {
-    const xdev = await newBrowser(context)
-    await xdev.enterFirstName("alice")
-    await xdev.pressEnter()
-
-    // press "create a team"
-
-    await xdev.pressButton("Create")
-
-    // provide team name
-    await xdev.enterTeamName("alice & friends")
-    await xdev.pressEnter()
-
-    await xdev.expect.toBeLoggedIn("alice")
-  })
-
-  test("team is persisted", async ({ context }) => {
-    const xdev = await newBrowser(context)
-    await xdev.createTeam("alice", "alice & friends")
-    await xdev.expect.toBeLoggedIn("alice")
-
-    await xdev.reload()
-
-    await xdev.expect.toBeLoggedIn("alice")
-  })
-
-  test("logs in with an arbitrary name", async ({ context }) => {
-    const xdev = await newBrowser(context)
-    await xdev.createTeam("reginald", "alice & friends")
-    await xdev.expect.toBeLoggedIn("reginald")
-  })
+test('creates a team', async ({ context }) => {
+  const alice = await newBrowser(context)
+  await alice.createTeam('Alice', 'Alice & friends')
+  await alice.expect.toBeLoggedIn('Alice')
 })
 
-describe("Invitations", () => {
-  test("creates a member invitation", async ({ context }) => {
-    const alice = await newBrowser(context)
-    await alice.createTeam("alice", "alice & friends")
-    const invitationCode = await alice.createMemberInvitation()
+test('can use the enter key to submit', async ({ context }) => {
+  const alice = await newBrowser(context)
+  await alice.enterFirstName('Alice')
+  await alice.pressEnter()
 
-    expect(invitationCode.length).toBeGreaterThan(50)
-    expect(invitationCode).toContain("_")
+  // press "create a team"
+  await alice.pressButton('Create')
 
-    await alice.reload()
-    await alice.expect.toBeLoggedIn("alice")
-  })
+  // provide team name
+  await alice.enterTeamName('Alice & friends')
+  await alice.pressEnter()
 
-  /*
-  This test:
-  - always passes when run in isolation
-  - fails about half the time when run with other tests
+  await alice.expect.toBeLoggedIn('Alice')
+})
 
-  When the test succeeds, the sync server gets two sync messages from Alice: One immediately after
-  the document is created, and the other after it is changed.
+test('team is persisted', async ({ context }) => {
+  const alice = await newBrowser(context)
+  await alice.createTeam('Alice', 'Alice & friends')
+  await alice.expect.toBeLoggedIn('Alice')
 
-  When the test fails, the sync server only gets the first message.
+  await alice.reload()
 
-  The issue has nothing to do with invitations per se; what's failing has to do with the
-  automerge-repo sync process.
+  await alice.expect.toBeLoggedIn('Alice')
+})
 
-  Questions:
+test('logs in with an arbitrary name', async ({ context }) => {
+  const reginald = await newBrowser(context)
+  await reginald.createTeam('Reginald', 'Alice & friends')
+  await reginald.expect.toBeLoggedIn('Reginald')
+})
 
-  - What is it about having other tests running that causes Alice's second sync message to either
-    not go out, or not be received?
+test('creates a member invitation', async ({ context }) => {
+  const alice = await newBrowser(context)
+  await alice.createTeam('Alice', 'Alice & friends')
+  const invitationCode = await alice.createMemberInvitation()
 
-  */
-  test("uses an invitation", async ({ context }) => {
-    // This just creates another simultaneous connection to the same sync server, which causes the
-    // test to fail intermittently even when run in isolation
-    {
-      const noise = await newBrowser(context)
-      noise.createTeam("noise", `noise team`)
-    }
+  expect(invitationCode.length).toBeGreaterThan(12)
 
-    const alice = await newBrowser(context)
-    await alice.createTeam("alice", "alice & friends")
+  await alice.reload()
+  await alice.expect.toBeLoggedIn('Alice')
+})
 
-    const invitationCode = await alice.createMemberInvitation()
+test('uses an invitation to join as member', async ({ context }) => {
+  // This ensures that there's more than one team on the sync server, since that was causing
+  // intermittent test failures at one point.
+  const noise = await newBrowser(context)
+  noise.createTeam('noise', `Noise team`)
 
-    const bob = await newBrowser(context)
-    await bob.joinAsMember("bob", invitationCode)
+  const alice = await newBrowser(context)
+  await alice.createTeam('Alice', 'Alice & friends')
 
-    await bob.expect.toBeLoggedIn("bob")
-  })
+  const invitationCode = await alice.createMemberInvitation()
+
+  const bob = await newBrowser(context)
+  await bob.joinAsMember('Bob', invitationCode)
+
+  await bob.expect.toBeLoggedIn('Bob')
+})
+
+test('sees new members when they join', async ({ context }) => {
+  const alice = await newBrowser(context)
+  await alice.createTeam('Alice', 'Alice & friends')
+
+  const invitationCode = await alice.createMemberInvitation()
+
+  const bob = await newBrowser(context)
+  await bob.joinAsMember('Bob', invitationCode)
+
+  await bob.expect.toBeLoggedIn('Bob')
+
+  // Alice sees Bob in the list of members without needing to reload
+  await alice.expect.toSeeMember('Bob')
+})
+
+test('uses an invitation to join as device', async ({ context }) => {
+  const laptop = await newBrowser(context)
+  await laptop.createTeam('Alice', 'Alice & friends')
+
+  const invitationCode = await laptop.createDeviceInvitation()
+
+  const phone = await newBrowser(context)
+  await phone.joinAsDevice('Alice', invitationCode)
+
+  await phone.expect.toBeLoggedIn('Alice')
 })

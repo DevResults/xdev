@@ -1,4 +1,3 @@
-import { useDispatch, useSelector } from "react-redux"
 import { Nav } from "./Nav"
 import { Avatar } from "./components/Avatar"
 import { DoneGenerator } from "./components/DoneGenerator"
@@ -7,17 +6,16 @@ import Menu from "./components/Menu"
 import { ShareableLink } from "./components/ShareableLink"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
+import { useAuth } from "./hooks/useAuth"
+import { useLocalState } from "./hooks/useLocalState"
 import { useRootDocument } from "./hooks/useRootDocument"
 import { Loading } from "./pages/Loading"
-import { actions } from "./store/reducer"
-import { selectUserName } from "./store/selectors"
-
-const { logout } = actions
 
 export const Layout = ({ children }: Props) => {
+  const { signOut } = useLocalState()
   const [state] = useRootDocument()
-  const userName = useSelector(selectUserName)
-  const dispatch = useDispatch()
+  const { user } = useAuth()
+  const { userName } = user
 
   if (!userName) return null
   if (state === undefined) return <Loading />
@@ -49,7 +47,7 @@ export const Layout = ({ children }: Props) => {
               <DoneGenerator />,
               <TeamAdmin />,
               <ShareableLink />,
-              <button onClick={() => dispatch(logout())}>Sign out</button>,
+              <button onClick={() => signOut()}>Sign out</button>,
             ]}
           />
         </div>

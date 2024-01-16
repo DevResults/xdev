@@ -1,11 +1,8 @@
-import { useSelector } from "react-redux"
-import { selectUser } from "../store/selectors"
-import { assert } from "../util/assert"
+import { useAuth } from "../hooks/useAuth"
 import { likesDescription } from "../util/likesDescription"
 
 export function Likes({ likes }: Props) {
-  const user = useSelector(selectUser)
-  assert(user)
+  const { user } = useAuth()
   const { userId } = user
 
   const numLikes = likes?.length ?? 0

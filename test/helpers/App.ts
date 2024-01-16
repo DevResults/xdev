@@ -1,19 +1,18 @@
+import { pause } from "../../src/util/pause"
 import {
   type BrowserContext,
   type ConsoleMessage,
   type Page,
 } from "@playwright/test"
-import { expect } from "../helpers/expect"
-import { pause } from "../../src/util/pause"
-import { assert } from "../../src/util/assert"
+import { expect } from "./expect"
 
 export const newBrowser = async (context: BrowserContext) => {
   const browser = await context.browser()!.newContext()
   const page = await browser.newPage()
-  return new BasePage(page).start()
+  return new App(page).start()
 }
 
-export class BasePage {
+export class App {
   userName?: string
   teamName?: string
 
@@ -56,8 +55,9 @@ export class BasePage {
   }
 
   get expect() {
-    return expect(this.page)
+    return expect(this)(this.page)
   }
+
   async pressButton(name?: string) {
     await this.page.getByRole("button", { name }).click()
   }
@@ -77,8 +77,7 @@ export class BasePage {
   }
 
   async clickUserMenu() {
-    assert(this.userName)
-    await this.page.getByTitle(this.userName).click()
+    await this.page.getByTitle(this.userName!).click()
   }
 
   async getClipboard() {
@@ -98,13 +97,26 @@ export class BasePage {
     // provide team name
     await this.enterTeamName(teamName)
     await this.pressButton()
+    await this.page.getByRole("button", { name: "Clear completed" }).isVisible()
   }
 
   async createMemberInvitation() {
     await this.clickUserMenu()
     await this.pressButton("Manage team")
+
     await this.pressButton("Invite members")
     await this.pressButton("Invite")
+    await this.pressButton("Copy")
+    await this.page.keyboard.press("Escape")
+    const invitationCode: string = await this.getClipboard()
+    return invitationCode
+  }
+
+  async createDeviceInvitation() {
+    await this.clickUserMenu()
+    await this.pressButton("Manage team")
+
+    await this.pressButton("Add a device")
     await this.pressButton("Copy")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -115,10 +127,27 @@ export class BasePage {
     await this.enterFirstName(userName)
     await this.pressButton()
 
-    await this.pressButton("Join")
+    await this.pressButton("Join a team")
 
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")
+  }
+
+  async joinAsDevice(userName: string, invitationCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton()
+
+    await this.pressButton("Authorize this device")
+
+    await this.page.getByLabel("Invitation code").fill(invitationCode)
+    await this.pressButton("Join")
+  }
+
+  async members() {
+    await this.clickUserMenu()
+    await this.pressButton("Manage team")
+
+    return this.page.locator("table.MemberTable")
   }
 
   // DONES

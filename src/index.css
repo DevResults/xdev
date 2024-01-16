@@ -67,3 +67,9 @@ h4 {
 .MenuItem button {
   @apply w-full text-left block cursor-pointer text-sm px-4 py-2 bg-transparent;
 }
+
+/* Inputs */
+
+.textbox-auth {
+  @apply rounded-md font-bold border py-1 px-3;
+}

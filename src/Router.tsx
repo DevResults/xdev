@@ -21,24 +21,26 @@ export function Router() {
     </Layout>
   )
 
-  const router = createBrowserRouter(
-    createRoutesFromElements(
-      <Route path="/" element={AppOutlet} errorElement={<ErrorPage />}>
-        <Route index element={<Navigate to="dones" />} />
-        <Route path="dones">
-          <Route index element={<Navigate to={`me`} />} />
-          <Route path="me">
-            <Route index element={<Navigate to={currentWeek} />} />
-            <Route path=":date" element={<MyDones />} />
+  return (
+    <RouterProvider
+      router={createBrowserRouter(
+        createRoutesFromElements(
+          <Route path="/" element={AppOutlet} errorElement={<ErrorPage />}>
+            <Route index element={<Navigate to="dones" />} />
+            <Route path="dones">
+              <Route index element={<Navigate to={`me`} />} />
+              <Route path="me">
+                <Route index element={<Navigate to={currentWeek} />} />
+                <Route path=":date" element={<MyDones />} />
+              </Route>
+              <Route path="team">
+                <Route index element={<Navigate to={currentWeek} />} />
+                <Route path=":date" element={<TeamDones />} />
+              </Route>
+            </Route>
           </Route>
-          <Route path="team">
-            <Route index element={<Navigate to={currentWeek} />} />
-            <Route path=":date" element={<TeamDones />} />
-          </Route>
-        </Route>
-      </Route>
-    )
+        )
+      )}
+    />
   )
-
-  return <RouterProvider router={router} />
 }

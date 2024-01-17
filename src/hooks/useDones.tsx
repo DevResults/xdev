@@ -1,7 +1,6 @@
 import type { AutomergeUrl } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import type { LocalDate } from "@js-joda/core"
-import { useSelector } from "react-redux"
 import type {
   DoneData,
   ExtendedArray,
@@ -9,9 +8,9 @@ import type {
   SharedState,
   Timestamp,
 } from "../types"
+import { useAuth } from "./useAuth"
 import { useDb } from "./useDb"
 import { useRootDocument } from "./useRootDocument"
-import { useAuth } from "./useAuth"
 
 export const useDones = () => {
   const repo = useRepo()

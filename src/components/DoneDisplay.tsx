@@ -1,10 +1,9 @@
 import { type AutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
-import { useSelector } from "react-redux"
+import { useAuth } from "../hooks/useAuth"
 import type { DoneData } from "../types"
 import { Likes } from "./Likes"
-import { useAuth } from "../hooks/useAuth"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
   const { user } = useAuth()

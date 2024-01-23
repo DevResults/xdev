@@ -1,17 +1,12 @@
-import {
-  stringifyAutomergeUrl,
-  type AutomergeUrl,
-} from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
-import { assert } from "../util/assert"
 import { type SharedState } from "../types"
+import { assert } from "../util/assert"
 import { useLocalState } from "./useLocalState"
 
 export const useRootDocument = () => {
   const { rootDocumentId } = useLocalState()
   assert(rootDocumentId)
-  const rootDocumentUrl: AutomergeUrl = stringifyAutomergeUrl({
-    documentId: rootDocumentId,
-  })
-  return useDocument<SharedState>(rootDocumentUrl)
+  const [rootDocument, changeRootDocument] =
+    useDocument<SharedState>(rootDocumentId)
+  return [rootDocument, changeRootDocument] as const
 }

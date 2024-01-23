@@ -1,6 +1,6 @@
-import type { User } from "./types"
+import type { Contact } from "./types"
 
-export const USERS: User[] = [
+export const CONTACTS: Contact[] = [
   {
     userId: "herb",
     firstName: "Herb",
@@ -59,6 +59,7 @@ export const USERS: User[] = [
     userId: "colleen",
     firstName: "Colleen",
     lastName: "Williams",
-    avatarUrl: "https://xdev.devresults.com/icon-128x128.png",
+    avatarUrl:
+      "https://github.com/local-first-web/auth/assets/2136620/da92ad16-1fc6-486c-8123-f3ee51c83277",
   },
 ]

@@ -1,7 +1,7 @@
 import { LocalDate } from "@js-joda/core"
 import { useRef, useState } from "react"
 import { useDones } from "../hooks/useDones"
-import { USERS } from "../users"
+import { CONTACTS } from "../contacts"
 import { dummyData } from "../util/dummyData"
 import { randomElement } from "../util/randomElement"
 import { Button } from "./Button"
@@ -42,7 +42,7 @@ export const DoneGenerator = ({ className = "" }: Props) => {
 
   const generateDones = () => {
     if (discard) destroyAll()
-    const N = weeks * 7 * productivity * USERS.length
+    const N = weeks * 7 * productivity * CONTACTS.length
     console.log(`Generating ${N} dones...`)
 
     let percentComplete = 0
@@ -53,10 +53,10 @@ export const DoneGenerator = ({ className = "" }: Props) => {
         console.log(`${percentComplete}%`)
       }
 
-      const { userId } = randomElement(USERS)
+      const { userId } = randomElement(CONTACTS)
       const date = getRandomWorkday(weeks).toString()
       const content = randomElement(dummyData)
-      const likes = USERS.map(u => u.userId).filter(
+      const likes = CONTACTS.map(u => u.userId).filter(
         () => Math.random() < enthusiasm
       )
       add({ content, date, userId, likes })

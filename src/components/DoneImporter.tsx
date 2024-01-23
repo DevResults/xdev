@@ -3,7 +3,7 @@ import { parse } from "csv-parse/sync"
 import { useState } from "react"
 import { useDones } from "../hooks/useDones"
 import type { DoneData } from "../types"
-import { USERS } from "../users"
+import { CONTACTS } from "../contacts"
 import { Button } from "./Button"
 import { Dialog } from "./Dialog"
 
@@ -31,7 +31,7 @@ export const DoneImporter = () => {
   }
 
   const csvToDones = (csv: string) => {
-    const userIds = new Set<string>(USERS.map(u => u.userId))
+    const userIds = new Set<string>(CONTACTS.map(u => u.userId))
 
     const parsed = parse(csv, {
       columns: ["userId", "date", "content"],

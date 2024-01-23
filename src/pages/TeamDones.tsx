@@ -1,7 +1,7 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "../hooks/useSelectedWeek"
 import { type DoneData } from "../types"
-import { USERS } from "../users"
+import { CONTACTS } from "../contacts"
 import { Avatar } from "../components/Avatar"
 import { DoneDisplay } from "../components/DoneDisplay"
 import { useDones } from "../hooks/useDones"
@@ -28,7 +28,7 @@ export function TeamDones() {
 
   return (
     <div className="sm:grid sm:grid-cols-3 lg:grid-cols-5">
-      {USERS.map(({ userId }) => (
+      {CONTACTS.map(({ userId }) => (
         <div className="block p-3 w-full" key={userId}>
           {/* user's avatar & photo */}
           <h2 className="mb-2 pb-2 text-2xl font-bold tracking-tight text-gray-900 border-b border-b-black">

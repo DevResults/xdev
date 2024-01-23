@@ -9,7 +9,7 @@ import {
 } from "workbox-precaching"
 import { NavigationRoute, registerRoute } from "workbox-routing"
 import { CacheFirst } from "workbox-strategies"
-import { USERS } from "./users"
+import { CONTACTS } from "./contacts"
 
 declare let self: ServiceWorkerGlobalScope
 
@@ -29,7 +29,7 @@ clientsClaim()
 // https://stackoverflow.com/questions/51984349/cache-remote-http-asset
 
 const cacheName = "avatar-cache"
-const avatarUrls = USERS.map(user => user.avatarUrl) // e.g. https://www.devresults.com/images/staff/square/herb.jpg
+const avatarUrls = CONTACTS.map(user => user.avatarUrl) // e.g. https://www.devresults.com/images/staff/square/herb.jpg
 
 // when the service worker is installed, fetch each avatar and cache it
 self.addEventListener("install", event => {

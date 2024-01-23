@@ -69,6 +69,10 @@ export type Contact = {
   firstName: string
   lastName: string
   // TODO: add all the fields in the staff directory
+
+  /** If this contact has been invited to the team, we store the invitation id so that when they're
+   * admitted we can associate their localfirst/auth user with this contact */
+  invitationId?: string
 }
 
 export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<T>

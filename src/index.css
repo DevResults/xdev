@@ -22,7 +22,7 @@ h4 {
 
 .button {
   @apply inline-flex items-center rounded border border-transparent;
-  @apply font-medium focus:outline-none focus:ring-2;
+  @apply font-medium focus:outline-none focus:ring-2 focus:ring-offset-2;
   @apply disabled:opacity-40;
 }
 

@@ -80,7 +80,9 @@ export const TeamMembers = () => {
                       // Admin status can't be toggled if self isn't admin, or if contact isn't on team, or if contact is self
                     : <span
                         title={
-                          c.isSelf ? "You are team admin"
+                          !c.isMember ? "Contact is not on team"
+                          : c.isSelf ?
+                            "You are team admin"
                           : c.isAdmin ?
                             "Member is team admin"
                           : "Member is not team admin"

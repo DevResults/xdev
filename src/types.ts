@@ -17,7 +17,8 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: AutomergeUrl[]
+  dones: AutomergeUrl[] // TODO: replace AutomergeUrl with DocumentId throughout
+  contacts: DocumentId[]
 }
 
 /** AuthState contains data about our @localfirst/auth user, device, and team */
@@ -61,12 +62,13 @@ export type PartialDoneData = Omit<
   "id" | "timestamp"
 >
 
-/** An individual user. */
-export type User = {
+/** The contact record of a user. */
+export type Contact = {
   userId: string
   avatarUrl: string
   firstName: string
   lastName: string
+  // TODO: add all the fields in the staff directory
 }
 
 export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<T>

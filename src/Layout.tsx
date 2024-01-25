@@ -5,22 +5,16 @@ import { DoneImporter } from "./components/DoneImporter"
 import Menu from "./components/Menu"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
-import { useAuth } from "./hooks/useAuth"
 import { useLocalState } from "./hooks/useLocalState"
-import { useRootDocument } from "./hooks/useRootDocument"
+import { useTeam } from "./hooks/useTeam"
 import { Loading } from "./pages/Loading"
 
 export const Layout = ({ children }: Props) => {
   const { signOut } = useLocalState()
-  const [state] = useRootDocument()
-  const { user } = useAuth()
-  const { userName } = user
 
-  if (!userName) return null
-  if (state === undefined) return <Loading />
+  const { self } = useTeam()
 
-  const firstName = userName
-  const lastName = ""
+  if (self === undefined) return <Loading />
 
   return (
     <div className="p-2 h-screen flex flex-col w-full">
@@ -31,13 +25,13 @@ export const Layout = ({ children }: Props) => {
         </div>
         <div>
           <Menu
-            button={<Avatar userId={userName} />}
+            button={<Avatar userId={self.userId} />}
             buttonStyles="rounded-full"
             header={
               <>
                 <p className="text-sm">Signed in as</p>
                 <p className="truncate text-sm font-extrabold text-black">
-                  {firstName} {lastName}
+                  {self.fullName}
                 </p>
               </>
             }

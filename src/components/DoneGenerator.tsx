@@ -1,16 +1,18 @@
 import { LocalDate } from "@js-joda/core"
 import { useRef, useState } from "react"
 import { useDones } from "../hooks/useDones"
-import { CONTACTS } from "../contacts"
 import { dummyData } from "../util/dummyData"
 import { randomElement } from "../util/randomElement"
 import { Button } from "./Button"
 import { Dialog } from "./Dialog"
 import { RadioGroup } from "./RadioGroup"
+import { useTeam } from "../hooks/useTeam"
 
 export const DoneGenerator = ({ className = "" }: Props) => {
   const { destroyAll, add } = useDones()
   const [isOpen, setIsOpen] = useState(false)
+
+  const { contacts } = useTeam()
   const okButtonRef = useRef(null)
 
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
@@ -42,7 +44,7 @@ export const DoneGenerator = ({ className = "" }: Props) => {
 
   const generateDones = () => {
     if (discard) destroyAll()
-    const N = weeks * 7 * productivity * CONTACTS.length
+    const N = weeks * 7 * productivity * contacts.length
     console.log(`Generating ${N} dones...`)
 
     let percentComplete = 0
@@ -53,12 +55,12 @@ export const DoneGenerator = ({ className = "" }: Props) => {
         console.log(`${percentComplete}%`)
       }
 
-      const { userId } = randomElement(CONTACTS)
+      const { userId } = randomElement(contacts)
       const date = getRandomWorkday(weeks).toString()
       const content = randomElement(dummyData)
-      const likes = CONTACTS.map(u => u.userId).filter(
-        () => Math.random() < enthusiasm
-      )
+      const likes = contacts
+        .map(u => u.userId)
+        .filter(() => Math.random() < enthusiasm)
       add({ content, date, userId, likes })
     }
 

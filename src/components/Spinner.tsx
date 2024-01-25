@@ -1,6 +1,6 @@
 import cx from "classnames"
 
-export function Spinner({ size = 4 }: Props = {}) {
+export function Spinner({ size = 14 }: Props = {}) {
   return (
     <span
       className={cx(

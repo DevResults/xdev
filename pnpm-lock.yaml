@@ -9,35 +9,35 @@ dependencies:
     specifier: ^2.1.7
     version: 2.1.7
   '@automerge/automerge-repo':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
   '@automerge/automerge-repo-network-broadcastchannel':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
   '@automerge/automerge-repo-network-websocket':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
   '@automerge/automerge-repo-react-hooks':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(react-dom@18.2.0)(react@18.2.0)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(react-dom@18.2.0)(react@18.2.0)(typescript@5.3.2)
   '@automerge/automerge-repo-storage-indexeddb':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
   '@automerge/automerge-repo-storage-nodefs':
-    specifier: v1.1.0-alpha.7
-    version: 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^1.1.0
+    version: 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
   '@localfirst/auth':
-    specifier: ^5.3.0
-    version: 5.3.3
+    specifier: ^5.4.1
+    version: 5.4.1
   '@localfirst/auth-provider-automerge-repo':
-    specifier: ^5.3.0
-    version: 5.3.3(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^5.4.1
+    version: 5.4.1(@types/node@20.9.4)(typescript@5.3.2)
   '@localfirst/auth-syncserver':
-    specifier: ^5.3.0
-    version: 5.3.3(@types/node@20.9.4)(typescript@5.3.2)
+    specifier: ^5.4.1
+    version: 5.4.1(@types/node@20.9.4)(typescript@5.3.2)
   '@localfirst/crypto':
-    specifier: ^5.3.0
-    version: 5.3.3
+    specifier: ^5.4.1
+    version: 5.4.1
   '@uidotdev/usehooks':
     specifier: ^2.4.1
     version: 2.4.1(react-dom@18.2.0)(react@18.2.0)
@@ -251,10 +251,10 @@ packages:
       leven: 3.1.0
     dev: true
 
-  /@automerge/automerge-repo-network-broadcastchannel@1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-HxWDXKJr5JrE37yBkUJMtgQSZk/mccQXloKkHnU9rVNbaVJOIE4Px6YgeMlJ6BPM/XvNRBiPbTJxFc8i87UBfQ==}
+  /@automerge/automerge-repo-network-broadcastchannel@1.1.0(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-eYd8DnJI8UIcc8lXlRkKueSQ7njeHVzE/lviu5vno+oVIR920K4KZ3QHroO4W1X1UrDxxlc7oSXNEndLJT8w9g==}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo': 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
     transitivePeerDependencies:
       - '@swc/core'
       - '@swc/wasm'
@@ -263,11 +263,12 @@ packages:
       - typescript
     dev: false
 
-  /@automerge/automerge-repo-network-websocket@1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-BXn4C/ypaHLv5t1et80VB0Md4+Ss5xAAsR1f5S8gQlH0d0O6p9KvEUc+Fy1FUXgo3KGlHZvM4WiBW+e310c6qw==}
+  /@automerge/automerge-repo-network-websocket@1.1.0(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-D3k/RKI5xVPb+ZEmEmL/MiuGiu2vzujOloyHveLmd1R9BL2JakbKk1s4G2MhTBT1qF8Io02pIa1+lsaG9HlULA==}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo': 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
       cbor-x: 1.5.8
+      debug: 4.3.4
       eventemitter3: 5.0.1
       isomorphic-ws: 5.0.0(ws@8.14.2)
       ws: 8.14.2
@@ -281,14 +282,33 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@automerge/automerge-repo-react-hooks@1.1.0-alpha.7(@types/node@20.9.4)(react-dom@18.2.0)(react@18.2.0)(typescript@5.3.2):
-    resolution: {integrity: sha512-A3ph8VFxo2l/EEBDCb09CmKzU1W3cZxWeRquM13BOwhIZyllEd3p5pRBJgWNqow6a0ffG+/xZeATpIk+TMnD8g==}
+  /@automerge/automerge-repo-network-websocket@1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-21AGh94YQItQT2YnQ3wEDWBiH9Pnc9Gf3hfCrkvjNNfCYUYTz1IsXKzABPuP+Kl5DsErY2yB2jZEJ1ZEr393nA==}
+    dependencies:
+      '@automerge/automerge-repo': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      cbor-x: 1.5.8
+      debug: 4.3.4
+      eventemitter3: 5.0.1
+      isomorphic-ws: 5.0.0(ws@8.14.2)
+      ws: 8.14.2
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - bufferutil
+      - supports-color
+      - typescript
+      - utf-8-validate
+    dev: false
+
+  /@automerge/automerge-repo-react-hooks@1.1.0(@types/node@20.9.4)(react-dom@18.2.0)(react@18.2.0)(typescript@5.3.2):
+    resolution: {integrity: sha512-cNvu6I9TnTjT8/DdKehFvRu0/aoDeTbxSJGQKnuwk5jsvUF8qBA3g3WU4Scc5ceaXYYz+nLpu7t8I6dZSsLOdw==}
     peerDependencies:
       react: '>16.8.0'
       react-dom: '>16.8.0'
     dependencies:
       '@automerge/automerge': 2.1.10
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo': 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
       eventemitter3: 5.0.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
@@ -301,10 +321,10 @@ packages:
       - typescript
     dev: false
 
-  /@automerge/automerge-repo-storage-indexeddb@1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-xAxEswAkirAtDdpBGpm1+LkbbS+/t41FMRQIKVWOkqdnbkKHhcNAKN0D20ik0NlQ20fyO8RaWGjWAIUfxoR1Iw==}
+  /@automerge/automerge-repo-storage-indexeddb@1.1.0(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-WbPTljuqCGGlgpKm6MWyLsl9P8wpBfaoxg29+E5NEIue/O5H2xTNvRASsUdv0V3tkp7cZB6DiDrD+q4BVonn5A==}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo': 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
     transitivePeerDependencies:
       - '@swc/core'
       - '@swc/wasm'
@@ -313,10 +333,10 @@ packages:
       - typescript
     dev: false
 
-  /@automerge/automerge-repo-storage-nodefs@1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-+wKjHGaOvat7c5pm++vTqfJdqk7sLhDp8fcJgstlNN1oFqwPzVa2+KQYwOHGjfhGv1zF6Ath8kOIVTqeg0rsbg==}
+  /@automerge/automerge-repo-storage-nodefs@1.1.0(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-31vTq4ItdV0n4x7MOF/mmKwUqEwYQMekYZ3OEgUdJAhw7qIrF1lY0IM194DjVp9V55UFFMQyb5vx+VJ4GpKewA==}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo': 1.1.0(@types/node@20.9.4)(typescript@5.3.2)
       rimraf: 5.0.5
     transitivePeerDependencies:
       - '@swc/core'
@@ -326,8 +346,42 @@ packages:
       - typescript
     dev: false
 
-  /@automerge/automerge-repo@1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-Vl99onCax3HmCfGVVFupAzK6cPA4tits+q1UtF0yIvDBWn4TI2bytHad0Yu2kNTu+yqEneP5J+splJ8i/o5eIA==}
+  /@automerge/automerge-repo-storage-nodefs@1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-J5TwwquD77ui8n4X5/JBkYEP1RZlmERL2MPBHboyLEdoG/iDV/X0Lr83An/NIR0mDxhdjUjNvzvC4Qdq7YDY+A==}
+    dependencies:
+      '@automerge/automerge-repo': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      rimraf: 5.0.5
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - supports-color
+      - typescript
+    dev: false
+
+  /@automerge/automerge-repo@1.1.0(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-QRSt2s89Uhrlofbkipsb/9Alyp65/e1PocNzY+L4J7yDDXD7fbEW5uThXey2lSb1m98Fe0+NtzyKD1we6lvAkA==}
+    dependencies:
+      '@automerge/automerge': 2.1.10
+      bs58check: 3.0.1
+      cbor-x: 1.5.8
+      debug: 4.3.4
+      eventemitter3: 5.0.1
+      fast-sha256: 1.3.0
+      tiny-typed-emitter: 2.1.0
+      ts-node: 10.9.1(@types/node@20.9.4)(typescript@5.3.2)
+      uuid: 9.0.1
+      xstate: 4.38.3
+    transitivePeerDependencies:
+      - '@swc/core'
+      - '@swc/wasm'
+      - '@types/node'
+      - supports-color
+      - typescript
+    dev: false
+
+  /@automerge/automerge-repo@1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-vncpMVXm21fJCqV8fEFw+wlnPP66kjBK/E0twzLlQDwLN/NkLnhnKvzS4L0U/I1b053YuBRHpE05kYEZSDfvxg==}
     dependencies:
       '@automerge/automerge': 2.1.10
       bs58check: 3.0.1
@@ -2435,14 +2489,14 @@ packages:
       '@js-joda/core': 5.6.1
     dev: true
 
-  /@localfirst/auth-provider-automerge-repo@5.3.3(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-qctpfg8/6GE8a936Qy5ho6DMj441g4g7UWnQrDRUIVYzU0Rv1RQUgmxorShN6e1nC2O1Sj+IrcY+R+DxLon4kA==}
+  /@localfirst/auth-provider-automerge-repo@5.4.1(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-2ouTiLlbCP9vSQe/Ft/fMcI/0G3KgQTYRcSqzhlnzrgjNIxW2oijcEtn6YKq8Yek6x1O/2+g/OQQf+Vpt1lsjA==}
     engines: {node: '>=18'}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
-      '@localfirst/auth': 5.3.3
-      '@localfirst/auth-shared': 5.3.3
-      '@localfirst/crypto': 5.3.3
+      '@automerge/automerge-repo': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      '@localfirst/auth': 5.4.1
+      '@localfirst/crypto': 5.4.1
+      '@localfirst/shared': 5.4.1
       eventemitter3: 5.0.1
       msgpackr: 1.10.1
     transitivePeerDependencies:
@@ -2453,27 +2507,16 @@ packages:
       - typescript
     dev: false
 
-  /@localfirst/auth-shared@5.3.3:
-    resolution: {integrity: sha512-BsJrQVfQRMSAqMJLOWihOCRklJwyTpevbRKl/aoERSRSHotHQJfFZkyQeIx+mCo9rXXMl6dnnJgoLmkqMk6lzw==}
-    requiresBuild: true
-    dependencies:
-      debug: 4.3.4
-      eventemitter3: 5.0.1
-      lodash-es: 4.17.21
-    transitivePeerDependencies:
-      - supports-color
-    dev: false
-
-  /@localfirst/auth-syncserver@5.3.3(@types/node@20.9.4)(typescript@5.3.2):
-    resolution: {integrity: sha512-W/NG5FKbW4d3iqlkWUiWvLC2VRuFbpdTRFpNaGshYa6yhU+jGfySFAInJso/l9u4nM7K9saQWreBfYwNylGeQQ==}
+  /@localfirst/auth-syncserver@5.4.1(@types/node@20.9.4)(typescript@5.3.2):
+    resolution: {integrity: sha512-3mUZ7pB9OCqvJQYMarAIcVRMru7TSE2hMuWksabHbtey7Lqg/2IAb5eFYOhCniMnFRGthKVSHxrbtO5peuKp5w==}
     engines: {node: '>=18'}
     dependencies:
-      '@automerge/automerge-repo': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
-      '@automerge/automerge-repo-network-websocket': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
-      '@automerge/automerge-repo-storage-nodefs': 1.1.0-alpha.7(@types/node@20.9.4)(typescript@5.3.2)
-      '@localfirst/auth': 5.3.3
-      '@localfirst/auth-provider-automerge-repo': 5.3.3(@types/node@20.9.4)(typescript@5.3.2)
-      '@localfirst/auth-shared': 5.3.3
+      '@automerge/automerge-repo': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo-network-websocket': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      '@automerge/automerge-repo-storage-nodefs': 1.1.0-alpha.13(@types/node@20.9.4)(typescript@5.3.2)
+      '@localfirst/auth': 5.4.1
+      '@localfirst/auth-provider-automerge-repo': 5.4.1(@types/node@20.9.4)(typescript@5.3.2)
+      '@localfirst/shared': 5.4.1
       body-parser: 1.20.2
       cors: 2.8.5
       express: 4.18.2
@@ -2488,14 +2531,14 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@localfirst/auth@5.3.3:
-    resolution: {integrity: sha512-fVC+EHTR7+UWS+JjB4DJtjXinG9KZKSpyjneYCoI9i3K+VZf5xlpdDw5OhxMyogSZ/AUiKk/Uz0CFKR//yODTg==}
+  /@localfirst/auth@5.4.1:
+    resolution: {integrity: sha512-XIEsGKGzfL2QW2SLOPI8B3PmAa0/+oXWaXt3Iu3c2eKJ26SBUSEdYZu9908JtU76IS4BZDs03HAkavGqvuhpcQ==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@localfirst/auth-shared': 5.3.3
-      '@localfirst/crdx': 5.3.3
-      '@localfirst/crypto': 5.3.3
+      '@localfirst/crdx': 5.4.1
+      '@localfirst/crypto': 5.4.1
+      '@localfirst/shared': 5.4.1
       '@paralleldrive/cuid2': 2.2.2
       eventemitter3: 5.0.1
       lodash-es: 4.17.21
@@ -2505,13 +2548,13 @@ packages:
       - supports-color
     dev: false
 
-  /@localfirst/crdx@5.3.3:
-    resolution: {integrity: sha512-qol4yDuXyCH1sAesgFyiVS1xyAlPESZ4GUo4y7sxk5SapfOi+xdIoyltVLVPfGow9W/sKL6eLSddj0KGSMzEow==}
+  /@localfirst/crdx@5.4.1:
+    resolution: {integrity: sha512-fNVEDRvYpoUSgrxmZABcA2JBVPWHn4yqoUrCT+lJ7InX5AcftQCqrXzlH/ou0R1Qv93P5uhsWtyRL5KlAbx+9A==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@localfirst/auth-shared': 5.3.3
-      '@localfirst/crypto': 5.3.3
+      '@localfirst/crypto': 5.4.1
+      '@localfirst/shared': 5.4.1
       '@paralleldrive/cuid2': 2.2.2
       '@types/lodash-es': 4.17.12
       eventemitter3: 5.0.1
@@ -2521,17 +2564,28 @@ packages:
       - supports-color
     dev: false
 
-  /@localfirst/crypto@5.3.3:
-    resolution: {integrity: sha512-yCpBsJekenbEohTG8OnNRZtOeGuIJGi0SqW5r71NSXdTZrR+R6lCeRFqLzq5xgA5EeFSBAEMjicwsiW/R01cUA==}
+  /@localfirst/crypto@5.4.1:
+    resolution: {integrity: sha512-r1kaNFNzQ8nEO9mRx5JYIYdemHBCrMFQ6tN9JiR5lbWWED0KV+PcyLuxR6rTHzURehDRiuRTB8QPn3jZJatfGg==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@localfirst/auth-shared': 5.3.3
+      '@localfirst/shared': 5.4.1
       '@types/lodash-es': 4.17.12
       bs58: 5.0.0
       libsodium-wrappers-sumo: 0.7.13
       lodash-es: 4.17.21
       msgpackr: 1.10.1
+    transitivePeerDependencies:
+      - supports-color
+    dev: false
+
+  /@localfirst/shared@5.4.1:
+    resolution: {integrity: sha512-sI0FTQRoi8gvZIhCYSJB9jYaDWuU0AsoLr1LnOn36+qC386I+p6DjtL+dHhBGc+YgNsy6U362aIJGLiaywdSGw==}
+    requiresBuild: true
+    dependencies:
+      debug: 4.3.4
+      eventemitter3: 5.0.1
+      lodash-es: 4.17.21
     transitivePeerDependencies:
       - supports-color
     dev: false

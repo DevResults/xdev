@@ -10,8 +10,8 @@ export const SignOutButton = () => {
     <button
       className="button button-primary button-sm"
       onClick={async () => {
-        // const shareId = getShareId(team)
-        // await auth.removeShare(shareId)
+        const shareId = getShareId(team)
+        await auth.removeShare(shareId)
         signOut()
       }}
     >

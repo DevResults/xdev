@@ -14,10 +14,9 @@
     "lint": "xo",
     "preview": "vite preview",
     "test": "jest --no-warnings --experimental-specifier-resolution=node",
-    "test:pw": "run-p dev:start dev:syncserver test:pw:exec",
-    "test:pw:exec": "pnpm playwright test --project=chromium",
+    "test:pw": "pnpm playwright test --project=chromium",
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
-    "test:pw:exec:ui": "pnpm test:pw:exec --ui"
+    "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui"
   },
   "dependencies": {
     "@automerge/automerge": "^2.1.7",

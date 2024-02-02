@@ -19,9 +19,8 @@ export const useTeam = () => {
   // Logged in member
   const selfIsAdmin = team.memberIsAdmin(user.userId)
 
-  const contacts = Object.values(contactDocs)
-    .sort(by("lastName"))
-    .map(contact => {
+  const contacts = Object.entries(contactDocs)
+    .map(([documentId, contact]) => {
       const isMember = team.has(contact.userId)
       const member =
         isMember ? teamMembers.find(m => m.userId === contact.userId) : {}
@@ -30,6 +29,7 @@ export const useTeam = () => {
       const fullName = `${contact.firstName} ${contact.lastName}`
       const canChangeAdminStatus = selfIsAdmin && !isSelf
       return {
+        documentId,
         ...contact,
         ...member,
         isMember,
@@ -39,6 +39,7 @@ export const useTeam = () => {
         fullName,
       }
     })
+    .sort(by("lastName"))
 
   const contactMap = Object.fromEntries(contacts.map(c => [c.userId, c]))
   const getContact = (userId: string) => contactMap[userId]

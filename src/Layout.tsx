@@ -2,6 +2,7 @@ import { Nav } from "./Nav"
 import { Avatar } from "./components/Avatar"
 import { DoneGenerator } from "./components/DoneGenerator"
 import { DoneImporter } from "./components/DoneImporter"
+import { InviteDevice } from "./components/InviteDevice"
 import Menu from "./components/Menu"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
@@ -39,6 +40,7 @@ export const Layout = ({ children }: Props) => {
               <DoneImporter />,
               <DoneGenerator />,
               <TeamAdmin />,
+              <InviteDevice />,
               <button onClick={() => signOut()}>Sign out</button>,
             ]}
           />

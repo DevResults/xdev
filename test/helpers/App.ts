@@ -115,10 +115,9 @@ export class App {
 
   async createDeviceInvitation() {
     await this.clickUserMenu()
-    await this.pressButton("Manage team")
-
-    await this.pressButton("Add a device")
+    await this.pressButton("Add device")
     await this.pressButton("Copy")
+    await pause(100)
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
     return invitationCode

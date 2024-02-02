@@ -31,7 +31,7 @@
     "@localfirst/auth-syncserver": "^5.4.1",
     "@localfirst/crypto": "^5.4.1",
     "@uidotdev/usehooks": "^2.4.1",
-    "clipboard": "^2.0.11",
+    "clipboardy": "^2.3.0",
     "debug": "^4.3.4",
     "express": "^4.18.1",
     "react-qr-code": "^2.0.12",

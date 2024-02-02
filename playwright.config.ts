@@ -34,7 +34,7 @@ export default defineConfig({
     trace: "on-first-retry",
 
     /* Allow clipboard acces */
-    permissions: ["clipboard-read"],
+    permissions: ["clipboard-read", "clipboard-write"],
   },
 
   projects: [

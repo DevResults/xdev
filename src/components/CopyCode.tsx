@@ -1,5 +1,5 @@
 import cx from "classnames"
-import clipboard from "clipboardy"
+import * as clipboard from "clipboardy"
 import { useState } from "react"
 
 export const CopyCode = ({ code }: { code: string }) => {

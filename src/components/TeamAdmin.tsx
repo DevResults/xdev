@@ -1,11 +1,12 @@
 import { type UnixTimestamp } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
-import { type MutableRefObject, useEffect, useRef, useState } from "react"
+import { useRef, useState, type MutableRefObject } from "react"
 import { useAuth } from "../hooks/useAuth"
-import { TeamMembers } from "./TeamMembers"
+import { DAY, HOUR, MINUTE, SECOND, WEEK } from "../util/constants"
 import { Button } from "./Button"
-import { Dialog } from "./Dialog"
 import { CopyCode } from "./CopyCode"
+import { Dialog } from "./Dialog"
+import { TeamMembers } from "./TeamMembers"
 
 export const TeamAdmin = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -13,127 +14,7 @@ export const TeamAdmin = () => {
     setIsOpen(false)
   }
 
-  const [state, setState] = useState<State>(SHOW_MEMBERS)
-  const [invitationCode, setInvitationCode] = useState<string>()
-
-  const maxUsesSelect = useRef() as MutableRefObject<HTMLSelectElement>
-  const expirationSelect = useRef() as MutableRefObject<HTMLSelectElement>
-
-  const { user, team } = useAuth()
-  const userBelongsToTeam = team?.has(user.userId)
-  const userIsAdmin = userBelongsToTeam && team?.memberIsAdmin(user.userId)
-
-  const createInvitationCode = (seed: string) => {
-    const shareId = getShareId(team)
-    setInvitationCode(`${shareId}${seed}`)
-  }
-
-  const inviteMembers = () => {
-    const maxUses = Number(maxUsesSelect.current.value)
-    const now = Date.now()
-    const expirationMs = Number(expirationSelect.current.value) * 1000
-    const expiration = (now + expirationMs) as UnixTimestamp
-    const { seed } = team.inviteMember({ maxUses, expiration })
-    createInvitationCode(seed)
-    setState(SHOWING_MEMBER_INVITE)
-  }
-
-  const TeamAdminInner = ({ state }: { state: State }) => {
-    switch (state) {
-      case SHOW_MEMBERS: {
-        // Show team members and invite buttons
-        return (
-          <>
-            <div className="flex flex-col space-y-4">
-              {/* only admins can invite users */}
-              {userIsAdmin ?
-                <button
-                  className="button button-sm button-primary"
-                  onClick={() => setState(INVITING_MEMBERS)}
-                  children="Invite members"
-                />
-              : null}
-
-              {/* Member grid */}
-              <TeamMembers />
-            </div>
-          </>
-        )
-      }
-
-      case INVITING_MEMBERS: {
-        // Display options for creating an invitation for a new member
-        return (
-          <div>
-            <h4>Invite members</h4>
-            <div className="flex flex-col gap-4 mt-4">
-              <label>
-                How many people can use this invitation code?
-                <select
-                  ref={maxUsesSelect}
-                  className="mt-1 w-full border border-gray-200 rounded-md p-2 text-sm"
-                >
-                  <option value={1}>1 person</option>
-                  <option value={5}>5 people</option>
-                  <option value={10}>10 people</option>
-                  <option value={0}>No limit</option>
-                </select>
-              </label>
-              <label>
-                When does this invitation code expire?
-                <select
-                  ref={expirationSelect}
-                  defaultValue={HOUR}
-                  className="mt-1 w-full border border-gray-200 rounded-md p-2 text-sm"
-                >
-                  <option value={SECOND}>in 1 second</option>
-                  <option value={MINUTE}>in 1 minute</option>
-                  <option value={HOUR}>in 1 hour</option>
-                  <option value={DAY}>in 1 day</option>
-                  <option value={WEEK}>in 1 week</option>
-                  <option value={0}>Never</option>
-                </select>
-              </label>
-
-              <div className="flex gap-12">
-                <div className="flex-grow">
-                  <button
-                    className="CancelButton button button-sm button-white mt-1"
-                    onClick={() => {
-                      setState(SHOW_MEMBERS)
-                    }}
-                    children="Cancel"
-                  />
-                </div>
-                <div>
-                  <button
-                    className="InviteButton button button-sm button-primary mt-1"
-                    onClick={inviteMembers}
-                    children="Invite"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        )
-      }
-
-      case SHOWING_MEMBER_INVITE: {
-        // Display invitation code for new member
-        return (
-          <>
-            <p className="my-2 font-bold">Here's the invite!</p>
-            <p>Send this code to whoever you want to invite.</p>
-            <CopyCode code={invitationCode!} />
-          </>
-        )
-      }
-
-      default: {
-        return null
-      }
-    }
-  }
+  const { team } = useAuth()
 
   return (
     <>
@@ -150,7 +31,7 @@ export const TeamAdmin = () => {
         onClose={onCancel}
         children={
           <div className="flex flex-col space-y-4">
-            <TeamAdminInner state={state} />
+            <TeamMembers />
           </div>
         }
         buttons={
@@ -164,18 +45,3 @@ export const TeamAdmin = () => {
     </>
   )
 }
-
-const SECOND = 1
-const MINUTE = 60 * SECOND
-const HOUR = 60 * MINUTE
-const DAY = 24 * HOUR
-const WEEK = 7 * DAY
-
-const SHOW_MEMBERS = "SHOW_MEMBERS"
-const INVITING_MEMBERS = "INVITING_MEMBERS"
-const SHOWING_MEMBER_INVITE = "SHOWING_MEMBER_INVITE"
-
-type State =
-  | typeof SHOW_MEMBERS
-  | typeof INVITING_MEMBERS
-  | typeof SHOWING_MEMBER_INVITE

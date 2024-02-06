@@ -1,15 +1,29 @@
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useTeam } from "../hooks/useTeam"
+import type { Contact } from "../types"
 
 export const TeamMembers = () => {
   const { contacts, team, self } = useTeam()
+
+  const getInvitationStatus = (
+    invitationId?: Auth.Base58
+  ): InvitationStatus => {
+    if (!invitationId || !team.hasInvitation(invitationId)) return "NOT_INVITED"
+    const { uses, expiration, revoked } = team.getInvitation(invitationId)
+    if (uses > 0) return "ACCEPTED"
+    if (revoked) return "REVOKED"
+    if (expiration < Date.now()) return "EXPIRED"
+    return "PENDING"
+  }
+
   return (
     <>
       <table className="MemberTable w-full border-collapse text-sm my-3">
         <tbody>
           {/* One row per member */}
           {contacts.map(m => {
+            const invitationStatus = getInvitationStatus(m.invitationId)
             return (
               <tr
                 key={m.userId}
@@ -60,12 +74,27 @@ export const TeamMembers = () => {
                   <span className="Name ml-1">{m.fullName}</span>
                 </td>
 
+                <td>
+                  {/* Invitation status */}
+                  {m.isMember ?
+                    null
+                  : invitationStatus === "PENDING" ?
+                    <span className="">Invitation pending</span>
+                  : invitationStatus === "ACCEPTED" ?
+                    <span className="">Invitation accepted</span>
+                  : invitationStatus === "REVOKED" ?
+                    <span className="">Invitation revoked</span>
+                  : invitationStatus === "EXPIRED" ?
+                    <span className="">Invitation expired</span>
+                  : null}
+                </td>
+
                 {/* Remove Button */}
                 <td>
                   {m.isMember && self.isAdmin && !m.isSelf ?
                     <button
                       title="Remove member from team"
-                      className="hover:opacity-100 opacity-10 font-bold text-xs text-white bg-red-500 rounded-full w-4 h-4 "
+                      className="hover:opacity-100 opacity-10 font-bold text-xs text-white bg-red-500 rounded-full w-4 h-4"
                       onClick={() => {
                         team.remove(m.userId)
                       }}
@@ -81,3 +110,10 @@ export const TeamMembers = () => {
     </>
   )
 }
+
+type InvitationStatus =
+  | "NOT_INVITED"
+  | "PENDING"
+  | "ACCEPTED"
+  | "REVOKED"
+  | "EXPIRED"

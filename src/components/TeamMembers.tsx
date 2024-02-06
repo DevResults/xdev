@@ -2,16 +2,15 @@ import * as Auth from "@localfirst/auth"
 import cx from "classnames"
 import { useTeam } from "../hooks/useTeam"
 import type { Contact } from "../types"
+import { InviteMember } from "./InviteMember"
 
 export const TeamMembers = () => {
   const { contacts, team, self } = useTeam()
-
   const getInvitationStatus = (
     invitationId?: Auth.Base58
   ): InvitationStatus => {
     if (!invitationId || !team.hasInvitation(invitationId)) return "NOT_INVITED"
     const { uses, expiration, revoked } = team.getInvitation(invitationId)
-    if (uses > 0) return "ACCEPTED"
     if (revoked) return "REVOKED"
     if (expiration < Date.now()) return "EXPIRED"
     return "PENDING"
@@ -74,20 +73,28 @@ export const TeamMembers = () => {
                   <span className="Name ml-1">{m.fullName}</span>
                 </td>
 
-                <td>
-                  {/* Invitation status */}
-                  {m.isMember ?
-                    null
-                  : invitationStatus === "PENDING" ?
-                    <span className="">Invitation pending</span>
-                  : invitationStatus === "ACCEPTED" ?
-                    <span className="">Invitation accepted</span>
-                  : invitationStatus === "REVOKED" ?
-                    <span className="">Invitation revoked</span>
-                  : invitationStatus === "EXPIRED" ?
-                    <span className="">Invitation expired</span>
-                  : null}
-                </td>
+                {self.isAdmin ?
+                  <>
+                    <td>
+                      {/* Invitation status */}
+                      {m.isMember ?
+                        null
+                      : invitationStatus === "PENDING" ?
+                        <span className="">Invitation pending</span>
+                      : invitationStatus === "REVOKED" ?
+                        <span className="">Invitation revoked</span>
+                      : invitationStatus === "EXPIRED" ?
+                        <span className="">Invitation expired</span>
+                      : null}
+                    </td>
+                    <td>
+                      {/* Invite button */}
+                      {!m.isSelf && invitationStatus !== "PENDING" ?
+                        <InviteMember userId={m.userId} />
+                      : null}
+                    </td>
+                  </>
+                : null}
 
                 {/* Remove Button */}
                 <td>
@@ -111,9 +118,4 @@ export const TeamMembers = () => {
   )
 }
 
-type InvitationStatus =
-  | "NOT_INVITED"
-  | "PENDING"
-  | "ACCEPTED"
-  | "REVOKED"
-  | "EXPIRED"
+type InvitationStatus = "NOT_INVITED" | "PENDING" | "REVOKED" | "EXPIRED"

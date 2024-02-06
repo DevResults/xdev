@@ -19,10 +19,12 @@ export const InviteMember = ({ userId }: { userId: string }) => {
   const contactDocumentId = contactMap[userId]?.documentId as DocumentId
   const [contactDoc, changeContactDoc] = useDocument<Contact>(contactDocumentId)
 
+  const { firstName, lastName } = contactDoc ?? {}
+
   // ----- ↑ hooks
 
   // Only admins can invite new members
-  if (!self.isAdmin) return null
+  if (!self?.isAdmin) return null
 
   const onCancel = () => setIsOpen(false)
 
@@ -45,20 +47,21 @@ export const InviteMember = ({ userId }: { userId: string }) => {
   return (
     <>
       <button
+        className="button button-primary button-xs"
         onClick={() => {
           setIsOpen(true)
           inviteMember()
         }}
       >
-        Add device
+        Invite
       </button>
       <Dialog
         isOpen={isOpen}
-        title={`Add device`}
+        title={`Invite member`}
         onClose={onCancel}
         children={
           <div className="flex flex-col space-y-4">
-            <p>Enter this code to authorize a new device on your account.</p>
+            <p>Copy this code and send it to {firstName}.</p>
             <CopyCode code={invitationCode!} />
           </div>
         }

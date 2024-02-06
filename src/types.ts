@@ -72,7 +72,7 @@ export type Contact = {
 
   /** If this contact has been invited to the team, we store the invitation id so that when they're
    * admitted we can associate their localfirst/auth user with this contact */
-  invitationId?: string
+  invitationId?: Auth.Base58
 }
 
 export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<T>

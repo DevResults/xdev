@@ -1,55 +1,32 @@
-import { Nav } from "./Nav"
+import { NavLink } from "react-router-dom"
+import { DonesNav } from "./DonesNav"
 import { Avatar } from "./components/Avatar"
-import { DoneGenerator } from "./components/DoneGenerator"
-import { DoneImporter } from "./components/DoneImporter"
-import { InviteDevice } from "./components/InviteDevice"
-import Menu from "./components/Menu"
-import { TeamAdmin } from "./components/TeamAdmin"
 import { WeekNav } from "./components/WeekNav"
-import { useLocalState } from "./hooks/useLocalState"
 import { useTeam } from "./hooks/useTeam"
 import { Loading } from "./pages/Loading"
 
 export const Layout = ({ children }: Props) => {
-  const { signOut } = useLocalState()
-
-  const { self } = useTeam()
+  const { self, signOut } = useTeam()
 
   if (self === undefined) return <Loading />
 
   return (
-    <div className="p-2 h-screen flex flex-col w-full">
-      <div className="flex flex-row gap-2 w-full border-b mb-6">
-        {/* navigation */}
-        <div className="flex flex-grow mt-2 -mb-px ">
-          <Nav />
+    <div className="h-screen flex flex-row">
+      <div className="bg-gray-100 w-72 h-full flex flex-col">
+        <div className="flex flex-row gap-2 items-center px-4 py-2 h-12 border-b">
+          <Avatar size="sm" userId={self.userId} />
+          <p className="truncate text-sm font-extrabold text-black">
+            {self.fullName}
+          </p>
         </div>
-        <div>
-          <Menu
-            button={<Avatar userId={self.userId} />}
-            buttonStyles="rounded-full"
-            header={
-              <>
-                <p className="text-sm">Signed in as</p>
-                <p className="truncate text-sm font-extrabold text-black">
-                  {self.fullName}
-                </p>
-              </>
-            }
-            items={[
-              <DoneImporter />,
-              <DoneGenerator />,
-              <TeamAdmin />,
-              <InviteDevice />,
-              <button onClick={() => signOut()}>Sign out</button>,
-            ]}
-          />
+        <div className="flex-grow p-4"></div>
+        <div className="p-4">
+          <NavLink to="/team">Team</NavLink>
+          <button onClick={signOut}>Sign out</button>
         </div>
       </div>
 
-      {/* week navigation */}
-      <WeekNav />
-      {children}
+      <div className="flex flex-col w-full">{children}</div>
     </div>
   )
 }

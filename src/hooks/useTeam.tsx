@@ -4,10 +4,13 @@ import { useDocuments } from "@automerge/automerge-repo-react-hooks"
 import { useRootDocument } from "./useRootDocument"
 import { type Contact } from "../types"
 import { by } from "../util/by"
+import { useLocalState } from "./useLocalState"
+import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 
 export const useTeam = () => {
-  const { user, team } = useAuth()
+  const { user, team, auth } = useAuth()
   const [rootDoc] = useRootDocument()
+  const { signOut: _signOut } = useLocalState()
 
   // Team members
   const { contacts: contactIds = [] } = rootDoc ?? {}
@@ -44,5 +47,20 @@ export const useTeam = () => {
   const contactMap = Object.fromEntries(contacts.map(c => [c.userId, c]))
   const getContact = (userId: string) => contactMap[userId]
   const self = contacts.find(c => c.userId === user.userId)!
-  return { team, user, contactMap, getContact, contacts, self }
+
+  const signOut = async () => {
+    const shareId = getShareId(team)
+    await auth.removeShare(shareId)
+    signOut()
+  }
+
+  return {
+    team,
+    user,
+    contactMap,
+    getContact,
+    contacts,
+    self,
+    signOut: _signOut,
+  }
 }

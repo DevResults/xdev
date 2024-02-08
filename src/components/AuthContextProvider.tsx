@@ -72,7 +72,7 @@ export const AuthContextProvider = ({ children }: Props) => {
     return (
       <RepoContext.Provider value={repo}>
         <AuthContext.Provider value={{ device, user, team, auth }}>
-          <>{children}</>
+          {children}
         </AuthContext.Provider>
       </RepoContext.Provider>
     )

@@ -28,7 +28,7 @@ export const Avatar = ({ className = "", size = "md", userId }: Props) => {
 }
 
 const sizeStyles = {
-  sm: "w-6 h-6",
+  sm: "w-7 h-7",
   md: "w-9 h-9",
   lg: "w-12 h-12",
 }

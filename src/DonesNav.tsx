@@ -10,7 +10,7 @@ const inactive =
 export const getClassName = ({ isActive }: { isActive: boolean }) =>
   cx([shared, isActive ? active : inactive])
 
-export const Nav = () => {
+export const DonesNav = () => {
   const start = useSelectedWeek().start.toString()
   const navs = [
     { to: `/dones/me/${start}`, label: "Me" },
@@ -18,12 +18,12 @@ export const Nav = () => {
   ]
 
   return (
-    <>
+    <div className="p-2 h-12">
       {navs.map(({ to, label }) => (
         <NavLink key={to} to={to} className={getClassName}>
           {label}
         </NavLink>
       ))}
-    </>
+    </div>
   )
 }

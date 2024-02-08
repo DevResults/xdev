@@ -2,13 +2,13 @@ import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useAuth } from "../hooks/useAuth"
 import { useLocalState } from "../hooks/useLocalState"
 
-export const SignOutButton = () => {
+export const SignOutButton = ({ className }: { className?: string }) => {
   const { auth, team } = useAuth()
   const { signOut } = useLocalState()
 
   return (
     <button
-      className="button button-primary button-sm"
+      className={className}
       onClick={async () => {
         const shareId = getShareId(team)
         await auth.removeShare(shareId)
@@ -19,4 +19,3 @@ export const SignOutButton = () => {
     </button>
   )
 }
-pageXOffset

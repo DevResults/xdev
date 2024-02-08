@@ -12,20 +12,23 @@ export const Layout = ({ children }: Props) => {
 
   return (
     <div className="h-screen flex flex-row">
-      <div className="bg-gray-100 w-72 h-full flex flex-col">
+      <div className="Sidebar bg-gray-100 w-72 h-full flex flex-col">
         <div className="flex flex-row gap-2 items-center px-4 py-2 h-12 border-b">
           <Avatar size="sm" userId={self.userId} />
           <p className="truncate text-sm font-extrabold text-black">
             {self.fullName}
           </p>
         </div>
-        <div className="flex-grow p-4"></div>
+        <div className="flex-grow p-4">
+          <NavLink to="/dones">Dones</NavLink>
+        </div>
         <div className="p-4">
           <NavLink to="/team">Team</NavLink>
           <button onClick={signOut}>Sign out</button>
         </div>
       </div>
 
+      {/* Page */}
       <div className="flex flex-col w-full">{children}</div>
     </div>
   )

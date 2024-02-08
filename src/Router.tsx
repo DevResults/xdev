@@ -7,7 +7,7 @@ import {
   createRoutesFromElements,
 } from "react-router-dom"
 import { Dones } from "./Dones"
-import { Layout } from "./Layout"
+import { Layout } from "./Layout2"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { ErrorPage } from "./pages/ErrorPage"
 import { MyDones } from "./pages/MyDones"

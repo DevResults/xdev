@@ -7,7 +7,7 @@ export const Avatar = ({ className = "", size = "md", userId }: Props) => {
   if (!contact) return null
 
   return (
-    <div
+    <span
       title={contact.fullName}
       className={cx(
         "inline-block rounded-full border border-white overflow-hidden",
@@ -23,7 +23,7 @@ export const Avatar = ({ className = "", size = "md", userId }: Props) => {
           // display initial
         : contact.firstName.slice(0, 1).toLocaleUpperCase()
       }
-    </div>
+    </span>
   )
 }
 

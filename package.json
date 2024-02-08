@@ -26,6 +26,7 @@
     "@automerge/automerge-repo-react-hooks": "^1.1.0",
     "@automerge/automerge-repo-storage-indexeddb": "^1.1.0",
     "@automerge/automerge-repo-storage-nodefs": "^1.1.0",
+    "@heroicons/react": "^2.1.1",
     "@localfirst/auth": "^5.4.1",
     "@localfirst/auth-provider-automerge-repo": "^5.4.1",
     "@localfirst/auth-syncserver": "^5.4.1",

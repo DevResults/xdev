@@ -1,9 +1,7 @@
 import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
-import type {
-  AuthProvider,
-  ShareId,
-} from "@localfirst/auth-provider-automerge-repo"
+import { XMarkIcon } from "@heroicons/react/24/outline"
 import type * as Auth from "@localfirst/auth"
+import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
 
 /** Unix timestamp (nominal type) */
 export type Timestamp = number & { __timeStamp: true }
@@ -74,5 +72,17 @@ export type Contact = {
    * admitted we can associate their localfirst/auth user with this contact */
   invitationId?: Auth.Base58
 }
+
+// HEROICONS
+
+export type Icon = typeof XMarkIcon
+
+export type NavItem = {
+  name: string
+  to: string
+  icon: Icon
+}
+
+// TYPE UTILITIES
 
 export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<T>

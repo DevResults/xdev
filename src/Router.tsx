@@ -7,7 +7,7 @@ import {
   createRoutesFromElements,
 } from "react-router-dom"
 import { Dones } from "./Dones"
-import { Layout } from "./Layout2"
+import { Layout } from "./Layout"
 import { TeamAdmin } from "./components/TeamAdmin"
 import { ErrorPage } from "./pages/ErrorPage"
 import { MyDones } from "./pages/MyDones"
@@ -47,8 +47,8 @@ export function Router() {
               </Route>
             </Route>
             <Route path="team" element={<TeamAdmin />} />
-          </Route>
-        )
+          </Route>,
+        ),
       )}
     />
   )

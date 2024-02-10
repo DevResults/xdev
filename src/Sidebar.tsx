@@ -1,5 +1,6 @@
 import {
   CalendarIcon,
+  ClockIcon,
   CheckBadgeIcon,
   LockClosedIcon,
   UserIcon,
@@ -18,7 +19,8 @@ export const Sidebar = () => {
 
   const navigation: NavItem[] = [
     { name: "Dones", to: "/dones", icon: CheckBadgeIcon },
-    { name: "Hours", to: "/hours", icon: CalendarIcon },
+    { name: "Hours", to: "/hours", icon: ClockIcon },
+    { name: "Cadence", to: "/cadence", icon: CalendarIcon },
   ]
 
   const userNavigation: NavItem[] = [

@@ -11,11 +11,13 @@ export const Sidebar = () => {
 
   const navigation: NavItem[] = [
     { name: "Dones", to: "/dones", icon: IconDiscountCheck },
-    { name: "Hours", to: "/hours", icon: IconClock },
-    { name: "Cadence", to: "/cadence", icon: IconCalendarSmile },
+    { name: "Cadence", to: "/cadence", icon: IconRun },
+    { name: "Hours", to: "/hours", icon: IconCalendarSmile },
+    { name: "Weekly", to: "/weekly", icon: IconListCheck },
   ]
 
   const userNavigation: NavItem[] = [
+    { name: "Settings", to: "/settings", icon: IconAdjustments },
     { name: "Team", to: "/team", icon: IconUsersGroup },
     { name: "Profile", to: "/profile", icon: IconUser },
     { name: "Sign out", to: "/signout", icon: IconLogout2 },

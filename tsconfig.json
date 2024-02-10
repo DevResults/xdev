@@ -19,13 +19,16 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
+    "types": [
+      "unplugin-icons/types/react"
+    ],
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": true
   },
   "include": [
     "src",
     "test",
-    "pause.ts"
+    "icons.d.ts"
   ],
   "references": [
     {

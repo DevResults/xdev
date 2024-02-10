@@ -73,9 +73,7 @@ export type Contact = {
   invitationId?: Auth.Base58
 }
 
-// HEROICONS
-
-export type Icon = typeof XMarkIcon
+export type Icon = (props: React.SVGProps<SVGSVGElement>) => React.ReactElement
 
 export type NavItem = {
   name: string

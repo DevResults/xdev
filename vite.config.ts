@@ -4,6 +4,10 @@ import type { VitePWAOptions } from "vite-plugin-pwa"
 import { VitePWA as vitePWA } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import topLevelAwait from "vite-plugin-top-level-await"
+import icons from "unplugin-icons/vite"
+
+import iconsResolver from "unplugin-icons/resolver"
+import autoImport from "unplugin-auto-import/vite"
 
 const pwaOptions: Partial<VitePWAOptions> = {
   // LATER: Add an env switch for this?
@@ -60,11 +64,30 @@ const pwaOptions: Partial<VitePWAOptions> = {
 }
 
 export default defineConfig({
-  plugins: [wasm(), topLevelAwait(), react(), vitePWA(pwaOptions)],
+  plugins: [
+    wasm(),
+    topLevelAwait(),
+    react(),
+    vitePWA(pwaOptions),
+    autoImport({
+      dts: false,
+      resolvers: [
+        iconsResolver({
+          prefix: false,
+          extension: "jsx",
+          enabledCollections: ["tabler"],
+          alias: {
+            icon: "tabler",
+          },
+        }),
+      ],
+    }),
+    icons({ compiler: "jsx", jsx: "react" }),
+  ],
 
   worker: {
     format: "es",
-    plugins: [wasm(), topLevelAwait()],
+    plugins: () => [wasm(), topLevelAwait()],
   },
 
   optimizeDeps: {
@@ -72,10 +95,7 @@ export default defineConfig({
     // versions of the JS wrapper. This causes problems because the JS
     // wrapper has a module level variable to track JS side heap
     // allocations, and initializing this twice causes horrible breakage
-    exclude: [
-      "@automerge/automerge-wasm/bundler/bindgen_bg.wasm",
-      "@syntect/wasm",
-    ],
+    exclude: ["@automerge/automerge-wasm/bundler/bindgen_bg.wasm", "@syntect/wasm"],
   },
 
   server: {

@@ -1,11 +1,3 @@
-import {
-  CalendarIcon,
-  ClockIcon,
-  CheckBadgeIcon,
-  LockClosedIcon,
-  UserIcon,
-  UsersIcon,
-} from "@heroicons/react/24/outline"
 import cx from "classnames"
 import { NavLink } from "react-router-dom"
 import { Avatar } from "./components/Avatar"
@@ -18,15 +10,15 @@ export const Sidebar = () => {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
-    { name: "Dones", to: "/dones", icon: CheckBadgeIcon },
-    { name: "Hours", to: "/hours", icon: ClockIcon },
-    { name: "Cadence", to: "/cadence", icon: CalendarIcon },
+    { name: "Dones", to: "/dones", icon: IconDiscountCheck },
+    { name: "Hours", to: "/hours", icon: IconClock },
+    { name: "Cadence", to: "/cadence", icon: IconCalendarSmile },
   ]
 
   const userNavigation: NavItem[] = [
-    { name: "Team", to: "/team", icon: UsersIcon },
-    { name: "Profile", to: "/profile", icon: UserIcon },
-    { name: "Sign out", to: "/signout", icon: LockClosedIcon },
+    { name: "Team", to: "/team", icon: IconUsersGroup },
+    { name: "Profile", to: "/profile", icon: IconUser },
+    { name: "Sign out", to: "/signout", icon: IconLogout2 },
   ]
 
   return (
@@ -59,16 +51,16 @@ const NavLinks = ({ items }: { items: NavItem[] }) => {
             <NavLink
               to={item.to}
               className={({ isActive }) =>
-                cx("px-2 flex items-center text-sm leading-6 border-l-4 ", {
+                cx("px-2 flex items-center text-sm leading-6 border-l-4", {
                   "bg-gray-50 font-bold text-black border-l-primary-500": isActive,
                   "text-gray-500 border-l-transparent hover:border-l-gray-500": !isActive,
                 })
               }
             >
-              <span className="w-10">
-                <item.icon className="h-5 w-5 shrink-0 mx-auto" aria-hidden="true" />
-              </span>
-              <span>{item.name}</span>
+              <div className="w-10">
+                <item.icon className="h-5 w-5 mx-auto" aria-hidden="true" />
+              </div>
+              <div>{item.name}</div>
             </NavLink>
           </li>
         ))}

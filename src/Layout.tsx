@@ -1,5 +1,4 @@
 import { Dialog, Transition } from "@headlessui/react"
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"
 import { Fragment, useState } from "react"
 import { Fade } from "./Fade"
 import { Sidebar } from "./Sidebar"
@@ -17,7 +16,7 @@ export const Layout = ({ children }: Props) => {
         onClick={() => setSidebarOpen(true)}
       >
         <span className="sr-only">Open sidebar</span>
-        <Bars3Icon className="h-5 w-5" aria-hidden="true" />
+        <IconMenu2 className="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
   )
@@ -26,7 +25,7 @@ export const Layout = ({ children }: Props) => {
     <div className="absolute left-full top-0 flex w-12 justify-center pt-2">
       <button type="button" className="p-1" onClick={() => setSidebarOpen(false)}>
         <span className="sr-only">Close sidebar</span>
-        <XMarkIcon className="h-4 w-4 text-white" aria-hidden="true" />
+        <IconCircleX className="h-6 w-6 text-white" aria-hidden="true" />
       </button>
     </div>
   )

@@ -1,8 +1,8 @@
 import { Dialog, Transition } from "@headlessui/react"
 import { Fragment, useState } from "react"
-import { Fade } from "./Fade"
-import { Sidebar } from "./Sidebar"
-import { Slide } from "./Slide"
+import { Fade } from "./transitions/Fade"
+import { Sidebar } from "./components/Sidebar"
+import { Slide } from "./transitions/Slide"
 
 export const Layout = ({ children }: Props) => {
   const [sidebarOpen, setSidebarOpen] = useState(false)

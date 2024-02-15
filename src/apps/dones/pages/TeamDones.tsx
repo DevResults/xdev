@@ -1,32 +1,25 @@
 import { useLiveQuery } from "dexie-react-hooks"
-import { useSelectedWeek } from "../hooks/useSelectedWeek"
-import { type DoneData } from "../types"
-import { Avatar } from "../components/Avatar"
+import { useSelectedWeek } from "../../../hooks/useSelectedWeek"
+import { type DoneData } from "../../../types"
+import { Avatar } from "../../../components/Avatar"
 import { DoneDisplay } from "../components/DoneDisplay"
-import { useDones } from "../hooks/useDones"
-import { useTeam } from "../hooks/useTeam"
+import { useDones } from "../../../hooks/useDones"
+import { useTeam } from "../../../hooks/useTeam"
 
 export function TeamDones() {
   const { start, end } = useSelectedWeek()
 
   const { forDateRange } = useDones()
 
-  const dones = useLiveQuery(
-    forDateRange(start, end),
-    [start, end],
-    []
-  ) as DoneData[]
+  const dones = useLiveQuery(forDateRange(start, end), [start, end], []) as DoneData[]
 
   const { contacts } = useTeam()
 
-  const byUser = dones.reduce<Record<string, DoneData[]>>(
-    (userDones, doneData) => {
-      if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
-      else userDones[doneData.userId] = [doneData]
-      return userDones
-    },
-    {}
-  )
+  const byUser = dones.reduce<Record<string, DoneData[]>>((userDones, doneData) => {
+    if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
+    else userDones[doneData.userId] = [doneData]
+    return userDones
+  }, {})
 
   return (
     <div className="sm:grid sm:grid-cols-3 lg:grid-cols-5">

@@ -1,6 +1,6 @@
 import cx from "classnames"
 import { NavLink } from "react-router-dom"
-import { useSelectedWeek } from "./hooks/useSelectedWeek"
+import { useSelectedWeek } from "../../../hooks/useSelectedWeek"
 
 export const DonesNav = () => {
   const start = useSelectedWeek().start.toString()

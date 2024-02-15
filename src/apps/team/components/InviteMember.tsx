@@ -1,16 +1,16 @@
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useState } from "react"
-import { useAuth } from "../hooks/useAuth"
-import { Button } from "./Button"
-import { Dialog } from "./Dialog"
+import { useAuth } from "../../../hooks/useAuth"
+import { Button } from "../../../components/Button"
+import { Dialog } from "../../../components/Dialog"
 import { CopyCode } from "./CopyCode"
 import { randomKey } from "@localfirst/crypto"
-import { HOUR } from "../util/constants"
+import { HOUR } from "../../../util/constants"
 import type { UnixTimestamp } from "@localfirst/auth"
-import { useTeam } from "../hooks/useTeam"
+import { useTeam } from "../../../hooks/useTeam"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import type { DocumentId } from "@automerge/automerge-repo"
-import type { Contact } from "../types"
+import type { Contact } from "../../../types"
 
 export const InviteMember = ({ userId }: { userId: string }) => {
   const [isOpen, setIsOpen] = useState(false)

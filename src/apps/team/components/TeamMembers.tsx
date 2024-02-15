@@ -1,14 +1,12 @@
 import * as Auth from "@localfirst/auth"
 import cx from "classnames"
-import { useTeam } from "../hooks/useTeam"
-import type { Contact } from "../types"
+import { useTeam } from "../../../hooks/useTeam"
+import type { Contact } from "../../../types"
 import { InviteMember } from "./InviteMember"
 
 export const TeamMembers = () => {
   const { contacts, team, self } = useTeam()
-  const getInvitationStatus = (
-    invitationId?: Auth.Base58
-  ): InvitationStatus => {
+  const getInvitationStatus = (invitationId?: Auth.Base58): InvitationStatus => {
     if (!invitationId || !team.hasInvitation(invitationId)) return "NOT_INVITED"
     const { uses, expiration, revoked } = team.getInvitation(invitationId)
     if (revoked) return "REVOKED"
@@ -24,10 +22,7 @@ export const TeamMembers = () => {
           {contacts.map(m => {
             const invitationStatus = getInvitationStatus(m.invitationId)
             return (
-              <tr
-                key={m.userId}
-                className="border-t border-b border-gray-200 group"
-              >
+              <tr key={m.userId} className="border-t border-b border-gray-200 group">
                 {/* Admin icon */}
                 <td className="w-2 cursor-pointer">
                   {
@@ -36,14 +31,11 @@ export const TeamMembers = () => {
                       <button
                         disabled={!self.isAdmin || m.isSelf}
                         onClick={() => {
-                          if (m.isAdmin)
-                            team.removeMemberRole(m.userId, Auth.ADMIN)
+                          if (m.isAdmin) team.removeMemberRole(m.userId, Auth.ADMIN)
                           else team.addMemberRole(m.userId, Auth.ADMIN)
                         }}
                         title={
-                          m.isAdmin ?
-                            "Team admin (click to remove)"
-                          : "Click to make team admin"
+                          m.isAdmin ? "Team admin (click to remove)" : "Click to make team admin"
                         }
                         className={cx(`px-1 m-1 hover:opacity-25 `, {
                           "opacity-100": m.isAdmin,

@@ -1,9 +1,9 @@
 import cx from "classnames"
 import { NavLink } from "react-router-dom"
-import { Avatar } from "./components/Avatar"
-import { useTeam } from "./hooks/useTeam"
-import { Loading } from "./pages/Loading"
-import type { NavItem } from "./types"
+import { Avatar } from "./Avatar"
+import { useTeam } from "../hooks/useTeam"
+import { Loading } from "../pages/Loading"
+import type { NavItem } from "../types"
 
 export const Sidebar = () => {
   const { self } = useTeam()

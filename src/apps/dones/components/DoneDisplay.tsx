@@ -1,8 +1,8 @@
 import { type AutomergeUrl } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import cx from "classnames"
-import { useAuth } from "../hooks/useAuth"
-import type { DoneData } from "../types"
+import { useAuth } from "../../../hooks/useAuth"
+import type { DoneData } from "../../../types"
 import { Likes } from "./Likes"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
@@ -24,10 +24,7 @@ export function DoneDisplay({ className = "", doneId }: Props) {
   }
 
   return (
-    <li
-      className={cx(className, "done-entry cursor-pointer hover:bg-white")}
-      onClick={toggleLike}
-    >
+    <li className={cx(className, "done-entry cursor-pointer hover:bg-white")} onClick={toggleLike}>
       <span className="whitespace-pre-line">{content}</span>
       {likesCount ?
         <Likes likes={likes} />

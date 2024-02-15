@@ -6,12 +6,12 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from "react-router-dom"
-import { Dones } from "./Dones"
+import { Dones } from "./apps/dones"
 import { Layout } from "./Layout"
-import { TeamAdmin } from "./components/TeamAdmin"
+import { TeamAdmin } from "./apps/team/TeamAdmin"
 import { ErrorPage } from "./pages/ErrorPage"
-import { MyDones } from "./pages/MyDones"
-import { TeamDones } from "./pages/TeamDones"
+import { MyDones } from "./apps/dones/pages/MyDones"
+import { TeamDones } from "./apps/dones/pages/TeamDones"
 import { getSunday } from "./util/getSunday"
 
 export function Router() {

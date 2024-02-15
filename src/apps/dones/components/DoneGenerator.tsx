@@ -1,12 +1,12 @@
 import { LocalDate } from "@js-joda/core"
 import { useRef, useState } from "react"
-import { useDones } from "../hooks/useDones"
-import { dummyData } from "../util/dummyData"
-import { randomElement } from "../util/randomElement"
-import { Button } from "./Button"
-import { Dialog } from "./Dialog"
-import { RadioGroup } from "./RadioGroup"
-import { useTeam } from "../hooks/useTeam"
+import { useDones } from "../../../hooks/useDones"
+import { dummyData } from "../../../util/dummyData"
+import { randomElement } from "../../../util/randomElement"
+import { Button } from "../../../components/Button"
+import { Dialog } from "../../../components/Dialog"
+import { RadioGroup } from "../../../components/RadioGroup"
+import { useTeam } from "../../../hooks/useTeam"
 
 export const DoneGenerator = ({ className = "" }: Props) => {
   const { destroyAll, add } = useDones()
@@ -23,18 +23,14 @@ export const DoneGenerator = ({ className = "" }: Props) => {
     { value: "1", label: "focused" },
     { value: "5", label: "workaholic" },
   ]
-  const [productivity, setProductivity] = useState(
-    Number(productivityOptions[1].value)
-  )
+  const [productivity, setProductivity] = useState(Number(productivityOptions[1].value))
 
   const enthusiasmOptions = [
     { value: "0.05", label: <span className="text-xl">🙂</span> },
     { value: "0.1", label: <span className="text-xl">😃</span> },
     { value: "0.5", label: <span className="text-xl">🥰</span> },
   ]
-  const [enthusiasm, setEnthusiasm] = useState(
-    Number(enthusiasmOptions[1].value)
-  )
+  const [enthusiasm, setEnthusiasm] = useState(Number(enthusiasmOptions[1].value))
 
   const discardOptions = [
     { value: "true", label: "discard" },
@@ -58,9 +54,7 @@ export const DoneGenerator = ({ className = "" }: Props) => {
       const { userId } = randomElement(contacts)
       const date = getRandomWorkday(weeks).toString()
       const content = randomElement(dummyData)
-      const likes = contacts
-        .map(u => u.userId)
-        .filter(() => Math.random() < enthusiasm)
+      const likes = contacts.map(u => u.userId).filter(() => Math.random() < enthusiasm)
       add({ content, date, userId, likes })
     }
 

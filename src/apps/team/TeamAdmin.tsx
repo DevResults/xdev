@@ -1,4 +1,4 @@
-import { TeamMembers } from "./TeamMembers"
+import { TeamMembers } from "./components/TeamMembers"
 
 export const TeamAdmin = () => {
   return (

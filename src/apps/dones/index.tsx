@@ -1,13 +1,12 @@
 import { WeekNav } from "./components/WeekNav"
 import cx from "classnames"
-import { useSelectedWeek } from "./hooks/useSelectedWeek"
+import { useSelectedWeek } from "../../hooks/useSelectedWeek"
 import { NavLink } from "react-router-dom"
 
 export const Dones = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       {/* top navigation */}
-
       <div
         className={cx(
           "absolute top-0 z-10 bg-white w-full border-b h-12 shrink-0",

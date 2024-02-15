@@ -1,5 +1,5 @@
-import { useAuth } from "../hooks/useAuth"
-import { likesDescription } from "../util/likesDescription"
+import { useAuth } from "../../../hooks/useAuth"
+import { likesDescription } from "../../../util/likesDescription"
 
 export function Likes({ likes }: Props) {
   const { user } = useAuth()
@@ -9,10 +9,7 @@ export function Likes({ likes }: Props) {
   if (numLikes === 0) return null
 
   return (
-    <span
-      className="block text-gray-500 text-xs font-sans"
-      title={likesDescription(likes, userId)}
-    >
+    <span className="block text-gray-500 text-xs font-sans" title={likesDescription(likes, userId)}>
       👍🏿<span className="pl-1">{numLikes}</span>
     </span>
   )

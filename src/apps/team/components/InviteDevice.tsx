@@ -1,8 +1,8 @@
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useState } from "react"
-import { useAuth } from "../hooks/useAuth"
-import { Button } from "./Button"
-import { Dialog } from "./Dialog"
+import { useAuth } from "../../../hooks/useAuth"
+import { Button } from "../../../components/Button"
+import { Dialog } from "../../../components/Dialog"
 import { CopyCode } from "./CopyCode"
 
 export const InviteDevice = () => {

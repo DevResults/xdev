@@ -1,13 +1,12 @@
-import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
+import autoImport from "unplugin-auto-import/vite"
+import iconsResolver from "unplugin-icons/resolver"
+import icons from "unplugin-icons/vite"
+import { defineConfig } from "vite"
 import type { VitePWAOptions } from "vite-plugin-pwa"
 import { VitePWA as vitePWA } from "vite-plugin-pwa"
-import wasm from "vite-plugin-wasm"
 import topLevelAwait from "vite-plugin-top-level-await"
-import icons from "unplugin-icons/vite"
-
-import iconsResolver from "unplugin-icons/resolver"
-import autoImport from "unplugin-auto-import/vite"
+import wasm from "vite-plugin-wasm"
 
 const pwaOptions: Partial<VitePWAOptions> = {
   // LATER: Add an env switch for this?

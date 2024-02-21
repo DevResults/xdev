@@ -1,5 +1,4 @@
 import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
-import { XMarkIcon } from "@heroicons/react/24/outline"
 import type * as Auth from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
 

@@ -5,7 +5,7 @@ export function Avatar({ className = "", size = "md", contact }: Props) {
     <span
       title={contact.fullName}
       className={cx(
-        "overflow-hidden rounded-full border border-white",
+        "overflow-hidden rounded-lg border border-white",
         "flex content-center items-center justify-center bg-neutral-500 font-extrabold text-white",
         sizeStyles[size],
         className,

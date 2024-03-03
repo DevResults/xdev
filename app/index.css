@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Typography */
+
+strong {
+  @apply font-extrabold;
+  @apply text-black;
+}
+h4 {
+  @apply mb-2 text-sm font-bold text-black;
+}
+
+/* Dones */
+
+.done-entry {
+  @apply block w-full resize-none overflow-hidden break-words text-sm font-normal leading-tight;
+  @apply focus:outline-none;
+}
+
+/* Menus */
+
+.MenuItem a,
+.MenuItem button {
+  @apply block w-full cursor-pointer bg-transparent px-4 py-2 text-left text-sm;
+}
+
+/* Inputs */
+
+.textbox-auth {
+  @apply rounded-md border px-3 py-1 font-bold;
+}

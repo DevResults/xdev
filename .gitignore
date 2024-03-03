@@ -30,12 +30,9 @@
 *.seed
 *.tgz
 *.tsbuildinfo
-/blob-report
-/playwright-report
-/playwright/.cache
-/test-results
+blob-report
 bower_components
-build/Release
+build
 coverage
 dist
 jspm_packages
@@ -45,7 +42,11 @@ logs
 node_modules
 npm-debug.log*
 pids
+playwright-report
+playwright/.cache
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+storybook-static
+test-results
 typings
 yarn-debug.log*
 yarn-error.log*

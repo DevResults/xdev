@@ -1,9 +1,6 @@
 {
   "compilerOptions": {
     "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": false,
-    "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
     "lib": [
@@ -15,24 +12,14 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noEmit": true,
-    "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
     "types": [
-      "unplugin-icons/types/react"
-    ],
-    "useDefineForClassFields": true,
-    "verbatimModuleSyntax": true
+      "vite/client",
+    ]
   },
   "include": [
-    "src",
-    "test",
-    "icons.d.ts"
+    "*.ts",
   ],
-  "references": [
-    {
-      "path": "./tsconfig.node.json"
-    }
-  ]
 }

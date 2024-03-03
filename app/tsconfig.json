@@ -1,0 +1,17 @@
+{
+  "extends": [
+    "../tsconfig.json"
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": [
+      "vitest/globals",
+      "@remix-run/node",
+      "unplugin-icons/types/react"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+  ],
+}

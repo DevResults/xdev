@@ -78,32 +78,29 @@ export class App {
   }
 
   async sidebar() {
-    return this.page.locator("aside")
+    return this.page.locator(".Sidebar")
   }
 
   // AUTH
 
   async createTeam(userName: string, teamName: string) {
-    // provide first name
     await this.enterFirstName(userName)
     await this.pressEnter()
-
-    // press "create a team"
     await this.pressButton("Create")
-
-    // provide team name
     await this.enterTeamName(teamName)
     await this.pressEnter()
-
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
-  async invite(userName: string) {
+  async getContactRow(userName: string) {
     await this.navigateTo("Team")
-    const contactRow = this.page.locator(".ContactTable > div").filter({ hasText: userName })
+    return this.page.locator(".TeamMembers > div").filter({ hasText: userName })
+  }
+
+  async invite(userName: string) {
+    const contactRow = await this.getContactRow(userName)
     const inviteButton = contactRow.getByRole("button", { name: "Invite" })
     await inviteButton.click()
-
     await this.pressButton("Copy")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -122,9 +119,7 @@ export class App {
   async joinAsMember(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
     await this.pressButton()
-
     await this.pressButton("Join a team")
-
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")
   }
@@ -132,16 +127,14 @@ export class App {
   async joinAsDevice(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
     await this.pressButton()
-
     await this.pressButton("Authorize this device")
-
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")
   }
 
   async members() {
     await this.navigateTo("Team")
-    return this.page.locator(".ContactTable")
+    return this.page.locator(".TeamMembers")
   }
 
   // DONES

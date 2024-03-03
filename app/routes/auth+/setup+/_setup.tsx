@@ -51,6 +51,7 @@ export default function AuthChoices() {
             <div className="text-balance p-5">{label}</div>
             <div className="p-3">
               <Link
+                role="button"
                 to={target}
                 className={cx(
                   button({ intent: "primary", size: "lg" }),

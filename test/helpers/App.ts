@@ -54,12 +54,17 @@ export class App {
     await this.page.getByRole("button", { name }).click()
   }
 
+  async navigateTo(name?: string) {
+    const sidebar = await this.sidebar()
+    await sidebar.getByRole("link", { name }).click()
+  }
+
   async pressEnter() {
     await this.page.keyboard.press("Enter")
   }
 
   async enterFirstName(firstName: string) {
-    await this.page.getByLabel("first name").fill(firstName)
+    await this.page.getByRole("textbox").fill(firstName)
     this.userName = firstName
   }
 
@@ -68,12 +73,12 @@ export class App {
     this.teamName = teamName
   }
 
-  async clickUserMenu() {
-    await this.page.getByTitle(this.userName!).click()
-  }
-
   async getClipboard() {
     return this.page.evaluate<string>("navigator.clipboard.readText()")
+  }
+
+  async sidebar() {
+    return this.page.locator("aside")
   }
 
   // AUTH
@@ -90,15 +95,15 @@ export class App {
     await this.enterTeamName(teamName)
     await this.pressEnter()
 
-    await this.page.getByRole("button", { name: "Clear completed" }).isVisible()
+    await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
-  async createMemberInvitation() {
-    await this.clickUserMenu()
-    await this.pressButton("Manage team")
+  async invite(userName: string) {
+    await this.navigateTo("Team")
+    const contactRow = this.page.locator(".ContactTable > div").filter({ hasText: userName })
+    const inviteButton = contactRow.getByRole("button", { name: "Invite" })
+    await inviteButton.click()
 
-    await this.pressButton("Invite members")
-    await this.pressButton("Invite")
     await this.pressButton("Copy")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -106,7 +111,6 @@ export class App {
   }
 
   async createDeviceInvitation() {
-    await this.clickUserMenu()
     await this.pressButton("Add device")
     await this.pressButton("Copy")
     await pause(100)
@@ -136,10 +140,8 @@ export class App {
   }
 
   async members() {
-    await this.clickUserMenu()
-    await this.pressButton("Manage team")
-
-    return this.page.locator("table.MemberTable")
+    await this.navigateTo("Team")
+    return this.page.locator(".ContactTable")
   }
 
   // DONES

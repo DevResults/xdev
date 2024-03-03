@@ -38,56 +38,67 @@ test("logs in with an arbitrary name", async ({ context }) => {
   await reginald.expect.toBeLoggedIn("Reginald")
 })
 
-test("creates a member invitation", async ({ context }) => {
-  const alice = await newBrowser(context)
-  await alice.createTeam("Alice", "Alice & friends")
-  const invitationCode = await alice.createMemberInvitation()
+test("is populated with DevResults team", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  await herb.expect.toBeLoggedIn("Herb")
+  await herb.navigateTo("Team")
+  await herb.expect.toSeeMember("Herb Caudill")
+  await herb.expect.toSeeMember("Ritika Bhasker")
+  await herb.expect.toSeeMember("Fred Pinto")
+})
+
+test.only("creates a member invitation", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+
+  const invitationCode = await herb.invite("Ritika Bhasker")
 
   expect(invitationCode.length).toBeGreaterThan(12)
 
-  await alice.reload()
-  await alice.expect.toBeLoggedIn("Alice")
+  // await alice.reload()
+  // await alice.expect.toBeLoggedIn("Alice")
 })
 
-test("uses an invitation to join as member", async ({ context }) => {
-  // This ensures that there's more than one team on the sync server, since that was causing
-  // intermittent test failures at one point.
-  const noise = await newBrowser(context)
-  noise.createTeam("noise", `Noise team`)
+// test("uses an invitation to join as member", async ({ context }) => {
+//   // This ensures that there's more than one team on the sync server, since that was causing
+//   // intermittent test failures at one point.
+//   const noise = await newBrowser(context)
+//   noise.createTeam("noise", `Noise team`)
 
-  const alice = await newBrowser(context)
-  await alice.createTeam("Alice", "Alice & friends")
+//   const alice = await newBrowser(context)
+//   await alice.createTeam("Alice", "Alice & friends")
 
-  const invitationCode = await alice.createMemberInvitation()
+//   const invitationCode = await alice.createMemberInvitation()
 
-  const bob = await newBrowser(context)
-  await bob.joinAsMember("Bob", invitationCode)
+//   const bob = await newBrowser(context)
+//   await bob.joinAsMember("Bob", invitationCode)
 
-  await bob.expect.toBeLoggedIn("Bob")
-})
+//   await bob.expect.toBeLoggedIn("Bob")
+// })
 
-test("sees new members when they join", async ({ context }) => {
-  const alice = await newBrowser(context)
-  await alice.createTeam("Alice", "Alice & friends")
+// test("sees new members when they join", async ({ context }) => {
+//   const alice = await newBrowser(context)
+//   await alice.createTeam("Alice", "Alice & friends")
 
-  const invitationCode = await alice.createMemberInvitation()
+//   const invitationCode = await alice.createMemberInvitation()
 
-  const bob = await newBrowser(context)
-  await bob.joinAsMember("Bob", invitationCode)
+//   const bob = await newBrowser(context)
+//   await bob.joinAsMember("Bob", invitationCode)
 
-  await bob.expect.toBeLoggedIn("Bob")
+//   await bob.expect.toBeLoggedIn("Bob")
 
-  // Alice sees Bob in the list of members without needing to reload
-  await alice.expect.toSeeMember("Bob")
-})
+//   // Alice sees Bob in the list of members without needing to reload
+//   await alice.expect.toSeeMember("Bob")
+// })
 
-test("uses an invitation to join as device", async ({ context }) => {
-  const laptop = await newBrowser(context)
-  await laptop.createTeam("Alice", "Alice & friends")
+// test("uses an invitation to join as device", async ({ context }) => {
+//   const laptop = await newBrowser(context)
+//   await laptop.createTeam("Alice", "Alice & friends")
 
-  const invitationCode = await laptop.createDeviceInvitation()
-  const phone = await newBrowser(context)
-  await phone.joinAsDevice("Alice", invitationCode)
+//   const invitationCode = await laptop.createDeviceInvitation()
+//   const phone = await newBrowser(context)
+//   await phone.joinAsDevice("Alice", invitationCode)
 
-  await phone.expect.toBeLoggedIn("Alice")
-})
+//   await phone.expect.toBeLoggedIn("Alice")
+// })

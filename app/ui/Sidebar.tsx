@@ -22,7 +22,7 @@ export function Sidebar() {
   ]
 
   return (
-    <div className="flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
+    <aside className="flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
       {/* avatar & name */}
       <div className="flex h-12 flex-row items-center border-b px-2">
         <span className="w-11">
@@ -38,7 +38,7 @@ export function Sidebar() {
 
       {/* user navigation (bottom of sidebar) */}
       <NavLinks items={userNavigation} />
-    </div>
+    </aside>
   )
 }
 

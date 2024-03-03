@@ -16,7 +16,7 @@ export const TeamMembers = ({
   return (
     <>
       <div
-        className="my-3 grid w-full max-w-xl gap-x-4 text-sm"
+        className="ContactTable my-3 grid w-full max-w-xl gap-x-4 text-sm"
         style={{
           gridTemplateColumns: "min-content 2fr 1fr min-content min-content",
         }}
@@ -28,7 +28,7 @@ export const TeamMembers = ({
           return (
             <div
               key={contact.userId}
-              className="group col-span-5 grid grid-cols-subgrid items-center border-b p-2"
+              className=" group col-span-5 grid grid-cols-subgrid items-center border-b p-2"
             >
               {/* Admin icon */}
               <div className="">
@@ -91,6 +91,7 @@ export const TeamMembers = ({
               <div className="text-center">
                 {!contact.isMember && !contact.isSelf && contact.invitationStatus !== "PENDING" ?
                   <Link
+                    role="button"
                     className={cx(button({ size: "xs", intent: "primary" }), "")}
                     to="/team/invite"
                     state={{ userId: contact.userId }}
@@ -102,10 +103,11 @@ export const TeamMembers = ({
                 {/* Revoke button */}
                 {contact.invitationStatus === "PENDING" ?
                   <Link
+                    role="button"
+                    className={button({ size: "xs", intent: "danger" })}
                     to="/team/revoke"
                     state={{ userId: contact.userId }}
                     title="Revoke invitation"
-                    className={button({ size: "xs", intent: "danger" })}
                   >
                     Revoke
                   </Link>
@@ -116,6 +118,7 @@ export const TeamMembers = ({
               <div className="">
                 {contact.isMember && self.isAdmin && !contact.isSelf ?
                   <Link
+                    role="button"
                     to="/team/remove"
                     state={{ userId: contact.userId }}
                     title="Remove member from team"

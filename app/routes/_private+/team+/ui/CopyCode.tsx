@@ -13,6 +13,7 @@ export const CopyCode = ({ code }: { code: string }) => {
         children={code}
       />
       <button
+        role="button"
         className={button()}
         onClick={e => {
           clipboard.write(code)

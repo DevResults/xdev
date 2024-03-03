@@ -16,7 +16,7 @@ export const TeamMembers = ({
   return (
     <>
       <div
-        className="ContactTable my-3 grid w-full max-w-xl gap-x-4 text-sm"
+        className="TeamMembers my-3 grid w-full max-w-xl gap-x-4 text-sm"
         style={{
           gridTemplateColumns: "min-content 2fr 1fr min-content min-content",
         }}

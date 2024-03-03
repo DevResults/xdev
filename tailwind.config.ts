@@ -40,6 +40,42 @@ const config: Config = {
         15: "15deg",
         30: "30deg",
       },
+      keyframes: {
+        shake: {
+          "10%, 90%": { transform: "translate3d(-1px, 0, 0)" },
+          "20%, 80%": { transform: "translate3d(2px, 0, 0)" },
+          "30%, 50%, 70%": { transform: "translate3d(-3px, 0, 0)" },
+          "40%, 60%": { transform: "translate3d(3px, 0, 0)" },
+        },
+
+        celebrate: {
+          "0%,100%": {
+            outline: "4px dotted transparent",
+            borderRadius: "100%",
+          },
+          "0%": {},
+          "25%": {
+            outline: "4px dotted white",
+            transform: "scale(.8) rotate(-30deg)",
+            outlineOpacity: "0",
+          },
+          "50%": {},
+          "75%": {
+            transform: "scale(1.4) rotate(0deg)",
+            outlineOffset: ".5em",
+          },
+          "100%": {
+            transform: "rotate(0deg)",
+          },
+        },
+      },
+
+      animation: {
+        shake: "500ms shake",
+
+        /** use for icons in a button confirming an action, e.g. checkmark on a `Copy` button */
+        celebrate: "200ms celebrate linear",
+      },
     },
   },
 }

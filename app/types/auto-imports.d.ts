@@ -20,6 +20,8 @@ declare global {
   const IconCircleKey: typeof import('~icons/tabler/circle-key.jsx')['default']
   const IconCircleKeyFilled: typeof import('~icons/tabler/circle-key-filled.jsx')['default']
   const IconCircleX: typeof import('~icons/tabler/circle-x.jsx')['default']
+  const IconClipboard: typeof import('~icons/tabler/clipboard.jsx')['default']
+  const IconClipboardCheck: typeof import('~icons/tabler/clipboard-check.jsx')['default']
   const IconCopy: typeof import('~icons/tabler/copy.jsx')['default']
   const IconCopyCheck: typeof import('~icons/tabler/copy-check.jsx')['default']
   const IconCrown: typeof import('~icons/tabler/crown.jsx')['default']

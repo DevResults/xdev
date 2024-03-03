@@ -7,6 +7,7 @@ const variants = {
       "bg-white hover:bg-neutral-50 focus:ring-neutral-500 text-neutral-700 border border-neutral-300",
     ],
     danger: ["bg-danger-600 hover:bg-danger-700 focus:ring-danger-500 text-white"],
+    success: ["bg-success-600 hover:bg-success-700 focus:ring-success-500 text-white"],
   },
   size: {
     xs: ["text-xs px-2 py-1"],
@@ -19,7 +20,9 @@ const variants = {
 export const button = cva(
   [
     "inline-flex gap-1 items-center rounded leading-tight whitespace-nowrap",
-    "font-medium focus:outline-none focus:ring-2 focus:ring-offset-2",
+    "font-medium",
+    "transition-all",
+    "focus:outline-none focus:ring-2 focus:ring-offset-2",
     "disabled:opacity-40",
   ],
   {

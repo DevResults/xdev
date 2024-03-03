@@ -21,9 +21,10 @@ export function InviteMemberDialog({ afterLeave, contact, invitationCode }: Prop
       children={
         <div className="flex flex-col space-y-4">
           <p>Copy this code and send it to {contact.firstName}.</p>
-          <CopyCode code={invitationCode} />
+          {/* Note: the thin spaces after the words 'code' and 'link' are there to make the button have the same size before and after */}
+          <CopyCode label="Copy code     " labelAfter="Code copied" code={invitationCode} />
           <p>Or, you can send {contact.firstName} this link.</p>
-          <CopyCode code={url} />
+          <CopyCode label="Copy link     " labelAfter="Link copied" code={url} />
         </div>
       }
       buttons={

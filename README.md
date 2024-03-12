@@ -96,11 +96,11 @@ colocating route-specific files (ui components, hooks, and other code).
 
 These are the conventions we're using here:
 
-Folder names that end with `+` define route segments.
+**Folder names that end with +** define route segments.
 
 - The folder `routes/auth+/setup+` defines the route `/auth/setup`.
 
-The file starting with `_` is the index for the route. It can contain a **page**, a **layout**, a
+**The file starting with \_** is the index for the route. It can contain a **page**, a **layout**, a
 **redirect**, or some combination of those.
 
 - The file `routes/_index.tsx` serves the route `/`. It redirects to `/dones`.
@@ -115,22 +115,22 @@ The file starting with `_` is the index for the route. It can contain a **page**
 - The file `/auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
   for how to set up (join team, etc.)
 
-Dots `.` in file or folder names define route segments.
+**Dots . in file or folder names** define route segments.
 
-Route segments that start with `_` are **transparent**: They can contain routes without defining
+**Route segments that start with \_** are **transparent**: They can contain routes without defining
 routes themselves.
 
 - The folder `routes/_private+/dones` defines the route `/dones`, not the route `/private/dones`.
 
-Route segments that start with `$` are treated as route **parameters**.
+**Route segments that start with $** are treated as route **parameters**.
 
 - `dones+/me.$date.tsx` serves routes like `/dones/me/2024-03-08`.
 
-Route parameters in parentheses are **optional**.
+**Route parameters in parentheses** are **optional**.
 
 - `auth+/setup+/_.join-team.($code).tsx` serves `/auth/setup/join-team` as well as
 
-Other folder names contain _colocated_ files that pertain to a specific route. For example:
+**Other folder names** contain _colocated_ files that pertain to a specific route. For example:
 
 - `**/context` contains context providers
 - `**/ui` contains presentational components

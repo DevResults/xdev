@@ -98,29 +98,31 @@ These are the conventions we're using here:
 
 **Dots . in file or folder names** define route segments.
 
+- The file `dones+/me.$date.tsx` defines the route `/dones/me/$date`
+
 **Folder names that end with +** define route segments.
 
-- The folder `routes/auth+/setup+` defines the route `/auth/setup`.
+- The folder `auth+/setup+` defines the route `/auth/setup`.
 
 **The file starting with \_** is the _index_ for the route. It can contain a **page**, a **layout**, a
 **redirect**, or some combination of those.
 
-- The file `routes/_index.tsx` serves the route `/`. It redirects to `/dones`.
+- The file `_index.tsx` serves the route `/`. It redirects to `/dones`.
 
-- The file `routes/_private+/_private.tsx` provides the layout for all private routes. It wraps
+- The file `_private+/_private.tsx` provides the layout for all private routes. It wraps
   everything in an `<AuthContextProvider>`, which redirects to `/auth` routes as necessary.
 
-- The file `/dones+/_dones.tsx` serves the route `/dones` and redirects us to
+- The file `dones+/_dones.tsx` serves the route `/dones` and redirects us to
   `/dones/me/2024-03-10` (where `2024-03-08` is the first day of the current week). It also
   provides a layout for `/dones/me` and `/dones/team`.
 
-- The file `/auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
+- The file `auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
   for how to set up (join team, etc.)
 
 **Route segments that start with \_** are _transparent_: They can contain routes without defining
 routes themselves.
 
-- The folder `routes/_private+/dones` defines the route `/dones`, not the route `/private/dones`.
+- The folder `_private+/dones` defines the route `/dones`, not the route `/private/dones`.
 
 **Route segments that start with $** are treated as route _parameters_.
 

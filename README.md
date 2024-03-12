@@ -65,7 +65,7 @@ colocating route-specific files (ui components, hooks, and other code).
 
 ```
 📁 routes
-   _index.tsx
+   _index.tsx                               (redirects to /dones)
    📁 _private+
       📄 _private.tsx                       (layout for private routes; redirects as needed)
       📁 dones+

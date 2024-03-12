@@ -1,8 +1,8 @@
-## XDev: Project X for DevResults
+# XDev: Project X for DevResults
 
 This is a local-first application for internal use by DevResults staff.
 
-##
+## Contributing
 
 > Last updated 2024-03-10
 

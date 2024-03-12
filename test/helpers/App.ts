@@ -101,7 +101,7 @@ export class App {
     const contactRow = await this.getContactRow(userName)
     const inviteButton = contactRow.getByRole("button", { name: "Invite" })
     await inviteButton.click()
-    await this.pressButton("Copy")
+    await this.pressButton("Copy code")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
     return invitationCode

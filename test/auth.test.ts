@@ -48,7 +48,7 @@ test("is populated with DevResults team", async ({ context }) => {
   await herb.expect.toSeeMember("Fred Pinto")
 })
 
-test.only("creates a member invitation", async ({ context }) => {
+test("creates a member invitation", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")
 
@@ -56,26 +56,24 @@ test.only("creates a member invitation", async ({ context }) => {
 
   expect(invitationCode.length).toBeGreaterThan(12)
 
-  // await alice.reload()
-  // await alice.expect.toBeLoggedIn("Alice")
+  await herb.reload()
+  await herb.expect.toBeLoggedIn("Herb")
 })
 
-// test("uses an invitation to join as member", async ({ context }) => {
-//   // This ensures that there's more than one team on the sync server, since that was causing
-//   // intermittent test failures at one point.
-//   const noise = await newBrowser(context)
-//   noise.createTeam("noise", `Noise team`)
+test.only("uses an invitation to join as member", async ({ context }) => {
+  // This ensures that there's more than one team on the sync server, since that was causing
+  // intermittent test failures at one point.
+  const noise = await newBrowser(context)
+  noise.createTeam("noise", `Noise team`)
 
-//   const alice = await newBrowser(context)
-//   await alice.createTeam("Alice", "Alice & friends")
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  const invitationCode = await herb.invite("Ritika Bhasker")
 
-//   const invitationCode = await alice.createMemberInvitation()
-
-//   const bob = await newBrowser(context)
-//   await bob.joinAsMember("Bob", invitationCode)
-
-//   await bob.expect.toBeLoggedIn("Bob")
-// })
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+  await ritika.expect.toBeLoggedIn("Ritika Bhasker")
+})
 
 // test("sees new members when they join", async ({ context }) => {
 //   const alice = await newBrowser(context)

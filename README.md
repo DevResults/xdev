@@ -96,13 +96,13 @@ colocating route-specific files (ui components, hooks, and other code).
 
 These are the conventions we're using here:
 
-**Dots . in file or folder names** define route segments.
-
-- The file `dones+/me.$date.tsx` defines the route `/dones/me/$date`
-
 **Folder names that end with +** define route segments.
 
 - The folder `auth+/setup+` defines the route `/auth/setup`.
+
+**Dots . in file or folder names** define route segments.
+
+- The file `dones+/me.$date.tsx` defines the route `/dones/me/$date`
 
 **The file starting with \_** is the _index_ for the route. It can contain a **page**, a **layout**, a
 **redirect**, or some combination of those.

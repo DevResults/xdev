@@ -161,7 +161,9 @@ These folders also exist at the root of the `/app` folder, for elements used acr
 - **Utility functions** (in `**/lib`) should also be pure functions. Preferably one function per
   file. It should be easy to use Vitest to unit-test these functions in isolation.
 
-For example: The **provider** `AuthContextProvider` guarantees child components that they will have
+#### Example
+
+The **provider** `AuthContextProvider` guarantees child components that they will have
 a `Team` and a `Repo`. The `useTeam` **hook** assembles a list of contacts from the `Repo` and
 matches them up with their membership status from the `Team`. The **page** `_team.tsx` calls `useTeam`
 to get that data, along with a reference to `self`, the current user. It passes those data as props

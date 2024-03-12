@@ -53,17 +53,17 @@ dependencies:
     specifier: ^2.18.2
     version: 2.18.2(@js-joda/core@5.6.1)
   '@localfirst/auth':
-    specifier: ^5.5.1
-    version: 5.5.1
+    specifier: ^5.6.0
+    version: 5.6.0
   '@localfirst/auth-provider-automerge-repo':
-    specifier: ^5.5.1
-    version: 5.5.1(@types/node@20.11.24)(typescript@5.3.3)
+    specifier: ^5.6.0
+    version: 5.6.0(@types/node@20.11.24)(typescript@5.3.3)
   '@localfirst/auth-syncserver':
-    specifier: ^5.5.1
-    version: 5.5.1(@types/node@20.11.24)(typescript@5.3.3)
+    specifier: ^5.6.0
+    version: 5.6.0(@types/node@20.11.24)(typescript@5.3.3)
   '@localfirst/crypto':
-    specifier: ^5.5.1
-    version: 5.5.1
+    specifier: ^5.6.0
+    version: 5.6.0
   '@playwright/test':
     specifier: ^1.42.0
     version: 1.42.1
@@ -2056,6 +2056,10 @@ packages:
     resolution: {integrity: sha512-BKibbOeJZ7Bp7Yq84tZy6iqy2+5fWvBtDXjPK+kiPL4c4qgXe1dF3dCF/eo5QwgXcXpanGDU33Suf0xZUek0qg==}
     dev: false
 
+  /@herbcaudill/eventemitter42@0.3.1:
+    resolution: {integrity: sha512-GTe0EupM4v+0Iet2UmFz5ZsPz8MZm/FbYx1yTJ9OyeVbCe5etkEKA2pntuFAjamp08c8Sh2p+QcM5AGMWi3sdA==}
+    dev: false
+
   /@humanwhocodes/config-array@0.11.14:
     resolution: {integrity: sha512-3T8LkOmg45BV5FICb15QQMsyUSWrQ8AygVfC7ZG32zOalnqrilm018ZVCw0eapXux8FtA33q8PSRSstjee3jSg==}
     engines: {node: '>=10.10.0'}
@@ -2217,15 +2221,15 @@ packages:
     resolution: {integrity: sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==}
     dev: true
 
-  /@localfirst/auth-provider-automerge-repo@5.5.1(@types/node@20.11.24)(typescript@5.3.3):
-    resolution: {integrity: sha512-RgWvGqBqVJQJNQl+NIy4fYZ2ZQhM3zQXmsNqXE8WGNmfRb5OXLwwIGwGAWtmKyARWOxN+ANBtMUydNsWWEuT0g==}
+  /@localfirst/auth-provider-automerge-repo@5.6.0(@types/node@20.11.24)(typescript@5.3.3):
+    resolution: {integrity: sha512-tjfBICtedZ8rlsuIqH/FSoj/kfv2OjhQOD1vNBwPXJ8t3lY+HLGefhBQvN4AP5MbS/jBQOc5g4zQ9DcPvqCCfA==}
     engines: {node: '>=18'}
     dependencies:
       '@automerge/automerge-repo': 1.1.2(@types/node@20.11.24)(typescript@5.3.3)
-      '@herbcaudill/eventemitter42': 0.2.1
-      '@localfirst/auth': 5.5.1
-      '@localfirst/crypto': 5.5.1
-      '@localfirst/shared': 5.5.1
+      '@herbcaudill/eventemitter42': 0.3.1
+      '@localfirst/auth': 5.6.0
+      '@localfirst/crypto': 5.6.0
+      '@localfirst/shared': 5.6.0
       msgpackr: 1.10.1
     transitivePeerDependencies:
       - '@swc/core'
@@ -2235,16 +2239,16 @@ packages:
       - typescript
     dev: false
 
-  /@localfirst/auth-syncserver@5.5.1(@types/node@20.11.24)(typescript@5.3.3):
-    resolution: {integrity: sha512-VbDhYn2qGXO4NZdLK+wVXHSgzTfvGtO8/CY4X2lM7y1p7HcChGSdD7J7AYOAr8JtHiwkyPpEepBExTcYICjEuA==}
+  /@localfirst/auth-syncserver@5.6.0(@types/node@20.11.24)(typescript@5.3.3):
+    resolution: {integrity: sha512-vbtShD2bycw3sBR6nalH8dHkPz/XKx8l3iBrXc3srm6iRgyN7cYlP6L5FDYQQUyEIobeAB79872MSup04IL1xw==}
     engines: {node: '>=18'}
     dependencies:
       '@automerge/automerge-repo': 1.1.2(@types/node@20.11.24)(typescript@5.3.3)
       '@automerge/automerge-repo-network-websocket': 1.1.2(@types/node@20.11.24)(typescript@5.3.3)
       '@automerge/automerge-repo-storage-nodefs': 1.1.2(@types/node@20.11.24)(typescript@5.3.3)
-      '@localfirst/auth': 5.5.1
-      '@localfirst/auth-provider-automerge-repo': 5.5.1(@types/node@20.11.24)(typescript@5.3.3)
-      '@localfirst/shared': 5.5.1
+      '@localfirst/auth': 5.6.0
+      '@localfirst/auth-provider-automerge-repo': 5.6.0(@types/node@20.11.24)(typescript@5.3.3)
+      '@localfirst/shared': 5.6.0
       body-parser: 1.20.2
       chalk: 5.3.0
       cors: 2.8.5
@@ -2260,31 +2264,31 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@localfirst/auth@5.5.1:
-    resolution: {integrity: sha512-QdzDYQBo7iXmrbfu+3oViP3vpvaMsae7zDvKrV29BNWqJdn0HyexItPk0DsqwQio50dobe/6RisVhljtGMXxew==}
+  /@localfirst/auth@5.6.0:
+    resolution: {integrity: sha512-4nNEZ/xCYLtr9SA8GHz4Xdt+LPk1ZZsulNK2vJoO/Gy6IWIPeWuk9zKdpa1m3EhlbVw5L9xhj7ncUXAZEbmWRw==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@herbcaudill/eventemitter42': 0.2.1
-      '@localfirst/crdx': 5.5.1
-      '@localfirst/crypto': 5.5.1
-      '@localfirst/shared': 5.5.1
+      '@herbcaudill/eventemitter42': 0.3.1
+      '@localfirst/crdx': 5.6.0
+      '@localfirst/crypto': 5.6.0
+      '@localfirst/shared': 5.6.0
       '@paralleldrive/cuid2': 2.2.2
       lodash-es: 4.17.21
       msgpackr: 1.10.1
-      xstate: 4.38.3
+      xstate: 5.9.1
     transitivePeerDependencies:
       - supports-color
     dev: false
 
-  /@localfirst/crdx@5.5.1:
-    resolution: {integrity: sha512-nX3cBuuIOUegkxZwavIzzZCCYIvWk8Dw9Ih5kphNaqvVPfabEwC5uyfApWZJ2vI6zJIZqwAvraeidXUqHFfxDw==}
+  /@localfirst/crdx@5.6.0:
+    resolution: {integrity: sha512-o2UPeS9lpSgZfwTCo7VRzbghVzyXxA/qf4sG6sMuVBSuG+QhsJUjVT7r/WVWuCyw9gjTC3pOHfDL37wKXbuqug==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@herbcaudill/eventemitter42': 0.2.1
-      '@localfirst/crypto': 5.5.1
-      '@localfirst/shared': 5.5.1
+      '@herbcaudill/eventemitter42': 0.3.1
+      '@localfirst/crypto': 5.6.0
+      '@localfirst/shared': 5.6.0
       '@paralleldrive/cuid2': 2.2.2
       '@types/lodash-es': 4.17.12
       lodash-es: 4.17.21
@@ -2293,12 +2297,12 @@ packages:
       - supports-color
     dev: false
 
-  /@localfirst/crypto@5.5.1:
-    resolution: {integrity: sha512-9u2SnQRh80pKcIQiGy+yIR6O3kf1uiOOx08HOCvu9XJksMztzcbhYDGbBIe5HIwsVo44L3Quq7u4RSUnNH472A==}
+  /@localfirst/crypto@5.6.0:
+    resolution: {integrity: sha512-dH7GXwCdxet9T+O5gLOHZIn44PzGYRC9feVyLK/ue9u4grMsiYQOpaeTbj04wUD0YZAqqdFOnd+Bxc45M5DYag==}
     engines: {node: '>=18'}
     requiresBuild: true
     dependencies:
-      '@localfirst/shared': 5.5.1
+      '@localfirst/shared': 5.6.0
       '@types/lodash-es': 4.17.12
       bs58: 5.0.0
       libsodium-wrappers-sumo: 0.7.13
@@ -2308,13 +2312,14 @@ packages:
       - supports-color
     dev: false
 
-  /@localfirst/shared@5.5.1:
-    resolution: {integrity: sha512-UKbkqFCME/2R4ST/2PkIv0GeP8c++h51Oef5VTbidg3+oEIH21qptWF0V3vihtXAtHCdN+T8PEZ+77omLx9jvQ==}
+  /@localfirst/shared@5.6.0:
+    resolution: {integrity: sha512-wf13QnH8ePYccpewQ4oWv/lY2E1eVAA8XDALf8+jyb7+YGfmKFDKRT/QBAvu5T0wfeg9JbYQT79UMOWRSkvX5A==}
     requiresBuild: true
     dependencies:
-      '@herbcaudill/eventemitter42': 0.2.1
+      '@herbcaudill/eventemitter42': 0.3.1
       cd: 0.3.3
       debug: 4.3.4
+      eventemitter3: 5.0.1
       lodash-es: 4.17.21
     transitivePeerDependencies:
       - supports-color
@@ -13748,6 +13753,10 @@ packages:
 
   /xstate@4.38.3:
     resolution: {integrity: sha512-SH7nAaaPQx57dx6qvfcIgqKRXIh4L0A1iYEqim4s1u7c9VoCgzZc+63FY90AKU4ZzOC2cfJzTnpO4zK7fCUzzw==}
+    dev: false
+
+  /xstate@5.9.1:
+    resolution: {integrity: sha512-85edx7iMqRJSRlEPevDwc98EWDYUlT5zEQ54AXuRVR+G76gFbcVTAUdtAeqOVxy8zYnUr9FBB5114iK6enljjw==}
     dev: false
 
   /xtend@4.0.2:

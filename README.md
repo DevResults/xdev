@@ -153,7 +153,7 @@ These folders also exist at the root of the `/app` folder, for elements used acr
   provide data and callbacks as props to presentational components.
 
 - **Presentational components** (in `**/ui`) should be pure functions that take props and return
-  markup. They shouldn't depend on context or call hooks that depend on context. They shouldn't
+  markup. They shouldn't depend on context, or call hooks that depend on context. They shouldn't
   express any business logic. It should be possible to use Storybook to develop these components in
   isolation, in a variety of different states, rather than actually having to put the entire
   application in a given state to see how they'll look and behave.
@@ -177,8 +177,9 @@ This repo has two important dependencies that are under active development and t
 contributing to: [@localfirst/auth](https://github.com/local-first-web/auth) (which we created), and
 [Automerge Repo](https://github.com/automerge/automerge-repo) (which Ink & Switch created).[^1]
 
-To link to your local copy of one of those codebases, you first need to enable local linking for
-each package of that monorepo:
+If you're working on one of those dependencies and need to see the effect of your changes in XDev,
+you'll want to link to your local copy of that codebase. To do that, you first need to enable local
+linking for each package of that monorepo:
 
 1. Clone each of these repos locally
 2. Run the following commands in the root directory of `automerge-repo`:
@@ -205,8 +206,16 @@ each package of that monorepo:
    pnpm -C ./packages/crypto link --global
    ```
 
-Then in the root directory of this repository, you can run `pnpm linklocal` to link to your local
-code, and `pnpm unlinklocal` to unlink and use the latest version published on npm.
+You only need to do that part once.
+
+Then as needed, in the root directory of this repository, you can run `pnpm linklocal` to link to
+your local code.
+
+To further speed up the feedback loop, you can run `pnpm watch` on the dependency while running
+`pnpm dev` on XDev; this way your code changes in the dependency will be immediately reflected in
+XDev, sometimes without even requiring a reload.
+
+Run `pnpm unlinklocal` to unlink and reinstall the latest version published on npm.
 
 [^1]:
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill

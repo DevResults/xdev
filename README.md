@@ -103,32 +103,32 @@ These are the conventions we're using here:
 - The file starting with `_` is the index for the route. It can contain a **page**, a **layout**, a
   **redirect**, or some combination of those.
 
-  > The file `routes/_index.tsx` serves the route `/`. It redirects to `/dones`.
+  - The file `routes/_index.tsx` serves the route `/`. It redirects to `/dones`.
 
-  > The file `routes/_private+/_private.tsx` provides the layout for all private routes. It wraps
-  > everything in an `<AuthContextProvider>`, which redirects to `/auth` routes as necessary.
+  - The file `routes/_private+/_private.tsx` provides the layout for all private routes. It wraps
+    everything in an `<AuthContextProvider>`, which redirects to `/auth` routes as necessary.
 
-  > The file `/dones+/_dones.tsx` serves the route `/dones` and redirects us to
-  > `/dones/me/2024-03-10` (where `2024-03-08` is the first day of the current week). It also
-  > provides a layout for `/dones/me` and `/dones/team`.
+  - The file `/dones+/_dones.tsx` serves the route `/dones` and redirects us to
+    `/dones/me/2024-03-10` (where `2024-03-08` is the first day of the current week). It also
+    provides a layout for `/dones/me` and `/dones/team`.
 
-  > The file `/auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
-  > for how to set up (join team, etc.)
+  - The file `/auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
+    for how to set up (join team, etc.)
 
 - Dots `.` in file or folder names define route segments.
 
 - Route segments that start with `_` are **transparent**: They can contain routes without defining
   routes themselves.
 
-  > The folder `routes/_private+/dones` defines the route `/dones`, not the route `/private/dones`.
+  - The folder `routes/_private+/dones` defines the route `/dones`, not the route `/private/dones`.
 
 - Route segments that start with `$` are treated as route **parameters**.
 
-  > `dones+/me.$date.tsx` serves routes like `/dones/me/2024-03-08`.
+  - `dones+/me.$date.tsx` serves routes like `/dones/me/2024-03-08`.
 
 - Route parameters in parentheses are **optional**.
 
-  > `auth+/setup+/_.join-team.($code).tsx` serves `/auth/setup/join-team` as well as
+  - `auth+/setup+/_.join-team.($code).tsx` serves `/auth/setup/join-team` as well as
 
 Other folder names contain _colocated_ files that pertain to a specific route. For example:
 

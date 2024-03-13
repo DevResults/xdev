@@ -1,7 +1,6 @@
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { eventPromise_eventemitter3 } from "lib/eventPromise"
 import { url } from "./getSyncServer"
 
 export async function createRepoWithAuth(user: UserWithSecrets, device: DeviceWithSecrets) {
@@ -19,8 +18,8 @@ export async function createRepoWithAuth(user: UserWithSecrets, device: DeviceWi
   })
 
   await Promise.all([
-    eventPromise_eventemitter3(authAdapter, "ready"),
-    eventPromise_eventemitter3(repo.networkSubsystem, "ready"),
+    eventPromise(authAdapter, "ready"),
+    eventPromise(repo.networkSubsystem, "ready"),
     eventPromise(auth, "ready"),
   ])
 

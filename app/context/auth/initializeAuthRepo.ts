@@ -1,7 +1,6 @@
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { eventPromise_eventemitter3 } from "lib/eventPromise"
 import { server, wsUrl } from "./getSyncServer"
 
 /**
@@ -25,7 +24,7 @@ export const initializeAuthRepo = async ({ user, device }: Params) => {
 
   await Promise.all([
     eventPromise(auth, "ready"), // auth provider has loaded any persisted state
-    eventPromise_eventemitter3(repo.networkSubsystem, "ready"), // repo has a working network connection
+    eventPromise(repo.networkSubsystem, "ready"), // repo has a working network connection
   ])
 
   return { auth, repo }

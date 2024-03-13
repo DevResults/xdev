@@ -16,17 +16,6 @@ with hot reloading after code changes.
 
 ## Tests and stories
 
-#### Storybook stories
-
-Stories show a given UI component in its different possible states. They are set up in
-`app/**/ui/stories`.
-
-To open the Storybook interface in dev mode with hot reloading:
-
-```
-pnpm storybook
-```
-
 #### Integration tests
 
 Playwright tests are in `/tests`. The [Playwright VS Code
@@ -63,6 +52,17 @@ To lint the whole codebase in the command line:
 
 ```
 pnpm lint
+```
+
+#### Storybook stories
+
+Stories show a given UI component in its different possible states. They are set up in
+`app/**/ui/stories`.
+
+To open the Storybook interface in dev mode with hot reloading:
+
+```
+pnpm storybook
 ```
 
 ## Repository structure

@@ -2,11 +2,7 @@
 
 This is a local-first application for internal use by DevResults staff.
 
-## Contributing
-
-> Last updated 2024-03-10
-
-### Running the app in development mode
+## Running the app in development mode
 
 After cloning this repo and installing VS Code recommended extensions:
 
@@ -18,7 +14,7 @@ pnpm dev
 This will start a local sync server, and run `vite` in parallel to build and launch the application
 with hot reloading after code changes.
 
-### Tests and stories
+## Tests and stories
 
 #### Storybook stories
 
@@ -46,7 +42,7 @@ highlight any linting issues as you work.
 
 `pnpm lint` runs the linter for the whole repository.
 
-### Repository structure
+## Repository structure
 
 #### `/app`
 
@@ -141,7 +137,7 @@ routes themselves.
 
 These folders also exist at the root of the `/app` folder, for elements used across the entire app.
 
-### Note on component architecture
+## Component architecture
 
 - **Context providers** like `AuthContextProvider` and `DbContextProvider` should be the only
   components to interact directly with sources of truth like the localfirst/auth
@@ -163,7 +159,7 @@ These folders also exist at the root of the `/app` folder, for elements used acr
 - **Utility functions** (in `**/lib`) should also be pure functions. Preferably one function per
   file. It should be easy to use Vitest to unit-test these functions in isolation.
 
-#### Example
+### Example
 
 - The **provider** `AuthContextProvider` guarantees child components that they will have a `Team`
   and a `Repo`.
@@ -173,7 +169,7 @@ These folders also exist at the root of the `/app` folder, for elements used acr
   current user.
 - The page passes those data as props to the `TeamMembers.tsx` **component**.
 
-### Linking to local dependencies
+## Linking to local dependencies
 
 This repo has two important dependencies that are under active development and that we are
 contributing to: [@localfirst/auth](https://github.com/local-first-web/auth) (which we created), and
@@ -223,6 +219,10 @@ Run `pnpm unlinklocal` to unlink and reinstall the latest version published on n
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill
     know if that's not the case.
 
-### Deployment
+## Deployment
 
 TODO
+
+---
+
+<small>Readme last updated 2024-03-10</small>

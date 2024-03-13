@@ -1,9 +1,9 @@
-import { withRouter } from "storybook-addon-react-router-v6"
-import type { Meta, StoryObj } from "@storybook/react"
-import { TeamMembers } from "../TeamMembers"
-import { CONTACTS } from "data/contacts"
 import { createKeyset, redactKeys } from "@localfirst/auth"
-import { Contact, ExtendedContact, InvitationStatus } from "types/types"
+import type { Meta, StoryObj } from "@storybook/react"
+import { CONTACTS } from "data/contacts"
+import { withRouter } from "storybook-addon-react-router-v6"
+import { ExtendedContact, InvitationStatus } from "types/types"
+import { TeamMembers } from "../TeamMembers"
 
 const meta: Meta<typeof TeamMembers> = {
   component: TeamMembers,
@@ -89,7 +89,7 @@ function contact(
   const c = CONTACTS.find(c => c.userId === firstName.toLowerCase())!
   return {
     ...c,
-    documentId: `doc-${c.firstName}`,
+    documentId: `doc-${c.firstName}` as DocumentId,
     fullName: `${c.firstName} ${c.lastName}`,
     isSelf: self,
     isAdmin: admin,

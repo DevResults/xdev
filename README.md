@@ -2,7 +2,7 @@
 
 This is a local-first application for internal use by DevResults staff.
 
-## Running the app in development mode
+## Developing
 
 After cloning this repo and installing VS Code recommended extensions:
 
@@ -18,21 +18,40 @@ with hot reloading after code changes.
 
 #### Storybook stories
 
-Stories show a given UI component in its different possible states. They are set up in `app/**/ui/stories`.
+Stories show a given UI component in its different possible states. They are set up in
+`app/**/ui/stories`.
 
-`pnpm storybook` opens the Storybook interface in dev mode with hot reloading.
+To open the Storybook interface in dev mode with hot reloading:
+
+```
+pnpm storybook
+```
 
 #### Integration tests
 
-Playwright tests are in `/tests`. The [Playwright VS Code extension](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) is the easiest way to run these.
+Playwright tests are in `/tests`. The [Playwright VS Code
+extension](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) is the
+easiest way to run these.
 
-`pnpm test:pw` runs the tests in the command line.
+To run the tests in the command line:
 
-`pnpm test:pw:ui` opens a browser-based UI for running the tests.
+```
+pnpm test:pw
+```
+
+To open a browser-based UI for running the tests:
+
+```
+pnpm test:pw:ui
+```
 
 #### Unit tests
 
-Vitest tests are in `app/**/lib/tests` and can be run with `pnpm test`.
+Vitest tests are in `app/**/lib/tests`. To run them in the command line in watch mode:
+
+```
+pnpm test
+```
 
 #### Linter
 
@@ -40,7 +59,11 @@ The repository is set up to use XO for linting. The [XO VS Code
 extension](https://marketplace.visualstudio.com/items?itemName=samverschueren.linter-xo) will
 highlight any linting issues as you work.
 
-`pnpm lint` runs the linter for the whole repository.
+To lint the whole codebase in the command line:
+
+```
+pnpm lint
+```
 
 ## Repository structure
 
@@ -94,72 +117,84 @@ These are the conventions we're using here:
 
 **Folder names that end with +** define route segments.
 
-- The folder `auth+/setup+` defines the route `/auth/setup`.
+- **Example:** The folder `auth+/setup+` defines the route `/auth/setup`.
 
 **Dots . in file or folder names** define route segments.
 
-- The file `dones+/me.$date.tsx` defines the route `/dones/me/$date`
+- **Example:** The file `dones+/me.$date.tsx` defines the route `/dones/me/$date`
 
-**The file starting with \_** is the _index_ for the route. It can contain a **page**, a **layout**, a
-**redirect**, or some combination of those.
+**The file starting with \_** is the _index_ for the route. It can contain a **page**, a **layout**,
+a **redirect**, or some combination of those.
 
-- The file `_index.tsx` serves the route `/`. It redirects to `/dones`.
+- **Example:** The file `routes/_index.tsx` serves the route `/`. It redirects to `/dones`.
 
-- The file `_private+/_private.tsx` provides the layout for all private routes. It wraps
-  everything in an `<AuthContextProvider>`, which redirects to `/auth` routes as necessary.
+- **Example:** The file `_private+/_private.tsx` provides the layout for all private routes. It
+  wraps everything in an `<AuthContextProvider>`, which redirects to `/auth` routes as necessary.
 
-- The file `dones+/_dones.tsx` serves the route `/dones` and redirects us to
-  `/dones/me/2024-03-10` (where `2024-03-08` is the first day of the current week). It also
-  provides a layout for `/dones/me` and `/dones/team`.
+- **Example:** The file `dones+/_dones.tsx` serves the route `/dones` and redirects us to
+  `/dones/me/2024-03-10` (where `2024-03-08` is the first day of the current week). It also provides
+  a layout for `/dones/me` and `/dones/team`.
 
-- The file `auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving 3 choices
-  for how to set up (join team, etc.)
+- **Example:** The file `auth+/setup+/_setup.tsx` serves the route `/auth/setup` with a page giving
+  3 choices for how to set up (join team, etc.)
 
 **Route segments that start with \_** are _transparent_: They can contain routes without defining
 routes themselves.
 
-- The folder `_private+/dones` defines the route `/dones`, not the route `/private/dones`.
+- **Example:** The folder `_private+/dones` defines the route `/dones`, not the route
+  `/private/dones`.
 
 **Route segments that start with $** are treated as route _parameters_.
 
-- `dones+/me.$date.tsx` serves routes like `/dones/me/2024-03-08`.
+- **Example:** `dones+/me.$date.tsx` serves routes like `/dones/me/2024-03-08`.
 
 **Route parameters in parentheses** are _optional_.
 
-- `auth+/setup+/_.join-team.($code).tsx` serves `/auth/setup/join-team` as well as
+- **Example:** `auth+/setup+/_.join-team.($code).tsx` serves `/auth/setup/join-team` as well as
+  `/auth/setup/join-team/QwErTy123`
 
-**Other folder names** contain _colocated_ files that pertain to a specific route. For example:
+### Colocated files
+
+Other folder names contain _colocated_ files that pertain to a specific route. For example:
 
 - `**/context` contains context providers
 - `**/ui` contains presentational components
 - `**/hooks` contains React hooks
 - `**/lib` contains utility functions
 
-These folders also exist at the root of the `/app` folder, for elements used across the entire app.
+These folders exist within route folders, as well as at the root of the `/app` folder.
+
+Files should be colocated in a route folder if they are used exclusively by a route and its
+children. For example, `dones+/ui`, `dones+/lib` and `dones+/hooks` contain components, utilities,
+and hooks that are used exclusively by the `/dones` routes. The root-level folders `app/context`,
+`app/ui`, `app/hooks`, and `app/lib` contain code that might be referenced anywhere in the route
+tree.
 
 ## Component architecture
 
 - **Context providers** like `AuthContextProvider` and `DbContextProvider` should be the only
-  components to interact directly with sources of truth like the localfirst/auth
-  `Team`and`AuthProvider`, the automerge-repo `Repo`, and the IndexedDb database.
+  components to interact directly with sources of truth like the localfirst/auth `Team` and
+  `AuthProvider`, the automerge-repo `Repo`, and the IndexedDB database.
 
-- **Hooks** like `useTeam`, `useAuth`, and `useDones` take the data from context and provides it to
-  the app in a convenient format. They are also responsible for side effects, like inviting a contact
-  to the team, or writing a new done to the repo.
+- **Hooks** like `useTeam`, `useAuth`, and `useDones` take the data from context and provide it to
+  the app in a convenient format. They are also responsible for anything that creates or modifies
+  data, like creating an invitation, editing a contact's information, or writing a new done to the
+  repo.
 
-- **Pages** and **layouts** (leaf nodes in the `app/routes` tree) invoke hooks, and use them to
+- **Pages** and **layouts** (nodes in the route tree) invoke hooks, and use them to
   provide data and callbacks as props to presentational components.
 
 - **Presentational components** (in `**/ui`) should be pure functions that take props and return
-  markup. They shouldn't depend on context, or call hooks that depend on context. They shouldn't
-  express any business logic. It should be possible to use Storybook to develop these components in
-  isolation, in a variety of different states, rather than actually having to put the entire
-  application in a given state to see how they'll look and behave.
+  markup. They should receive all the data they need from props; they shouldn't access context
+  themselves, or call hooks that depend on context. They shouldn't express any business logic. This
+  makes it possible to use Storybook to develop these components in isolation, in a variety of
+  different states, rather than actually having to put the entire application in a given state to
+  see how they'll look and behave.
 
 - **Utility functions** (in `**/lib`) should also be pure functions. Preferably one function per
   file. It should be easy to use Vitest to unit-test these functions in isolation.
 
-### Example
+#### Example
 
 - The **provider** `AuthContextProvider` guarantees child components that they will have a `Team`
   and a `Repo`.
@@ -207,13 +242,14 @@ linking for each package of that monorepo:
 You only need to do that part once.
 
 Then as needed, in the root directory of this repository, you can run `pnpm linklocal` to link to
-your local code.
+your local clones of both dependencies.
 
 To further speed up the feedback loop, you can run `pnpm watch` on the dependency while running
 `pnpm dev` on XDev; this way your code changes in the dependency will be immediately reflected in
 XDev, sometimes without even requiring a reload.
 
-Run `pnpm unlinklocal` to unlink and reinstall the latest version published on npm.
+Run `pnpm unlinklocal` to unlink both dependencies and reinstall the latest versions published on
+npm.
 
 [^1]:
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill
@@ -225,4 +261,4 @@ TODO
 
 ---
 
-<small>Readme last updated 2024-03-10</small>
+<small>Readme last updated 2024-03-11</small>

@@ -2,10 +2,14 @@ import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import { server, wsUrl } from "./getSyncServer"
+import { Repo } from "./Repo"
 
 /**
- * Creates an auth provider and a repo with a shared storage adapter and a websocket adapter.
- * Returns when the auth provider has loaded persisted state, and the repo has a working network connection.
+ * Creates an auth provider, uses it to create an authenticated websocket adapter, and uses that to
+ * instantiate a repo. The auth provider and the repo share a storage adapter.
+ *
+ * Returns when the auth provider has loaded persisted state, and the repo has a working network
+ * connection.
  */
 export const initializeAuthRepo = async ({ user, device }: Params) => {
   // We'll use the same storage adapter for the auth provider and the repo

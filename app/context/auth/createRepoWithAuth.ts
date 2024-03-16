@@ -2,6 +2,7 @@ import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import { url } from "./getSyncServer"
+import { Repo } from "./Repo"
 
 export async function createRepoWithAuth(user: UserWithSecrets, device: DeviceWithSecrets) {
   const storage = new IndexedDBStorageAdapter()

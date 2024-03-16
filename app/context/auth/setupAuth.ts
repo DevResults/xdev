@@ -7,9 +7,17 @@ import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTea
 import { Contact, SharedState } from "types/types"
 import { AuthSetupInfo, SetupResult } from "./types"
 import { getRootDocumentIdFromTeam } from "./getRootDocumentIdFromTeam"
+import { pause } from "lib/pause"
 
+const TIMEOUT = 10000
+
+/**
+ * Called by AuthContextProvider. Takes the setup info returned by one of the auth routes and uses
+ * it to instantiate all the things that we'll need (device, user, team, auth, repo)
+ * */
 export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> => {
   switch (setupInfo.action) {
+    // If we're joining a team as a new member, we'll have a user name and an invitation code.
     case "join-team": {
       const { userName, invitationCode } = setupInfo
 
@@ -18,35 +26,39 @@ export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> 
       const { auth, repo } = await initializeAuthRepo({ user, device })
 
       const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
+
+      // Add the invitation to the auth provider, which will try to use it to connect with
+      // any peers that are members of the team.
       auth.addInvitation({ shareId, invitationSeed, userName })
 
-      // Once we're admitted, we'll get the Team data
-      const { team } = await eventPromise(auth, "joined")
+      // TODO: We need to (1) time out if we don't get admitted, and (2) handle any errors (e.g. bad
+      // share ID or bad invitation code)
+
+      auth.on("remoteError", error => {
+        throw new Error(error.message)
+      })
+      auth.on("localError", error => {
+        throw new Error(error.message)
+      })
+
+      const { team } = await withTimeout(eventPromise(auth, "joined"))
 
       // At this point, we still don't know who we are 😳 - specifically, which contact document is
       // ours. When we were invited, our invitation ID was recorded on our contact document. We can
       // use our invitation seed to derive our invitation ID, and then look up our contact document.
 
-      // Our invitation ID was originally derived from the invitation seed; we can use the same code
+      // Our invitation ID was originally derived from the invitation seed; we can use the same method
       // to derive it again.
       const invitationId = Auth.invitation.deriveId(invitationSeed)
 
-      // Now the tricky part: Finding the contact document that's linked to our invitation.
-      // Elsewhere in the app we've encapsulated all this stuff (useTeam etc) but those hooks rely
-      // on auth context already existing, and we're being called by AuthContextProvider in order to
-      // _create_ that context. But we do have the repo. We can get the root document ID from the
-      // team, and look up that document in the repo. It will contain the list of contact IDs, and
-      // we can use that to retrieve all the contact documents.
+      // Now we need the contact document that's linked to our invitation. We can't use `useTeam`
+      // here because it relies on auth context already existing. But we do have the repo, and we can
+      // get the root document ID from the team, and get the list of contacts from there.
 
       const rootDocumentId = getRootDocumentIdFromTeam(team)
 
-      const rootDoc = await repo.find<SharedState>(rootDocumentId).doc()
-      if (!rootDoc) throw new Error(`Didn't find the root document ${rootDocumentId} in the repo`)
-
-      const contactDocs = await Promise.all(
-        rootDoc.contacts.map(id => repo.find<Contact>(id)).map(handle => handle.doc()),
-      )
-
+      const rootDoc = await repo.load<SharedState>(rootDocumentId)
+      const contactDocs = await repo.load<Contact>(rootDoc.contacts)
       const ourContactDoc = contactDocs.find(doc => doc?.invitationId === invitationId)
       if (!ourContactDoc)
         throw new Error(`Didn't find a contact doc containing our invitation ID ${invitationId}`)
@@ -66,6 +78,9 @@ export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> 
 
       const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
       auth.addInvitation({ shareId, invitationSeed, userName })
+
+      // TODO: We need to (1) time out if we don't get admitted, and (2) handle any errors (e.g. bad
+      // share ID or bad invitation code)
 
       // Once we're admitted, we'll get the Team data and the real User object
       const { team, user } = await eventPromise(auth, "joined")
@@ -109,4 +124,15 @@ export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> 
       return { device, user, team, auth, repo }
     }
   }
+}
+
+const withTimeout = async (
+  promise: Promise<any>,
+  options: { timeout?: number; message?: string } = {},
+) => {
+  const { timeout = 5000, message = "Operation timed out" } = options
+  const timeoutError = new Error(message)
+  const result = await Promise.race([pause(timeout).then(() => timeoutError), promise])
+  if (result === timeoutError) throw timeoutError
+  return result
 }

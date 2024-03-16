@@ -55,7 +55,6 @@ const autoImportOptions: AutoImportOptions = {
       react: ["Fragment", "createContext"],
       classnames: [["default", "cx"]],
       "@localfirst/auth": [["*", "Auth"]],
-      "@automerge/automerge-repo": ["Repo"],
       "@remix-run/react": [
         "useParams",
         "useNavigate",
@@ -108,8 +107,11 @@ export default defineConfig({
   worker: { format: "es", plugins: () => [wasm(), topLevelAwait()] },
 
   optimizeDeps: {
-    // without this `vite dev` includes two separate versions of the Automerge JS wrapper
-    exclude: ["@automerge/automerge-wasm/bundler/bindgen_bg.wasm", "@syntect/wasm"],
+    exclude: [
+      // without this `vite dev` includes two separate versions of the Automerge JS wrapper
+      "@automerge/automerge-wasm/bundler/bindgen_bg.wasm",
+      "@syntect/wasm",
+    ],
   },
 
   server: {

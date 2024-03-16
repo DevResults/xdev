@@ -21,10 +21,12 @@ export default function JoinTeam() {
       userName,
       invitationCode,
     }
+    // This will take us to a route that's wrapped in AuthContextProvider, which will process the setup info
     navigate("/", { state: setupInfo })
   }
 
   return invitationCodeFromUrl ?
+      // Take invitation code from URL & confirm
       <div
         className={cx(
           "m-auto", //
@@ -45,5 +47,6 @@ export default function JoinTeam() {
           </button>
         </p>
       </div>
+      // Show input for entering invitation code
     : <InvitationForm heading="Join a team" onSubmit={joinWithCode} />
 }

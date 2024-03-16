@@ -132,7 +132,7 @@ export class App {
     await this.pressButton("Join")
   }
 
-  async members() {
+  async contacts() {
     await this.navigateTo("Team")
     return this.page.locator(".TeamMembers")
   }

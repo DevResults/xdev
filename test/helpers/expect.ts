@@ -4,17 +4,17 @@ import { App } from "./App"
 
 export const expect = (app: App) => {
   return _expect.extend({
-    toSeeMember: async (page: Page, name: string) => {
-      const members = await app.members()
+    toSeeContact: async (page: Page, name: string) => {
+      const members = await app.contacts()
       try {
         await _expect(members).toContainText(name)
         return {
-          message: () => "user is visible",
+          message: () => "contact is visible",
           pass: true,
         }
       } catch (e: any) {
         return {
-          message: () => `user is not visible`,
+          message: () => `contact is not visible`,
           pass: false,
         }
       }

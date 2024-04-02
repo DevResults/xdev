@@ -4,6 +4,17 @@ import path from "path"
 import { fileURLToPath } from "url"
 import { promisify } from "util"
 
+/*
+ sample usage:
+
+ node ./scripts/flaky.js "pnpm test:pw -g 'uses an invitation'" 
+ # runs the provided test command until we have one success and one failure; then cleans up the logs and outputs good.txt and bad.txt
+ 
+ node ./scripts/flaky.js -r 
+ # reuses the last test run, reprocesses the logs and reoutputs good.txt and bad.txt (useful for tweaking the cleanup function without having to wait for tests to rerun)
+
+ */
+
 const exec = promisify(_exec)
 
 // ensure outputDir exists
@@ -11,11 +22,10 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url))
 const outputDir = path.join(__dirname, "..", "logs")
 if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir)
 
-// const cmd = process.argv[2]
-const cmd = "pnpm test:pw -g 'uses an invitation'"
+const cmd = process.argv[2]
 
-// option to reuse the last test run (useful for tweaking the cleanup function without having to wait for tests to rerun)
-const flag = process.argv[2]
+// option to reuse the last test run
+const flag = process.argv[3]
 const reuse = flag === "-r" || flag === "--reuse"
 
 const output = {
@@ -30,7 +40,9 @@ if (reuse) {
   output.good = readFile("good.raw.txt")
   output.bad = readFile("bad.raw.txt")
 } else {
+  console.log("")
   console.log("Running test until we have one success and one failure")
+  console.log("")
 
   for (let i = 0; i < maxRuns; i++) {
     const passed = await runTest()
@@ -51,10 +63,12 @@ if (reuse) {
   }
 }
 
+console.log("")
+
 // clean up both sets of logs and output good.txt and bad.txt
 for (const key in output) {
   console.log(`Writing ${key}.txt `)
-  await exec(`cat .logs/${key}.raw.txt | node ./scripts/clean-log.js > .logs/${key}.txt`)
+  await exec(`cat logs/${key}.raw.txt | node ./scripts/clean-log.js > logs/${key}.txt`)
 }
 
 // commit everything so we can diff runs with each other

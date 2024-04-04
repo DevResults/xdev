@@ -16,23 +16,17 @@ export default function UserName() {
 
   return (
     <form className={cx(["flex flex-col space-y-4 p-4"])} onSubmit={onSubmit} autoComplete="off">
-      <p className="text-center">
+      <p className="">
         <Munge>Enter your first name to get started:</Munge>
       </p>
-      <div
-        className={cx([
-          "m-auto",
-          "flex flex-col space-y-2",
-          "sm:flex-row sm:space-x-2 sm:space-y-0",
-        ])}
-      >
+      <div className="flex flex-row space-x-2 space-y-0">
         <input
           autoComplete="off"
           type="text"
           autoFocus={true}
           value={userName}
           onChange={e => setUserName(e.target.value)}
-          className="textbox-auth flex-grow"
+          className="textbox-auth max-w-[18em]"
           placeholder=""
         />
         <button

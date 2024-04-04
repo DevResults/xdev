@@ -11,9 +11,9 @@ const variants = {
   },
   size: {
     xs: ["text-xs px-2 py-1"],
-    sm: ["text-sm px-2 py-1"],
-    md: ["text-sm px-4 py-3"],
-    lg: ["text-base px-5 py-3"],
+    sm: ["text-sm px-4 py-1"],
+    md: ["text-sm px-5 py-3"],
+    lg: ["text-base px-6 py-3"],
   },
 } as const
 

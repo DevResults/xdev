@@ -29,7 +29,7 @@ export default function AuthChoices() {
     {
       icon: <div className="rotate-12 transform">📱</div>,
       label: "Already joined on another device?",
-      buttonText: "Authorize this device",
+      buttonText: "Link this device",
       target: "/auth/setup/authorize-device",
     },
     {
@@ -41,15 +41,20 @@ export default function AuthChoices() {
   ]
 
   return (
-    <div className="grid grid-cols-3 content-center items-center ">
+    <div
+      className={cx([
+        "mx-auto flex max-w-xs flex-col content-center items-center gap-12",
+        "sm:grid sm:max-w-full sm:grid-cols-3 sm:gap-0",
+      ])}
+    >
       {options.map(({ icon, label, buttonText, target, autoFocus }, i) => (
         <Fragment key={i}>
-          <div className="row-span-3 grid grid-rows-subgrid text-center">
+          <div className="row-span-3 grid w-full grid-rows-subgrid text-center">
             <div className="text-5xl">
               <div className="inline-block align-text-bottom">{icon}</div>
             </div>
-            <div className="text-balance p-5">{label}</div>
-            <div className="p-3">
+            <div className="text-balance p-3 sm:p-5">{label}</div>
+            <div className="sm:p-3">
               <Link
                 role="button"
                 to={target}

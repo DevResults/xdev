@@ -22,10 +22,10 @@ export function InvitationForm({ heading, onSubmit }: Props) {
         <label htmlFor="invitationCode">Enter your invitation code:</label>
       </p>
 
-      <div className="flex flex-col space-y-2 sm:flex-row sm:space-x-2 sm:space-y-0">
+      <div className="flex flex-row space-x-2 space-y-0">
         <input
           type="text"
-          className="textbox-auth flex-grow"
+          className="textbox-auth max-w-[12em]"
           id="invitationCode"
           name="invitationCode"
           autoFocus

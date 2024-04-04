@@ -65,6 +65,16 @@ if (reuse) {
 
 console.log("")
 
+if (!output.good) {
+  console.log(`Test did not pass after ${maxRuns} runs`)
+  process.exit(1)
+}
+
+if (!output.bad) {
+  console.log(`Test did not fail after ${maxRuns} runs`)
+  process.exit(1)
+}
+
 // clean up both sets of logs and output good.txt and bad.txt
 for (const key in output) {
   console.log(`Writing ${key}.txt `)

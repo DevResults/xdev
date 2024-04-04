@@ -2,7 +2,7 @@ import { DonesNav } from "./ui/DonesNav"
 import { WeekNav } from "./ui/WeekNav"
 import { useRedirect } from "hooks/useRedirect"
 
-export default function Dones({ children }: { children: React.ReactNode }) {
+export default function Dones() {
   useRedirect({ from: "/dones", to: "/dones/me" })
   return (
     <>

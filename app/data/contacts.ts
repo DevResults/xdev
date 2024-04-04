@@ -62,6 +62,6 @@ export const CONTACTS: Omit<Contact, "documentId">[] = [
     firstName: "Colleen",
     lastName: "Williams",
     avatarUrl:
-      "https://github.com/local-first-web/auth/assets/2136620/da92ad16-1fc6-486c-8123-f3ee51c83277",
+      "https://github.com/local-first-web/auth/assets/2136620/c7499fc3-89ce-4577-953c-2ff23ea353c4",
   },
 ]

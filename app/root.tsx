@@ -1,8 +1,9 @@
-import "@ibm/plex/css/ibm-plex.css"
 import { Outlet, Scripts, ScrollRestoration } from "@remix-run/react"
-import "./index.css"
 import { ErrorScreen } from "./ui/ErrorScreen"
 import { Loading } from "./ui/Loading"
+
+import "@ibm/plex/css/ibm-plex.css"
+import "./index.css"
 
 export default function App() {
   return <Outlet />

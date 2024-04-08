@@ -81,8 +81,7 @@ for (const key in output) {
   await exec(`cat logs/${key}.raw.txt | node ./scripts/clean-log.js > logs/${key}.txt`)
 }
 
-// commit everything so we can diff runs with each other
-// await exec(`git commit -a -m "update flaky test output"`)
+await exec(`code -d logs/good.txt logs/bad.txt`)
 
 // HELPERS
 

@@ -82,10 +82,3 @@ function Layout({ children }: { children: React.ReactNode }) {
     </AuthContextProvider>
   )
 }
-export function ErrorBoundary() {
-  return (
-    <Layout>
-      <ErrorScreen />
-    </Layout>
-  )
-}

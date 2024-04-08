@@ -103,4 +103,8 @@ export default defineConfig({
     icons({ compiler: "jsx", jsx: "react" }),
   ],
   worker: { format: "es", plugins: () => [wasm()] },
+  optimizeDeps: {
+    // use route files as entry points when crawling for dependencies
+    entries: ["**/routes/*.tsx"],
+  },
 })

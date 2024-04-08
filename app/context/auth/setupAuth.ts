@@ -29,10 +29,8 @@ export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> 
 
       // Add the invitation to the auth provider, which will try to use it to connect with
       // any peers that are members of the team.
-      auth.addInvitation({ shareId, invitationSeed, userName })
 
-      // TODO: We need to (1) time out if we don't get admitted, and (2) handle any errors (e.g. bad
-      // share ID or bad invitation code)
+      await auth.addInvitation({ shareId, invitationSeed, userName })
 
       auth.on("remoteError", error => {
         throw new Error(error.message)
@@ -54,9 +52,7 @@ export const setupAuth = async (setupInfo: AuthSetupInfo): Promise<SetupResult> 
       // Now we need the contact document that's linked to our invitation. We can't use `useTeam`
       // here because it relies on auth context already existing. But we do have the repo, and we can
       // get the root document ID from the team, and get the list of contacts from there.
-
       const rootDocumentId = getRootDocumentIdFromTeam(team)
-
       const rootDoc = await repo.load<SharedState>(rootDocumentId)
       const contactDocs = await repo.load<Contact>(rootDoc.contacts)
       const ourContactDoc = contactDocs.find(doc => doc?.invitationId === invitationId)

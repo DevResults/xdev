@@ -57,16 +57,20 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
         break
       case "COMPLETING_AUTH_FLOW":
         // process the setup info to get the team etc.
-        setupAuth(setupInfo).then(({ user, device, team, auth, repo }) => {
-          // The root document ID is stored on the team - get it and persist it locally.
-          const rootDocumentId = getRootDocumentIdFromTeam(team)
-          // The shareId is derived from the teamId
-          const shareId = getShareId(team)
-          updateLocalState({ user, device, rootDocumentId, shareId })
-          // Now we have everything we need
-          setState({ team, auth, repo })
-          navigate("/") // clear the setup info
-        })
+        setupAuth(setupInfo)
+          .then(({ user, device, team, auth, repo }) => {
+            // The root document ID is stored on the team - get it and persist it locally.
+            const rootDocumentId = getRootDocumentIdFromTeam(team)
+            // The shareId is derived from the teamId
+            const shareId = getShareId(team)
+            updateLocalState({ user, device, rootDocumentId, shareId })
+            // Now we have everything we need
+            setState({ team, auth, repo })
+            navigate("/") // clear the setup info
+          })
+          .catch(error => {
+            console.error("(in authcontextprovider: need to do something about this error", error)
+          })
         break
       case "ALREADY_AUTHENTICATED": {
         assert(device)

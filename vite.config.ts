@@ -6,7 +6,6 @@ import iconsResolver from "unplugin-icons/resolver"
 import icons from "unplugin-icons/vite"
 import { defineConfig } from "vite"
 import { VitePWA, type VitePWAOptions } from "vite-plugin-pwa"
-import topLevelAwait from "vite-plugin-top-level-await"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
 
@@ -99,24 +98,9 @@ export default defineConfig({
     !isStorybook && remix(remixOptions),
     tsconfigPaths(),
     wasm(),
-    topLevelAwait(),
     VitePWA(pwaOptions),
     autoImport(autoImportOptions),
     icons({ compiler: "jsx", jsx: "react" }),
   ],
-  worker: { format: "es", plugins: () => [wasm(), topLevelAwait()] },
-
-  optimizeDeps: {
-    exclude: [
-      // without this `vite dev` includes two separate versions of the Automerge JS wrapper
-      "@automerge/automerge-wasm/bundler/bindgen_bg.wasm",
-      "@syntect/wasm",
-    ],
-  },
-
-  server: {
-    fs: {
-      strict: false,
-    },
-  },
+  worker: { format: "es", plugins: () => [wasm()] },
 })

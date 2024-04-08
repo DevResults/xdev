@@ -4,19 +4,15 @@ export function Loading() {
   const [hung, setHung] = useState(false)
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      setHung(true)
-    }, 1000)
-    return () => {
-      clearTimeout(timeout)
-    }
+    const timeout = setTimeout(() => setHung(true), 1000)
+    return () => clearTimeout(timeout)
   }, [])
 
-  if (!hung) return null
+  if (!hung) return null // don't show the spinner until we've waited a bit
   return (
-    <div className="flex flex-col w-full mt-24 items-center">
-      <div className="flex flex-col space-y-3 w-[20em]">
-        <h1 className="text-lg font-bold flex items-center space-x-2">
+    <div className="mt-24 flex w-full flex-col items-center">
+      <div className="flex w-[20em] flex-col space-y-3">
+        <h1 className="flex items-center space-x-2 text-lg font-bold">
           <Spinner />
           <span>Loading...</span>
         </h1>

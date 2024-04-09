@@ -2,7 +2,7 @@ import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { Repo } from "./Repo"
 
 /** If we're coming back from the auth flow, this is the information we'll have in the transition state */
-export type AuthSetupInfo = JoinTeamInfo | AuthorizeDeviceInfo | CreateTeamInfo
+export type AuthSetupInfo = JoinTeamInfo | LinkDeviceInfo | CreateTeamInfo
 
 export type JoinTeamInfo = {
   action: "join-team"
@@ -10,8 +10,8 @@ export type JoinTeamInfo = {
   invitationCode: string
 }
 
-export type AuthorizeDeviceInfo = {
-  action: "authorize-device"
+export type LinkDeviceInfo = {
+  action: "link-device"
   userName: string
   invitationCode: string
 }

@@ -8,8 +8,7 @@ import { useLocalState } from "hooks/useLocalState"
 import { assert } from "lib/assert"
 import { AuthState } from "types/types"
 import { Loading } from "ui/Loading"
-import { setupAuth } from "./setupAuth"
-import { AuthSetupInfo } from "./types"
+import { AuthSetupInfo, SetupResult } from "./types"
 
 /**
  * This provider wraps the entire app. We can be in three possible scenarios when we load:
@@ -33,45 +32,23 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const navigate = useNavigate()
 
   // Persisted state
-  const { user, device, shareId, updateLocalState } = useLocalState()
-
-  // Setup info routed back to us from the auth flow
-  const { state: setupInfo } = useLocation() as Location<AuthSetupInfo>
+  const { user, device, shareId } = useLocalState()
 
   // Internal component state
   const [state, setState] = useState<{ team: Team; auth: AuthProvider; repo: Repo }>()
 
   // On first render, check local storage for persisted state
   useEffect(() => {
-    const scenario =
-      device ? "ALREADY_AUTHENTICATED"
-      : setupInfo ? "COMPLETING_AUTH_FLOW"
-      : "FIRST_LOAD"
+    const scenario = device ? "ALREADY_AUTHENTICATED" : "FIRST_LOAD"
 
     console.log("AuthContextProvider", scenario)
 
     switch (scenario) {
-      case "FIRST_LOAD":
+      case "FIRST_LOAD": {
         // start the auth flow
         navigate("/auth/begin")
         break
-      case "COMPLETING_AUTH_FLOW":
-        // process the setup info to get the team etc.
-        setupAuth(setupInfo)
-          .then(({ user, device, team, auth, repo }) => {
-            // The root document ID is stored on the team - get it and persist it locally.
-            const rootDocumentId = getRootDocumentIdFromTeam(team)
-            // The shareId is derived from the teamId
-            const shareId = getShareId(team)
-            updateLocalState({ user, device, rootDocumentId, shareId })
-            // Now we have everything we need
-            setState({ team, auth, repo })
-            navigate("/") // clear the setup info
-          })
-          .catch(error => {
-            console.error("(in authcontextprovider: need to do something about this error", error)
-          })
-        break
+      }
       case "ALREADY_AUTHENTICATED": {
         assert(device)
         assert(shareId)

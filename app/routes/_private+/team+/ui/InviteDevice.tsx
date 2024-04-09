@@ -36,7 +36,7 @@ export const InviteDevice = () => {
         onClose={onCancel}
         children={
           <div className="flex flex-col space-y-4">
-            <p>Enter this code to authorize a new device on your account.</p>
+            <p>Enter this code to link a new device to your account.</p>
             <CopyCode code={invitationCode!} />
           </div>
         }

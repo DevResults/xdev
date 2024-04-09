@@ -16,6 +16,13 @@ export const initializeAuthRepo = async ({ user, device }: Params) => {
   const storage = new IndexedDBStorageAdapter()
   const auth = new AuthProvider({ user, device, storage, server })
 
+  auth.on("remoteError", error => {
+    throw new Error(error.message)
+  })
+  auth.on("localError", error => {
+    throw new Error(error.message)
+  })
+
   const adapter = new BrowserWebSocketClientAdapter(wsUrl)
   const authAdapter = auth.wrap(adapter)
 

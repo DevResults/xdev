@@ -1,10 +1,16 @@
+import { eventPromise } from "@herbcaudill/eventemitter42"
 import { InvitationForm } from "context/auth/InvitationForm"
-import { AuthSetupInfo } from "context/auth/types"
+import { createDevice } from "context/auth/createDevice"
+import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
+import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
+import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
+import { withTimeout } from "lib/withTimeout"
+import { Contact, SharedState } from "types/types"
 import { button } from "ui/cva/button"
 
 export default function JoinTeam() {
-  const { userName } = useLocalState()
+  const { userName, updateLocalState } = useLocalState()
   const navigate = useNavigate()
   const invitationCodeFromUrl = useParams().code
 
@@ -15,14 +21,52 @@ export default function JoinTeam() {
     return
   }
 
-  const joinWithCode = (invitationCode: string) => {
-    const setupInfo: AuthSetupInfo = {
-      action: "join-team",
-      userName,
-      invitationCode,
-    }
-    // This will take us to a route that's wrapped in AuthContextProvider, which will process the setup info
-    navigate("/", { state: setupInfo })
+  const joinWithCode = async (invitationCode: string) => {
+    const user = Auth.createUser(userName) as UserWithSecrets
+    const device = createDevice(user.userId)
+    const { auth, repo } = await initializeAuthRepo({ user, device })
+
+    const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
+
+    // Add the invitation to the auth provider, which will try to use it to connect with
+    // any peers that are members of the team.
+
+    await auth.addInvitation({ shareId, invitationSeed, userName })
+
+    auth.on("remoteError", error => {
+      throw new Error(error.message)
+    })
+    auth.on("localError", error => {
+      throw new Error(error.message)
+    })
+
+    const { team } = await withTimeout(eventPromise(auth, "joined"))
+
+    // At this point, we still don't know who we are 😳 - specifically, which contact document is
+    // ours. When we were invited, our invitation ID was recorded on our contact document. We can
+    // use our invitation seed to derive our invitation ID, and then look up our contact document.
+
+    // Our invitation ID was originally derived from the invitation seed; we can use the same method
+    // to derive it again.
+    const invitationId = Auth.invitation.deriveId(invitationSeed)
+
+    // Now we need the contact document that's linked to our invitation. We can't use `useTeam`
+    // here because it relies on auth context already existing. But we do have the repo, and we can
+    // get the root document ID from the team, and get the list of contacts from there.
+    const rootDocumentId = getRootDocumentIdFromTeam(team)
+    const rootDoc = await repo.load<SharedState>(rootDocumentId)
+    const contactDocs = await repo.load<Contact>(rootDoc.contacts)
+    const ourContactDoc = contactDocs.find(doc => doc?.invitationId === invitationId)
+    if (!ourContactDoc)
+      throw new Error(`Didn't find a contact doc containing our invitation ID ${invitationId}`)
+
+    // Update the contact document with our new user ID
+    const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId)
+    ourContactDocHandle.change(s => (s.userId = user.userId))
+
+    updateLocalState({ user, device, rootDocumentId, shareId })
+
+    navigate("/")
   }
 
   return invitationCodeFromUrl ?

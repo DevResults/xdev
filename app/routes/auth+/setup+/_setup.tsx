@@ -30,7 +30,7 @@ export default function AuthChoices() {
       icon: <div className="rotate-12 transform">📱</div>,
       label: "Already joined on another device?",
       buttonText: "Link this device",
-      target: "/auth/setup/authorize-device",
+      target: "/auth/setup/link-device",
     },
     {
       icon: "🙋",

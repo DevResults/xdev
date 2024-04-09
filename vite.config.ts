@@ -105,6 +105,6 @@ export default defineConfig({
   worker: { format: "es", plugins: () => [wasm()] },
   optimizeDeps: {
     // use route files as entry points when crawling for dependencies
-    entries: ["**/routes/*.tsx"],
+    entries: ["**/routes/**/*.tsx"],
   },
 })

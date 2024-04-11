@@ -24,6 +24,7 @@ export default function JoinTeam() {
   const joinWithCode = async (invitationCode: string) => {
     const user = Auth.createUser(userName) as UserWithSecrets
     const device = createDevice(user.userId)
+
     const { auth, repo } = await initializeAuthRepo({ user, device })
 
     const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
@@ -57,6 +58,7 @@ export default function JoinTeam() {
     const rootDoc = await repo.load<SharedState>(rootDocumentId)
     const contactDocs = await repo.load<Contact>(rootDoc.contacts)
     const ourContactDoc = contactDocs.find(doc => doc?.invitationId === invitationId)
+
     if (!ourContactDoc)
       throw new Error(`Didn't find a contact doc containing our invitation ID ${invitationId}`)
 

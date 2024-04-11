@@ -53,8 +53,10 @@ export default function CreateTeam() {
 
         // Store the root document ID on the team so other devices can find it
         storeRootDocumentIdOnTeam(team, rootDocumentId)
+
         const shareId = getShareId(team)
         updateLocalState({ user, device, rootDocumentId, shareId })
+
         navigate("/")
       }}
     >

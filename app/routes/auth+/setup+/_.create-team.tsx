@@ -62,7 +62,7 @@ export default function CreateTeam() {
     >
       <h3 className="text-lg font-bold">Create a team</h3>
       <p>
-        <label htmlFor="teamName">Enter a name for your team:</label>
+        <label htmlFor="teamName">Enter a name for your team</label>
       </p>
 
       <div className="flex flex-col sm:flex-row sm:space-x-2 sm:space-y-0">

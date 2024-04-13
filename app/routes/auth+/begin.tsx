@@ -15,19 +15,25 @@ export default function UserName() {
   }
 
   return (
-    <form className={cx(["flex flex-col space-y-4 p-4"])} onSubmit={onSubmit} autoComplete="off">
-      <p className="">
-        <Munge>Enter your first name to get started:</Munge>
-      </p>
-      <div className="flex flex-row space-x-2 space-y-0">
+    <form className="flex flex-col space-y-4 p-4" onSubmit={onSubmit} autoComplete="off">
+      <h2 className="">Welcome to XDev!</h2>
+
+      {/* munged label, id, etc to keep 1password away */}
+      <label htmlFor="üsername" className="block text-sm font-medium leading-6 text-gray-900">
+        Enter your <Munge>name</Munge> to get started
+      </label>
+
+      <div className="flex gap-x-4">
         <input
-          autoComplete="off"
+          id="üsername"
+          name="üsername"
           type="text"
+          autoComplete="off"
+          required
           autoFocus={true}
           value={userName}
           onChange={e => setUserName(e.target.value)}
-          className="textbox-auth max-w-[18em]"
-          placeholder=""
+          className="textbox-auth"
         />
         <button
           type="submit"

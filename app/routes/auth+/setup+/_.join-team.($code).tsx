@@ -1,4 +1,5 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
+import { AuthError, AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
 import { InvitationForm } from "context/auth/InvitationForm"
 import { createDevice } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
@@ -7,12 +8,14 @@ import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
 import { Contact, SharedState } from "types/types"
+import { ErrorScreen } from "ui/ErrorScreen"
 import { button } from "ui/cva/button"
 
 export default function JoinTeam() {
   const { userName, updateLocalState } = useLocalState()
   const navigate = useNavigate()
   const invitationCodeFromUrl = useParams().code
+  const [error, setError] = useState<string | undefined>(undefined)
 
   // hooks ↑
 
@@ -32,13 +35,27 @@ export default function JoinTeam() {
     // Add the invitation to the auth provider, which will try to use it to connect with
     // any peers that are members of the team.
 
-    await auth.addInvitation({ shareId, invitationSeed, userName })
+    try {
+      await auth.addInvitation({ shareId, invitationSeed, userName })
+    } catch (error) {
+      if (error instanceof AuthError) {
+        const { message, name } = error
+        switch (name as AuthErrorType) {
+          case "INVALID_INVITATION_CODE": {
+            setError("That invitation code didn't work! Did you enter it correctly?")
+            break
+          }
+        }
+      } else throw error
+    }
 
     auth.on("remoteError", error => {
-      throw new Error(error.message)
+      setError(error.message)
+      // throw new Error(error.message)
     })
     auth.on("localError", error => {
-      throw new Error(error.message)
+      setError(error.message)
+      // throw new Error(error.message)
     })
 
     const { team } = await withTimeout(eventPromise(auth, "joined"))
@@ -94,5 +111,5 @@ export default function JoinTeam() {
         </p>
       </div>
       // Show input for entering invitation code
-    : <InvitationForm heading="Join a team" onSubmit={joinWithCode} />
+    : <InvitationForm heading="Join a team" error={error} onSubmit={joinWithCode} />
 }

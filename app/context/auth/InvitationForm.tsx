@@ -1,6 +1,6 @@
 import { button } from "ui/cva/button"
 
-export function InvitationForm({ heading, onSubmit }: Props) {
+export function InvitationForm({ heading, onSubmit, error }: Props) {
   const params = useParams()
 
   const [invitationCode, setInvitationCode] = useState(params["*"] ?? "")
@@ -9,7 +9,7 @@ export function InvitationForm({ heading, onSubmit }: Props) {
 
   return (
     <form
-      className={cx(["flex flex-col space-y-4 p-4"])}
+      className={cx(["flex flex-col space-y-4", { "animate-shake": error !== undefined }])}
       onSubmit={async e => {
         e.preventDefault()
         if (!invitationCode || invitationCode.length === 0) return
@@ -17,11 +17,9 @@ export function InvitationForm({ heading, onSubmit }: Props) {
       }}
     >
       <h3 className="text-lg font-bold">{heading}</h3>
-
-      <p className="">
-        <label htmlFor="invitationCode">Enter your invitation code:</label>
+      <p>
+        <label htmlFor="invitationCode">Enter your invitation code</label>
       </p>
-
       <div className="flex flex-row space-x-2 space-y-0">
         <input
           type="text"
@@ -29,8 +27,11 @@ export function InvitationForm({ heading, onSubmit }: Props) {
           id="invitationCode"
           name="invitationCode"
           autoFocus
+          autoComplete="off"
           value={invitationCode}
-          onChange={e => setInvitationCode(e.target.value)}
+          onChange={e => {
+            setInvitationCode(e.target.value)
+          }}
         />
         <button
           type="submit"
@@ -39,6 +40,11 @@ export function InvitationForm({ heading, onSubmit }: Props) {
           Join team
         </button>
       </div>
+      {true ?
+        <div>
+          <span className="rounded bg-warning-500 px-4 py-2 text-sm text-white">{error}</span>
+        </div>
+      : null}
     </form>
   )
 }
@@ -46,4 +52,5 @@ export function InvitationForm({ heading, onSubmit }: Props) {
 type Props = {
   heading: string
   onSubmit: (invitationCode: string) => void
+  error?: string
 }

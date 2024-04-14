@@ -1,7 +1,7 @@
 import { createKeyset, redactKeys } from "@localfirst/auth"
 import type { Meta, StoryObj } from "@storybook/react"
 import { CONTACTS } from "data/contacts"
-import { withRouter } from "storybook-addon-react-router-v6"
+import { withRouter } from "storybook-addon-remix-react-router"
 import { ExtendedContact, InvitationStatus } from "types/types"
 import { TeamMembers } from "../TeamMembers"
 
@@ -21,43 +21,43 @@ type Story = StoryObj<typeof meta>
 
 export const FirstUse = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred"), //
+  contact("fred"),
   contact("herb"),
 ])
 
 export const AllMembers = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred", { member: true }), //
+  contact("fred", { member: true }),
   contact("herb", { member: true }),
 ])
 
 export const AllAdmins = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred", { admin: true }), //
+  contact("fred", { admin: true }),
   contact("herb", { admin: true }),
 ])
 
 export const SelfIsNotAdmin = makeStory([
   contact("ritika", { member: true, self: true }),
-  contact("fred", { admin: true }), //
+  contact("fred", { admin: true }),
   contact("herb"),
 ])
 
 export const PendingInvitation = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred"), //
+  contact("fred"),
   contact("herb", { invitationStatus: "PENDING" }),
 ])
 
 export const RevokedInvitation = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred"), //
+  contact("fred"),
   contact("herb", { invitationStatus: "REVOKED" }),
 ])
 
 export const ExpiredInvitation = makeStory([
   contact("ritika", { admin: true, self: true }),
-  contact("fred"), //
+  contact("fred"),
   contact("herb", { invitationStatus: "EXPIRED" }),
 ])
 

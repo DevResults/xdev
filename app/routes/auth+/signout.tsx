@@ -29,7 +29,7 @@ export default function SignOut() {
               <h3 className="text-lg font-bold text-danger-700">Are you sure?</h3>
             </div>
           </div>
-          <div className="mt-2 flex flex-col gap-2 text-red-700">
+          <div className="mt-2 flex flex-col gap-2 text-danger-700">
             <p>All team data will be removed from this device.</p>
             <p>
               If you want to use XDev again on this device, you'll need to reauthorize it from

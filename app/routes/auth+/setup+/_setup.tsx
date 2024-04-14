@@ -1,3 +1,4 @@
+import { Button } from "ui/shadcn/button"
 import { useLocalState } from "hooks/useLocalState"
 import { button } from "ui/cva/button"
 
@@ -24,7 +25,6 @@ export default function AuthChoices() {
       label: "Have an invitation code?",
       buttonText: "Join a team",
       target: "/auth/setup/join-team",
-      autoFocus: true,
     },
     {
       icon: <div className="rotate-12 transform">📱</div>,
@@ -47,7 +47,7 @@ export default function AuthChoices() {
         "sm:grid sm:max-w-full sm:grid-cols-3 sm:gap-0",
       ])}
     >
-      {options.map(({ icon, label, buttonText, target, autoFocus }, i) => (
+      {options.map(({ icon, label, buttonText, target }, i) => (
         <Fragment key={i}>
           <div className="row-span-3 grid w-full grid-rows-subgrid text-center">
             <div className="text-5xl">
@@ -55,17 +55,9 @@ export default function AuthChoices() {
             </div>
             <div className="text-balance p-3 sm:p-5">{label}</div>
             <div className="sm:p-3">
-              <Link
-                role="button"
-                to={target}
-                className={cx(
-                  button({ intent: "primary", size: "lg" }),
-                  "h-full w-full justify-center",
-                )}
-                autoFocus={autoFocus}
-              >
-                {buttonText}
-              </Link>
+              <Button asChild intent="primary" size="lg" className="h-full w-full justify-center">
+                <Link to={target}>{buttonText}</Link>
+              </Button>
             </div>
           </div>
         </Fragment>

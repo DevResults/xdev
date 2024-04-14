@@ -2,19 +2,15 @@ import type { StorybookConfig } from "@storybook/react-vite"
 import fs from "fs"
 import path from "path"
 
-const stories = getUiDirs().flatMap(dir => {
-  return [
-    {
-      titlePrefix: getTitlePrefix(dir),
-      directory: `${dir}/stories`,
-    },
-  ]
-})
-
-console.log(stories)
-
 export default {
-  stories,
+  stories: getUiDirs().flatMap(dir => {
+    return [
+      {
+        titlePrefix: getTitlePrefix(dir),
+        directory: `${dir}/stories`,
+      },
+    ]
+  }),
   addons: [
     "@storybook/addon-links",
     "@storybook/addon-essentials",

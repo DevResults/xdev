@@ -30,6 +30,7 @@
 *.seed
 *.tgz
 *.tsbuildinfo
+auto-imports.d.ts
 blob-report
 bower_components
 build

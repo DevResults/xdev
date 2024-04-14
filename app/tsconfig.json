@@ -1,17 +1,10 @@
 {
-  "extends": [
-    "../tsconfig.json"
-  ],
+  "extends": ["../tsconfig.json"],
   "compilerOptions": {
     "baseUrl": ".",
-    "types": [
-      "vitest/globals",
-      "@remix-run/node",
-      "unplugin-icons/types/react"
-    ]
+    "paths": {
+      "app/*": ["./*"]
+    }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-  ],
+  "include": ["**/*.ts", "**/*.tsx"]
 }

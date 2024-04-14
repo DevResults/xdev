@@ -37,8 +37,8 @@ export default function UserName() {
         <Button
           type="submit"
           color="blue"
-          className="block"
-          // className={cx(button({ intent: "primary" }), "justify-center sm:justify-stretch")}
+          // className="block"
+          className={cx(button({ intent: "primary" }), "justify-center sm:justify-stretch")}
         >
           Continue
         </Button>

@@ -4,17 +4,13 @@ import path from "path"
 
 export default {
   stories: getUiDirs().flatMap(dir => {
-    return [
-      `${dir}/stories/*.stories.@(js|jsx|mjs|ts|tsx)`, //
-      `${dir}/stories/*.mdx`,
-    ]
+    return [`${dir}/stories/*.stories.@(js|jsx|mjs|ts|tsx)`]
   }),
   addons: [
     "@storybook/addon-links",
     "@storybook/addon-essentials",
-    "@storybook/addon-onboarding",
     "@storybook/addon-interactions",
-    "storybook-addon-react-router-v6",
+    "storybook-addon-remix-react-router",
   ],
   framework: {
     name: "@storybook/react-vite",

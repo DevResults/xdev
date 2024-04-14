@@ -1,3 +1,5 @@
+import * as Headless from "@headlessui/react"
+
 export const Slide = ({ children }: { children: React.ReactNode }) => {
   return (
     <Headless.Transition.Child

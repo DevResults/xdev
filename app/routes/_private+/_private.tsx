@@ -1,10 +1,10 @@
 import { DbProvider } from "context/db/DbProvider"
 import { AuthContextProvider } from "context/auth/AuthContextProvider"
 import { Backdrop } from "ui/Backdrop"
-import { ErrorScreen } from "ui/ErrorScreen"
 import { Sidebar } from "ui/Sidebar"
 import { Fade } from "ui/transitions/Fade"
 import { Slide } from "ui/transitions/Slide"
+import * as Headless from "@headlessui/react"
 
 export default function Private() {
   return (

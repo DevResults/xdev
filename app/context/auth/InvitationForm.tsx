@@ -9,7 +9,7 @@ export function InvitationForm({ heading, onSubmit, error }: Props) {
 
   return (
     <form
-      className={cx(["flex flex-col space-y-4", { "animate-shake": error !== undefined }])}
+      className={cx(["flex flex-col space-y-4"])}
       onSubmit={async e => {
         e.preventDefault()
         if (!invitationCode || invitationCode.length === 0) return
@@ -20,7 +20,7 @@ export function InvitationForm({ heading, onSubmit, error }: Props) {
       <p>
         <label htmlFor="invitationCode">Enter your invitation code</label>
       </p>
-      <div className="flex flex-row space-x-2 space-y-0">
+      <div className="flex animate-shake flex-row space-x-2 space-y-0">
         <input
           type="text"
           className="textbox-auth max-w-[12em]"
@@ -42,7 +42,7 @@ export function InvitationForm({ heading, onSubmit, error }: Props) {
       </div>
       {true ?
         <div>
-          <span className="rounded bg-warning-500 px-4 py-2 text-sm text-white">{error}</span>
+          <span className="text-danger rounded px-4 py-2 text-sm">{error}</span>
         </div>
       : null}
     </form>

@@ -1,3 +1,5 @@
+import * as Headless from "@headlessui/react"
+
 export function RadioGroup<T extends string | number | boolean>({
   label,
   initialValue,
@@ -27,7 +29,7 @@ export function RadioGroup<T extends string | number | boolean>({
               {({ checked }) => (
                 <span
                   className={cx([
-                    "cursor-pointer relative inline-flex items-center border border-neutral-300 bg-white px-3 py-1 text-sm font-medium",
+                    "relative inline-flex cursor-pointer items-center border border-neutral-300 bg-white px-3 py-1 text-sm font-medium",
                     "focus:z-10 focus:border-primary-700 focus:outline-none focus:ring-1 focus:ring-primary-700",
                     // first item
                     { "rounded-r-md": i === options.length - 1 },

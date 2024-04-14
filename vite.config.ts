@@ -64,7 +64,6 @@ const autoImportOptions: AutoImportOptions = {
         "redirect",
       ],
       "@localfirst/auth-provider-automerge-repo": ["AuthProvider", "getShareId"],
-      "@headlessui/react": [["*", "Headless"]],
     },
     {
       from: "@localfirst/auth",

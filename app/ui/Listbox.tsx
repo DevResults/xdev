@@ -1,3 +1,5 @@
+import * as Headless from "@headlessui/react"
+
 export function Listbox<T>({
   onChange = () => {},
   optionData: data,
@@ -40,7 +42,7 @@ export function Listbox<T>({
                   key={value(item)}
                   className={({ active }) =>
                     cx(
-                      active ? "text-white bg-primary-600" : "",
+                      active ? "bg-primary-600 text-white" : "",
                       "relative cursor-pointer select-none py-2 pl-3 pr-9",
                     )
                   }

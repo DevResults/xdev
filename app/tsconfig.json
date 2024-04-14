@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "app/*": ["./*"]
+      "@ui/*": ["./ui/shadcn/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

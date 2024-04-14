@@ -52,7 +52,7 @@ const autoImportOptions: AutoImportOptions = {
     "react",
     {
       react: ["Fragment", "createContext"],
-      "./app/ui/shadcn/utils": [["cn", "cx"]],
+      "app/ui/shadcn/utils": [["cn", "cx"]],
       "@localfirst/auth": [["*", "Auth"]],
       "@remix-run/react": [
         "useParams",

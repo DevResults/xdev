@@ -20,20 +20,21 @@ function Layout({ children }: { children: React.ReactNode }) {
   const ShowSidebarButton = () => (
     <div className="absolute top-0 z-40 flex h-12 w-12 items-center border-r pl-4 lg:hidden">
       <button
-        type="button"
         className="text-neutral-700"
         title="Open sidebar"
         onClick={() => setSidebarOpen(true)}
       >
-        <span className="sr-only">Open sidebar</span>
-        <IconMenu2 className="h-5 w-5" aria-hidden="true" />
+        <>
+          <span className="sr-only">Open sidebar</span>
+          <IconMenu2 className="h-5 w-5" aria-hidden="true" />
+        </>
       </button>
     </div>
   )
 
   const CloseSidebarButton = () => (
     <div className="absolute left-full top-0 flex w-12 justify-center pt-2">
-      <button type="button" className="p-1" onClick={() => setSidebarOpen(false)}>
+      <button className="p-1" onClick={() => setSidebarOpen(false)}>
         <span className="sr-only">Close sidebar</span>
         <IconCircleX className="h-6 w-6 text-white" aria-hidden="true" />
       </button>

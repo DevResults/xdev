@@ -1,6 +1,6 @@
 import clipboard from "clipboardy"
 import { useState } from "react"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { twMerge } from "tailwind-merge"
 
 type Props = {
@@ -21,12 +21,9 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
         )}
         children={code}
       />
-      <button
-        role="button"
-        className={twMerge(
-          button({ intent: copied ? "success" : "neutral" }),
-          "rounded-l-none focus:ring-neutral-500/10 focus:ring-offset-1",
-        )}
+      <Button
+        intent={copied ? "success" : "neutral"}
+        className="rounded-l-none focus:ring-neutral-500/10 focus:ring-offset-1"
         onClick={e => {
           e.stopPropagation()
           clipboard.write(code)
@@ -37,7 +34,7 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
         children={
           copied ?
             <>
-              <IconClipboardCheck className="animate-celebrate size-5" />
+              <IconClipboardCheck className="size-5 animate-celebrate" />
               {labelAfter}
             </>
           : <>

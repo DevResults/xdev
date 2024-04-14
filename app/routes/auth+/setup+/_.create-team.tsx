@@ -4,7 +4,7 @@ import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
 import { useLocalState } from "hooks/useLocalState"
 import { Contact, SharedState } from "types/types"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 
 export default function CreateTeam() {
   const [teamName, setTeamName] = useState<string>("DevResults")
@@ -75,12 +75,9 @@ export default function CreateTeam() {
           value={teamName}
           onChange={e => setTeamName(e.target.value)}
         />
-        <button
-          type="submit"
-          className={cx(button({ intent: "primary" }), "justify-center sm:justify-stretch")}
-        >
+        <Button type="submit" intent="primary" className="justify-center sm:justify-stretch">
           Create team
-        </button>
+        </Button>
       </div>
     </form>
   )

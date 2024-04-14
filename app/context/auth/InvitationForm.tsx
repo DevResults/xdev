@@ -1,4 +1,4 @@
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 
 export function InvitationForm({ heading, onSubmit, error }: Props) {
   const params = useParams()
@@ -33,12 +33,9 @@ export function InvitationForm({ heading, onSubmit, error }: Props) {
             setInvitationCode(e.target.value)
           }}
         />
-        <button
-          type="submit"
-          className={cx(button({ intent: "primary" }), "justify-center sm:justify-stretch")}
-        >
+        <Button type="submit" intent="primary" className="justify-center sm:justify-stretch">
           Join team
-        </button>
+        </Button>
       </div>
       {true ?
         <div>

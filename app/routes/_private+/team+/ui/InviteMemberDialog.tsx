@@ -1,6 +1,6 @@
 import { Dialog } from "ui/Dialog"
 import { CopyCode } from "./CopyCode"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { Props } from "../invite"
 
 export function InviteMemberDialog({ afterLeave, contact, invitationCode }: Props) {
@@ -28,12 +28,9 @@ export function InviteMemberDialog({ afterLeave, contact, invitationCode }: Prop
         </div>
       }
       buttons={
-        <button
-          className={button({ intent: "primary", size: "md" })}
-          onClick={() => setIsOpen(false)}
-        >
+        <Button intent="primary" size="md" onClick={() => setIsOpen(false)}>
           Done
-        </button>
+        </Button>
       }
     />
   )

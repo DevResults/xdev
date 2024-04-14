@@ -1,6 +1,6 @@
 import { by } from "lib/by"
 import { ExtendedContact } from "types/types"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { Avatar } from "ui/Avatar"
 
 export const TeamMembers = ({
@@ -33,7 +33,7 @@ export const TeamMembers = ({
               <div className="">
                 {contact.isMember ?
                   canChangeAdminStatus ?
-                    <button
+                    <Button
                       disabled={!self.isAdmin || contact.isSelf}
                       onClick={() => {
                         if (contact.isAdmin) onDemote(contact.userId)
@@ -89,27 +89,24 @@ export const TeamMembers = ({
               {/* Invite or revoke button */}
               <div className="text-center">
                 {!contact.isMember && !contact.isSelf && contact.invitationStatus !== "PENDING" ?
-                  <Link
-                    role="button"
-                    className={cx(button({ size: "xs", intent: "primary" }), "")}
-                    to="/team/invite"
-                    state={{ userId: contact.userId }}
-                  >
-                    Invite
-                  </Link>
+                  <Button asChild intent="primary" size="xs">
+                    <Link to="/team/invite" state={{ userId: contact.userId }}>
+                      Invite
+                    </Link>
+                  </Button>
                 : null}
 
                 {/* Revoke button */}
                 {contact.invitationStatus === "PENDING" ?
-                  <Link
-                    role="button"
-                    className={button({ size: "xs", intent: "danger" })}
-                    to="/team/revoke"
-                    state={{ userId: contact.userId }}
-                    title="Revoke invitation"
-                  >
-                    Revoke
-                  </Link>
+                  <Button asChild intent="danger" size="xs">
+                    <Link
+                      to="/team/revoke"
+                      state={{ userId: contact.userId }}
+                      title="Revoke invitation"
+                    >
+                      Revoke
+                    </Link>
+                  </Button>
                 : null}
               </div>
 
@@ -117,7 +114,6 @@ export const TeamMembers = ({
               <div className="">
                 {contact.isMember && self.isAdmin && !contact.isSelf ?
                   <Link
-                    role="button"
                     to="/team/remove"
                     state={{ userId: contact.userId }}
                     title="Remove member from team"

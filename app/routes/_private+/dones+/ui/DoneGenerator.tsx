@@ -5,7 +5,7 @@ import { randomElement } from "lib/randomElement"
 import { useRef, useState } from "react"
 import { Dialog } from "ui/Dialog"
 import { RadioGroup } from "ui/RadioGroup"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { useDones } from "../hooks/useDones"
 
 export const DoneGenerator = ({ className = "" }: Props) => {
@@ -72,7 +72,7 @@ export const DoneGenerator = ({ className = "" }: Props) => {
 
   return (
     <div>
-      <button
+      <Button
         className={className}
         onClick={() => {
           console.log("clicked")
@@ -80,7 +80,7 @@ export const DoneGenerator = ({ className = "" }: Props) => {
         }}
       >
         Generate data
-      </button>
+      </Button>
       <Dialog
         isOpen={isOpen}
         title="Generate dummy data"
@@ -123,12 +123,10 @@ export const DoneGenerator = ({ className = "" }: Props) => {
         }
         buttons={
           <>
-            <button className={button()} onClick={onCancel}>
-              Cancel
-            </button>
-            <button ref={okButtonRef} className={button({ intent: "primary" })} onClick={onConfirm}>
+            <Button onClick={onCancel}>Cancel</Button>
+            <Button ref={okButtonRef} intent="primary" onClick={onConfirm}>
               OK
-            </button>
+            </Button>
           </>
         }
       />

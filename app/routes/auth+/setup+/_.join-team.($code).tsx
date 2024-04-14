@@ -9,7 +9,7 @@ import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
 import { Contact, SharedState } from "types/types"
 import { ErrorScreen } from "ui/ErrorScreen"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 
 export default function JoinTeam() {
   const { userName, updateLocalState } = useLocalState()
@@ -102,12 +102,14 @@ export default function JoinTeam() {
 
         <p>You've clicked an invitation link to join a team.</p>
         <p>
-          <button
+          <Button
             onClick={() => joinWithCode(invitationCodeFromUrl)}
-            className={cx(button({ size: "lg", intent: "primary" }), "justify-stretch")}
+            intent="primary"
+            size="md"
+            className="justify-stretch"
           >
             Join
-          </button>
+          </Button>
         </p>
       </div>
       // Show input for entering invitation code

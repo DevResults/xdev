@@ -3,7 +3,7 @@ import { parse } from "csv-parse/sync"
 import { useTeam } from "hooks/useTeam"
 import { DoneData } from "types/types"
 import { Dialog } from "ui/Dialog"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { useDones } from "../hooks/useDones"
 
 export const DoneImporter = () => {
@@ -68,13 +68,13 @@ export const DoneImporter = () => {
 
   return (
     <>
-      <button
+      <Button
         onClick={() => {
           setIsOpen(true)
         }}
       >
         Import data
-      </button>
+      </Button>
       <Dialog
         isOpen={isOpen}
         title="Import data"
@@ -107,16 +107,14 @@ export const DoneImporter = () => {
         }
         buttons={
           <>
-            <button className={button()} onClick={onCancel}>
-              Cancel
-            </button>
-            <button
+            <Button onClick={onCancel}>Cancel</Button>
+            <Button
               onClick={onImport}
-              className={button({ intent: "primary" })}
+              intent="primary"
               disabled={dones.length === 0 || errors.length > 0}
             >
               Import
-            </button>
+            </Button>
           </>
         }
       />

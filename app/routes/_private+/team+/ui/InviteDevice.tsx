@@ -2,7 +2,7 @@ import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useAuth } from "context/auth/useAuth"
 import { useState } from "react"
 import { Dialog } from "ui/Dialog"
-import { button } from "ui/cva/button"
+import { Button } from "@ui/button"
 import { CopyCode } from "./CopyCode"
 
 export const InviteDevice = () => {
@@ -22,14 +22,14 @@ export const InviteDevice = () => {
 
   return (
     <>
-      <button
+      <Button
         onClick={() => {
           setIsOpen(true)
           inviteDevice()
         }}
       >
         Add device
-      </button>
+      </Button>
       <Dialog
         isOpen={isOpen}
         title={`Add device`}
@@ -42,9 +42,9 @@ export const InviteDevice = () => {
         }
         buttons={
           <>
-            <button onClick={onCancel} className={button({ intent: "primary" })}>
+            <Button onClick={onCancel} intent="primary">
               Done
-            </button>
+            </Button>
           </>
         }
       />

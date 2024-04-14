@@ -1,10 +1,9 @@
 import { LocalDate } from "@js-joda/core"
+import { Button } from "@ui/button"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
-import { twMerge } from "tailwind-merge"
-import { button } from "ui/cva/button"
 
 export const WeekNav = () => {
   const week = useSelectedWeek()
@@ -22,36 +21,38 @@ export const WeekNav = () => {
   useNavigationHotkey("p,j,pageup", prev)
   useNavigationHotkey("n,k,pagedown", next)
 
-  const buttonStyle = twMerge(button(), "px-4")
   return (
-    <div className="flex flex-row my-2 gap-2 items-stretch">
-      <NavLink
-        className={buttonStyle}
-        title="Previous week (p)"
-        relative="path"
-        to={prev}
-        children={<IconCaretLeftFilled className="size-4" />}
-      />
-      <NavLink
-        className={buttonStyle}
-        title="Today (t)"
-        relative="path"
-        to={current}
-        children={
-          <>
-            <IconCalendarDue className="size-4" />
-            <span>Today</span>
-          </>
-        }
-      />
-      <NavLink
-        className={buttonStyle}
-        title="Next week (n)" //
-        relative="path"
-        to={next}
-        children={<IconCaretRightFilled className="size-4" />}
-      />
-      <span className="mx-2 text-xl tracking-tight font-serif">{formatDateRange(start, end)}</span>
+    <div className="my-2 flex flex-row items-stretch gap-2">
+      <Button asChild className="px-4">
+        <NavLink
+          title="Previous week (p)"
+          relative="path"
+          to={prev}
+          children={<IconCaretLeftFilled className="size-4" />}
+        />
+      </Button>
+      <Button asChild className="px-4">
+        <NavLink
+          title="Today (t)"
+          relative="path"
+          to={current}
+          children={
+            <>
+              <IconCalendarDue className="size-4" />
+              <span>Today</span>
+            </>
+          }
+        />
+      </Button>
+      <Button asChild className="px-4">
+        <NavLink
+          title="Next week (n)" //
+          relative="path"
+          to={next}
+          children={<IconCaretRightFilled className="size-4" />}
+        />
+      </Button>
+      <span className="mx-2 font-serif text-xl tracking-tight">{formatDateRange(start, end)}</span>
     </div>
   )
 }

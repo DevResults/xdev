@@ -1,4 +1,3 @@
-import cx from "classnames"
 import { by } from "lib/by"
 import { ExtendedContact } from "types/types"
 import { button } from "ui/cva/button"

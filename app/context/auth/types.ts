@@ -5,19 +5,19 @@ import { Repo } from "./Repo"
 export type AuthSetupInfo = JoinTeamInfo | LinkDeviceInfo | CreateTeamInfo
 
 export type JoinTeamInfo = {
-  action: "join-team"
+  action: "join"
   userName: string
   invitationCode: string
 }
 
 export type LinkDeviceInfo = {
-  action: "link-device"
+  action: "link"
   userName: string
   invitationCode: string
 }
 
 export type CreateTeamInfo = {
-  action: "create-team"
+  action: "create"
   userName: string
   teamName: string
 }

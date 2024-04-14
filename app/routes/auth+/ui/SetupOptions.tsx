@@ -6,19 +6,19 @@ export const SetupOptions = () => {
       icon: <div className="-rotate-15 transform">💌</div>,
       label: "Have an invitation code?",
       buttonText: "Join a team",
-      target: "/auth/setup/join-team",
+      target: "/auth/setup/join",
     },
     {
       icon: <div className="rotate-12 transform">📱</div>,
       label: "Already joined on another device?",
       buttonText: "Link this device",
-      target: "/auth/setup/link-device",
+      target: "/auth/setup/link",
     },
     {
       icon: "🙋",
       label: "Starting something new?",
       buttonText: "Create a team",
-      target: "/auth/setup/create-team",
+      target: "/auth/setup/create",
     },
   ]
 

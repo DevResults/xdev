@@ -6,7 +6,6 @@ const meta: Meta<typeof UserNameForm> = {
   component: UserNameForm,
   args: {
     onSubmit: () => {},
-    onChange: () => {},
   },
   decorators: [withRouter],
 }

@@ -1,34 +1,65 @@
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@ui/button"
-import { Field, FieldGroup, Label } from "ui/Fieldset"
-import { Input } from "ui/Input"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@ui/form"
+import { Input } from "@ui/input"
+import { useForm, type SubmitHandler } from "react-hook-form"
 import { Munge } from "ui/Munge"
-import { button } from "ui/cva/button"
+import { z } from "zod"
 
-export const UserNameForm = ({ onSubmit, onChange, userName }: Props) => {
+export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
+  const form = useForm<Schema>({
+    resolver: zodResolver(schema),
+    defaultValues: { n: userName },
+  })
+
   return (
-    <form className="" onSubmit={onSubmit} autoComplete="off">
-      <h2>Welcome to XDev</h2>
-      <FieldGroup>
-        <Field>
-          <Label>
-            Enter your <Munge>name</Munge> to get started
-          </Label>
-          <Input autoComplete="off" autoFocus={true} value={userName} onChange={onChange} />
-        </Field>
-        <Button
-          type="submit"
-          color="blue"
-          className={cx(button({ intent: "primary" }), "justify-center sm:justify-stretch")}
-        >
-          Continue
-        </Button>
-      </FieldGroup>
-    </form>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <Card className="max-w-sm">
+          <CardHeader>
+            <CardTitle>Welcome to XDev</CardTitle>
+            <CardDescription>
+              Enter your <Munge>name</Munge> to get started.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <FormField
+              control={form.control}
+              name="n"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="sr-only">
+                    <Munge>Name</Munge>
+                  </FormLabel>
+                  <FormControl>
+                    <Input autoFocus {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </CardContent>
+          <CardFooter>
+            <Button type="submit" intent="primary" size="md" className="grow justify-center">
+              Continue
+            </Button>
+          </CardFooter>
+        </Card>
+      </form>
+    </Form>
   )
 }
 
+const schema = z.object({
+  // if we call this 'userName', 1password picks it up
+  n: z.string().min(2, {
+    message: "Name must be at least 2 characters.",
+  }),
+})
+type Schema = z.infer<typeof schema>
+
 type Props = {
-  onSubmit: (e: React.FormEvent) => void
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-  userName: string
+  userName?: string
+  onSubmit: SubmitHandler<Schema>
 }

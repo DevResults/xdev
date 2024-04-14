@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@ui/card"
 
 export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
   return !confirmed ?
-      <Card className="max-w-lg overflow-clip border-danger-700">
+      <Card className="w-full max-w-lg overflow-clip border-danger-700">
         <CardHeader className="bg-danger-700 text-white">
           <CardTitle className="flex flex-row items-center">
             <div className="flex-shrink-0">
@@ -33,7 +33,7 @@ export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
           </>
         </CardFooter>
       </Card>
-    : <Card className="max-w-xs ">
+    : <Card className="w-full max-w-xs ">
         <CardHeader className="text-center">You've been signed out.</CardHeader>
         <CardFooter className="justify-center">
           <Button asChild size="md" intent="primary">

@@ -14,9 +14,9 @@ export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
   })
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <Card className="max-w-sm">
+    <Card className="w-full max-w-sm">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
           <CardHeader>
             <CardTitle>Welcome to XDev</CardTitle>
             <CardDescription>
@@ -45,9 +45,9 @@ export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
               Continue
             </Button>
           </CardFooter>
-        </Card>
-      </form>
-    </Form>
+        </form>
+      </Form>
+    </Card>
   )
 }
 

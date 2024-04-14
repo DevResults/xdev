@@ -11,7 +11,7 @@ export function InviteMemberDialog({ afterLeave, contact, invitationCode }: Prop
 
   if (!invitationCode) return null
 
-  const url = `${window.location.origin}/setup/join-team/${invitationCode}`
+  const url = `${window.location.origin}/setup/join/${invitationCode}`
   return (
     <Dialog
       isOpen={isOpen}

@@ -1,15 +1,14 @@
 import { useLocalState } from "hooks/useLocalState"
-import { SignoutWarning } from "./ui/SignoutWarning"
-import { SignoutConfirmation } from "./ui/SignoutConfirmation"
+import { Signout } from "./ui/Signout"
 
-export default function SignOut() {
+export default function SignOutPage() {
   const { shareId, signOut } = useLocalState()
-  const [showWarning, setShowWarning] = useState(true)
+  const [confirmed, setConfirmed] = useState(false)
 
   // hooks ↑
 
   const onConfirm = () => {
-    setShowWarning(false)
+    setConfirmed(true)
 
     // remove our user & device info from local storage
     signOut()
@@ -19,5 +18,5 @@ export default function SignOut() {
     indexedDB.deleteDatabase("automerge")
   }
 
-  return showWarning ? <SignoutWarning onConfirm={onConfirm} /> : <SignoutConfirmation />
+  return <Signout confirmed={confirmed} onConfirm={onConfirm} />
 }

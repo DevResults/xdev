@@ -33,6 +33,7 @@
     "@automerge/automerge-repo-storage-nodefs": "^1.1.2",
     "@headlessui/react": "2.0.0-alpha.4",
     "@herbcaudill/eventemitter42": "^0.3.1",
+    "@hookform/resolvers": "^3.3.4",
     "@ibm/plex": "^6.4.0",
     "@iconify-json/tabler": "^1.1.105",
     "@js-joda/core": "^5.6.1",
@@ -43,6 +44,7 @@
     "@localfirst/auth-syncserver": "^5.6.0",
     "@localfirst/crypto": "^5.6.0",
     "@playwright/test": "^1.42.0",
+    "@radix-ui/react-label": "^2.0.2",
     "@radix-ui/react-slot": "^1.0.2",
     "@remix-run/node": "^2.8.0",
     "@remix-run/react": "^2.8.0",
@@ -58,6 +60,7 @@
     "dexie-react-hooks": "^1.1.7",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-hook-form": "^7.51.3",
     "react-hotkeys-hook": "^4.5.0",
     "react-qr-code": "^2.0.12",
     "react-router-dom": "^6.22.1",
@@ -70,7 +73,8 @@
     "workbox-core": "^7.0.0",
     "workbox-precaching": "^7.0.0",
     "workbox-routing": "^7.0.0",
-    "workbox-strategies": "^7.0.0"
+    "workbox-strategies": "^7.0.0",
+    "zod": "^3.22.4"
   },
   "devDependencies": {
     "@remix-run/dev": "^2.8.0",

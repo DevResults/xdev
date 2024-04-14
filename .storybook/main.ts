@@ -2,10 +2,19 @@ import type { StorybookConfig } from "@storybook/react-vite"
 import fs from "fs"
 import path from "path"
 
+const stories = getUiDirs().flatMap(dir => {
+  return [
+    {
+      titlePrefix: getTitlePrefix(dir),
+      directory: `${dir}/stories`,
+    },
+  ]
+})
+
+console.log(stories)
+
 export default {
-  stories: getUiDirs().flatMap(dir => {
-    return [`${dir}/stories/*.stories.@(js|jsx|mjs|ts|tsx)`]
-  }),
+  stories,
   addons: [
     "@storybook/addon-links",
     "@storybook/addon-essentials",
@@ -33,4 +42,26 @@ function getUiDirs(dir: string = path.join(__dirname, "../app")): string[] {
     .map(dir => path.relative(__dirname, fullPath(dir)))
   const otherDirs = dirs.filter(dir => dir.name !== "ui")
   return uiDirs.concat(otherDirs.flatMap(subDir => getUiDirs(fullPath(subDir))))
+}
+
+function getParent(dir: string) {
+  return path.basename(path.dirname(dir))
+}
+
+function stripPunctuation(str: string) {
+  return str.replace(/[^\w\s]/g, "")
+}
+
+function titleCase(str: string) {
+  return str
+    .split(" ")
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ")
+}
+
+function getTitlePrefix(dir: string) {
+  const parent = getParent(dir)
+  const title = titleCase(stripPunctuation(parent)).replace("App", "App UI")
+
+  return `Components/${title}`
 }

@@ -1,7 +1,6 @@
+import { Button } from "@ui/button"
 import clipboard from "clipboardy"
 import { useState } from "react"
-import { Button } from "@ui/button"
-import { twMerge } from "tailwind-merge"
 
 type Props = {
   label?: string
@@ -12,7 +11,17 @@ type Props = {
 export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props) => {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="flex flex-row " onClick={() => setCopied(false)}>
+    <div
+      title={label}
+      className="flex cursor-pointer flex-row"
+      onClick={e => {
+        e.stopPropagation()
+        clipboard.write(code)
+        const button = e.target as HTMLButtonElement
+        button.blur()
+        setCopied(true)
+      }}
+    >
       <pre
         className={cx(
           "flex-grow overflow-hidden whitespace-nowrap",
@@ -24,13 +33,6 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
       <Button
         intent={copied ? "success" : "neutral"}
         className="rounded-l-none focus:ring-neutral-500/10 focus:ring-offset-1"
-        onClick={e => {
-          e.stopPropagation()
-          clipboard.write(code)
-          const button = e.target as HTMLButtonElement
-          button.blur()
-          setCopied(true)
-        }}
         children={
           copied ?
             <>

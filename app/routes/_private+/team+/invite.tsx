@@ -19,7 +19,7 @@ export default function InviteMember() {
 
   return (
     <InviteMemberDialog
-      afterLeave={() => navigate("..")}
+      onClose={() => navigate("..")}
       contact={contact}
       invitationCode={invitationCode}
     />
@@ -27,7 +27,8 @@ export default function InviteMember() {
 }
 
 export type Props = {
-  afterLeave: () => void
+  onClose: () => void
   contact: Contact
   invitationCode?: string
+  defaultOpen?: boolean
 }

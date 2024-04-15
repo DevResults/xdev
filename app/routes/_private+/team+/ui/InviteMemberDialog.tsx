@@ -1,3 +1,4 @@
+import { Button } from "@ui/button"
 import {
   Dialog,
   DialogContent,
@@ -5,12 +6,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@ui/dialog"
-import { CopyCode } from "./CopyCode"
-import { Button } from "@ui/button"
 import { Props } from "../invite"
-import { set } from "react-hook-form"
+import { CopyCode } from "./CopyCode"
 
 export function InviteMemberDialog({
   onClose,

@@ -87,6 +87,11 @@ const DialogDescription = React.forwardRef<
 ))
 DialogDescription.displayName = DialogPrimitive.Description.displayName
 
+const DialogBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn("pt-4", className)} {...props} />
+)
+DialogBody.displayName = DialogPrimitive.Description.displayName
+
 export {
   Dialog,
   DialogPortal,
@@ -98,4 +103,5 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
+  DialogBody,
 }

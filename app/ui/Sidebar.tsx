@@ -8,16 +8,16 @@ export function Sidebar({ close }: { close?: () => void }) {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
-    { name: "Dones", to: "/dones/me", icon: IconDiscountCheck },
+    { name: "Dones", to: "/dones/me", icon: IconCircleCheck },
     // { name: "Cadence", to: "/cadence", icon: IconRun },
     { name: "Hours", to: "/hours", icon: IconCalendarSmile },
     // { name: "Weekly", to: "/weekly", icon: IconListCheck },
   ]
 
   const userNavigation: NavItem[] = [
+    { name: "Profile", to: "/profile", icon: IconUserCircle },
     { name: "Settings", to: "/settings", icon: IconAdjustments },
     { name: "Team", to: "/team", icon: IconUsersGroup },
-    { name: "Profile", to: "/profile", icon: IconUser },
     { name: "Sign out", to: "/auth/signout", icon: IconLogout2 },
   ]
 

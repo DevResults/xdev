@@ -1,5 +1,4 @@
 import { useTeam } from "hooks/useTeam"
-import { Contact } from "types/types"
 import { useInvitationGenerator } from "./hooks/useInvitationGenerator"
 import { InviteMemberDialog } from "./ui/InviteMemberDialog"
 
@@ -24,11 +23,4 @@ export default function InviteMember() {
       invitationCode={invitationCode}
     />
   )
-}
-
-export type Props = {
-  onClose: () => void
-  contact: Contact
-  invitationCode?: string
-  defaultOpen?: boolean
 }

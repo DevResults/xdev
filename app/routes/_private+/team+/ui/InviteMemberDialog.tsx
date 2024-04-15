@@ -1,13 +1,13 @@
 import { Button } from "@ui/button"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { Props } from "../invite"
+import { Contact } from "types/types"
 import { CopyCode } from "./CopyCode"
 
 export function InviteMemberDialog({
@@ -53,4 +53,11 @@ export function InviteMemberDialog({
       </DialogContent>
     </Dialog>
   )
+}
+
+export type Props = {
+  onClose: () => void
+  contact: Contact
+  invitationCode?: string
+  defaultOpen?: boolean
 }

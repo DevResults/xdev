@@ -5,16 +5,7 @@ const meta = {
   component: Button,
   parameters: {
     layout: "centered",
-    controls: { expanded: false, exclude: ["children", "className"] },
   },
-  argTypes: {
-    children: { control: false },
-    intent: {
-      control: { options: ["neutral", "primary", "danger"], type: "inline-radio" },
-    },
-    size: { options: ["xs", "sm", "md", "lg"], control: { type: "inline-radio" } },
-  },
-  tags: ["autodocs"],
   decorators: [
     Story => (
       <div className="min-h-[4em]">

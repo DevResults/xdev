@@ -1,4 +1,3 @@
-import forms from "@tailwindcss/forms"
 import type { Config } from "tailwindcss"
 import colors from "tailwindcss/colors"
 
@@ -9,7 +8,6 @@ const condensed = "IBM Plex Sans Condensed"
 const serif = "IBM Plex Serif"
 
 const config: Config = {
-  plugins: [forms()],
   content: ["./**/*.{html,tsx,ts}"],
   theme: {
     extend: {

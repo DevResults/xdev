@@ -6,7 +6,7 @@ import { cn } from "@ui/utils"
 
 const buttonVariants = cva(
   [
-    "inline-flex gap-1 items-center rounded-lg leading-tight whitespace-nowrap",
+    "inline-flex gap-1 items-center justify-center rounded-lg leading-tight whitespace-nowrap",
     "font-medium",
     "transition-all",
     "focus:outline-none focus:ring-2 focus:ring-offset-2",

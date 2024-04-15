@@ -5,7 +5,7 @@ import * as prettier from "prettier"
 const __dirname = path.dirname(new URL(import.meta.url).pathname)
 
 const inputFile = path.join(__dirname, "..", "node_modules/@iconify-json/tabler/icons.json")
-const outputFile = path.join(__dirname, "..", "icons.d.ts")
+const outputFile = path.join(__dirname, "..", "app/types/icons.d.ts")
 
 // Read and parse the icons.json file
 const iconsJson = fs.readFileSync(inputFile, "utf-8")

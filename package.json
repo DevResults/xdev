@@ -5,23 +5,29 @@
   "type": "module",
   "scripts": {
     "build": "remix vite:build",
+    "build-storybook": "storybook build",
     "dev": "run-p dev:open dev:syncserver",
+    "dev:open": "pnpm dev:start --open",
+    "dev:start": "remix vite:dev --port 3000 --host",
+    "dev:syncserver": "cross-env DEBUG=localfirst*,automerge* NODE_ENV=development node ./scripts/syncserver.js",
+    "icon-types": "node ./scripts/generate-icon-types.js",
+    "linklocal": "node ./scripts/link-local.js",
+    "lint": "xo",
+    "preinstall": "npx only-allow pnpm",
     "preview": "vite preview --port 3000",
     "start": "npx sirv-cli build/client/ --single --port 3000",
-    "preinstall": "npx only-allow pnpm",
-    "dev:start": "remix vite:dev --port 3000 --host",
-    "dev:open": "pnpm dev:start --open",
-    "dev:syncserver": "cross-env DEBUG=localfirst*,automerge* NODE_ENV=development node ./scripts/syncserver.js",
-    "linklocal": "node ./scripts/link-local.js",
-    "unlinklocal": "node ./scripts/link-local.js --unlink",
-    "lint": "xo",
+    "storybook": "storybook dev -p 6006",
     "test": "vitest",
     "test:pw": "cross-env DEBUG=localfirst*,automerge* pnpm playwright test --project=chromium",
+    "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui",
     "test:pw:log": "pnpm test:pw 2>&1 | node ./scripts/clean-log.js > ./logs/log.txt && code ./logs/log.txt",
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
-    "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "unlinklocal": "node ./scripts/link-local.js --unlink"
+  },
+  "eslintConfig": {
+    "extends": [
+      "plugin:storybook/recommended"
+    ]
   },
   "dependencies": {
     "@automerge/automerge": "^2.1.10",
@@ -35,7 +41,7 @@
     "@herbcaudill/eventemitter42": "^0.3.1",
     "@hookform/resolvers": "^3.3.4",
     "@ibm/plex": "^6.4.0",
-    "@iconify-json/tabler": "^1.1.105",
+    "@iconify-json/tabler": "^1.1.110",
     "@js-joda/core": "^5.6.1",
     "@js-joda/locale_en-us": "^4.8.11",
     "@js-joda/timezone": "^2.18.2",
@@ -122,19 +128,14 @@
     "vitest": "^1.5.0",
     "xo": "^0.57.0"
   },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "pnpm": {
     "overrides": {
       "@vitejs/plugin-react": "^4.2.1",
       "esbuild": "^0.20.1",
       "rollup": "^4.12.0"
     }
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "eslintConfig": {
-    "extends": [
-      "plugin:storybook/recommended"
-    ]
   }
 }

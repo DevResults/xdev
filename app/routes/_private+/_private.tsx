@@ -1,11 +1,8 @@
-import { DbProvider } from "context/db/DbProvider"
+import { Drawer, DrawerContent } from "@ui/drawer"
 import { AuthContextProvider } from "context/auth/AuthContextProvider"
-import { Backdrop } from "ui/Backdrop"
+import { DbProvider } from "context/db/DbProvider"
 import { Sidebar } from "ui/Sidebar"
-import { Fade } from "ui/transitions/Fade"
-import { Slide } from "ui/transitions/Slide"
-import * as Headless from "@headlessui/react"
-import { Drawer, DrawerContent, DrawerBody, DrawerFooter } from "@ui/drawer"
+
 export default function Private() {
   return (
     <Layout>

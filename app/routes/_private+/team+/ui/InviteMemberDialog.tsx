@@ -37,14 +37,14 @@ export function InviteMemberDialog({
         <DialogHeader>
           <DialogTitle>Invite member</DialogTitle>
         </DialogHeader>
-        <DialogDescription>
+        <DialogBody>
           <div className="flex flex-col space-y-4">
             <p>Copy this code and send it to {contact.firstName}.</p>
             <CopyCode label="Copy code" labelAfter="Code copied" code={invitationCode} />
             <p>Or, you can send {contact.firstName} this link.</p>
             <CopyCode label="Copy link" labelAfter="Link copied" code={url} />
           </div>
-        </DialogDescription>
+        </DialogBody>
         <DialogFooter>
           <Button intent="primary" size="md" onClick={() => setIsOpen(false)}>
             Done

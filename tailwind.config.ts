@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss"
+import tailwindAnimate from "tailwindcss-animate"
 import colors from "tailwindcss/colors"
 
 const emoji = "Segoe UI Emoji"
@@ -8,6 +9,7 @@ const condensed = "IBM Plex Sans Condensed"
 const serif = "IBM Plex Serif"
 
 const config: Config = {
+  plugins: [tailwindAnimate],
   content: ["./**/*.{html,tsx,ts}"],
   theme: {
     extend: {

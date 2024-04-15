@@ -1,4 +1,5 @@
 import * as Headless from "@headlessui/react"
+import { Label } from "@ui/label"
 
 export function RadioGroup<T extends string | number | boolean>({
   label,
@@ -17,7 +18,7 @@ export function RadioGroup<T extends string | number | boolean>({
       className="flex flex-row items-center space-x-2"
     >
       {/* label */}
-      <Headless.RadioGroup.Label className="w-1/5 pr-2" children={label} />
+      <Label className="w-1/5 pr-2" children={label} />
 
       {/* options */}
       <div className="isolate inline-flex ">
@@ -25,27 +26,30 @@ export function RadioGroup<T extends string | number | boolean>({
           const option = typeof o === "string" ? { value: o, label: o } : o
           const { value, label = value.toString() } = option
           return (
-            <Headless.RadioGroup.Option key={i} value={value}>
-              {({ checked }) => (
-                <span
-                  className={cx([
-                    "relative inline-flex cursor-pointer items-center border border-neutral-300 bg-white px-3 py-1 text-sm font-medium",
-                    "focus:z-10 focus:border-primary-700 focus:outline-none focus:ring-1 focus:ring-primary-700",
-                    // first item
-                    { "rounded-r-md": i === options.length - 1 },
-                    // items after the first
-                    { "-ml-px": i > 0 },
-                    // last item
-                    { "rounded-l-md": i === 0 },
-                    // selected
-                    { "bg-neutral-100 text-black": checked },
-                    // hover (unselected)
-                    { "hover:bg-neutral-50 hover:text-black ": !checked },
-                  ])}
-                >
-                  {label}
-                </span>
-              )}
+            <Headless.RadioGroup.Option
+              key={i}
+              value={value}
+              className={({ checked }) =>
+                cx([
+                  "relative inline-flex cursor-pointer items-center border  px-3 py-1 text-sm text-zinc-700",
+                  // focused
+                  "focus:z-20 focus:border-primary-700 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary-700 ",
+                  // first item
+                  { "rounded-r-md": i === options.length - 1 },
+                  // items after the first
+                  { "-ml-px": i > 0 },
+                  // last item
+                  { "rounded-l-md": i === 0 },
+                  // selected
+                  { "z-10 border-neutral-400 bg-neutral-100 font-medium text-black": checked },
+                  // unselected
+                  { "border-neutral-300": !checked },
+                  // unselected (hover)
+                  { "hover:bg-neutral-50 hover:text-black": !checked },
+                ])
+              }
+            >
+              {label}
             </Headless.RadioGroup.Option>
           )
         })}

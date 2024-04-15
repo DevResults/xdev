@@ -3,7 +3,7 @@ import { NavItem } from "types/types"
 import { Avatar } from "ui/Avatar"
 import { Loading } from "ui/Loading"
 
-export function Sidebar() {
+export function Sidebar({ close }: { close?: () => void }) {
   const { self } = useTeam()
   if (self === undefined) return <Loading />
 
@@ -33,22 +33,23 @@ export function Sidebar() {
 
       {/* app navigation */}
       <div className="grow">
-        <NavLinks items={navigation} />
+        <NavLinks items={navigation} close={close} />
       </div>
 
       {/* user navigation (bottom of sidebar) */}
-      <NavLinks items={userNavigation} />
+      <NavLinks items={userNavigation} close={close} />
     </aside>
   )
 }
 
-const NavLinks = ({ items }: { items: NavItem[] }) => {
+const NavLinks = ({ items, close }: { items: NavItem[]; close?: () => void }) => {
   return (
     <nav>
       <ul role="list" className="flex-col gap-y-2">
         {items.map(item => (
           <li key={item.to} className="py-2">
             <NavLink
+              onClick={close}
               to={item.to}
               className={({ isActive }) =>
                 cx("flex items-center border-l-4 px-2 text-sm leading-6", {

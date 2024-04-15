@@ -19,7 +19,7 @@ const config: Config = {
       },
       colors: {
         primary: colors.blue,
-        neutral: colors.neutral,
+        neutral: colors.zinc,
         success: colors.green,
         warning: colors.orange,
         danger: colors.red,

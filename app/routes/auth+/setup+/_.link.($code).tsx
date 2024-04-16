@@ -1,10 +1,10 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { InvitationForm } from "context/auth/InvitationForm"
 import { createDevice } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
+import { InvitationForm } from "../ui/InvitationForm"
 
 export default function AuthorizeDevice() {
   const { userName, updateLocalState } = useLocalState()

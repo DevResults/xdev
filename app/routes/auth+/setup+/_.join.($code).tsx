@@ -1,6 +1,5 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import { AuthError, AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
-import { InvitationForm } from "context/auth/InvitationForm"
 import { createDevice } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
@@ -10,6 +9,7 @@ import { withTimeout } from "lib/withTimeout"
 import { Contact, SharedState } from "types/types"
 import { ErrorScreen } from "ui/ErrorScreen"
 import { Button } from "@ui/button"
+import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
   const { userName, updateLocalState } = useLocalState()

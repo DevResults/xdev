@@ -1,15 +1,13 @@
 import type { Preview } from "@storybook/react"
 import "../app/index.css"
 import "@ibm/plex/css/ibm-plex.css"
+import { withRouter } from "storybook-addon-remix-react-router"
 
 const preview: Preview = {
+  decorators: [withRouter],
   parameters: {
-    actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
+      exclude: ["children", "className", "asChild", "onSubmit"],
     },
   },
 }

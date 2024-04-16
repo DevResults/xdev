@@ -55,6 +55,7 @@
     "@radix-ui/react-slot": "^1.0.2",
     "@remix-run/node": "^2.8.0",
     "@remix-run/react": "^2.8.0",
+    "@storybook/manager-api": "^8.0.8",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@uidotdev/usehooks": "^2.4.1",

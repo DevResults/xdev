@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { withRouter } from "storybook-addon-remix-react-router"
 import { ExtendedContact } from "types/types"
 import { TeamMembers } from "../TeamMembers"
 import { storyContact } from "./storyContact"
@@ -7,10 +6,8 @@ import { storyContact } from "./storyContact"
 const meta: Meta<typeof TeamMembers> = {
   component: TeamMembers,
   parameters: {
-    controls: { include: [] },
+    controls: { disable: true },
   },
-  args: {},
-  decorators: [withRouter],
 }
 
 export default meta

@@ -57,7 +57,6 @@ function titleCase(str: string) {
 
 function getTitlePrefix(dir: string) {
   const parent = getParent(dir)
-  const title = titleCase(stripPunctuation(parent)).replace("App", "App UI")
-
+  const title = titleCase(stripPunctuation(parent)).replace("App", "")
   return `Components/${title}`
 }

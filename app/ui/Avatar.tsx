@@ -1,36 +1,17 @@
 import { ExtendedContact } from "types/types"
+import { Avatar as _Avatar, AvatarImage, AvatarFallback, type AvatarSize } from "@ui/avatar"
 
 export function Avatar({ className = "", size = "md", contact }: Props) {
   return (
-    <span
-      title={contact.fullName}
-      className={cx(
-        "overflow-hidden rounded-lg border border-white",
-        "flex content-center items-center justify-center bg-neutral-500 font-extrabold text-white",
-        sizeStyles[size],
-        className,
-      )}
-    >
-      {
-        contact.avatarUrl.length ?
-          // display avatar
-          <img src={contact.avatarUrl} />
-          // display initial
-        : contact.firstName.slice(0, 1).toLocaleUpperCase()
-      }
-    </span>
+    <_Avatar size={size} className={className}>
+      <AvatarImage src={contact.avatarUrl} />
+      <AvatarFallback>{contact.firstName.slice(0, 1).toLocaleUpperCase()}</AvatarFallback>
+    </_Avatar>
   )
-}
-
-const sizeStyles = {
-  xs: "w-6 h-6",
-  sm: "w-7 h-7",
-  md: "w-9 h-9",
-  lg: "w-12 h-12",
 }
 
 type Props = {
   className?: string
-  size?: keyof typeof sizeStyles
+  size?: AvatarSize
   contact: ExtendedContact
 }

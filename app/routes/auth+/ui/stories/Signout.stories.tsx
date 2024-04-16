@@ -1,18 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { withRouter } from "storybook-addon-remix-react-router"
 import { Signout } from "../Signout"
-import { CenterOnScreen } from "ui/CenterOnScreen"
 
 const meta: Meta<typeof Signout> = {
   component: Signout,
-  decorators: [
-    withRouter,
-    Story => (
-      <CenterOnScreen>
-        <Story />
-      </CenterOnScreen>
-    ),
-  ],
+  parameters: { layout: "centered" },
 }
 
 export default meta

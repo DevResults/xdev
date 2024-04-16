@@ -4,10 +4,6 @@ import { Button } from "../shadcn/button"
 const meta = {
   component: Button,
   parameters: { layout: "centered" },
-  argTypes: {
-    intent: { options: ["neutral", "primary", "danger"], control: { type: "inline-radio" } },
-    size: { options: ["xs", "sm", "md", "lg"], control: { type: "inline-radio" } },
-  },
 } satisfies Meta<typeof Button>
 
 export default meta

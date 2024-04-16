@@ -33,7 +33,7 @@ export const TeamMembers = ({
               <div className="">
                 {contact.isMember ?
                   canChangeAdminStatus ?
-                    <Button
+                    <button
                       disabled={!self.isAdmin || contact.isSelf}
                       onClick={() => {
                         if (contact.isAdmin) onDemote(contact.userId)
@@ -129,8 +129,6 @@ export const TeamMembers = ({
     </>
   )
 }
-
-type InvitationStatus = "NOT_INVITED" | "PENDING" | "REVOKED" | "EXPIRED"
 
 type Props = {
   self?: ExtendedContact

@@ -1,6 +1,6 @@
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { Likes } from "./Likes"
-import { useAuth } from "context/auth/useAuth"
+import { useAuth } from "hooks/useAuth"
 import { DoneData } from "types/types"
 
 export function DoneDisplay({ className = "", doneId }: Props) {

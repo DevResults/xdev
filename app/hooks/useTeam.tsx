@@ -2,7 +2,7 @@ import { useDocuments } from "@automerge/automerge-repo-react-hooks"
 import { by } from "lib/by"
 import { Contact, ExtendedContact } from "types/types"
 import { useRootDocument } from "hooks/useRootDocument"
-import { useAuth } from "../context/auth/useAuth"
+import { useAuth } from "./useAuth"
 import { Member } from "@localfirst/auth"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
 

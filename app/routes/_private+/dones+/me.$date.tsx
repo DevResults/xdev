@@ -1,5 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { useAuth } from "context/auth/useAuth"
+import { useAuth } from "hooks/useAuth"
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useDones } from "./hooks/useDones"

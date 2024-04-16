@@ -7,8 +7,6 @@ import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
 import { Contact, SharedState } from "types/types"
-import { ErrorScreen } from "ui/ErrorScreen"
-import { Button } from "@ui/button"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
@@ -39,11 +37,10 @@ export default function JoinTeam() {
       await auth.addInvitation({ shareId, invitationSeed, userName })
     } catch (error) {
       if (error instanceof AuthError) {
-        const { message, name } = error
+        const { name } = error
         switch (name as AuthErrorType) {
           case "INVALID_INVITATION_CODE": {
             setError("That invitation code didn't work! Did you enter it correctly?")
-            break
           }
         }
       } else throw error
@@ -90,28 +87,16 @@ export default function JoinTeam() {
 
   return invitationCodeFromUrl ?
       // Take invitation code from URL & confirm
-      <div
-        className={cx(
-          "m-auto", //
-          "flex flex-col items-center gap-4 space-y-2",
-        )}
-      >
-        <div className="text-5xl">
-          <div className="inline-block -rotate-15 transform align-text-bottom">💌</div>
-        </div>
-
-        <p>You've clicked an invitation link to join a team.</p>
-        <p>
-          <Button
-            onClick={() => joinWithCode(invitationCodeFromUrl)}
-            intent="primary"
-            size="md"
-            className="justify-stretch"
-          >
-            Join
-          </Button>
-        </p>
-      </div>
-      // Show input for entering invitation code
-    : <InvitationForm heading="Join a team" error={error} onSubmit={joinWithCode} />
+      <InvitationForm
+        heading="Join a team"
+        error={error}
+        invitationCode={invitationCodeFromUrl}
+        readOnly={true}
+        onSubmit={() => joinWithCode(invitationCodeFromUrl)}
+      /> // Show input for entering invitation code
+    : <InvitationForm
+        heading="Join a team"
+        error={error}
+        onSubmit={({ invitationCode }) => joinWithCode(invitationCode)}
+      />
 }

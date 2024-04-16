@@ -14,7 +14,7 @@ export default {
   addons: [
     "@storybook/addon-links",
     { name: "@storybook/addon-essentials", options: { actions: false } },
-    // "@storybook/addon-interactions",
+    "@storybook/addon-interactions",
     "storybook-addon-remix-react-router",
   ],
   framework: {

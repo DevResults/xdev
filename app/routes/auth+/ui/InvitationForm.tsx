@@ -1,53 +1,108 @@
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@ui/form"
+import { Input } from "@ui/input"
+import { useForm, type SubmitHandler } from "react-hook-form"
+import { Spinner } from "ui/Spinner"
+import { z } from "zod"
 
-export function InvitationForm({ heading, onSubmit, error }: Props) {
-  const params = useParams()
-
-  const [invitationCode, setInvitationCode] = useState(params["*"] ?? "")
-
-  // hooks ↑
+export function InvitationForm({
+  heading,
+  description,
+  invitationCode,
+  readOnly = false,
+  onSubmit,
+  error: _error,
+}: Props) {
+  const [error, setError] = useState<string | undefined>(_error)
+  const form = useForm<Schema>({
+    resolver: zodResolver(schema),
+    defaultValues: { invitationCode },
+  })
+  const { formState } = form
 
   return (
-    <form
-      className={cx(["flex flex-col space-y-4"])}
-      onSubmit={async e => {
-        e.preventDefault()
-        if (!invitationCode || invitationCode.length === 0) return
-        onSubmit(invitationCode)
-      }}
-    >
-      <h3 className="text-lg font-bold">{heading}</h3>
-      <p>
-        <label htmlFor="invitationCode">Enter your invitation code</label>
-      </p>
-      <div className="flex animate-shake flex-row space-x-2 space-y-0">
-        <input
-          type="text"
-          className="textbox-auth max-w-[12em]"
-          id="invitationCode"
-          name="invitationCode"
-          autoFocus
-          autoComplete="off"
-          value={invitationCode}
-          onChange={e => {
-            setInvitationCode(e.target.value)
-          }}
-        />
-        <Button type="submit" intent="primary" className="justify-center sm:justify-stretch">
-          Join team
-        </Button>
-      </div>
-      {true ?
-        <div>
-          <span className="text-danger rounded px-4 py-2 text-sm">{error}</span>
-        </div>
-      : null}
-    </form>
+    <Card className="w-[30em]">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(async data => {
+            try {
+              await onSubmit(data)
+            } catch (error: any) {
+              setError(error.message)
+            }
+          })}
+        >
+          <CardHeader>
+            <CardTitle>{heading}</CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <FormField
+              control={form.control}
+              name="invitationCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Invitation code</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        autoFocus
+                        {...field}
+                        className={cx({ "animate-shake": !!error })}
+                        disabled={readOnly}
+                        readOnly={readOnly}
+                      />
+                      <IconExclamationCircle
+                        className={cx([
+                          "absolute right-2 top-2 size-6 text-red-500",
+                          { hidden: !error },
+                        ])}
+                      />
+                    </div>
+                  </FormControl>
+                  <FormMessage>{error}</FormMessage>
+                </FormItem>
+              )}
+            />
+          </CardContent>
+          <CardFooter>
+            <Button
+              type="submit"
+              intent="primary"
+              size="md"
+              className="grow justify-center"
+              disabled={formState.isSubmitting}
+            >
+              {formState.isSubmitting ?
+                <>
+                  <Spinner onDark className="mr-2" />
+                  Connecting...
+                </>
+              : "Join team"}
+            </Button>
+          </CardFooter>
+        </form>
+      </Form>
+    </Card>
   )
 }
 
+const schema = z.object({
+  invitationCode: z
+    .string()
+    .trim()
+    .min(8, { message: "Code must be at least 8 characters." })
+    .regex(/^[a-zA-Z0-9]+$/, { message: "An invitation code can only have letters and numbers." }),
+})
+type Schema = z.infer<typeof schema>
+
 type Props = {
-  heading: string
-  onSubmit: (invitationCode: string) => void
+  heading: React.ReactNode
+  description?: React.ReactNode
+  invitationCode?: string
+  readOnly?: boolean
+  onSubmit: SubmitHandler<Schema>
   error?: string
 }

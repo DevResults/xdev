@@ -1,3 +1,4 @@
+import { Card, CardContent, CardHeader } from "@ui/card"
 import { Button } from "ui/shadcn/button"
 
 export const SetupOptions = () => {
@@ -23,27 +24,30 @@ export const SetupOptions = () => {
   ]
 
   return (
-    <div
-      className={cx([
-        "mx-auto flex max-w-xs flex-col content-center items-center gap-12",
-        "sm:grid sm:max-w-full sm:grid-cols-3 sm:gap-0",
-      ])}
-    >
-      {options.map(({ icon, label, buttonText, target }, i) => (
-        <Fragment key={i}>
-          <div className="row-span-3 grid w-full grid-rows-subgrid text-center">
-            <div className="text-5xl">
-              <div className="inline-block align-text-bottom">{icon}</div>
+    <Card className="w-[40em] ">
+      <CardHeader />
+      <CardContent
+        className={cx([
+          "flex flex-col content-center items-center gap-12",
+          "sm:grid sm:max-w-full sm:grid-cols-3 sm:gap-0",
+        ])}
+      >
+        {options.map(({ icon, label, buttonText, target }, i) => (
+          <Fragment key={i}>
+            <div className="row-span-3 grid w-full grid-rows-subgrid text-center">
+              <div className="text-5xl">
+                <div className="inline-block align-text-bottom">{icon}</div>
+              </div>
+              <div className="text-balance p-3 sm:p-5">{label}</div>
+              <div className="sm:p-3">
+                <Button asChild intent="primary" size="lg" className="h-full w-full justify-center">
+                  <Link to={target}>{buttonText}</Link>
+                </Button>
+              </div>
             </div>
-            <div className="text-balance p-3 sm:p-5">{label}</div>
-            <div className="sm:p-3">
-              <Button asChild intent="primary" size="lg" className="h-full w-full justify-center">
-                <Link to={target}>{buttonText}</Link>
-              </Button>
-            </div>
-          </div>
-        </Fragment>
-      ))}
-    </div>
+          </Fragment>
+        ))}
+      </CardContent>
+    </Card>
   )
 }

@@ -14,7 +14,7 @@ export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
   })
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-[20em]">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <CardHeader>
@@ -52,7 +52,7 @@ export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
 }
 
 const schema = z.object({
-  // if we call this 'userName', 1password picks it up
+  // `n` because if we call it `userName`, 1password picks it up
   n: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),

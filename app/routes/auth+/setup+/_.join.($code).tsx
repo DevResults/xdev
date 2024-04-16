@@ -33,18 +33,15 @@ export default function JoinTeam() {
     // Add the invitation to the auth provider, which will try to use it to connect with
     // any peers that are members of the team.
 
-    try {
-      await auth.addInvitation({ shareId, invitationSeed, userName })
-    } catch (error) {
-      if (error instanceof AuthError) {
-        const { name } = error
-        switch (name as AuthErrorType) {
-          case "INVALID_INVITATION_CODE": {
-            setError("That invitation code didn't work! Did you enter it correctly?")
-          }
-        }
-      } else throw error
-    }
+    await auth.addInvitation({ shareId, invitationSeed, userName }).catch(error => {
+      switch (error.name as AuthErrorType) {
+        case "INVALID_INVITATION_CODE":
+          throw new Error("That code doesn't look right! Did you mistype it?")
+
+        default:
+          throw error
+      }
+    })
 
     auth.on("remoteError", error => {
       setError(error.message)
@@ -55,7 +52,10 @@ export default function JoinTeam() {
       // throw new Error(error.message)
     })
 
-    const { team } = await withTimeout(eventPromise(auth, "joined"))
+    const { team } = await withTimeout(eventPromise(auth, "joined"), {
+      timeout: 5000,
+      message: "We weren't able to connect. Not sure why - maybe try again later?",
+    })
 
     // At this point, we still don't know who we are 😳 - specifically, which contact document is
     // ours. When we were invited, our invitation ID was recorded on our contact document. We can

@@ -10,7 +10,7 @@ import { z } from "zod"
 export function InvitationForm({
   heading,
   description,
-  invitationCode,
+  invitationCode = "",
   readOnly = false,
   onSubmit,
   error: _error,
@@ -52,7 +52,6 @@ export function InvitationForm({
                         {...field}
                         className={cx({ "animate-shake": !!error })}
                         disabled={readOnly}
-                        readOnly={readOnly}
                       />
                       <IconExclamationCircle
                         className={cx([

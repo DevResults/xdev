@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Spinner } from "../Spinner"
-import { storyContact } from "./storyContact"
 
 const meta = {
   component: Spinner,

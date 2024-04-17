@@ -1,9 +1,9 @@
-import { CenterOnScreen } from "ui/CenterOnScreen"
+import { CenteredLayout } from "ui/CenteredLayout"
 
 export default function Auth() {
   return (
-    <CenterOnScreen>
+    <CenteredLayout>
       <Outlet />
-    </CenterOnScreen>
+    </CenteredLayout>
   )
 }

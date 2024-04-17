@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@ui/dialog"
 import { CopyCode } from "./CopyCode"
+import QRCode from "react-qr-code"
 
 export function InviteDeviceDialog({ onClose, invitationCode, defaultOpen = false }: Props) {
   const [isOpen, setIsOpen] = useState(defaultOpen)
@@ -33,10 +34,12 @@ export function InviteDeviceDialog({ onClose, invitationCode, defaultOpen = fals
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-col space-y-4">
-            <p>Enter this code on your other device.</p>
+            <p>Scan this code on your other device.</p>
+            <div className="flex justify-center p-2">
+              <QRCode value={url} size={128} />
+            </div>
+            <p>Or, enter this code.</p>
             <CopyCode label="Copy code" labelAfter="Code copied" code={invitationCode} />
-            {/* <p>Or, you can send {contact.firstName} this link.</p>
-            <CopyCode label="Copy link" labelAfter="Link copied" code={url} /> */}
           </div>
         </DialogBody>
         <DialogFooter>

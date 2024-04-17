@@ -18,6 +18,7 @@ export default function InviteMember() {
 
   return (
     <InviteMemberDialog
+      defaultOpen={true}
       onClose={() => navigate("..")}
       contact={contact}
       invitationCode={invitationCode}

@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Button } from "../shadcn/button"
+import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
   component: Button,
-  parameters: { layout: "centered" },
+  decorators: [CenteredDecorator],
 } satisfies Meta<typeof Button>
 
 export default meta

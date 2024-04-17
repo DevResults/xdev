@@ -3,6 +3,7 @@ import { SecondaryNav } from "ui/SecondaryNav"
 
 export const DonesNav = () => {
   const start = useSelectedWeek().start.toString()
+
   return (
     <SecondaryNav
       heading="Dones"

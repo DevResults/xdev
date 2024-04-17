@@ -2,14 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { InvitationForm } from "../InvitationForm"
 import { userEvent, within } from "@storybook/test"
 import { pause } from "lib/pause"
+import { CenteredDecorator } from "../../../../ui/stories/util/CenteredDecorator"
 
 const meta: Meta<typeof InvitationForm> = {
   component: InvitationForm,
-  parameters: { layout: "centered" },
   args: {
     heading: "Join a team",
     onSubmit: () => {},
   },
+  decorators: [CenteredDecorator],
 }
 
 // adding this to a story submits the form to trigger validation

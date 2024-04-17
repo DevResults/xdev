@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Spinner } from "../Spinner"
+import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
   component: Spinner,
-  parameters: { layout: "centered" },
-} satisfies Meta<typeof Spinner>
+  decorators: [CenteredDecorator],
+}
 
 export default meta
 type Story = StoryObj<typeof meta>

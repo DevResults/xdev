@@ -23,7 +23,7 @@ export function InvitationForm({
   const { formState } = form
 
   return (
-    <Card className="w-[30em]">
+    <Card className="w-full max-w-xl">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(async data => {

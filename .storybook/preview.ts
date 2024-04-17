@@ -6,7 +6,6 @@ import { withRouter } from "storybook-addon-remix-react-router"
 const preview: Preview = {
   decorators: [withRouter],
   parameters: {
-    layout: "centered",
     controls: {
       exclude: ["children", "className", "asChild", "onSubmit"],
     },

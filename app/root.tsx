@@ -1,5 +1,4 @@
 import { Outlet, Scripts, ScrollRestoration } from "@remix-run/react"
-import { ErrorScreen } from "./ui/ErrorScreen"
 import { Loading } from "./ui/Loading"
 
 import "@ibm/plex/css/ibm-plex.css"
@@ -23,6 +22,4 @@ export function HydrateFallback() {
   return <Loading />
 }
 
-export function ErrorBoundary() {
-  return <ErrorScreen />
-}
+export { ErrorBoundary } from "./ErrorBoundary"

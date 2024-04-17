@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Avatar } from "../Avatar"
-import { storyContact } from "./storyContact"
+import { storyContact } from "./util/storyContact"
+import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
   component: Avatar,
-  parameters: { layout: "centered" },
+  decorators: [CenteredDecorator],
 } satisfies Meta<typeof Avatar>
 
 export default meta

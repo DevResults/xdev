@@ -10,7 +10,7 @@ type Story = StoryObj<typeof meta>
 
 export const _InviteDeviceDialog = {
   args: {
-    invitationCode: "123456",
+    invitationCode: "abcd1234",
     defaultOpen: true,
   },
 } as Story

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { InviteMemberDialog } from "../InviteMemberDialog"
-import { storyContact } from "ui/stories/storyContact"
+import { storyContact } from "ui/stories/util/storyContact"
 
 const meta: Meta<typeof InviteMemberDialog> = {
   component: InviteMemberDialog,

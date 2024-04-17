@@ -9,6 +9,7 @@ import {
 } from "@ui/dialog"
 import { Contact } from "types/types"
 import { CopyCode } from "./CopyCode"
+import QRCode from "react-qr-code"
 
 export function InviteMemberDialog({
   onClose,
@@ -33,13 +34,17 @@ export function InviteMemberDialog({
         if (!open) onClose()
       }}
     >
-      <DialogContent>
+      <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>Invite member</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-col space-y-4">
-            <p>Copy this code and send it to {contact.firstName}.</p>
+            <p>{contact.firstName} can scan this code to join.</p>
+            <div className="flex justify-center p-2">
+              <QRCode value={url} size={128} />
+            </div>
+            <p>Or, copy this code and send it to {contact.firstName}.</p>
             <CopyCode label="Copy code" labelAfter="Code copied" code={invitationCode} />
             <p>Or, you can send {contact.firstName} this link.</p>
             <CopyCode label="Copy link" labelAfter="Link copied" code={url} />

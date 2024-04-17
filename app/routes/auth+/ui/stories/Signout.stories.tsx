@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Signout } from "../Signout"
+import { CenteredDecorator } from "ui/stories/util/CenteredDecorator"
 
 const meta: Meta<typeof Signout> = {
   component: Signout,
-  parameters: { layout: "centered" },
+  decorators: [CenteredDecorator],
 }
 
 export default meta

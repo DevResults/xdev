@@ -9,9 +9,6 @@ const preview: Preview = {
     controls: {
       exclude: ["children", "className", "asChild", "onSubmit"],
     },
-    options: {
-      storySort: { method: "alphabetical" },
-    },
   },
 }
 

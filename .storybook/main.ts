@@ -14,8 +14,6 @@ const stories = getUiDirs()
   })
   .sort((a, b) => a.titlePrefix.localeCompare(b.titlePrefix))
 
-console.log(stories)
-
 export default {
   stories,
   addons: [

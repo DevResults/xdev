@@ -1,7 +1,8 @@
 import { Drawer, DrawerContent } from "@ui/drawer"
+import type { ExtendedContact } from "types/types"
 import { Sidebar } from "ui/Sidebar"
 
-export function AppLayout({ children }: { children: React.ReactNode }) {
+export function AppLayout({ self, children }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
@@ -14,7 +15,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           onClick={() => setSidebarOpen(true)}
         >
           <span className="sr-only">Open sidebar</span>
-          <IconMenu2 className="h-5 w-5" aria-hidden="true" />
+          <IconMenu2 className="size-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -36,7 +37,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
             {/* sidebar */}
             <div className="flex h-full grow flex-col gap-y-5 overflow-y-auto bg-white">
-              <Sidebar close={() => setSidebarOpen(false)} />
+              <Sidebar self={self} close={() => setSidebarOpen(false)} />
             </div>
           </DrawerContent>
         </div>
@@ -44,11 +45,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* fixed sidebar (larger screens) */}
       <div className="fixed inset-y-0 z-10 hidden w-[12em] flex-col lg:flex">
-        <Sidebar />
+        <Sidebar self={self} />
       </div>
 
       {/* page */}
-      <main className={`flex h-screen w-full flex-col gap-2 pb-2 lg:pl-[12em]`}>{children}</main>
+      <main className={`flex h-screen w-full flex-col gap-2 pb-2 lg:pl-[12em]`}>
+        <div className="absolute inset-0 h-12 border-b" />
+        {children}
+      </main>
     </>
   )
+}
+
+type Props = {
+  self: ExtendedContact
+  children: React.ReactNode
 }

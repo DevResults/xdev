@@ -14,11 +14,8 @@ const meta: Meta<typeof InvitationForm> = {
 }
 
 // adding this to a story submits the form to trigger validation
-const submit = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-  const canvas = within(canvasElement)
-  const button = canvas.getByRole("button")
-  await userEvent.click(button)
-}
+const submit = async ({ canvasElement }: { canvasElement: HTMLElement }) =>
+  userEvent.click(within(canvasElement).getByRole("button"))
 
 export default meta
 type Story = StoryObj<typeof meta>

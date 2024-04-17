@@ -1,14 +1,11 @@
-import { type Repo } from "./Repo"
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
-import { type Location } from "@remix-run/react"
-import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { useLocalState } from "hooks/useLocalState"
 import { assert } from "lib/assert"
 import { AuthState } from "types/types"
 import { Loading } from "ui/Loading"
-import { AuthSetupInfo, SetupResult } from "./types"
+import { type Repo } from "./Repo"
 
 /**
  * This provider wraps the entire app. We can be in three possible scenarios when we load:

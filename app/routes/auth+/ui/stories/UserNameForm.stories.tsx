@@ -18,9 +18,5 @@ export const WithName: Story = { args: { userName: "Ritika" } }
 
 export const WithInvalidName: Story = {
   args: { userName: "R" },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const button = canvas.getByRole("button")
-    await userEvent.click(button)
-  },
+  play: async ({ canvasElement }) => userEvent.click(within(canvasElement).getByRole("button")),
 }

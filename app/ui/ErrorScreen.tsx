@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import { CenteredLayout } from "./CenteredLayout"
+import { CenteredLayout } from "./layouts/CenteredLayout"
 import { isRouteErrorResponse } from "react-router-dom"
 
 export function ErrorScreen({ error, isDevelopment = false }: Props) {

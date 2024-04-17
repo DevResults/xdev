@@ -1,15 +1,21 @@
 import { AuthContextProvider } from "context/auth/AuthContextProvider"
 import { DbProvider } from "context/db/DbProvider"
-import { AppLayout } from "ui/AppLayout"
+import { useTeam } from "hooks/useTeam"
+import { AppLayout } from "ui/layouts/AppLayout"
 
 export default function Private() {
   return (
     <AuthContextProvider>
       <DbProvider>
-        <AppLayout>
+        <Layout>
           <Outlet />
-        </AppLayout>
+        </Layout>
       </DbProvider>
     </AuthContextProvider>
   )
+}
+
+function Layout({ children }: { children: React.ReactNode }) {
+  const { self } = useTeam()
+  return <AppLayout self={self}>{children}</AppLayout>
 }

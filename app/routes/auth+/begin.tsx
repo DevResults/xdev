@@ -8,8 +8,7 @@ export default function Begin() {
   return (
     <UserNameForm
       userName={userName}
-      onSubmit={data => {
-        const { n: userName } = data
+      onSubmit={({ n: userName }) => {
         updateLocalState({ userName })
         navigate("/auth/setup")
       }}

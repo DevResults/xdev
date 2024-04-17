@@ -1,10 +1,8 @@
-import { useTeam } from "hooks/useTeam"
-import { NavItem } from "types/types"
+import { NavItem, type ExtendedContact } from "types/types"
 import { Avatar } from "ui/Avatar"
 import { Loading } from "ui/Loading"
 
-export function Sidebar({ close }: { close?: () => void }) {
-  const { self } = useTeam()
+export function Sidebar({ self, close }: Props) {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
@@ -68,4 +66,10 @@ const NavLinks = ({ items, close }: { items: NavItem[]; close?: () => void }) =>
       </ul>
     </nav>
   )
+}
+
+type Props = {
+  self: ExtendedContact
+
+  close?: () => void
 }

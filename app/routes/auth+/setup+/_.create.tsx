@@ -4,10 +4,9 @@ import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
 import { useLocalState } from "hooks/useLocalState"
 import { Contact, SharedState } from "types/types"
-import { Button } from "@ui/button"
+import { TeamNameForm } from "../ui/TeamNameForm"
 
 export default function CreateTeam() {
-  const [teamName, setTeamName] = useState<string>("DevResults")
   const { userName, updateLocalState } = useLocalState()
   const navigate = useNavigate()
 
@@ -15,16 +14,15 @@ export default function CreateTeam() {
 
   if (!userName) {
     navigate("/auth/begin")
-    return
+    return null
   }
 
-  return (
-    <form
-      className="flex flex-col space-y-4 p-4 "
-      onSubmit={async e => {
-        e.preventDefault()
-        if (!teamName || teamName.length === 0) return
+  const teamName = "DevResults"
 
+  return (
+    <TeamNameForm
+      teamName={teamName}
+      onSubmit={async ({ teamName }) => {
         // Create new user and device
         const user = Auth.createUser(userName)
         const device = createDevice(user.userId)
@@ -59,26 +57,6 @@ export default function CreateTeam() {
 
         navigate("/")
       }}
-    >
-      <h3 className="text-lg font-bold">Create a team</h3>
-      <p>
-        <label htmlFor="teamName">Enter a name for your team</label>
-      </p>
-
-      <div className="flex flex-col sm:flex-row sm:space-x-2 sm:space-y-0">
-        <input
-          type="text"
-          className="textbox-auth w-[18em]"
-          id="teamName"
-          name="teamName"
-          autoFocus
-          value={teamName}
-          onChange={e => setTeamName(e.target.value)}
-        />
-        <Button type="submit" intent="primary" className="justify-center sm:justify-stretch">
-          Create team
-        </Button>
-      </div>
-    </form>
+    />
   )
 }

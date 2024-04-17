@@ -2,25 +2,34 @@ import type { StorybookConfig } from "@storybook/react-vite"
 import fs from "fs"
 import path from "path"
 
-export default {
-  stories: getUiDirs().flatMap(dir => {
+const stories = getUiDirs()
+  .flat()
+  .flatMap(dir => {
     return [
       {
         titlePrefix: getTitlePrefix(dir),
         directory: `${dir}/stories`,
       },
     ]
-  }),
+  })
+  .sort((a, b) => a.titlePrefix.localeCompare(b.titlePrefix))
+
+console.log(stories)
+
+export default {
+  stories,
   addons: [
     "@storybook/addon-links",
     { name: "@storybook/addon-essentials", options: { actions: false } },
     "@storybook/addon-interactions",
     "storybook-addon-remix-react-router",
   ],
+
   framework: {
     name: "@storybook/react-vite",
     options: {},
   },
+
   docs: {
     autodocs: "tag",
   },
@@ -37,7 +46,7 @@ function getUiDirs(dir: string = path.join(__dirname, "../app")): string[] {
     .filter(dir => dir.name === "ui")
     .map(dir => path.relative(__dirname, fullPath(dir)))
   const otherDirs = dirs.filter(dir => dir.name !== "ui")
-  return uiDirs.concat(otherDirs.flatMap(subDir => getUiDirs(fullPath(subDir))))
+  return uiDirs.concat(otherDirs.flatMap(subDir => getUiDirs(fullPath(subDir)).sort()))
 }
 
 function getParent(dir: string) {

@@ -31,7 +31,7 @@ export default function TeamDones() {
             <span className="text-lg font-normal">{contact.firstName}</span>
           </h2>
           {/* user's dones */}
-          <ul className="flex flex-col divide-y font-normal text-neutral-700 dark:text-neutral-400">
+          <ul className="flex flex-col divide-y font-normal text-neutral-700 ">
             {byUser[contact.userId]?.map(({ id }) => (
               <DoneDisplay key={id} doneId={id} className="py-1" />
             ))}

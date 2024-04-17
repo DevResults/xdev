@@ -49,7 +49,7 @@ export function AppLayout({ self, children }: Props) {
       </div>
 
       {/* page */}
-      <main className={`flex h-screen w-full flex-col gap-2 pb-2 lg:pl-[12em]`}>
+      <main className={`flex h-screen w-full flex-col gap-2 bg-white pb-2 lg:pl-[12em]`}>
         <div className="absolute inset-0 h-12 border-b" />
         {children}
       </main>

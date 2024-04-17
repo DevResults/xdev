@@ -13,7 +13,10 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
   return (
     <div
       title={label}
-      className="flex cursor-pointer flex-row"
+      className={cx(
+        "flex cursor-pointer flex-row rounded-md",
+        "has-[:focus]:ring-2 has-[:focus]:ring-neutral-100 has-[:focus]:ring-offset-0",
+      )}
       onClick={e => {
         e.stopPropagation()
         clipboard.write(code)
@@ -25,14 +28,14 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
       <pre
         className={cx(
           "flex-grow overflow-hidden whitespace-nowrap",
-          "rounded-md rounded-r-none border border-r-0 border-neutral-300 bg-neutral-100",
+          "rounded-md rounded-r-none border border-r-0 border-neutral-300 bg-neutral-100  ",
           "flex p-2 text-xs text-black",
         )}
         children={code}
       />
       <Button
         intent={copied ? "success" : "neutral"}
-        className="rounded-l-none focus:ring-neutral-500/10 focus:ring-offset-1"
+        className="rounded-l-none focus:outline-none focus:ring-0 focus:ring-offset-0"
         children={
           copied ?
             <>

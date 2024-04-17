@@ -1,11 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Button } from "@ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@ui/form"
 import { Input } from "@ui/input"
 import { useForm, type SubmitHandler } from "react-hook-form"
-import { Spinner } from "ui/Spinner"
 import { z } from "zod"
+import { SubmitButton } from "./SubmitButton"
 
 export function InvitationForm({
   heading,
@@ -15,12 +14,15 @@ export function InvitationForm({
   onSubmit,
   error: _error,
 }: Props) {
-  const [error, setError] = useState<string | undefined>(_error)
   const form = useForm<Schema>({
     resolver: zodResolver(schema),
     defaultValues: { invitationCode },
   })
-  const { formState } = form
+  const { setError, formState } = form
+
+  useEffect(() => {
+    if (_error) setError("invitationCode", { type: "custom", message: _error })
+  })
 
   return (
     <Card className="w-full max-w-xl">
@@ -30,7 +32,7 @@ export function InvitationForm({
             try {
               await onSubmit(data)
             } catch (error: any) {
-              setError(error.message)
+              setError("invitationCode", { type: "custom", message: error.message })
             }
           })}
         >
@@ -46,41 +48,23 @@ export function InvitationForm({
                 <FormItem>
                   <FormLabel>Invitation code</FormLabel>
                   <FormControl>
-                    <div className="relative">
-                      <Input
-                        autoFocus
-                        {...field}
-                        className={cx({ "animate-shake": !!error })}
-                        disabled={readOnly}
-                      />
-                      <IconExclamationCircle
-                        className={cx([
-                          "absolute right-2 top-2 size-6 text-red-500",
-                          { hidden: !error },
-                        ])}
-                      />
-                    </div>
+                    <Input autoFocus {...field} disabled={readOnly} />
                   </FormControl>
-                  <FormMessage>{error}</FormMessage>
+                  <FormMessage />
                 </FormItem>
               )}
             />
           </CardContent>
           <CardFooter>
-            <Button
-              type="submit"
+            <SubmitButton
               intent="primary"
               size="md"
               className="grow justify-center"
-              disabled={formState.isSubmitting}
+              submittingText="Connecting..."
+              isSubmitting={formState.isSubmitting}
             >
-              {formState.isSubmitting ?
-                <>
-                  <Spinner onDark className="mr-2" />
-                  Connecting...
-                </>
-              : "Join team"}
-            </Button>
+              Join team
+            </SubmitButton>
           </CardFooter>
         </form>
       </Form>

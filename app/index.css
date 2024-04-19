@@ -5,12 +5,19 @@
 /* Typography */
 
 strong {
-  @apply font-extrabold;
-  @apply text-black;
+  @apply font-bold text-black;
 }
 
-h4 {
-  @apply mb-2 text-sm font-bold text-black;
+h1 {
+  @apply text-lg font-bold tracking-tight text-neutral-900;
+}
+
+h2 {
+  @apply font-semibold text-neutral-800;
+}
+
+h3 {
+  @apply text-sm font-bold text-neutral-700;
 }
 
 /* Dones */

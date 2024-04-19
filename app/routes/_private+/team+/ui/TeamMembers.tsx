@@ -2,6 +2,7 @@ import { by } from "lib/by"
 import { ExtendedContact } from "types/types"
 import { Button } from "@ui/button"
 import { Avatar } from "ui/Avatar"
+import { Card, CardContent } from "@ui/card"
 
 export const TeamMembers = ({
   self,
@@ -14,10 +15,11 @@ export const TeamMembers = ({
   if (!self || !contacts) return null
   return (
     <>
+      <h2>Members</h2>
       <div
-        className="TeamMembers my-3 grid w-full max-w-xl gap-x-4 text-sm"
+        className="TeamMembers my-3 grid w-full max-w-xl gap-x-4 border-t text-sm"
         style={{
-          gridTemplateColumns: "min-content 2fr 1fr min-content min-content",
+          gridTemplateColumns: "min-content 2fr min-content min-content",
         }}
       >
         {/* One row per member */}
@@ -27,7 +29,7 @@ export const TeamMembers = ({
           return (
             <div
               key={contact.userId}
-              className=" group col-span-5 grid grid-cols-subgrid items-center border-b p-2"
+              className=" group col-span-4 grid grid-cols-subgrid items-center border-b p-2"
             >
               {/* Admin icon */}
               <div className="">
@@ -67,23 +69,31 @@ export const TeamMembers = ({
                 : null}
               </div>
 
-              {/* Name & avatar */}
-              <div className="flex w-2/3 flex-row items-center gap-2">
+              {/* Name, avatar, metadata */}
+              <div className="flex flex-1 flex-row items-start gap-2">
                 <Avatar contact={contact} />
-                <div className={cx({ "font-bold": contact.isSelf })}>{contact.fullName}</div>
-              </div>
-
-              {/* Invitation status */}
-              <div className="w-1/3 whitespace-nowrap text-xs text-neutral-400">
-                {contact.isMember ?
-                  null
-                : contact.invitationStatus === "PENDING" ?
-                  "Invitation pending"
-                : contact.invitationStatus === "REVOKED" ?
-                  "Invitation revoked"
-                : contact.invitationStatus === "EXPIRED" ?
-                  "Invitation expired"
-                : null}
+                <div className={cx("flex flex-col")}>
+                  <div className="font-medium">{contact.fullName}</div>
+                  {/* Invitation status */}
+                  <div className="flex flex-row gap-2 divide-x text-xs text-neutral-400 [&>div:not(:first-child)]:pl-2">
+                    {contact.isSelf ?
+                      <div>You</div>
+                    : null}
+                    <div>
+                      {contact.isAdmin ?
+                        <div>Admin</div>
+                      : contact.isMember ?
+                        <div>Member</div>
+                      : contact.invitationStatus === "PENDING" ?
+                        <div>Invitation pending</div>
+                      : contact.invitationStatus === "REVOKED" ?
+                        <div>Invitation revoked</div>
+                      : contact.invitationStatus === "EXPIRED" ?
+                        <div>Invitation expired</div>
+                      : <div>Not invited</div>}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Invite or revoke button */}

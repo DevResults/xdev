@@ -7,7 +7,7 @@ export default function Team() {
   return (
     <div>
       <SecondaryNav heading="Team" />
-      <div className="px-2">
+      <div className="px-4 py-2">
         <TeamMembers
           contacts={contacts}
           self={self}

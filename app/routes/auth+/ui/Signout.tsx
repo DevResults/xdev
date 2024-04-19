@@ -4,8 +4,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@ui/card"
 export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
   const warning = (
     <Card className="w-full max-w-lg overflow-clip border-danger-700">
-      <CardHeader className="bg-danger-700 text-white">
-        <CardTitle className="flex flex-row items-center">
+      <CardHeader className="bg-danger-700 ">
+        <CardTitle className="flex flex-row items-center text-white">
           <div className="flex-shrink-0">
             <IconExclamationCircle className="size-12" aria-hidden="true" />
           </div>

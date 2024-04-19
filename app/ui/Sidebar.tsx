@@ -24,9 +24,9 @@ export function Sidebar({ self, close }: Props) {
       {/* avatar & name */}
       <div className="flex h-12 flex-row items-center border-b px-2">
         <span className="w-11">
-          <Avatar size="xs" contact={self} className="mx-auto" />
+          <Avatar size="sm" contact={self} className="mx-auto" />
         </span>
-        <span className="truncate text-sm text-black">{self.fullName}</span>
+        <span className="truncate text-sm font-semibold text-black">{self.fullName}</span>
       </div>
 
       {/* app navigation */}

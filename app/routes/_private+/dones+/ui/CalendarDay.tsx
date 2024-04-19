@@ -35,7 +35,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
         </span>
         <span
           className={cx([
-            "text-black-900 flex aspect-square w-10 items-center justify-center rounded-full font-serif text-xl font-extrabold",
+            "flex aspect-square w-10 items-center justify-center rounded-full font-serif text-xl font-bold text-neutral-900",
             { "bg-primary-500 text-white": isToday },
           ])}
         >

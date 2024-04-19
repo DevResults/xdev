@@ -12,7 +12,7 @@ export function Loading() {
   return (
     <div className="mt-24 flex w-full flex-col items-center">
       <div className="flex w-[20em] flex-col space-y-3">
-        <h1 className="flex items-center space-x-2 text-lg font-bold">
+        <h1 className="flex items-center space-x-2">
           <Spinner />
           <span>Loading...</span>
         </h1>

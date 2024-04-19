@@ -44,9 +44,7 @@ export function ErrorScreen({ error, isDevelopment = false }: Props) {
               <IconExclamationCircle className="inline-block h-6 w-6" />
               {output.status}
             </div>
-            <h1 className="mt-4 text-xl font-bold tracking-tight text-neutral-900">
-              {output.statusText}
-            </h1>
+            <h1 className="mt-4">{output.statusText}</h1>
           </CardTitle>
         </CardHeader>
         <CardContent>

@@ -6,7 +6,7 @@ export function Sidebar({ self, close }: Props) {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
-    { name: "Dones", to: "/dones/me", icon: IconCircleCheck },
+    { name: "Dones", to: "/dones", icon: IconCircleCheck },
     // { name: "Cadence", to: "/cadence", icon: IconRun },
     { name: "Hours", to: "/hours", icon: IconCalendarSmile },
     // { name: "Weekly", to: "/weekly", icon: IconListCheck },

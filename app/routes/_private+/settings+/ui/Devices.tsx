@@ -1,6 +1,6 @@
 import type { DeviceWithSecrets } from "@localfirst/auth"
 
-export const DeviceList = ({ devices = [] }: Props) => {
+export const Devices = ({ devices = [] }: Props) => {
   return (
     <>
       <h2>Devices</h2>

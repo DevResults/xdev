@@ -1,6 +1,6 @@
 import { useTeam } from "hooks/useTeam"
 import { SecondaryNav } from "ui/SecondaryNav"
-import { DeviceList } from "./ui/DeviceList"
+import { Devices } from "./ui/Devices"
 
 export default function Settings() {
   const { devices } = useTeam()
@@ -8,7 +8,7 @@ export default function Settings() {
     <>
       <SecondaryNav heading="Settings" items={[]} />
       <div className="px-2">
-        <DeviceList devices={devices} />
+        <Devices devices={devices} />
       </div>
     </>
   )

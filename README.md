@@ -202,7 +202,7 @@ tree.
   membership status from the `Team`.
 - The **page** `_team.tsx` calls `useTeam` to get that data, along with a reference to `self`, the
   current user.
-- The page passes those data as props to the `TeamMembers.tsx` **component**.
+- The page passes those data as props to the `Members.tsx` **component**.
 
 ## Linking to local dependencies
 

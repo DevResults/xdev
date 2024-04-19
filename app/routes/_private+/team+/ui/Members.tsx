@@ -4,12 +4,7 @@ import { Button } from "@ui/button"
 import { Avatar } from "ui/Avatar"
 import { Card, CardContent } from "@ui/card"
 
-export const TeamMembers = ({
-  self,
-  contacts,
-  onPromote = () => {},
-  onDemote = () => {},
-}: Props) => {
+export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {
   const adminIcon = <IconCircleKey className="size-5 text-primary-500" />
 
   if (!self || !contacts) return null
@@ -17,7 +12,7 @@ export const TeamMembers = ({
     <>
       <h2>Members</h2>
       <div
-        className="TeamMembers my-3 grid w-full max-w-xl gap-x-4 border-t text-sm"
+        className="Members my-3 grid w-full max-w-xl gap-x-4 border-t text-sm"
         style={{
           gridTemplateColumns: "min-content 2fr min-content min-content",
         }}

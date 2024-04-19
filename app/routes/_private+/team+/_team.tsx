@@ -1,6 +1,6 @@
 import { useTeam } from "hooks/useTeam"
 import { SecondaryNav } from "ui/SecondaryNav"
-import { TeamMembers } from "./ui/TeamMembers"
+import { Members } from "./ui/Members"
 
 export default function Team() {
   const { contacts, self } = useTeam()
@@ -8,7 +8,7 @@ export default function Team() {
     <div>
       <SecondaryNav heading="Team" />
       <div className="px-4 py-2">
-        <TeamMembers
+        <Members
           contacts={contacts}
           self={self}
           onPromote={() => {}}

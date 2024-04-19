@@ -14,12 +14,12 @@ export function useTeam() {
   const { contacts: contactIds = [] } = rootDoc ?? {}
   const contactDocs = useDocuments<Contact>(contactIds)
 
-  const [teamMembers, setTeamMembers] = useState<Member[]>(team.members())
+  const [teamMembers, setMembers] = useState<Member[]>(team.members())
 
   // hooks ↑
 
   // Update team members when the team changes
-  team.on("updated", () => setTeamMembers(team.members()))
+  team.on("updated", () => setMembers(team.members()))
 
   // Join contact docs with team members
 

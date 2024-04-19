@@ -94,7 +94,7 @@ export class App {
 
   async getContactRow(userName: string) {
     await this.navigateTo("Team")
-    return this.page.locator(".TeamMembers > div").filter({ hasText: userName })
+    return this.page.locator(".Members > div").filter({ hasText: userName })
   }
 
   async invite(userName: string) {
@@ -134,7 +134,7 @@ export class App {
 
   async contacts() {
     await this.navigateTo("Team")
-    return this.page.locator(".TeamMembers")
+    return this.page.locator(".Members")
   }
 
   // DONES

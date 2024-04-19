@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { ExtendedContact } from "types/types"
-import { TeamMembers } from "../TeamMembers"
+import { Members } from "../Members"
 import { storyContact } from "ui/stories/util/storyContact"
 
-const meta: Meta<typeof TeamMembers> = {
-  component: TeamMembers,
+const meta: Meta<typeof Members> = {
+  component: Members,
   parameters: {
     layout: "padded",
     controls: { disable: true },

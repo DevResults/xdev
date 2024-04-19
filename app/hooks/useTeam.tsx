@@ -48,10 +48,13 @@ export function useTeam() {
   const getContact = (userId: string) => contactMap[userId]
   const self = getContact(user.userId)
 
+  const { devices } = team.members(user.userId)
+
   return {
     team,
     user,
     self,
+    devices,
     contacts,
     contactMap,
     getContact,

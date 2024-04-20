@@ -106,4 +106,7 @@ export default defineConfig({
     // use route files as entry points when crawling for dependencies
     entries: ["**/routes/**/*.tsx"],
   },
+  build: {
+    target: "esnext",
+  },
 })

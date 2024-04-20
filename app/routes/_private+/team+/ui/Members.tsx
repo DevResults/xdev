@@ -1,8 +1,7 @@
+import { Button } from "@ui/button"
 import { by } from "lib/by"
 import { ExtendedContact } from "types/types"
-import { Button } from "@ui/button"
 import { Avatar } from "ui/Avatar"
-import { Card, CardContent } from "@ui/card"
 
 export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {
   const adminIcon = <IconCircleKey className="size-5 text-primary-500" />
@@ -24,7 +23,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
           return (
             <div
               key={contact.userId}
-              className=" group col-span-4 grid grid-cols-subgrid items-center border-b p-2"
+              className="col-span-4 grid grid-cols-subgrid items-center border-b p-2"
             >
               {/* Admin icon */}
               <div className="">

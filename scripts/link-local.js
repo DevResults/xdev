@@ -5,6 +5,8 @@ const remotePackages = [
   "@localfirst/auth",
   "@localfirst/auth-provider-automerge-repo",
   "@localfirst/auth-syncserver",
+  "@localfirst/crdx",
+  "@localfirst/crypto",
   "@localfirst/shared",
   "@automerge/automerge-repo",
   "@automerge/automerge-repo-network-broadcastchannel",

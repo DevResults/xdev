@@ -24,7 +24,7 @@ export default function JoinTeam() {
 
   const joinWithCode = async (invitationCode: string) => {
     const user = Auth.createUser(userName) as UserWithSecrets
-    const device = createDevice(user.userId)
+    const device = createDevice(user)
 
     const { auth, repo } = await initializeAuthRepo({ user, device })
 

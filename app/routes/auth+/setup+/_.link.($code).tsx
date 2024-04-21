@@ -20,8 +20,8 @@ export default function AuthorizeDevice() {
   return (
     <InvitationForm
       heading="Link a device"
-      onSubmit={async invitationCode => {
-        const device = createDevice(userName) // we'll temporarily use the userName instead of the userId
+      onSubmit={async ({ invitationCode }) => {
+        const device = createDevice({ userName }) // we'll temporarily use the userName instead of the userId
         const { auth } = await initializeAuthRepo({ device })
 
         const { shareId, invitationSeed } = parseInvitationCode(invitationCode)

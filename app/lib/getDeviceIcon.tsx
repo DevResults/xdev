@@ -1,45 +1,46 @@
 import type { ReactNode } from "react"
+import type UAParser from "ua-parser-js"
 
-export const getDeviceIcon = (deviceName: string) => {
-  return isMobile(deviceName) ?
-      <IconDeviceMobile />
-    : getBrowserIcon(deviceName) ?? <IconDeviceDesktop />
+export const getDeviceIcon = (deviceInfo: UAParser.IResult) => {
+  if (deviceInfo.device.type === "mobile") return <IconDeviceMobile />
+  else return <IconDeviceDesktop />
 }
 
-const isMobile = (deviceName: string) => mobileDevices.some(d => deviceName.includes(d))
+const getMatchingIcon =
+  (
+    accessor: (deviceInfo: UAParser.IResult) => string | undefined,
+    lookup: Record<string, ReactNode>,
+    fallback: ReactNode,
+  ) =>
+  (deviceInfo: UAParser.IResult) => {
+    const text = accessor(deviceInfo) ?? ""
+    const key = Object.keys(lookup).find(val => text.toLocaleLowerCase().includes(val))
+    return key ? lookup[key] : fallback
+  }
 
-const mobileDevices = [
-  "Android",
-  "Bada",
-  "BlackBerry",
-  "Firefox",
-  "iOS",
-  "Joli",
-  "MeeGo",
-  "Mobile",
-  "Palm",
-  "Phone",
-  "Sailfish",
-  "Symbian",
-  "Tablet",
-  "Tizen",
-]
+export const getBrowserIcon = getMatchingIcon(
+  i => i.browser.name,
+  {
+    chrome: <IconBrandChrome />,
+    edge: <IconBrandEdge />,
+    firefox: <IconBrandFirefox />,
+    opera: <IconBrandOpera />,
+    safari: <IconBrandSafari />,
+    android: <IconBrandAndroid />,
+  },
+  <IconBrowser />,
+)
 
-const getMatchingIcon = (lookup: Record<string, ReactNode>) => (deviceName: string) => {
-  const key = Object.keys(lookup).find(b => deviceName.toLocaleLowerCase().includes(b))
-  return key ? lookup[key] : undefined
-}
-
-const getBrowserIcon = getMatchingIcon({
-  chrome: <IconBrandChrome />,
-  edge: <IconBrandEdge />,
-  firefox: <IconBrandFirefox />,
-  opera: <IconBrandOpera />,
-  safari: <IconBrandSafari />,
-})
-
-const getOsIcon = getMatchingIcon({
-  windows: <IconBrandWindows />,
-  macos: <IconBrandFinder />,
-  linux: <IconBrandQq />,
-})
+export const getOsIcon = getMatchingIcon(
+  i => i.os.name,
+  {
+    windows: <IconBrandWindows />,
+    mac: <IconBrandFinder />,
+    ios: <IconBrandApple />,
+    android: <IconBrandAndroid />,
+    linux: <IconBrandQq />,
+    ubuntu: <IconBrandQq />,
+    chromium: <IconBrandChrome />,
+  },
+  null,
+)

@@ -25,7 +25,7 @@ export default function CreateTeam() {
       onSubmit={async ({ teamName }) => {
         // Create new user and device
         const user = Auth.createUser(userName)
-        const device = createDevice(user.userId)
+        const device = createDevice(user)
 
         // Create repo and auth provider
         const { auth, repo } = await initializeAuthRepo({ user, device })

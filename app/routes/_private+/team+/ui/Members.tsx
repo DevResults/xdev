@@ -66,9 +66,8 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
               {/* Name, avatar, metadata */}
               <div className="flex flex-1 flex-row items-start gap-2">
                 <Avatar contact={contact} />
-                <div className={cx("flex flex-col")}>
+                <div>
                   <div className="font-medium">{contact.fullName}</div>
-                  {/* Invitation status */}
                   <div className="flex flex-row gap-2 divide-x text-xs text-neutral-400 [&>div:not(:first-child)]:pl-2">
                     {contact.isSelf ?
                       <div>You</div>

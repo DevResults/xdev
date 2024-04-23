@@ -23,7 +23,7 @@ export function DbProvider({ children }: Props) {
 
       // add new dones to the db
       const newUrls = [...repoIds].filter(id => !dbIds.has(id))
-      const newDones = await Promise.all(newUrls.map(async id => repo.find<DoneData>(id).doc()))
+      const newDones = await Promise.all(newUrls.map(async id => repo.find<DoneData>(id).doc())) // eslint-disable-line unicorn/no-array-callback-reference
       await db.dones.bulkAdd(newDones as DoneData[])
 
       // remove deleted dones from the db

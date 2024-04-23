@@ -79,7 +79,7 @@ export default function JoinTeam() {
       throw new Error(`Didn't find a contact doc containing our invitation ID ${invitationId}`)
 
     // Update the contact document with our new user ID
-    const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId)
+    const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId) // eslint-disable-line unicorn/no-array-callback-reference
     ourContactDocHandle.change(s => {
       s.userId = user.userId
     })

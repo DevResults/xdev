@@ -1,6 +1,6 @@
 import { createKeyset, redactKeys } from "@localfirst/auth"
 import { CONTACTS } from "data/contacts"
-import { ExtendedContact, InvitationStatus } from "types/types"
+import { type ExtendedContact, type InvitationStatus } from "types/types"
 
 export function storyContact(
   firstName: string,

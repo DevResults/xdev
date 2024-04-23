@@ -17,8 +17,7 @@ export function range(...args: unknown[]): number[] {
     props = { stop: args[0] } // range(5) = 1..5
   }
 
-  if (props === undefined)
-    throw new Error("Incorrect arguments for the range function")
+  if (props === undefined) throw new Error("Incorrect arguments for the range function")
 
   const { start = 1, stop, step = 1 } = props as Props
 

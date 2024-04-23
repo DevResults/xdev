@@ -1,6 +1,6 @@
 export function likesDescription(likes: string[], userId: string) {
   const numLikes = likes.length
-  const sortedLikes = likes.slice().sort()
+  const sortedLikes = [...likes].sort()
   const index = sortedLikes.indexOf(userId)
   if (index >= 0) {
     sortedLikes.splice(index, 1)
@@ -20,9 +20,7 @@ export function likesDescription(likes: string[], userId: string) {
     }
 
     default: {
-      title = `${sortedLikes.slice(0, numLikes - 1).join(", ")}, and ${
-        sortedLikes[numLikes - 1]
-      }`
+      title = `${sortedLikes.slice(0, numLikes - 1).join(", ")}, and ${sortedLikes[numLikes - 1]}`
       break
     }
   }

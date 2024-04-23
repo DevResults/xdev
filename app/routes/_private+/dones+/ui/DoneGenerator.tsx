@@ -1,20 +1,15 @@
 import { LocalDate } from "@js-joda/core"
-import { dummyData } from "data/dummyData"
-import { useTeam } from "hooks/useTeam"
-import { randomElement } from "lib/randomElement"
-import { useRef, useState } from "react"
+import { useState } from "react"
 import {
   Dialog,
   DialogBody,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
 import { RadioGroup } from "ui/RadioGroup"
 import { Button } from "@ui/button"
-import { useDones } from "../hooks/useDones"
 
 export const DoneGenerator = ({ defaultOpen = false }: Props) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)

@@ -1,5 +1,5 @@
 import { useLocalStorage } from "@uidotdev/usehooks"
-import { LocalState } from "types/types"
+import { type LocalState } from "types/types"
 
 export function useLocalState() {
   const initialState: LocalState = {}

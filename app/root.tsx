@@ -1,6 +1,5 @@
 import { Outlet, Scripts, ScrollRestoration } from "@remix-run/react"
 import { Loading } from "./ui/Loading"
-
 import "@ibm/plex/css/ibm-plex.css"
 import "./index.css"
 

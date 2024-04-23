@@ -1,11 +1,11 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
-import { DoneData } from "types/types"
+import { type DoneData } from "types/types"
 import { Avatar } from "ui/Avatar"
+import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
 import { useDones } from "./hooks/useDones"
 import { DoneDisplay } from "./ui/DoneDisplay"
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
 
 export default function TeamDones() {
   const { start, end } = useSelectedWeek()

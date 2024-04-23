@@ -1,5 +1,5 @@
 import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
-import { Member } from "@localfirst/auth"
+import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
 
 /** Unix timestamp (nominal type) */
@@ -106,7 +106,7 @@ export type ExtendedContact = Contact & {
   invitationStatus?: InvitationStatus
 } & (
     | Member // If contact is a member, includes their admin roles, keys, roles & devices
-    | {}
+    | Record<string, unknown>
   )
 
 export type Icon = (props: React.SVGProps<SVGSVGElement>) => React.ReactElement

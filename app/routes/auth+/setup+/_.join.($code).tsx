@@ -1,12 +1,12 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { AuthError, AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
+import { type AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
 import { createDevice } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
-import { Contact, SharedState } from "types/types"
+import { type Contact, type SharedState } from "types/types"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
@@ -35,11 +35,13 @@ export default function JoinTeam() {
 
     await auth.addInvitation({ shareId, invitationSeed, userName }).catch(error => {
       switch (error.name as AuthErrorType) {
-        case "INVALID_INVITATION_CODE":
+        case "INVALID_INVITATION_CODE": {
           throw new Error("That code doesn't look right! Did you mistype it?")
+        }
 
-        default:
+        default: {
           throw error
+        }
       }
     })
 
@@ -92,11 +94,11 @@ export default function JoinTeam() {
         error={error}
         invitationCode={invitationCodeFromUrl}
         readOnly={true}
-        onSubmit={() => joinWithCode(invitationCodeFromUrl)}
+        onSubmit={async () => joinWithCode(invitationCodeFromUrl)}
       /> // Show input for entering invitation code
     : <InvitationForm
         heading="Join a team"
         error={error}
-        onSubmit={({ invitationCode }) => joinWithCode(invitationCode)}
+        onSubmit={async ({ invitationCode }) => joinWithCode(invitationCode)}
       />
 }

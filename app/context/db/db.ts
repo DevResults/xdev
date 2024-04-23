@@ -1,5 +1,5 @@
 import Dexie, { type Table } from "dexie"
-import { DoneData } from "types/types"
+import { type DoneData } from "types/types"
 
 export class Db extends Dexie {
   dones!: Table<DoneData>

@@ -13,6 +13,6 @@ export const by =
     return aVal.localeCompare(bVal)
   }
 
-interface ConvertibleToString {
+type ConvertibleToString = {
   toString(): string
 }

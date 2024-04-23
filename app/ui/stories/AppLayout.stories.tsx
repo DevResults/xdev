@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
+import { SecondaryNav } from "ui/SecondaryNav"
 import { AppLayout } from "../layouts/AppLayout"
 import { storyContact } from "./util/storyContact"
-import { SecondaryNav } from "ui/SecondaryNav"
 
 const meta = {
   parameters: {

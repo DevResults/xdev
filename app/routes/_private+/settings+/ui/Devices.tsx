@@ -1,7 +1,7 @@
 import type { DeviceWithSecrets, UnixTimestamp } from "@localfirst/auth"
 import { getDeviceIcon, getBrowserIcon, getOsIcon } from "lib/getDeviceIcon"
-import { MetadataList } from "./MetadataList"
 import { Button } from "@ui/button"
+import { MetadataList } from "./MetadataList"
 
 export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
   return (
@@ -45,7 +45,7 @@ export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
               </div>
             </div>
             <div>
-              {self.deviceId !== deviceId ?
+              {self.deviceId === deviceId ? null : (
                 <Link
                   to="/team/remove"
                   state={{ deviceId }}
@@ -53,7 +53,7 @@ export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
                   className="opacity-10 hover:text-danger-500 hover:opacity-100"
                   children={<IconTrash className="size-4" />}
                 />
-              : null}
+              )}
             </div>
           </div>
         ))}

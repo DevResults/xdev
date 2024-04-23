@@ -3,7 +3,7 @@ import type UAParser from "ua-parser-js"
 
 export const getDeviceIcon = (deviceInfo: UAParser.IResult) => {
   if (deviceInfo.device.type === "mobile") return <IconDeviceMobile />
-  else return <IconDeviceDesktop />
+  return <IconDeviceDesktop />
 }
 
 const getMatchingIcon =

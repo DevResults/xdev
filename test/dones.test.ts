@@ -1,7 +1,5 @@
-import { test } from "@playwright/test"
+import { test, expect } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
-import { expect } from "@playwright/test"
-import { pause } from "../app/lib/pause"
 
 const { describe } = test
 

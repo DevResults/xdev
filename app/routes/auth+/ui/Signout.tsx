@@ -44,8 +44,9 @@ export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
       </CardFooter>
     </Card>
   )
-  return !confirmed ? warning : confirmation
+  return confirmed ? confirmation : warning
 }
+
 type Props = {
   confirmed?: boolean
   onConfirm?: () => void

@@ -13,9 +13,9 @@ export const WeekNav = () => {
   const { pathname } = useLocation()
   const { date } = useParams()
 
-  const current = pathname.replace(date!, getSunday().toString())
-  const prev = pathname.replace(date!, start.minusWeeks(1).toString())
-  const next = pathname.replace(date!, start.plusWeeks(1).toString())
+  const current = pathname.replace(date, getSunday().toString())
+  const prev = pathname.replace(date, start.minusWeeks(1).toString())
+  const next = pathname.replace(date, start.plusWeeks(1).toString())
 
   useNavigationHotkey("t", current)
   useNavigationHotkey("p,j,pageup", prev)

@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { InvitationForm } from "../InvitationForm"
 import { userEvent, within } from "@storybook/test"
 import { pause } from "lib/pause"
+import { InvitationForm } from "../InvitationForm"
 import { CenteredDecorator } from "../../../../ui/stories/util/CenteredDecorator"
 
 const meta: Meta<typeof InvitationForm> = {
   component: InvitationForm,
   args: {
     heading: "Join a team",
-    onSubmit: () => {},
+    onSubmit() {},
   },
   decorators: [CenteredDecorator],
 }
@@ -57,7 +57,7 @@ export const WithError: Story = {
 export const SubmittingThenError: Story = {
   args: {
     invitationCode: "abcd1234",
-    onSubmit: async () => {
+    async onSubmit() {
       await pause(1000)
       throw new Error("That code didn't work - did you mistype it?")
     },
@@ -68,7 +68,7 @@ export const SubmittingThenError: Story = {
 export const SubmittingForever: Story = {
   args: {
     invitationCode: "abcd1234",
-    onSubmit: () => pause(999999),
+    onSubmit: async () => pause(999_999),
   },
   play: submit,
 }

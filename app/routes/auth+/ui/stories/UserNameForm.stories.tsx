@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { UserNameForm } from "../UserNameForm"
 import { userEvent, within } from "@storybook/test"
 import { CenteredDecorator } from "ui/stories/util/CenteredDecorator"
+import { UserNameForm } from "../UserNameForm"
 
 const meta: Meta<typeof UserNameForm> = {
   component: UserNameForm,
-  args: { onSubmit: () => {} },
+  args: { onSubmit() {} },
   decorators: [CenteredDecorator],
 }
 

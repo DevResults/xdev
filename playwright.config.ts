@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: "./test",
   testMatch: "*.test.ts",
 
-  timeout: 10000,
+  timeout: 10_000,
 
   /* Run tests in files in parallel */
   fullyParallel: true,

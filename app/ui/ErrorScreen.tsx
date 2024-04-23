@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import { CenteredLayout } from "./layouts/CenteredLayout"
 import { isRouteErrorResponse } from "react-router-dom"
+import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export function ErrorScreen({ error, isDevelopment = false }: Props) {
   const isRouteError = isRouteErrorResponse(error)
@@ -8,16 +8,21 @@ export function ErrorScreen({ error, isDevelopment = false }: Props) {
   const getMessage = (status: number) => {
     switch (status) {
       case 401:
-      case 402:
+      case 402: {
         return <>Sorry, you are not authorized to view this page.</>
-      case 404:
+      }
+
+      case 404: {
         return (
           <>
             Sorry, couldn't find <strong>{window.location.pathname}</strong>.
           </>
         )
-      default:
+      }
+
+      default: {
         return <>Sorry, something went wrong on our end.</>
+      }
     }
   }
 

@@ -1,4 +1,4 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 import { getSunday } from "lib/getSunday"
 
 export function getWeek(date: LocalDate) {

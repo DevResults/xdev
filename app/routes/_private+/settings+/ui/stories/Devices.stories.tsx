@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Devices } from "../Devices"
 import { createDevice } from "context/auth/createDevice"
+import { Devices } from "../Devices"
 import { userAgentStrings } from "./userAgentStrings"
 
 const macBook =

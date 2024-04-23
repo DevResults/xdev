@@ -3,7 +3,7 @@ import { getInitialContacts } from "context/auth/getInitialContacts"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
 import { useLocalState } from "hooks/useLocalState"
-import { Contact, SharedState } from "types/types"
+import { type Contact, type SharedState } from "types/types"
 import { TeamNameForm } from "../ui/TeamNameForm"
 
 export default function CreateTeam() {

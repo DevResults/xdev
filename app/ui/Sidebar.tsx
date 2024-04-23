@@ -1,4 +1,4 @@
-import { NavItem, type ExtendedContact } from "types/types"
+import { type NavItem, type ExtendedContact } from "types/types"
 import { Avatar } from "ui/Avatar"
 import { Loading } from "ui/Loading"
 

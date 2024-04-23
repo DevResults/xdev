@@ -10,7 +10,7 @@ export function Munge({ children }: { children: string }) {
 const munge = (text: string, words: string[]) => {
   return words.reduce(
     (result, word) =>
-      result.replace(new RegExp(word, "gi"), (word: string) =>
+      result.replaceAll(new RegExp(word, "gi"), (word: string) =>
         word.split("").join("&ZeroWidthSpace;"),
       ),
     text,

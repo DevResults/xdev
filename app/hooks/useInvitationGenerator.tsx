@@ -3,7 +3,7 @@ import type { UnixTimestamp } from "@localfirst/auth"
 import { randomKey } from "@localfirst/crypto"
 import { HOUR } from "lib/constants"
 import { useTeam } from "hooks/useTeam"
-import { Contact, ExtendedContact } from "types/types"
+import { type Contact, type ExtendedContact } from "types/types"
 
 export function useInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()

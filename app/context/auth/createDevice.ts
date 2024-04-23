@@ -11,7 +11,7 @@ export const createDevice = (
   return device
 }
 
-interface UserInfo {
+type UserInfo = {
   userName: string
   userId?: string
 }

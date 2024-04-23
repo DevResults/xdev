@@ -7,9 +7,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { Contact } from "types/types"
-import { CopyCode } from "./CopyCode"
+import { type Contact } from "types/types"
 import QRCode from "react-qr-code"
+import { CopyCode } from "./CopyCode"
 
 export function InviteMemberDialog({
   onClose,

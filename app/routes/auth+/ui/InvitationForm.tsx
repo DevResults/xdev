@@ -77,7 +77,7 @@ const schema = z.object({
     .string()
     .trim()
     .min(8, { message: "Code must be at least 8 characters." })
-    .regex(/^[a-zA-Z0-9]+$/, { message: "An invitation code can only have letters and numbers." }),
+    .regex(/^[a-zA-Z\d]+$/, { message: "An invitation code can only have letters and numbers." }),
 })
 type Schema = z.infer<typeof schema>
 

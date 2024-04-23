@@ -1,6 +1,6 @@
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import { useRootDocument } from "hooks/useRootDocument"
-import { DoneData } from "types/types"
+import { type DoneData } from "types/types"
 import { db } from "./db"
 
 export type DoneLookup = Record<DocumentId, DoneData>
@@ -22,12 +22,12 @@ export function DbProvider({ children }: Props) {
       const dbIds = new Set((await db.dones.toCollection().primaryKeys()) as AutomergeUrl[])
 
       // add new dones to the db
-      const newUrls = Array.from(repoIds).filter(id => !dbIds.has(id))
+      const newUrls = [...repoIds].filter(id => !dbIds.has(id))
       const newDones = await Promise.all(newUrls.map(async id => repo.find<DoneData>(id).doc()))
       await db.dones.bulkAdd(newDones as DoneData[])
 
       // remove deleted dones from the db
-      const removedIds = Array.from(dbIds).filter(id => !repoIds.has(id))
+      const removedIds = [...dbIds].filter(id => !repoIds.has(id))
       await db.dones.bulkDelete(removedIds)
     }
 

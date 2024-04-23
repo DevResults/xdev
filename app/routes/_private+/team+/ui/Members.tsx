@@ -1,6 +1,6 @@
 import { Button } from "@ui/button"
 import { by } from "lib/by"
-import { ExtendedContact } from "types/types"
+import { type ExtendedContact } from "types/types"
 import { Avatar } from "ui/Avatar"
 
 export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {
@@ -49,12 +49,13 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
                     // Admin status can't be toggled if self isn't admin, or if contact isn't on team, or if contact is self
                   : <span
                       title={
-                        !contact.isMember ? "Contact is not on team"
-                        : contact.isSelf ?
-                          "You are team admin"
-                        : contact.isAdmin ?
-                          "Member is team admin"
-                        : "Member is not team admin"
+                        contact.isMember ?
+                          contact.isSelf ?
+                            "You are team admin"
+                          : contact.isAdmin ?
+                            "Member is team admin"
+                          : "Member is not team admin"
+                        : "Contact is not on team"
                       }
                       className={cx({ "opacity-0": !contact.isAdmin }, "mx-auto w-fit")}
                       children={adminIcon}

@@ -1,5 +1,5 @@
-import { pause } from "../../app/lib/pause"
 import { type BrowserContext, type ConsoleMessage, type Page } from "@playwright/test"
+import { pause } from "../../app/lib/pause"
 import { expect } from "./expect"
 
 export const newBrowser = async (context: BrowserContext) => {
@@ -19,7 +19,7 @@ export class App {
   // GENERAL
 
   log(msg: ConsoleMessage) {
-    const text: string = msg.text().replace(/(color: #([0-9A-F]{6}))|(color: inherit)|%c/g, "")
+    const text: string = msg.text().replaceAll(/(color: #([\dA-F]{6}))|(color: inherit)|%c/g, "")
     console.log(text)
   }
 
@@ -37,6 +37,7 @@ export class App {
       await pause(500)
       await this.page.reload()
     }
+
     return this
   }
 

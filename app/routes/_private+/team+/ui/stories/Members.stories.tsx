@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { ExtendedContact } from "types/types"
-import { Members } from "../Members"
+import { type ExtendedContact } from "types/types"
 import { storyContact } from "ui/stories/util/storyContact"
+import { Members } from "../Members"
 
 const meta: Meta<typeof Members> = {
   component: Members,

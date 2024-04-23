@@ -1,10 +1,10 @@
 import { useDocuments } from "@automerge/automerge-repo-react-hooks"
 import { by } from "lib/by"
-import { Contact, ExtendedContact } from "types/types"
+import { type Contact, type ExtendedContact } from "types/types"
 import { useRootDocument } from "hooks/useRootDocument"
-import { useAuth } from "./useAuth"
-import { Member } from "@localfirst/auth"
+import { type Member } from "@localfirst/auth"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
+import { useAuth } from "./useAuth"
 
 export function useTeam() {
   const { user, team } = useAuth()

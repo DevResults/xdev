@@ -3,7 +3,7 @@ import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { useLocalState } from "hooks/useLocalState"
 import { assert } from "lib/assert"
-import { AuthState } from "types/types"
+import { type AuthState } from "types/types"
 import { Loading } from "ui/Loading"
 import { type Repo } from "./Repo"
 
@@ -46,6 +46,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
         navigate("/auth/begin")
         break
       }
+
       case "ALREADY_AUTHENTICATED": {
         assert(device)
         assert(shareId)
@@ -70,7 +71,9 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
         <AuthContext.Provider value={{ device, user, team, auth }}>{children}</AuthContext.Provider>
       </RepoContext.Provider>
     )
-  } else return <Loading />
+  }
+
+  return <Loading />
 }
 
 export const AuthContext = createContext<AuthState | undefined>(undefined)

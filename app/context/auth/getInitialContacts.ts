@@ -1,7 +1,10 @@
 import { CONTACTS } from "data/contacts"
-import { Contact } from "types/types"
+import { type Contact } from "types/types"
 
-export const getInitialContacts = (user: User, teamName: string): Omit<Contact, "documentId">[] => {
+export const getInitialContacts = (
+  user: User,
+  teamName: string,
+): Array<Omit<Contact, "documentId">> => {
   // HACK: For now, we're going to load the list of DevResults users from a hard-coded list. We'll
   // only do this when (a) the username given is in that list (e.g. "herb" or "fred"), and (2) the
   // team name is "DevResults".
@@ -19,15 +22,15 @@ export const getInitialContacts = (user: User, teamName: string): Omit<Contact, 
           // For everyone else, the userId is temporarily their first name in lower case
         : c
     })
-  } else {
-    // For non-DevResults people trying out the app, they'll be the only person on their team
-    return [
-      {
-        userId: user.userId,
-        avatarUrl: "",
-        firstName: user.userName,
-        lastName: "",
-      },
-    ]
   }
+
+  // For non-DevResults people trying out the app, they'll be the only person on their team
+  return [
+    {
+      userId: user.userId,
+      avatarUrl: "",
+      firstName: user.userName,
+      lastName: "",
+    },
+  ]
 }

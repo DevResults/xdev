@@ -1,6 +1,6 @@
 import { type LocalDate } from "@js-joda/core"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
-import { DoneData } from "types/types"
+import { type DoneData } from "types/types"
 import { CalendarDay } from "./CalendarDay"
 
 export const CalendarWeek = ({ start, dones }: Props) => (

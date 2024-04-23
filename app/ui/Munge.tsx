@@ -11,7 +11,7 @@ const munge = (text: string, words: string[]) => {
   return words.reduce(
     (result, word) =>
       result.replaceAll(new RegExp(word, "gi"), (word: string) =>
-        word.split("").join("&ZeroWidthSpace;"),
+        [...word].join("&ZeroWidthSpace;"),
       ),
     text,
   )

@@ -1,0 +1,63 @@
+name: Build and Deploy
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18.x"
+      
+      - uses: pnpm/action-setup@v2
+        with:
+            version: 8
+      
+      - name: install dependencies, test, and build
+        run: |
+          pnpm install
+          pnpm lint
+          pnpm test
+          pnpm test:pw
+          pnpm build
+
+      - name: delete node modules for speedier deploys
+        run: |
+          rm -rf node_modules
+
+      - name: Upload artifact for deployment job
+        if: github.ref == 'refs/heads/main' # will want to adjust this if we ever deploy branches other than main
+        uses: actions/upload-artifact@v3
+        with:
+          name: node-app
+          path: .
+
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    environment:
+      name: "Production"
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+
+    steps:
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v3
+        with:
+          name: node-app
+
+      - name: "Deploy to Azure Web App"
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: "devresults-xdev"
+          slot-name: "Production"
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_3D85C5F5BB644F5198C664CE998C4C3B }}
+          package: .

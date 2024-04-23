@@ -20,13 +20,19 @@ jobs:
         with:
             version: 8
       
-      - name: install dependencies, test, and build
+      - name: install dependencies
+        run: pnpm install
+      
+      - name: lint
+        run: pnpm lint
+      
+      - name: test
         run: |
-          pnpm install
-          pnpm lint
           pnpm test
           pnpm test:pw
-          pnpm build
+
+      - name: build
+        run: pnpm build
 
       - name: delete node modules for speedier deploys
         run: |

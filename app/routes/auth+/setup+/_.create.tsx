@@ -38,7 +38,9 @@ export default function CreateTeam() {
         const contactDocumentIds = contacts.map(contact => {
           const contactHandle = repo.create(contact as Contact) // missing documentId but we'll fix that
           const { documentId } = contactHandle
-          contactHandle.change(s => (s.documentId = documentId))
+          contactHandle.change(s => {
+            s.documentId = documentId
+          })
           return documentId
         })
 

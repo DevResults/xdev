@@ -80,7 +80,9 @@ export default function JoinTeam() {
 
     // Update the contact document with our new user ID
     const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId)
-    ourContactDocHandle.change(s => (s.userId = user.userId))
+    ourContactDocHandle.change(s => {
+      s.userId = user.userId
+    })
 
     updateLocalState({ user, device, rootDocumentId, shareId })
 

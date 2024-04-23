@@ -20,7 +20,7 @@ export class Repo extends _Repo {
     const handle = this.find<T>(id)
     await handle.whenReady()
     const doc = await handle.doc()
-    if (!doc) throw new Error(`Didn't find the document ${id}`)
+    if (!doc) throw new Error(`Didn't find the document ${id.toString()}`)
     return doc
   }
 }

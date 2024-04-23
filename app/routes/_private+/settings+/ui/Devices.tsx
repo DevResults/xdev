@@ -5,18 +5,30 @@ import { Button } from "@ui/button"
 
 export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
   return (
-    <>
-      <h2>Devices</h2>
+    <div className="w-full max-w-xl ">
+      <div className="flex flex-row items-center">
+        <h2 className="flex-1">Devices</h2>
+        <Button intent="primary" onClick={() => {}}>
+          Link another device
+        </Button>
+      </div>
       <div
-        className="Devices my-3 grid w-full max-w-xl gap-x-4 border-t text-sm"
+        className="Devices my-3 grid gap-x-4 border-t text-sm "
         style={{
           gridTemplateColumns: "1fr min-content",
         }}
       >
-        {devices?.map(({ deviceName, deviceId, deviceInfo, created }) => (
+        {devices?.sort(selfFirst(self)).map(({ deviceName, deviceId, deviceInfo, created }) => (
           <div className="col-span-2 grid grid-cols-subgrid items-center border-b p-2">
             <div className="flex flex-1 flex-row items-center gap-2">
-              <div className="text-3xl">{getDeviceIcon(deviceInfo)}</div>
+              <div
+                className={cx(
+                  "text-3xl",
+                  deviceId === self.deviceId ? "text-primary-500" : "text-gray-400",
+                )}
+              >
+                {getDeviceIcon(deviceInfo)}
+              </div>
               <div className="flex-1">
                 <div className="font-medium">{deviceName}</div>
                 <MetadataList>
@@ -31,18 +43,22 @@ export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
                   </div>
                 </MetadataList>
               </div>
-              <div>
-                {self.deviceId !== deviceId ?
-                  <Button intent="danger" onClick={() => onRemove(deviceId)}>
-                    Remove
-                  </Button>
-                : null}
-              </div>
+            </div>
+            <div>
+              {self.deviceId !== deviceId ?
+                <Link
+                  to="/team/remove"
+                  state={{ deviceId }}
+                  title="Remove dev ice from team"
+                  className="opacity-10 hover:text-danger-500 hover:opacity-100"
+                  children={<IconTrash className="size-4" />}
+                />
+              : null}
             </div>
           </div>
         ))}
       </div>
-    </>
+    </div>
   )
 }
 
@@ -60,3 +76,7 @@ const toDate = (timestamp?: UnixTimestamp) =>
       day: "numeric",
     })
   : null
+
+const selfFirst =
+  (self: DeviceWithSecrets) => (a: Device | DeviceWithSecrets, b: Device | DeviceWithSecrets) =>
+    a === self ? -1 : a.deviceName.localeCompare(b.deviceName)

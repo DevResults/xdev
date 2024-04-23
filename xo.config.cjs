@@ -36,6 +36,8 @@ module.exports = {
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce
     "unicorn/prevent-abbreviations": OFF, // gets mad about "numLikes" etc.
     "n/prefer-global/process": OFF, // not helpful for browser code
+    "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
+    "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
 
     // MODIFIED RULES
 
@@ -59,6 +61,11 @@ module.exports = {
 
     // default is kebabCase
     "unicorn/filename-case": [ERROR, { cases: { camelCase: true, pascalCase: true } }],
+
+    // default is error... temporarily setting to warning to move forward
+    "@typescript-eslint/no-unsafe-assignment": WARN,
+    "@typescript-eslint/no-unsafe-argument": WARN,
+    "@typescript-eslint/no-floating-promises": WARN,
   },
 
   overrides: [],

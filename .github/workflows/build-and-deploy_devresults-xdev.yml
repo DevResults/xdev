@@ -21,7 +21,9 @@ jobs:
           version: 8
 
       - name: install dependencies
-        run: pnpm install
+        run: |
+          pnpm install
+          pnpm exec playwright install
 
       - name: lint
         run: pnpm lint

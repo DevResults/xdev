@@ -1,8 +1,4 @@
-import {
-  type AnyDocumentId,
-  Repo as _Repo,
-  type RepoConfig as _RepoConfig,
-} from "@automerge/automerge-repo"
+import { type AnyDocumentId, Repo as _Repo } from "@automerge/automerge-repo"
 
 export class Repo extends _Repo {
   // rootDocumentId: AnyDocumentId
@@ -27,8 +23,4 @@ export class Repo extends _Repo {
     if (!doc) throw new Error(`Didn't find the document ${id}`)
     return doc
   }
-}
-
-type RepoConfig = _RepoConfig & {
-  // rootDocumentId: AnyDocumentId
 }

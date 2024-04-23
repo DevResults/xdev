@@ -1,8 +1,6 @@
 import { test, expect } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
 
-const { describe } = test
-
 const userName = "herb"
 const teamName = "DevResults"
 const doneText = "Completed terabytes of coding and compiling"

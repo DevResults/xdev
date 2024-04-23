@@ -1,4 +1,4 @@
-import { LocalDate } from "@js-joda/core"
+// import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
 import {
   Dialog,
@@ -121,19 +121,19 @@ export const DoneGenerator = ({ defaultOpen = false }: Props) => {
   )
 }
 
-/** choose a random workday in the last n weeks */
-const getRandomWorkday = (weeks: number): LocalDate => {
-  const now = LocalDate.now()
-  const days = weeks * 7
-  const date = now.minusDays(Math.floor(Math.random() * days))
-  return isWeekend(date) ? getRandomWorkday(weeks) : date
-}
+// /** choose a random workday in the last n weeks */
+// const getRandomWorkday = (weeks: number): LocalDate => {
+//   const now = LocalDate.now()
+//   const days = weeks * 7
+//   const date = now.minusDays(Math.floor(Math.random() * days))
+//   return isWeekend(date) ? getRandomWorkday(weeks) : date
+// }
 
-/** does the given date fall on a weekend? */
-const isWeekend = (date: LocalDate) => {
-  const dayOfWeek = date.dayOfWeek().value()
-  return dayOfWeek === 6 || dayOfWeek === 7
-}
+// /** does the given date fall on a weekend? */
+// const isWeekend = (date: LocalDate) => {
+//   const dayOfWeek = date.dayOfWeek().value()
+//   return dayOfWeek === 6 || dayOfWeek === 7
+// }
 
 type Props = {
   defaultOpen: boolean

@@ -1,5 +1,5 @@
 import { useTeam } from "hooks/useTeam"
-import { useInvitationGenerator } from "./hooks/useInvitationGenerator"
+import { useInvitationGenerator } from "hooks/useInvitationGenerator"
 import { InviteMemberDialog } from "./ui/InviteMemberDialog"
 
 export default function InviteMember() {

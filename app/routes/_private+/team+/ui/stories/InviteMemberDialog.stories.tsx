@@ -9,10 +9,10 @@ const meta: Meta<typeof InviteMemberDialog> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const _InviteMemberDialog = {
+export const _InviteMemberDialog: Story = {
   args: {
     contact: storyContact("herb"),
     invitationCode: "123456",
     defaultOpen: true,
   },
-} as Story
+}

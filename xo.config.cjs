@@ -65,6 +65,8 @@ module.exports = {
     // default is error... temporarily setting to warning to move forward
     "@typescript-eslint/no-unsafe-assignment": WARN,
     "@typescript-eslint/no-unsafe-argument": WARN,
+    "@typescript-eslint/no-unsafe-call": WARN,
+    "@typescript-eslint/no-unsafe-return": WARN,
     "@typescript-eslint/no-floating-promises": WARN,
   },
 

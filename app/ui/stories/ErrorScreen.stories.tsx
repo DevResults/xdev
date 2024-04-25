@@ -10,7 +10,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const RouteError_: Story = {
+export const RouteError: Story = {
   args: {
     // fake React Router ErrorResponse
     error: {

@@ -5,7 +5,7 @@ import { type Options as AutoImportOptions } from "unplugin-auto-import/dist/typ
 import iconsResolver from "unplugin-icons/resolver"
 import icons from "unplugin-icons/vite"
 import { defineConfig } from "vite"
-import { VitePWA, type VitePWAOptions } from "vite-plugin-pwa"
+import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
 
@@ -97,7 +97,7 @@ export default defineConfig({
     !isStorybook && remix(remixOptions),
     tsconfigPaths(),
     wasm(),
-    VitePWA(pwaOptions),
+    vitePWA(pwaOptions),
     autoImport(autoImportOptions),
     icons({ compiler: "jsx", jsx: "react" }),
   ],

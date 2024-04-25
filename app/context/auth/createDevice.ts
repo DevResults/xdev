@@ -1,11 +1,11 @@
-import UAParser from "ua-parser-js"
+import uaParser from "ua-parser-js"
 import { getDeviceName } from "./getDeviceName"
 
 export const createDevice = (
   { userName, userId = userName }: UserInfo,
-  userAgent: string = UAParser().ua,
+  userAgent: string = uaParser().ua,
 ) => {
-  const deviceInfo = UAParser(userAgent)
+  const deviceInfo = uaParser(userAgent)
   const deviceName = getDeviceName(userName, deviceInfo)
   const device = Auth.createDevice({ userId, deviceName, deviceInfo })
   return device

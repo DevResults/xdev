@@ -1,4 +1,4 @@
-import type { AutomergeUrl } from "@automerge/automerge-repo"
+import type { DocumentId } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import type { LocalDate } from "@js-joda/core"
 import { useAuth } from "hooks/useAuth"
@@ -63,9 +63,9 @@ export const useDones = () => {
   }
 
   /** Removes the done with the given id */
-  const destroy = (id: AutomergeUrl) => {
+  const destroy = (id: DocumentId) => {
     changeState((s: SharedState) => {
-      const dones = s.dones as ExtendedArray<AutomergeUrl>
+      const dones = s.dones as ExtendedArray<DocumentId>
       const index = dones.indexOf(id)
       dones.deleteAt(index)
     })

@@ -1,4 +1,4 @@
-import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
+import type { DocumentId } from "@automerge/automerge-repo"
 import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
@@ -16,7 +16,7 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: AutomergeUrl[] // TODO: replace AutomergeUrl with DocumentId throughout
+  dones: DocumentId[]
   contacts: DocumentId[]
 }
 
@@ -39,11 +39,11 @@ export type LocalState = {
 
 /** An individual "done" item. */
 export type DoneData = {
-  id: AutomergeUrl
+  id: DocumentId
   content: string
   userId: string
   date: string
-  likes: string[] // userId is string right now (will be AutomergeUrl eventually)
+  likes: string[] // userId is string right now (will be DocumentId eventually)
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?

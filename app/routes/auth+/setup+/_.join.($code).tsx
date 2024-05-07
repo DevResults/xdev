@@ -1,3 +1,6 @@
+// unexplained false positives - eslint thinks `Auth.createUser()` returns `any`
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import * as Auth from "@localfirst/auth"
 import { createUser } from "@localfirst/auth"

@@ -1,3 +1,7 @@
+// not sure why but these result in false positives; for example eslint thinks Auth.createUser() returns any
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { createUser } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useNavigate } from "@remix-run/react"

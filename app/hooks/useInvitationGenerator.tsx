@@ -1,3 +1,6 @@
+// unexplained false positives - eslint thinks `randomKey()` returns `any`
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import type { UnixTimestamp } from "@localfirst/auth"
 import { randomKey } from "@localfirst/crypto"

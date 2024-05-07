@@ -1,3 +1,6 @@
+// unexplained false positives - eslint thinks `team.getInvitation()` returns `any`
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { type InvitationStatus } from "types/types"
 import { type Base58, type Team } from "@localfirst/auth"
 

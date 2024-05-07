@@ -24,7 +24,6 @@ export function useInvitationGenerator(contact?: ExtendedContact) {
       // Record the invitation on the contact's document
       changeContactDoc(s => {
         s.invitationId = id
-        return s.invitationId
       })
 
       // The "invitation code" that we give the member is the shareId + the invitation seed

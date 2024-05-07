@@ -35,7 +35,7 @@ export const useDones = () => {
   /** Adds a done for a specified user */
   const add = ({ content, date, userId, likes = [] }: PartialDoneData) => {
     const handle = repo.create<DoneData>()
-    const id = handle.url
+    const id = handle.documentId
 
     handle.change(t => {
       t.id = id

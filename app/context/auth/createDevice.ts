@@ -12,7 +12,7 @@ export const createDevice = (
   return device
 }
 
-type UserInfo = {
+export type UserInfo = {
   userName: string
   userId?: string
 }

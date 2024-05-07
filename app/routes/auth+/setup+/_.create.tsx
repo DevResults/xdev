@@ -1,7 +1,7 @@
-import * as Auth from "@localfirst/auth"
+import { createUser } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useNavigate } from "@remix-run/react"
-import { createDevice } from "context/auth/createDevice"
+import { createDevice, type UserInfo } from "context/auth/createDevice"
 import { getInitialContacts } from "context/auth/getInitialContacts"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
@@ -27,8 +27,8 @@ export default function CreateTeam() {
       teamName={teamName}
       onSubmit={async ({ teamName }) => {
         // Create new user and device
-        const user = Auth.createUser(userName)
-        const device = createDevice(user)
+        const user = createUser(userName)
+        const device = createDevice(user as UserInfo)
 
         // Create repo and auth provider
         const { auth, repo } = await initializeAuthRepo({ user, device })

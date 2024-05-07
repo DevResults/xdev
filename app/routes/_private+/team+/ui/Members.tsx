@@ -1,3 +1,4 @@
+import { Link } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { by } from "lib/by"
 import { cx } from "lib/cx"
@@ -18,6 +19,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
         }}
       >
         {/* One row per member */}
+        {/* eslint-disable-next-line complexity */}
         {contacts.sort(by("lastName")).map(contact => {
           // Admin users can toggle status for team members other than themselves
           const canChangeAdminStatus = self.isAdmin && !contact.isSelf

@@ -1,8 +1,11 @@
+import type { PeerId } from "@automerge/automerge-repo"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { url } from "./getSyncServer"
+import type { DeviceWithSecrets, UserWithSecrets } from "@localfirst/auth"
+import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { Repo } from "./Repo"
+import { url } from "./getSyncServer"
 
 export async function createRepoWithAuth(user: UserWithSecrets, device: DeviceWithSecrets) {
   const storage = new IndexedDBStorageAdapter()

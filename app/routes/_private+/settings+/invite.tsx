@@ -1,5 +1,6 @@
-import { useTeam } from "hooks/useTeam"
+import { useLocation, useNavigate } from "@remix-run/react"
 import { useInvitationGenerator } from "hooks/useInvitationGenerator"
+import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "./ui/InviteDeviceDialog"
 
 export default function InviteMember() {

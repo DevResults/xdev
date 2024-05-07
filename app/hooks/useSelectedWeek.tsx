@@ -1,4 +1,5 @@
 import { LocalDate } from "@js-joda/core"
+import { useParams } from "@remix-run/react"
 import { getWeek } from "lib/getWeek"
 
 export function useSelectedWeek() {

@@ -79,7 +79,7 @@ export type Contact = {
 
   lastName: string
 
-  // TODO: add all the fields in the staff directory
+  // ... other staff directory fields will go here
 
   /**
    * If this contact has been invited to the team, we store the invitation id so that when they're

@@ -16,8 +16,8 @@ export const CalendarDay = ({ date, dones }: Props) => {
     if (isToday) setFocus(dones.length)
   }, [dones.length])
 
-  const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length))
-  const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+  const focusNext = () => setFocus(f => Math.min(f + 1, dones.length))
+  const focusPrev = () => setFocus(f => Math.max(f - 1, 0))
 
   return (
     <>

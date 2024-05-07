@@ -1,10 +1,8 @@
 import type { ReactNode } from "react"
 import type UAParser from "ua-parser-js"
 
-export const getDeviceIcon = (deviceInfo: UAParser.IResult) => {
-  if (deviceInfo.device.type === "mobile") return <IconDeviceMobile />
-  return <IconDeviceDesktop />
-}
+export const getDeviceIcon = (deviceInfo: UAParser.IResult) =>
+  deviceInfo.device.type === "mobile" ? <IconDeviceMobile /> : <IconDeviceDesktop />
 
 const getMatchingIcon =
   (

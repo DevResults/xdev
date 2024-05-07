@@ -1,8 +1,11 @@
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
+import type * as Auth from "@localfirst/auth"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
+import { useNavigate } from "@remix-run/react"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { useLocalState } from "hooks/useLocalState"
 import { assert } from "lib/assert"
+import { createContext, useEffect, useState } from "react"
 import { type AuthState } from "types/types"
 import { Loading } from "ui/Loading"
 import { type Repo } from "./Repo"
@@ -32,7 +35,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const { user, device, shareId } = useLocalState()
 
   // Internal component state
-  const [state, setState] = useState<{ team: Team; auth: AuthProvider; repo: Repo }>()
+  const [state, setState] = useState<{ team: Auth.Team; auth: AuthProvider; repo: Repo }>()
 
   // On first render, check local storage for persisted state
   useEffect(() => {
@@ -51,7 +54,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
         assert(device)
         assert(shareId)
         // Initialize automerge repo with the auth provider
-        initializeAuthRepo({ user, device }).then(({ auth, repo }) => {
+        void initializeAuthRepo({ user, device }).then(({ auth, repo }) => {
           // Get the team from the auth provider (which will have loaded it from storage).
           const team = auth.getTeam(shareId)
           // Now we have everything we need

@@ -1,8 +1,11 @@
+import type { PeerId } from "@automerge/automerge-repo"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { server, wsUrl } from "./getSyncServer"
+import type { DeviceWithSecrets, UserWithSecrets } from "@localfirst/auth"
+import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { Repo } from "./Repo"
+import { server, wsUrl } from "./getSyncServer"
 
 /**
  * Creates an auth provider, uses it to create an authenticated websocket adapter, and uses that to

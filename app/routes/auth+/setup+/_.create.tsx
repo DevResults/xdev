@@ -1,3 +1,6 @@
+import * as Auth from "@localfirst/auth"
+import { getShareId } from "@localfirst/auth-provider-automerge-repo"
+import { useNavigate } from "@remix-run/react"
 import { createDevice } from "context/auth/createDevice"
 import { getInitialContacts } from "context/auth/getInitialContacts"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"

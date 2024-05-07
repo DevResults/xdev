@@ -1,3 +1,4 @@
+import * as Auth from "@localfirst/auth"
 import uaParser from "ua-parser-js"
 import { getDeviceName } from "./getDeviceName"
 

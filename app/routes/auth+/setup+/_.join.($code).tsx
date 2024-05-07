@@ -40,7 +40,7 @@ export default function JoinTeam() {
         }
 
         default: {
-          throw error // eslint-disable-line @typescript-eslint/no-throw-literal -- it's any... who says it's a literal??
+          throw error
         }
       }
     })

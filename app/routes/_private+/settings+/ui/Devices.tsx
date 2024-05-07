@@ -1,6 +1,7 @@
 import type { DeviceWithSecrets, UnixTimestamp } from "@localfirst/auth"
-import { getDeviceIcon, getBrowserIcon, getOsIcon } from "lib/getDeviceIcon"
 import { Button } from "@ui/button"
+import { cx } from "lib/cx"
+import { getBrowserIcon, getDeviceIcon, getOsIcon } from "lib/getDeviceIcon"
 import { MetadataList } from "./MetadataList"
 
 export const Devices = ({ self, devices = [], onRemove }: Props) => {

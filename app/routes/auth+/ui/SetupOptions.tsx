@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader } from "@ui/card"
 import { Button } from "ui/shadcn/button"
+import { cx } from "lib/cx"
 
 export const SetupOptions = () => {
   const options = [

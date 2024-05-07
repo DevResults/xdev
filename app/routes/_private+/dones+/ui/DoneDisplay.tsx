@@ -1,5 +1,6 @@
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { useAuth } from "hooks/useAuth"
+import { cx } from "lib/cx"
 import { type DoneData } from "types/types"
 import { Likes } from "./Likes"
 

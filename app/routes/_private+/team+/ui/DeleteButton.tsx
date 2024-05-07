@@ -1,3 +1,5 @@
+import { cx } from "lib/cx"
+
 export const DeleteButton = ({ onDestroy }: Props) => {
   return (
     <button

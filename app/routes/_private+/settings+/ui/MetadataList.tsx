@@ -1,3 +1,5 @@
+import { cx } from "lib/cx"
+
 export const MetadataList = ({ children, className }: Props) => (
   <div
     className={cx(

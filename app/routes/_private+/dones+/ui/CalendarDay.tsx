@@ -1,11 +1,11 @@
 import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
+import { useEffect, useState } from "react"
 import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
-import { useEffect, useState } from "react"
 
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())

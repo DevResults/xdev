@@ -24,11 +24,6 @@
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
     "unlinklocal": "node ./scripts/link-local.js --unlink"
   },
-  "eslintConfig": {
-    "extends": [
-      "plugin:storybook/recommended"
-    ]
-  },
   "dependencies": {
     "@automerge/automerge": "^2.1.10",
     "@automerge/automerge-repo": "^1.1.2",

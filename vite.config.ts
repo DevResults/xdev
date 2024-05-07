@@ -48,35 +48,35 @@ const pwaOptions: Partial<VitePWAOptions> = {
 // This is an experiment with auto-imports. Not totally sure how I feel about it yet - it's a bit magical.
 // see https://github.com/unplugin/unplugin-auto-import
 const autoImportOptions: AutoImportOptions = {
-  imports: [
-    "react",
-    {
-      react: ["Fragment", "createContext"],
-      "@localfirst/auth": [["*", "Auth"]],
-      "@remix-run/react": [
-        "useParams",
-        "useNavigate",
-        "useLocation",
-        "Outlet",
-        "Link",
-        "NavLink",
-        "redirect",
-      ],
-      "@localfirst/auth-provider-automerge-repo": ["AuthProvider", "getShareId"],
-    },
-    {
-      from: "@localfirst/auth",
-      imports: ["Team", "User", "Device", "Base58", "UserWithSecrets", "DeviceWithSecrets"],
-      type: true,
-    },
-    {
-      from: "@automerge/automerge-repo",
-      imports: ["DocumentId", "PeerId", "AutomergeUrl"],
-      type: true,
-    },
-    { from: "@localfirst/auth-provider-automerge-repo", imports: ["ShareId"], type: true },
-  ],
-  dts: "./app/types/auto-imports.d.ts",
+  // imports: [
+  //   "react",
+  //   {
+  //     react: ["Fragment", "createContext"],
+  //     "@localfirst/auth": [["*", "Auth"]],
+  //     "@remix-run/react": [
+  //       "useParams",
+  //       "useNavigate",
+  //       "useLocation",
+  //       "Outlet",
+  //       "Link",
+  //       "NavLink",
+  //       "redirect",
+  //     ],
+  //     "@localfirst/auth-provider-automerge-repo": ["AuthProvider", "getShareId"],
+  //   },
+  //   {
+  //     from: "@localfirst/auth",
+  //     imports: ["Team", "User", "Device", "Base58", "UserWithSecrets", "DeviceWithSecrets"],
+  //     type: true,
+  //   },
+  //   {
+  //     from: "@automerge/automerge-repo",
+  //     imports: ["DocumentId", "PeerId", "AutomergeUrl"],
+  //     type: true,
+  //   },
+  //   { from: "@localfirst/auth-provider-automerge-repo", imports: ["ShareId"], type: true },
+  // ],
+  dts: false,
   resolvers: [
     iconsResolver({
       prefix: false,

@@ -63,7 +63,7 @@ test("uses an invitation to join as member", async ({ context }) => {
   // This ensures that there's more than one team on the sync server, since that was causing
   // intermittent test failures at one point.
   const noise = await newBrowser(context)
-  noise.createTeam("noise", `Noise team`)
+  await noise.createTeam("noise", `Noise team`)
 
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")

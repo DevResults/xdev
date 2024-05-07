@@ -4,7 +4,7 @@ import autoImport from "unplugin-auto-import/vite"
 import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
 import iconsResolver from "unplugin-icons/resolver"
 import icons from "unplugin-icons/vite"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
@@ -100,7 +100,7 @@ export default defineConfig({
     autoImport(autoImportOptions),
     icons({ compiler: "jsx", jsx: "react" }),
   ],
-  worker: { format: "es", plugins: () => [wasm()] },
+  worker: { format: "es", plugins: () => [wasm() as Plugin] },
   optimizeDeps: {
     // use route files as entry points when crawling for dependencies
     entries: ["**/routes/**/*.tsx"],

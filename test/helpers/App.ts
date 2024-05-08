@@ -1,4 +1,9 @@
-import { type BrowserContext, type ConsoleMessage, type Page } from "@playwright/test"
+import {
+  type BrowserContext,
+  type ConsoleMessage,
+  type Page,
+  expect as pwExpect,
+} from "@playwright/test"
 import { pause } from "../../app/lib/pause"
 import { expect } from "./expect"
 
@@ -52,7 +57,10 @@ export class App {
   }
 
   async pressButton(name?: string) {
-    await this.page.getByRole("button", { name }).click()
+    const button = this.page.getByRole("button", { name })
+    await pwExpect(button).toBeVisible()
+    await button.click()
+  }
   }
 
   async navigateTo(name?: string) {

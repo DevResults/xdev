@@ -3,7 +3,8 @@ import { getDeviceIcon, getBrowserIcon, getOsIcon } from "lib/getDeviceIcon"
 import { Button } from "@ui/button"
 import { MetadataList } from "./MetadataList"
 
-export const Devices = ({ self, devices = [], onRemove = () => {} }: Props) => {
+export const Devices = ({ self, devices = [], onRemove }: Props) => {
+  onRemove ??= () => {}
   return (
     <div className="w-full max-w-xl ">
       <div className="flex flex-row items-center">

@@ -2,7 +2,7 @@ import { useLocalState } from "hooks/useLocalState"
 import { Signout } from "./ui/Signout"
 
 export default function SignOutPage() {
-  const { shareId, signOut } = useLocalState()
+  const { signOut } = useLocalState()
   const [confirmed, setConfirmed] = useState(false)
 
   // hooks ↑

@@ -22,7 +22,9 @@ export function useInvitationGenerator(contact?: ExtendedContact) {
       const { id } = team.inviteMember({ seed, expiration, maxUses })
 
       // Record the invitation on the contact's document
-      changeContactDoc(s => (s.invitationId = id))
+      changeContactDoc(s => {
+        s.invitationId = id
+      })
 
       // The "invitation code" that we give the member is the shareId + the invitation seed
       const shareId = getShareId(team)

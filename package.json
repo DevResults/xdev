@@ -24,11 +24,6 @@
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
     "unlinklocal": "node ./scripts/link-local.js --unlink"
   },
-  "eslintConfig": {
-    "extends": [
-      "plugin:storybook/recommended"
-    ]
-  },
   "dependencies": {
     "@automerge/automerge": "^2.1.10",
     "@automerge/automerge-repo": "^1.1.2",
@@ -107,12 +102,12 @@
     "chalk": "^5.3.0",
     "cross-env": "^7.0.3",
     "eslint": "^8.57.0",
-    "eslint-config-xo": "^0.44.0",
+    "eslint-config-xo": "^0.45.0",
     "eslint-config-xo-react": "^0.27.0",
-    "eslint-plugin-react": "^7.33.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-storybook": "^0.8.0",
-    "eslint-plugin-unused-imports": "^3.1.0",
+    "eslint-plugin-unused-imports": "^3.2.0",
     "npm-run-all": "^4.1.5",
     "postcss": "^8.4.35",
     "prettier": "^3.2.5",
@@ -128,7 +123,7 @@
     "vite-plugin-wasm": "^3.3.0",
     "vite-tsconfig-paths": "^4.3.1",
     "vitest": "^1.5.0",
-    "xo": "^0.57.0"
+    "xo": "^0.58.0"
   },
   "engines": {
     "node": ">=18.0.0"

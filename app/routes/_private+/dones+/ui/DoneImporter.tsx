@@ -11,8 +11,8 @@ import {
 export const DoneImporter = ({ defaultOpen = false }: Props) => {
   // const { contacts } = useTeam()
   const [isOpen, setIsOpen] = useState(defaultOpen)
-  const [importData, setImportData] = useState("")
-  const [errors, setErrors] = useState<Error[]>([])
+  const [importData, _setImportData] = useState("")
+  // const [errors, setErrors] = useState<Error[]>([])
   // const [dones, setDones] = useState<DoneData[]>([])
 
   // const { add } = useDones()

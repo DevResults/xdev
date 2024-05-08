@@ -8,9 +8,9 @@ const meta: Meta<typeof InviteDeviceDialog> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const _InviteDeviceDialog = {
+export const _InviteDeviceDialog: Story = {
   args: {
     invitationCode: "abcd1234",
     defaultOpen: true,
   },
-} as Story
+}

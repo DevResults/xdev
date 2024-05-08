@@ -8,6 +8,6 @@ const meta: Meta<typeof DoneImporter> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const _DoneImporter = {
+export const _DoneImporter: Story = {
   args: { defaultOpen: true },
-} as Story
+}

@@ -8,6 +8,7 @@ export default defineConfig({
   testDir: "./test",
   testMatch: "*.test.ts",
 
+  /* tests fail if they take longer than this */
   timeout: 10_000,
 
   /* Run tests in files in parallel */
@@ -19,8 +20,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* Opt out of parallel tests */
+  workers: 1,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "list",

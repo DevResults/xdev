@@ -3,13 +3,22 @@
 import { useLocation, useNavigate } from "@remix-run/react"
 import { useEffect } from "react"
 
-export function useRedirect({ from, to }: { from: string; to: string }) {
+export function useRedirect({ from, to }: Params) {
   const { pathname, state } = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
-    if (pathname === from) {
+    if (typeof from === "string" && pathname === from) {
       console.log(`redirecting from ${from} to ${to}`)
       navigate(to, { state })
+    } else if (from instanceof RegExp && from.test(pathname)) {
+      const newTo = pathname.replace(from, to)
+      console.log(`redirecting from ${from} to ${newTo}`)
+      navigate(newTo, { state })
     }
   }, [pathname])
+}
+
+type Params = {
+  from: string | RegExp
+  to: string
 }

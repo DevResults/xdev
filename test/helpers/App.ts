@@ -61,6 +61,11 @@ export class App {
     await pwExpect(button).toBeVisible()
     await button.click()
   }
+
+  async pressLinkButton(name?: string) {
+    const link = this.page.getByRole("link", { name })
+    await pwExpect(link).toBeVisible()
+    await link.click()
   }
 
   async navigateTo(name?: string) {
@@ -95,7 +100,7 @@ export class App {
   async createTeam(userName: string, teamName: string) {
     await this.enterFirstName(userName)
     await this.pressButton("Continue")
-    await this.pressButton("Create")
+    await this.pressLinkButton("Create a team")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()

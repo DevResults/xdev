@@ -1,4 +1,5 @@
 import { AuthContext } from "context/auth/AuthContextProvider"
+import { useContext } from "react"
 
 // Convenience wrapper around our authContext for accessing the auth data and provider
 export function useAuth() {

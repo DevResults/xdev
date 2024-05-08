@@ -1,3 +1,4 @@
+import type { DocumentId } from "@automerge/automerge-repo"
 import { createKeyset, redactKeys } from "@localfirst/auth"
 import { CONTACTS } from "data/contacts"
 import { type ExtendedContact, type InvitationStatus } from "types/types"

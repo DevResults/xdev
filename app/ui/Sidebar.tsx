@@ -1,4 +1,6 @@
-import { type NavItem, type ExtendedContact } from "types/types"
+import { NavLink } from "@remix-run/react"
+import { cx } from "lib/cx"
+import { type ExtendedContact, type NavItem } from "types/types"
 import { Avatar } from "ui/Avatar"
 import { Loading } from "ui/Loading"
 

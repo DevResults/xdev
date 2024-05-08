@@ -1,6 +1,6 @@
 import type { Contact } from "types/types"
 
-// TODO: These will be replaced with contact information that people can edit
+//  These will be replaced with contact information that people can edit
 
 export const CONTACTS: Array<Omit<Contact, "documentId">> = [
   {

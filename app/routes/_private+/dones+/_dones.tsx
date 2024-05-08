@@ -1,6 +1,7 @@
 import { useRedirect } from "hooks/useRedirect"
-import { SecondaryNav } from "ui/SecondaryNav"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
+import { Outlet } from "react-router-dom"
+import { SecondaryNav } from "ui/SecondaryNav"
 import { WeekNav } from "./ui/WeekNav"
 
 export default function Dones() {

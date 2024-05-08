@@ -1,5 +1,7 @@
+import type { DocumentId } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import { useRootDocument } from "hooks/useRootDocument"
+import { createContext, useEffect } from "react"
 import { type DoneData } from "types/types"
 import { db } from "./db"
 
@@ -19,7 +21,7 @@ export function DbProvider({ children }: Props) {
     if (state === undefined) return
 
     const syncDbWithRepo = async () => {
-      const dbIds = new Set((await db.dones.toCollection().primaryKeys()) as AutomergeUrl[])
+      const dbIds = new Set((await db.dones.toCollection().primaryKeys()) as DocumentId[])
 
       // add new dones to the db
       const newUrls = [...repoIds].filter(id => !dbIds.has(id))

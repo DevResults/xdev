@@ -1,3 +1,4 @@
+import * as Auth from "@localfirst/auth"
 import uaParser from "ua-parser-js"
 import { getDeviceName } from "./getDeviceName"
 
@@ -11,7 +12,7 @@ export const createDevice = (
   return device
 }
 
-type UserInfo = {
+export type UserInfo = {
   userName: string
   userId?: string
 }

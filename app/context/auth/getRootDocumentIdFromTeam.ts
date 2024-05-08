@@ -1,3 +1,6 @@
+import type { DocumentId } from "@automerge/automerge-repo"
+import type { Team } from "@localfirst/auth"
+
 export const getRootDocumentIdFromTeam = (team: Team) => {
   // find the last message of type ROOT_DOCUMENT_ID
   const rootDocumentId = team

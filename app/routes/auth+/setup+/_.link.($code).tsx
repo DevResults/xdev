@@ -1,4 +1,5 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
+import { useNavigate } from "@remix-run/react"
 import { createDevice } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
@@ -25,7 +26,7 @@ export default function AuthorizeDevice() {
         const { auth } = await initializeAuthRepo({ device })
 
         const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
-        auth.addInvitation({ shareId, invitationSeed, userName })
+        await auth.addInvitation({ shareId, invitationSeed, userName })
 
         // Once we're admitted, we'll get the Team data and the real User object
         const { team, user } = await eventPromise(auth, "joined")

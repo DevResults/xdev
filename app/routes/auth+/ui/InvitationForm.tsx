@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/card"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@ui/form"
 import { Input } from "@ui/input"
+import { useEffect } from "react"
 import { useForm, type SubmitHandler } from "react-hook-form"
 import { z } from "zod"
 import { SubmitButton } from "./SubmitButton"
@@ -32,7 +33,8 @@ export function InvitationForm({
             try {
               await onSubmit(data)
             } catch (error: any) {
-              setError("invitationCode", { type: "custom", message: error.message })
+              const { message } = error as Error
+              setError("invitationCode", { type: "custom", message })
             }
           })}
         >

@@ -1,4 +1,4 @@
-import { type AutomergeUrl } from "@automerge/automerge-repo"
+import { type DocumentId } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
@@ -40,6 +40,6 @@ export const DoneEditable = ({ id, ...passthruProps }: Props) => {
 type PassthruProps = Pick<InputProps, "isFocused" | "onFocus" | "onFocusNext" | "onFocusPrev">
 
 export type Props = {
-  id: AutomergeUrl
+  id: DocumentId
   index: number
 } & PassthruProps

@@ -1,4 +1,11 @@
-import { createDevice } from "context/auth/createDevice"
+// not sure why but these result in false positives; for example eslint thinks Auth.createUser() returns any
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
+import { createUser } from "@localfirst/auth"
+import { getShareId } from "@localfirst/auth-provider-automerge-repo"
+import { useNavigate } from "@remix-run/react"
+import { createDevice, type UserInfo } from "context/auth/createDevice"
 import { getInitialContacts } from "context/auth/getInitialContacts"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
@@ -24,8 +31,8 @@ export default function CreateTeam() {
       teamName={teamName}
       onSubmit={async ({ teamName }) => {
         // Create new user and device
-        const user = Auth.createUser(userName)
-        const device = createDevice(user)
+        const user = createUser(userName)
+        const device = createDevice(user as UserInfo)
 
         // Create repo and auth provider
         const { auth, repo } = await initializeAuthRepo({ user, device })

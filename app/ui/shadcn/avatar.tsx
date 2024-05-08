@@ -1,6 +1,6 @@
-import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
-import { cn } from "@ui/utils"
+import { cx } from "lib/cx"
+import * as React from "react"
 
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
@@ -10,7 +10,7 @@ const Avatar = React.forwardRef<
   return (
     <AvatarPrimitive.Root
       ref={ref}
-      className={cn("relative flex shrink-0 overflow-hidden rounded-lg", sizeStyle, className)}
+      className={cx("relative flex shrink-0 overflow-hidden rounded-lg", sizeStyle, className)}
       {...props}
     />
   )
@@ -23,7 +23,7 @@ const AvatarImage = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
     ref={ref}
-    className={cn("aspect-square h-full w-full", className)}
+    className={cx("aspect-square h-full w-full", className)}
     {...props}
   />
 ))
@@ -36,7 +36,7 @@ const AvatarFallback = React.forwardRef<
   <AvatarPrimitive.Fallback
     ref={ref}
     delayMs={500}
-    className={cn(
+    className={cx(
       "flex h-full w-full items-center justify-center rounded-lg bg-zinc-400 font-black text-white",
       className,
     )}
@@ -45,7 +45,7 @@ const AvatarFallback = React.forwardRef<
 ))
 AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 
-export { Avatar, AvatarImage, AvatarFallback }
+export { Avatar, AvatarFallback, AvatarImage }
 
 const sizeStyles = {
   xs: "size-6 text-xs",

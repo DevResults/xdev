@@ -1,6 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import { isRouteErrorResponse } from "react-router-dom"
+import { isRouteErrorResponse as _isRouteErrorResponse, type ErrorResponse } from "react-router-dom"
 import { CenteredLayout } from "./layouts/CenteredLayout"
+
+const isRouteErrorResponse = (e: Error | ErrorResponse): e is ErrorResponse => {
+  return _isRouteErrorResponse(e)
+}
 
 export function ErrorScreen({ error, isDevelopment = false }: Props) {
   const isRouteError = isRouteErrorResponse(error)
@@ -80,6 +84,6 @@ const trimStack = (stack: string | undefined, rows = 1) => {
 }
 
 type Props = {
-  error: any
+  error: Error | ErrorResponse
   isDevelopment?: boolean
 }

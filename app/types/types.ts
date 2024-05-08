@@ -1,6 +1,8 @@
-import type { AutomergeUrl, DocumentId } from "@automerge/automerge-repo"
+import type { DocumentId } from "@automerge/automerge-repo"
+import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
+import type { Icon } from "./icons"
 
 /** Unix timestamp (nominal type) */
 export type Timestamp = number & { __timeStamp: true }
@@ -14,34 +16,34 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: AutomergeUrl[] // TODO: replace AutomergeUrl with DocumentId throughout
+  dones: DocumentId[]
   contacts: DocumentId[]
 }
 
 /** AuthState contains data about our @localfirst/auth user, device, and team */
 export type AuthState = {
-  device: DeviceWithSecrets
-  user: UserWithSecrets
-  team: Team
+  device: Auth.DeviceWithSecrets
+  user: Auth.UserWithSecrets
+  team: Auth.Team
   auth: AuthProvider
 }
 
 /** LocalState contains any non-shared state data that we want to persist in local storage.  */
 export type LocalState = {
   userName?: string // the user's name (not the same as the user's id)
-  device?: DeviceWithSecrets // the local lf/auth device
-  user?: UserWithSecrets // the local lf/auth user
+  device?: Auth.DeviceWithSecrets // the local lf/auth device
+  user?: Auth.UserWithSecrets // the local lf/auth user
   shareId?: ShareId // truncated lf/auth team id
   rootDocumentId?: DocumentId
 }
 
 /** An individual "done" item. */
 export type DoneData = {
-  id: AutomergeUrl
+  id: DocumentId
   content: string
   userId: string
   date: string
-  likes: string[] // userId is string right now (will be AutomergeUrl eventually)
+  likes: string[] // userId is string right now (will be DocumentId eventually)
 
   // At some point will want to be associate Dones with projects or clients
   // clientId: string // subdomain? projectId?
@@ -77,13 +79,13 @@ export type Contact = {
 
   lastName: string
 
-  // TODO: add all the fields in the staff directory
+  // ... other staff directory fields will go here
 
   /**
    * If this contact has been invited to the team, we store the invitation id so that when they're
    * admitted we can associate their localfirst/auth user with their contact document
    */
-  invitationId?: Base58
+  invitationId?: Auth.Base58
 }
 
 export type InvitationStatus = "NOT_INVITED" | "PENDING" | "REVOKED" | "EXPIRED"
@@ -108,8 +110,6 @@ export type ExtendedContact = Contact & {
     | Member // If contact is a member, includes their admin roles, keys, roles & devices
     | Record<string, unknown>
   )
-
-export type Icon = (props: React.SVGProps<SVGSVGElement>) => React.ReactElement
 
 export type NavItem = {
   name: string

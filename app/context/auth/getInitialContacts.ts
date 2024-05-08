@@ -1,8 +1,9 @@
+import type { UserWithSecrets } from "@localfirst/auth"
 import { CONTACTS } from "data/contacts"
 import { type Contact } from "types/types"
 
 export const getInitialContacts = (
-  user: User,
+  user: UserWithSecrets,
   teamName: string,
 ): Array<Omit<Contact, "documentId">> => {
   // HACK: For now, we're going to load the list of DevResults users from a hard-coded list. We'll

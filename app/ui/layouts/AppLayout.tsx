@@ -1,4 +1,5 @@
 import { Drawer, DrawerContent } from "@ui/drawer"
+import { useState } from "react"
 import type { ExtendedContact } from "types/types"
 import { Sidebar } from "ui/Sidebar"
 

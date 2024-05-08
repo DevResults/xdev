@@ -18,7 +18,7 @@ export const expect = (app: App) => {
         }
       }
     },
-    async toBeLoggedIn(page, name) {
+    async toBeLoggedIn(page: Page, name: string) {
       const sidebar = await app.sidebar()
       try {
         await _expect(sidebar).toContainText(name)

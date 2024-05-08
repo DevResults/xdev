@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
+import { useEffect, useState } from "react"
 import QRCode from "react-qr-code"
 import { CopyCode } from "../../team+/ui/CopyCode"
 

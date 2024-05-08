@@ -1,5 +1,5 @@
+import { cx } from "lib/cx"
 import * as React from "react"
-import { cn } from "@ui/utils"
 
 export type InputProps = Record<string, unknown> & React.InputHTMLAttributes<HTMLInputElement>
 
@@ -8,7 +8,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <input
         type={type}
-        className={cn(
+        className={cx(
           "flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm",
           "file:border-0 file:bg-transparent file:text-sm file:font-medium",
           "placeholder:text-zinc-500",

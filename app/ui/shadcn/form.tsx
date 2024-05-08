@@ -9,7 +9,7 @@ import {
   FormProvider,
   useFormContext,
 } from "react-hook-form"
-import { cn } from "@ui/utils"
+import { cx } from "lib/cx"
 import { Label } from "@ui/label"
 
 const Form = FormProvider
@@ -69,7 +69,7 @@ const FormItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
 
     return (
       <FormItemContext.Provider value={{ id }}>
-        <div ref={ref} className={cn("space-y-2", className)} {...props} />
+        <div ref={ref} className={cx("space-y-2", className)} {...props} />
       </FormItemContext.Provider>
     )
   },
@@ -92,7 +92,7 @@ const FormControl = React.forwardRef<
 >(({ ...props }, ref) => {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
   return (
-    <div className={cn("relative", { "animate-shake": Boolean(error) })}>
+    <div className={cx("relative", { "animate-shake": Boolean(error) })}>
       <Slot
         ref={ref}
         id={formItemId}
@@ -118,7 +118,7 @@ const FormDescription = React.forwardRef<
     <p
       ref={ref}
       id={formDescriptionId}
-      className={cn("text-sm text-zinc-500", className)}
+      className={cx("text-sm text-zinc-500", className)}
       {...props}
     />
   )
@@ -138,7 +138,7 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn("text-sm font-medium text-red-500", className)}
+      className={cx("text-sm font-medium text-red-500", className)}
       {...props}
     >
       {body}

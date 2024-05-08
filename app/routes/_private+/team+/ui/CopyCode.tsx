@@ -1,5 +1,6 @@
 import { Button } from "@ui/button"
 import clipboard from "clipboardy"
+import { cx } from "lib/cx"
 import { useState } from "react"
 
 type Props = {
@@ -17,9 +18,9 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
         "flex cursor-pointer flex-row rounded-md",
         "has-[:focus]:ring-2 has-[:focus]:ring-neutral-100 has-[:focus]:ring-offset-0",
       )}
-      onClick={e => {
+      onClick={async e => {
         e.stopPropagation()
-        clipboard.write(code)
+        await clipboard.write(code)
         const button = e.target as HTMLButtonElement
         button.blur()
         setCopied(true)

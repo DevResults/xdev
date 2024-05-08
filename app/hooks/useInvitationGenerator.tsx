@@ -1,9 +1,14 @@
+// unexplained false positives - eslint thinks `randomKey()` returns `any`
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import type { UnixTimestamp } from "@localfirst/auth"
 import { randomKey } from "@localfirst/crypto"
 import { HOUR } from "lib/constants"
 import { useTeam } from "hooks/useTeam"
 import { type Contact, type ExtendedContact } from "types/types"
+import { useEffect, useState } from "react"
+import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 
 export function useInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()

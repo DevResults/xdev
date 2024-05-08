@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "remix vite:build",
-    "build-storybook": "storybook build",
+    "build:storybook": "storybook build",
+    "build:icons": "node ./scripts/generate-icon-types.js",
     "dev": "run-p dev:open dev:syncserver",
     "dev:open": "pnpm dev:start --open",
     "dev:start": "remix vite:dev --port 3000 --host",

@@ -1,10 +1,10 @@
-import { flatRoutes } from "remix-flat-routes"
 import { vitePlugin as remix, type VitePluginConfig } from "@remix-run/dev"
-import autoImport from "unplugin-auto-import/vite"
+import { flatRoutes } from "remix-flat-routes"
 import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
+import autoImport from "unplugin-auto-import/vite"
 import iconsResolver from "unplugin-icons/resolver"
 import icons from "unplugin-icons/vite"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
@@ -48,36 +48,7 @@ const pwaOptions: Partial<VitePWAOptions> = {
 // This is an experiment with auto-imports. Not totally sure how I feel about it yet - it's a bit magical.
 // see https://github.com/unplugin/unplugin-auto-import
 const autoImportOptions: AutoImportOptions = {
-  imports: [
-    "react",
-    {
-      react: ["Fragment", "createContext"],
-      "/app/ui/shadcn/utils": [["cn", "cx"]],
-      "@localfirst/auth": [["*", "Auth"]],
-      "@remix-run/react": [
-        "useParams",
-        "useNavigate",
-        "useLocation",
-        "Outlet",
-        "Link",
-        "NavLink",
-        "redirect",
-      ],
-      "@localfirst/auth-provider-automerge-repo": ["AuthProvider", "getShareId"],
-    },
-    {
-      from: "@localfirst/auth",
-      imports: ["Team", "User", "Device", "Base58", "UserWithSecrets", "DeviceWithSecrets"],
-      type: true,
-    },
-    {
-      from: "@automerge/automerge-repo",
-      imports: ["DocumentId", "PeerId", "AutomergeUrl"],
-      type: true,
-    },
-    { from: "@localfirst/auth-provider-automerge-repo", imports: ["ShareId"], type: true },
-  ],
-  dts: "./app/types/auto-imports.d.ts",
+  dts: false,
   resolvers: [
     iconsResolver({
       prefix: false,
@@ -101,7 +72,7 @@ export default defineConfig({
     autoImport(autoImportOptions),
     icons({ compiler: "jsx", jsx: "react" }),
   ],
-  worker: { format: "es", plugins: () => [wasm()] },
+  worker: { format: "es", plugins: () => [wasm() as Plugin] },
   optimizeDeps: {
     // use route files as entry points when crawling for dependencies
     entries: ["**/routes/**/*.tsx"],

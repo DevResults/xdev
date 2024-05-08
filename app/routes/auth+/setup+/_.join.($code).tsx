@@ -1,11 +1,18 @@
+// unexplained false positives - eslint thinks `Auth.createUser()` returns `any`
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import { eventPromise } from "@herbcaudill/eventemitter42"
+import * as Auth from "@localfirst/auth"
+import { createUser } from "@localfirst/auth"
 import { type AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
-import { createDevice } from "context/auth/createDevice"
+import { useNavigate, useParams } from "@remix-run/react"
+import { createDevice, type UserInfo } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
+import { useState } from "react"
 import { type Contact, type SharedState } from "types/types"
 import { InvitationForm } from "../ui/InvitationForm"
 
@@ -23,8 +30,8 @@ export default function JoinTeam() {
   }
 
   const joinWithCode = async (invitationCode: string) => {
-    const user = Auth.createUser(userName) as UserWithSecrets
-    const device = createDevice(user)
+    const user = createUser(userName)
+    const device = createDevice(user as UserInfo)
 
     const { auth, repo } = await initializeAuthRepo({ user, device })
 

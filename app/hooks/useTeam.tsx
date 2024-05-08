@@ -1,8 +1,9 @@
 import { useDocuments } from "@automerge/automerge-repo-react-hooks"
-import { by } from "lib/by"
-import { type Contact, type ExtendedContact } from "types/types"
-import { useRootDocument } from "hooks/useRootDocument"
 import { type Member } from "@localfirst/auth"
+import { useRootDocument } from "hooks/useRootDocument"
+import { by } from "lib/by"
+import { useState } from "react"
+import { type Contact, type ExtendedContact } from "types/types"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
 import { useAuth } from "./useAuth"
 

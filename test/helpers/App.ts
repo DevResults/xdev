@@ -83,7 +83,7 @@ export class App {
   }
 
   async enterTeamName(teamName: string) {
-    await this.page.getByLabel("name for your team").fill(teamName)
+    await this.page.getByRole("textbox").fill(teamName)
     this.teamName = teamName
   }
 

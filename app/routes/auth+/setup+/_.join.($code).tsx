@@ -17,17 +17,12 @@ import { type Contact, type SharedState } from "types/types"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
-  const { userName, updateLocalState } = useLocalState()
+  const { userName = "", updateLocalState } = useLocalState()
   const navigate = useNavigate()
   const invitationCodeFromUrl = useParams().code
   const [error, setError] = useState<string | undefined>(undefined)
 
   // hooks ↑
-
-  if (!userName) {
-    navigate("/auth/begin")
-    return
-  }
 
   const joinWithCode = async (invitationCode: string) => {
     const user = createUser(userName)

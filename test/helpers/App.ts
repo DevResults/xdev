@@ -78,13 +78,19 @@ export class App {
   }
 
   async enterFirstName(firstName: string) {
-    await this.page.getByRole("textbox").fill(firstName)
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(firstName)
     this.userName = firstName
+    return textbox
   }
 
   async enterTeamName(teamName: string) {
-    await this.page.getByRole("textbox").fill(teamName)
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(teamName)
     this.teamName = teamName
+    return textbox
   }
 
   async getClipboard() {

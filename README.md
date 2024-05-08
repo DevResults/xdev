@@ -257,8 +257,15 @@ npm.
 
 ## Deployment
 
-TODO
+We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and
+build every time changes are pushed to the repo. If the branch is the `main` branch, the action
+will deploy to Azure. The configuration lives in the
+[workflow file](https://github.com/DevResults/xdev/blob/main/.github/workflows/build-and-deploy_devresults-xdev.yml)
+and there is additional context in [the PR that hooked things up](https://github.com/DevResults/xdev/pull/7).
 
+There is significant overlap to how we do things in [DevResults](https://github.com/DevResults/DevResults), at least at a high level.
+
+NOTE: deployment will need to be modified to work for this branch!!!
 ---
 
-<small>Readme last updated 2024-03-11</small>
+<small>Readme last updated 2024-05-08</small>

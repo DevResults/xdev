@@ -142,8 +142,8 @@ export class App {
 
   async joinAsMember(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
-    await this.pressButton()
-    await this.pressButton("Join a team")
+    await this.pressButton("Continue")
+    await this.pressLinkButton("Join a team")
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")
   }

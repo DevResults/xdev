@@ -1,4 +1,5 @@
 import { useTeam } from "hooks/useTeam"
+import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { Members } from "./ui/Members"
 

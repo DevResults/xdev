@@ -2,6 +2,7 @@
   "recommendations": [
     "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
+    "ms-playwright.playwright",
     "swellaby.workspace-config-plus",
     "samverschueren.linter-xo"
   ]

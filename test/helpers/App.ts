@@ -1,0 +1,153 @@
+import { type BrowserContext, type ConsoleMessage, type Page } from "@playwright/test"
+import { pause } from "../../app/lib/pause"
+import { expect } from "./expect"
+
+export const newBrowser = async (context: BrowserContext) => {
+  const browser = await context.browser()!.newContext()
+  const page = await browser.newPage()
+  return new App(page).start()
+}
+
+export class App {
+  userName?: string
+  teamName?: string
+
+  constructor(readonly page: Page) {
+    this.page = page
+  }
+
+  // GENERAL
+
+  log(msg: ConsoleMessage) {
+    const text: string = msg.text().replaceAll(/(color: #([\dA-F]{6}))|(color: inherit)|%c/g, "")
+    console.log(text)
+  }
+
+  async start() {
+    await this.page.goto("/")
+
+    const debug = process.env.DEBUG
+    if (debug) {
+      // feed browser logs to test output
+      this.page.on("console", msg => this.log(msg))
+
+      // enable debug logging
+      await this.page.evaluate(`window.localStorage.setItem('debug', '${debug}')`)
+      // reload so these take effect
+      await pause(500)
+      await this.page.reload()
+    }
+
+    return this
+  }
+
+  async reload() {
+    await pause(100) // give storage etc. time to finish
+    await this.page.reload()
+    return this
+  }
+
+  get expect() {
+    return expect(this)(this.page)
+  }
+
+  async pressButton(name?: string) {
+    await this.page.getByRole("button", { name }).click()
+  }
+
+  async navigateTo(name?: string) {
+    const sidebar = await this.sidebar()
+    await sidebar.getByRole("link", { name }).click()
+  }
+
+  async pressEnter() {
+    await this.page.keyboard.press("Enter")
+  }
+
+  async enterFirstName(firstName: string) {
+    await this.page.getByRole("textbox").fill(firstName)
+    this.userName = firstName
+  }
+
+  async enterTeamName(teamName: string) {
+    await this.page.getByLabel("name for your team").fill(teamName)
+    this.teamName = teamName
+  }
+
+  async getClipboard() {
+    return this.page.evaluate<string>("navigator.clipboard.readText()")
+  }
+
+  async sidebar() {
+    return this.page.locator(".Sidebar")
+  }
+
+  // AUTH
+
+  async createTeam(userName: string, teamName: string) {
+    await this.enterFirstName(userName)
+    await this.pressEnter()
+    await this.pressButton("Create")
+    await this.enterTeamName(teamName)
+    await this.pressEnter()
+    await this.page.getByRole("heading", { name: "Dones" }).isVisible()
+  }
+
+  async getContactRow(userName: string) {
+    await this.navigateTo("Team")
+    return this.page.locator(".Members > div").filter({ hasText: userName })
+  }
+
+  async invite(userName: string) {
+    const contactRow = await this.getContactRow(userName)
+    const inviteButton = contactRow.getByRole("button", { name: "Invite" })
+    await inviteButton.click()
+    await this.pressButton("Copy code")
+    await this.page.keyboard.press("Escape")
+    const invitationCode: string = await this.getClipboard()
+    return invitationCode
+  }
+
+  async createDeviceInvitation() {
+    await this.pressButton("Add device")
+    await this.pressButton("Copy")
+    await pause(100)
+    await this.page.keyboard.press("Escape")
+    const invitationCode: string = await this.getClipboard()
+    return invitationCode
+  }
+
+  async joinAsMember(userName: string, invitationCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton()
+    await this.pressButton("Join a team")
+    await this.page.getByLabel("Invitation code").fill(invitationCode)
+    await this.pressButton("Join")
+  }
+
+  async joinAsDevice(userName: string, invitationCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton()
+    await this.pressButton("Authorize this device")
+    await this.page.getByLabel("Invitation code").fill(invitationCode)
+    await this.pressButton("Join")
+  }
+
+  async contacts() {
+    await this.navigateTo("Team")
+    return this.page.locator(".Members")
+  }
+
+  // DONES
+
+  async firstDoneEntry() {
+    return this.page.locator(".done-entry").first()
+  }
+
+  async createDone(doneText: string) {
+    const doneEntry = await this.firstDoneEntry()
+    await doneEntry.click()
+    await doneEntry.fill(doneText)
+    await doneEntry.press("Tab")
+  }
+}

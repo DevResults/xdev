@@ -1,0 +1,92 @@
+import type { DocumentId } from "@automerge/automerge-repo"
+import { useRepo } from "@automerge/automerge-repo-react-hooks"
+import type { LocalDate } from "@js-joda/core"
+import { useAuth } from "hooks/useAuth"
+import { useDb } from "context/db/useDb"
+import { useRootDocument } from "hooks/useRootDocument"
+import type { DoneData, ExtendedArray, PartialDoneData, SharedState, Timestamp } from "types/types"
+
+export const useDones = () => {
+  const repo = useRepo()
+  const db = useDb()
+  const { user } = useAuth()
+  const { userId } = user
+
+  // `state` is our shared state. `state.dones` is a list of ids
+  const [, changeState] = useRootDocument()
+
+  // READ
+  // these return dexie queries to be used with useLiveQuery
+
+  /** Returns all dones we know about  */
+  const all = async () => {
+    return db.dones.toArray()
+  }
+
+  /** Returns all dones for the given date range */
+  const forDateRange = (start: LocalDate | string, end: LocalDate | string) => async () => {
+    const sStart = start.toString()
+    const sEnd = end.toString()
+    return db.dones.where("date").between(sStart, sEnd, true, true).sortBy("timestamp")
+  }
+
+  // WRITE
+
+  /** Adds a done for a specified user */
+  const add = ({ content, date, userId, likes = [] }: PartialDoneData) => {
+    const handle = repo.create<DoneData>()
+    const id = handle.documentId
+
+    handle.change(t => {
+      t.id = id
+      t.content = content
+      t.date = date
+      t.userId = userId
+      t.likes = likes
+      t.timestamp = Date.now() as Timestamp
+    })
+
+    // update state with new done
+    changeState((s: SharedState) => {
+      s.dones.push(id)
+    })
+  }
+
+  /** Adds a done for the current user */
+  const addForCurrentUser = (content: string, date: LocalDate) => {
+    add({
+      content,
+      date: date.toString(),
+      userId,
+      likes: [],
+    })
+  }
+
+  /** Removes the done with the given id */
+  const destroy = (id: DocumentId) => {
+    changeState((s: SharedState) => {
+      const dones = s.dones as ExtendedArray<DocumentId>
+      const index = dones.indexOf(id)
+      dones.deleteAt(index)
+    })
+  }
+
+  /** Removes all dones */
+  const destroyAll = () => {
+    changeState((s: SharedState) => {
+      s.dones = []
+    })
+  }
+
+  return {
+    // read
+    all,
+    forDateRange,
+
+    // write
+    add,
+    addForCurrentUser,
+    destroy,
+    destroyAll,
+  }
+}

@@ -5,6 +5,7 @@ const NEVER = "never"
 const ALWAYS = "always"
 
 module.exports = {
+  extends: ["plugin:storybook/recommended"],
   plugins: ["unused-imports"],
 
   // use existing prettier config
@@ -30,20 +31,19 @@ module.exports = {
     // DISABLED RULES
 
     "@typescript-eslint/no-empty-function": OFF, // don't see the problem
-    "@typescript-eslint/no-implicit-any-catch": OFF, // deprecated
     "capitalized-comments": OFF, // case in point this comment
     "n/file-extension-in-import": OFF, // duplicate of import/extensions
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce
     "unicorn/prevent-abbreviations": OFF, // gets mad about "numLikes" etc.
+    "n/prefer-global/process": OFF, // not helpful for browser code
+    "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
+    "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
 
     // MODIFIED RULES
 
     // default makes us wrap every arrow function shorthand expression with braces,
     // which spreads a single line out to 3 lines
-    "@typescript-eslint/no-confusing-void-expression": [
-      WARN,
-      { ignoreArrowShorthand: true },
-    ],
+    "@typescript-eslint/no-confusing-void-expression": [WARN, { ignoreArrowShorthand: true }],
 
     // default is camelCase only. We want PascalCase for React components, and UPPER_CASE for constants.
     "@typescript-eslint/naming-convention": [
@@ -60,10 +60,12 @@ module.exports = {
     "import/extensions": [ERROR, NEVER, { ".json": ALWAYS, ".css": ALWAYS }],
 
     // default is kebabCase
-    "unicorn/filename-case": [
-      ERROR,
-      { cases: { camelCase: true, pascalCase: true } },
-    ],
+    "unicorn/filename-case": [ERROR, { cases: { camelCase: true, pascalCase: true } }],
+
+    // use only-throw-error instead of no-throw-literal https://typescript-eslint.io/rules/no-throw-literal/
+    "no-throw-literal": "off",
+    "@typescript-eslint/no-throw-literal": "off",
+    "@typescript-eslint/only-throw-error": "error",
   },
 
   overrides: [],

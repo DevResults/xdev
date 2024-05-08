@@ -115,13 +115,16 @@ export class App {
 
   async getContactRow(userName: string) {
     await this.navigateTo("Team")
-    return this.page.locator(".Members > div").filter({ hasText: userName })
+    const contactRow = this.page.locator(".Members > div").filter({ hasText: userName })
+    await pwExpect(contactRow).toBeVisible()
+    return contactRow
   }
 
   async invite(userName: string) {
     const contactRow = await this.getContactRow(userName)
-    const inviteButton = contactRow.getByRole("button", { name: "Invite" })
-    await inviteButton.click()
+    const inviteButtonLink = contactRow.getByRole("link", { name: "Invite" })
+    await pwExpect(inviteButtonLink).toBeVisible()
+    await inviteButtonLink.click()
     await this.pressButton("Copy code")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()

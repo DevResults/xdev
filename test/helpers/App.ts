@@ -3,6 +3,7 @@ import {
   type ConsoleMessage,
   type Page,
   expect as pwExpect,
+  type Locator,
 } from "@playwright/test"
 import { pause } from "../../app/lib/pause"
 import { expect } from "./expect"
@@ -73,8 +74,8 @@ export class App {
     await sidebar.getByRole("link", { name }).click()
   }
 
-  async pressEnter() {
-    await this.page.keyboard.press("Enter")
+  async pressEnter(locator: Locator) {
+    await locator.press("Enter")
   }
 
   async enterFirstName(firstName: string) {

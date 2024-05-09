@@ -27,9 +27,9 @@ export const DoneGenerator = ({
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
   const productivityOptions = [
-    { value: ".5", label: "chill" },
-    { value: "1", label: "focused" },
-    { value: "5", label: "workaholic" },
+    { value: ".5", label: "chill", title: "3-4 dones per person, per week" },
+    { value: "1", label: "focused", title: "7 dones per person, per week" },
+    { value: "5", label: "workaholic", title: "35 dones per person, per week" },
   ]
   const [productivity, setProductivity] = useState(Number(productivityOptions[1].value))
 

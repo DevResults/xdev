@@ -25,8 +25,8 @@ export function RadioGroup<T extends string | number | boolean>({
       {/* options */}
       <div className="isolate inline-flex ">
         {options.map((o, i) => {
-          const option = typeof o === "string" ? { value: o, label: o } : o
-          const { value, label = value.toString() } = option
+          const option = typeof o === "string" ? { value: o, label: o, title: undefined } : o
+          const { value, label = value.toString(), title } = option
           return (
             <Headless.RadioGroup.Option
               key={i}
@@ -50,6 +50,7 @@ export function RadioGroup<T extends string | number | boolean>({
                   { "hover:bg-neutral-50 hover:text-black": !checked },
                 ])
               }
+              title={title}
             >
               {label}
             </Headless.RadioGroup.Option>
@@ -71,5 +72,6 @@ type Options<T> =
   | Array<{
       value: T
       label?: React.ReactNode
+      title?: string
     }>
   | string[]

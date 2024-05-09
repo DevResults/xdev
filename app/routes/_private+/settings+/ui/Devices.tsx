@@ -6,8 +6,7 @@ import { getBrowserIcon, getDeviceIcon, getOsIcon } from "lib/getDeviceIcon"
 import type UAParser from "ua-parser-js"
 import { MetadataList } from "./MetadataList"
 
-export const Devices = ({ ownDevice, devices = [], onRemove }: Props) => {
-  onRemove ??= () => {}
+export const Devices = ({ ownDevice, devices = [] }: Props) => {
   return (
     <div className="w-full max-w-xl ">
       <div className="flex flex-row items-center">
@@ -73,7 +72,6 @@ export const Devices = ({ ownDevice, devices = [], onRemove }: Props) => {
 type Props = {
   ownDevice: DeviceWithSecrets
   devices?: Array<Device | DeviceWithSecrets>
-  onRemove: (deviceId: string) => void
 }
 
 const toDate = (timestamp?: UnixTimestamp) =>

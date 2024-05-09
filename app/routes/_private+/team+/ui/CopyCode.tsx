@@ -20,7 +20,7 @@ export const CopyCode = ({ label = "Copy", labelAfter = "Copied", code }: Props)
       )}
       onClick={async e => {
         e.stopPropagation()
-        await clipboard.write(code)
+        void clipboard.write(code)
         const button = e.target as HTMLButtonElement
         button.blur()
         setCopied(true)

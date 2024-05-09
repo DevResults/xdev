@@ -51,6 +51,9 @@ export default function TeamDones() {
       <Button asChild intent="primary" size="xs">
         <Link to="import">Import Dones</Link>
       </Button>
+      <Button asChild intent="primary" size="xs">
+        <Link to="generate">Generate Dones</Link>
+      </Button>
     </>
   )
 }

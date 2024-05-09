@@ -1,4 +1,4 @@
-// import { LocalDate } from "@js-joda/core"
+import { LocalDate } from "@js-joda/core"
 import { useState } from "react"
 import {
   Dialog,
@@ -10,12 +10,18 @@ import {
 } from "@ui/dialog"
 import { RadioGroup } from "ui/RadioGroup"
 import { Button } from "@ui/button"
+import { type Contact, type PartialDoneData } from "types/types"
+import { randomElement } from "lib/randomElement"
+import { dummyData } from "data/dummyData"
 
-export const DoneGenerator = ({ defaultOpen = false }: Props) => {
+export const DoneGenerator = ({
+  defaultOpen = false,
+  destroyAll = () => {},
+  add = () => {},
+  contacts,
+  onClose = () => {},
+}: Props) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
-
-  // const { destroyAll, add } = useDones()
-  // const { contacts } = useTeam()
 
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
@@ -40,35 +46,38 @@ export const DoneGenerator = ({ defaultOpen = false }: Props) => {
   ]
   const [discard, setDiscard] = useState(true)
 
-  // const generateDones = () => {
-  //   if (discard) destroyAll()
-  //   const N = weeks * 7 * productivity * contacts.length
-  //   console.log(`Generating ${N} dones...`)
+  const generateDones = () => {
+    if (discard) destroyAll()
+    const N = weeks * 7 * productivity * contacts.length
+    console.log(`Generating ${N} dones...`)
 
-  //   let percentComplete = 0
-  //   for (let i = 0; i < N; i++) {
-  //     const currentPercentComplete = Math.floor((i / N) * 10) * 10
-  //     if (currentPercentComplete > percentComplete) {
-  //       percentComplete = currentPercentComplete
-  //       console.log(`${percentComplete}%`)
-  //     }
+    let percentComplete = 0
+    for (let i = 0; i < N; i++) {
+      const currentPercentComplete = Math.floor((i / N) * 10) * 10
+      if (currentPercentComplete > percentComplete) {
+        percentComplete = currentPercentComplete
+        console.log(`${percentComplete}%`)
+      }
 
-  //     const { userId } = randomElement(contacts)
-  //     const date = getRandomWorkday(weeks).toString()
-  //     const content = randomElement(dummyData)
-  //     const likes = contacts.map(u => u.userId).filter(() => Math.random() < enthusiasm)
-  //     add({ content, date, userId, likes })
-  //   }
+      const { userId } = randomElement(contacts)
+      const date = getRandomWorkday(weeks).toString()
+      const content = randomElement(dummyData)
+      const likes = contacts.map(u => u.userId).filter(() => Math.random() < enthusiasm)
+      add({ content, date, userId, likes })
+    }
 
-  //   console.log("Done")
-  // }
+    console.log("Done")
+  }
 
   const onConfirm = () => {
+    generateDones()
     setIsOpen(false)
+    onClose()
   }
 
   const onCancel = () => {
     setIsOpen(false)
+    onClose()
   }
 
   return (
@@ -121,20 +130,24 @@ export const DoneGenerator = ({ defaultOpen = false }: Props) => {
   )
 }
 
-// /** choose a random workday in the last n weeks */
-// const getRandomWorkday = (weeks: number): LocalDate => {
-//   const now = LocalDate.now()
-//   const days = weeks * 7
-//   const date = now.minusDays(Math.floor(Math.random() * days))
-//   return isWeekend(date) ? getRandomWorkday(weeks) : date
-// }
+/** choose a random workday in the last n weeks */
+const getRandomWorkday = (weeks: number): LocalDate => {
+  const now = LocalDate.now()
+  const days = weeks * 7
+  const date = now.minusDays(Math.floor(Math.random() * days))
+  return isWeekend(date) ? getRandomWorkday(weeks) : date
+}
 
-// /** does the given date fall on a weekend? */
-// const isWeekend = (date: LocalDate) => {
-//   const dayOfWeek = date.dayOfWeek().value()
-//   return dayOfWeek === 6 || dayOfWeek === 7
-// }
+/** does the given date fall on a weekend? */
+const isWeekend = (date: LocalDate) => {
+  const dayOfWeek = date.dayOfWeek().value()
+  return dayOfWeek === 6 || dayOfWeek === 7
+}
 
 type Props = {
+  contacts: Array<Pick<Contact, "userId" | "firstName">>
   defaultOpen: boolean
+  destroyAll(): void
+  add(done: PartialDoneData): void
+  onClose?(): void
 }

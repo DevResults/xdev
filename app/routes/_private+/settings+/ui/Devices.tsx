@@ -6,7 +6,7 @@ import { getBrowserIcon, getDeviceIcon, getOsIcon } from "lib/getDeviceIcon"
 import type UAParser from "ua-parser-js"
 import { MetadataList } from "./MetadataList"
 
-export const Devices = ({ self, devices = [], onRemove }: Props) => {
+export const Devices = ({ ownDevice, devices = [], onRemove }: Props) => {
   onRemove ??= () => {}
   return (
     <div className="w-full max-w-xl ">
@@ -22,7 +22,7 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
           gridTemplateColumns: "1fr min-content",
         }}
       >
-        {devices?.sort(selfFirst(self)).map(device => {
+        {devices?.sort(selfFirst(ownDevice)).map(device => {
           const { deviceName, deviceId, created } = device
           const deviceInfo = device.deviceInfo as UAParser.IResult // should Device be generic over deviceInfo?
           return (
@@ -31,7 +31,7 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
                 <div
                   className={cx(
                     "text-3xl",
-                    deviceId === self.deviceId ? "text-primary-500" : "text-gray-400",
+                    deviceId === ownDevice.deviceId ? "text-primary-500" : "text-gray-400",
                   )}
                 >
                   {getDeviceIcon(deviceInfo)}
@@ -52,7 +52,7 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
                 </div>
               </div>
               <div>
-                {self.deviceId === deviceId ? null : (
+                {ownDevice.deviceId === deviceId ? null : (
                   <Link
                     to="/team/remove"
                     state={{ deviceId }}
@@ -71,7 +71,7 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
 }
 
 type Props = {
-  self: DeviceWithSecrets
+  ownDevice: DeviceWithSecrets
   devices?: Array<Device | DeviceWithSecrets>
   onRemove: (deviceId: string) => void
 }

@@ -12,7 +12,12 @@ import { parse } from "csv-parse/sync"
 import { useState } from "react"
 import { type PartialDoneData, type Contact, type DoneData } from "types/types"
 
-export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {} }: Props) => {
+export const DoneImporter = ({
+  defaultOpen = false,
+  contacts = [],
+  add = () => {},
+  onClose = () => {},
+}: Props) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
@@ -71,10 +76,12 @@ export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {
   const onImport = () => {
     for (const d of dones) add(d)
     setIsOpen(false)
+    onClose()
   }
 
   const onCancel = () => {
     setIsOpen(false)
+    onClose()
   }
 
   return (
@@ -82,6 +89,7 @@ export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {
       <Dialog
         open={isOpen}
         onOpenChange={open => {
+          if (!open) onClose()
           setIsOpen(open)
         }}
       >
@@ -135,4 +143,5 @@ type Props = {
   defaultOpen: boolean
   contacts: Array<Pick<Contact, "userId" | "firstName">>
   add(done: PartialDoneData): void
+  onClose?(): void
 }

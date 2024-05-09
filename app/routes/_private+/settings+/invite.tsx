@@ -4,7 +4,7 @@ import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "./ui/InviteDeviceDialog"
 
 export default function InviteDevice() {
-  const { getContact, self } = useTeam()
+  const { self } = useTeam()
   const navigate = useNavigate()
 
   const invitationCode = useDeviceInvitationGenerator()

@@ -23,7 +23,7 @@ export const DoneGenerator = ({
 }: Props) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
 
-  const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
+  const weekOptions = ["1", "2", "5", "10", "20", "50", "200", "none"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
   const productivityOptions = [
@@ -121,8 +121,12 @@ export const DoneGenerator = ({
         </DialogBody>
         <DialogFooter>
           <Button onClick={onCancel}>Cancel</Button>
-          <Button intent="primary" onClick={onConfirm}>
-            OK
+          <Button intent={discard ? "danger" : "primary"} onClick={onConfirm}>
+            {discard ?
+              weeks ?
+                "Replace ALL data with dummy data"
+              : "Delete everything"
+            : "OK"}
           </Button>
         </DialogFooter>
       </DialogContent>

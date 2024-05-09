@@ -13,7 +13,7 @@ test("can use the enter key to submit", async ({ context }) => {
   await alice.pressEnter(nameBox)
 
   // press "create a team"
-  await alice.pressButton("Create a team")
+  await alice.pressButton("Create")
 
   // provide team name
   const teamBox = await alice.enterTeamName("Alice & friends")

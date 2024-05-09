@@ -104,7 +104,7 @@ export class App {
   async createTeam(userName: string, teamName: string) {
     await this.enterFirstName(userName)
     await this.pressButton("Continue")
-    await this.pressButton("Create a team")
+    await this.pressButton("Create")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()

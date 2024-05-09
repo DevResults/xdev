@@ -9,15 +9,15 @@ test("creates a team", async ({ context }) => {
 
 test("can use the enter key to submit", async ({ context }) => {
   const alice = await newBrowser(context)
-  await alice.enterFirstName("Alice")
-  await alice.pressEnter()
+  const nameBox = await alice.enterFirstName("Alice")
+  await alice.pressEnter(nameBox)
 
   // press "create a team"
   await alice.pressButton("Create")
 
   // provide team name
-  await alice.enterTeamName("Alice & friends")
-  await alice.pressEnter()
+  const teamBox = await alice.enterTeamName("Alice & friends")
+  await alice.pressEnter(teamBox)
 
   await alice.expect.toBeLoggedIn("Alice")
 })

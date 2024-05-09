@@ -1,4 +1,10 @@
-import { type BrowserContext, type ConsoleMessage, type Page } from "@playwright/test"
+import {
+  type BrowserContext,
+  type ConsoleMessage,
+  type Page,
+  expect as pwExpect,
+  type Locator,
+} from "@playwright/test"
 import { pause } from "../../app/lib/pause"
 import { expect } from "./expect"
 
@@ -52,7 +58,12 @@ export class App {
   }
 
   async pressButton(name?: string) {
-    await this.page.getByRole("button", { name }).click()
+    const button = this.page.getByRole("button", { name })
+    const link = this.page.getByRole("link", { name })
+    // https://playwright.dev/docs/locators#matching-one-of-the-two-alternative-locators
+    const buttonLike = button.or(link)
+    await pwExpect(buttonLike).toBeVisible()
+    await buttonLike.click()
   }
 
   async navigateTo(name?: string) {
@@ -60,18 +71,24 @@ export class App {
     await sidebar.getByRole("link", { name }).click()
   }
 
-  async pressEnter() {
-    await this.page.keyboard.press("Enter")
+  async pressEnter(locator: Locator) {
+    await locator.press("Enter")
   }
 
   async enterFirstName(firstName: string) {
-    await this.page.getByRole("textbox").fill(firstName)
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(firstName)
     this.userName = firstName
+    return textbox
   }
 
   async enterTeamName(teamName: string) {
-    await this.page.getByLabel("name for your team").fill(teamName)
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(teamName)
     this.teamName = teamName
+    return textbox
   }
 
   async getClipboard() {
@@ -86,22 +103,25 @@ export class App {
 
   async createTeam(userName: string, teamName: string) {
     await this.enterFirstName(userName)
-    await this.pressEnter()
+    await this.pressButton("Continue")
     await this.pressButton("Create")
     await this.enterTeamName(teamName)
-    await this.pressEnter()
+    await this.pressButton("Continue")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
   async getContactRow(userName: string) {
     await this.navigateTo("Team")
-    return this.page.locator(".Members > div").filter({ hasText: userName })
+    const contactRow = this.page.locator(".Members > div").filter({ hasText: userName })
+    await pwExpect(contactRow).toBeVisible()
+    return contactRow
   }
 
   async invite(userName: string) {
     const contactRow = await this.getContactRow(userName)
-    const inviteButton = contactRow.getByRole("button", { name: "Invite" })
-    await inviteButton.click()
+    const inviteButtonLink = contactRow.getByRole("link", { name: "Invite" })
+    await pwExpect(inviteButtonLink).toBeVisible()
+    await inviteButtonLink.click()
     await this.pressButton("Copy code")
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -119,7 +139,7 @@ export class App {
 
   async joinAsMember(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
-    await this.pressButton()
+    await this.pressButton("Continue")
     await this.pressButton("Join a team")
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")

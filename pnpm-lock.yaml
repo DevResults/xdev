@@ -182,6 +182,9 @@ importers:
         specifier: ^3.22.4
         version: 3.22.4
     devDependencies:
+      '@esbuild-plugins/node-globals-polyfill':
+        specifier: ^0.2.3
+        version: 0.2.3(esbuild@0.20.1)
       '@remix-run/dev':
         specifier: ^2.8.0
         version: 2.8.1(@types/node@20.11.27)(terser@5.30.3)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.4.5))(typescript@5.4.5)(vite@5.1.4(@types/node@20.11.27)(terser@5.30.3))
@@ -1439,6 +1442,11 @@ packages:
     resolution: {integrity: sha512-jT/qyKZ9rzLErtrjGgdkMBn2OP8wl0G3sQlBb3YPryvKHsjvINUhVaPFfP+fpBcOkmrVOVEEHQFJ7nbj2TH2gw==}
     peerDependencies:
       react: '>=16.8.0'
+
+  '@esbuild-plugins/node-globals-polyfill@0.2.3':
+    resolution: {integrity: sha512-r3MIryXDeXDOZh7ih1l/yE9ZLORCd5e8vWg02azWRGj5SPTuoh69A2AIyn0Z31V/kHBfZ4HgWJ+OK3GTTwLmnw==}
+    peerDependencies:
+      esbuild: ^0.20.1
 
   '@esbuild/aix-ppc64@0.20.1':
     resolution: {integrity: sha512-m55cpeupQ2DbuRGQMMZDzbv9J9PgVelPjlcmM5kxHnrBdBx6REaEd7LamYV7Dm8N7rCyR/XwU6rVP8ploKtIkA==}
@@ -9457,6 +9465,10 @@ snapshots:
   '@emotion/use-insertion-effect-with-fallbacks@1.0.1(react@18.2.0)':
     dependencies:
       react: 18.2.0
+
+  '@esbuild-plugins/node-globals-polyfill@0.2.3(esbuild@0.20.1)':
+    dependencies:
+      esbuild: 0.20.1
 
   '@esbuild/aix-ppc64@0.20.1':
     optional: true

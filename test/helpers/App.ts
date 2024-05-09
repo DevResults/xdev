@@ -58,13 +58,12 @@ export class App {
   }
 
   async pressButton(name?: string) {
-    // works with both <button> and <a> elements
-    const tryClick = async (role: "button" | "link") => {
-      const buttonLike = this.page.getByRole(role, { name })
-      await buttonLike.isVisible().then(async () => buttonLike.click())
-    }
-
-    await Promise.race([tryClick("button"), tryClick("link")])
+    const button = this.page.getByRole("button", { name })
+    const link = this.page.getByRole("link", { name })
+    // https://playwright.dev/docs/locators#matching-one-of-the-two-alternative-locators
+    const buttonLike = button.or(link)
+    await pwExpect(buttonLike).toBeVisible()
+    await buttonLike.click()
   }
 
   async navigateTo(name?: string) {

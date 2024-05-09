@@ -32,7 +32,9 @@ export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {
   }
 
   const csvToDones = (csv: string) => {
-    const userIds = new Set<string>(contacts.map(c => c.userId))
+    const userLookup = new Map<string, string>(
+      contacts.map(c => [c.firstName.toLowerCase(), c.userId]),
+    )
 
     const parsed = parse(csv, {
       columns: ["userId", "date", "content"],
@@ -44,7 +46,13 @@ export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {
     return parsed.map((d, i) => {
       const line = i + 1
       // check userId
-      if (!userIds.has(d.userId)) return new Error(`[Line ${line}] Invalid user: ${d.userId}`)
+      if (userLookup.has(d.userId)) {
+        d.userId = userLookup.get(d.userId)!
+      } else {
+        return new Error(
+          `[Line ${line}] Invalid user: ${d.userId}. Expected one of ${[...userLookup.keys()].join(", ")}`,
+        )
+      }
 
       // check date
       try {
@@ -125,6 +133,6 @@ export const DoneImporter = ({ defaultOpen = false, contacts = [], add = () => {
 
 type Props = {
   defaultOpen: boolean
-  contacts: Array<Pick<Contact, "userId">>
+  contacts: Array<Pick<Contact, "userId" | "firstName">>
   add(done: PartialDoneData): void
 }

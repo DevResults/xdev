@@ -58,15 +58,13 @@ export class App {
   }
 
   async pressButton(name?: string) {
-    const button = this.page.getByRole("button", { name })
-    await pwExpect(button).toBeVisible()
-    await button.click()
-  }
+    // works with both <button> and <a> elements
+    const tryClick = async (role: "button" | "link") => {
+      const buttonLike = this.page.getByRole(role, { name })
+      await buttonLike.isVisible().then(async () => buttonLike.click())
+    }
 
-  async pressLinkButton(name?: string) {
-    const link = this.page.getByRole("link", { name })
-    await pwExpect(link).toBeVisible()
-    await link.click()
+    await Promise.race([tryClick("button"), tryClick("link")])
   }
 
   async navigateTo(name?: string) {
@@ -107,7 +105,7 @@ export class App {
   async createTeam(userName: string, teamName: string) {
     await this.enterFirstName(userName)
     await this.pressButton("Continue")
-    await this.pressLinkButton("Create a team")
+    await this.pressButton("Create a team")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
@@ -143,7 +141,7 @@ export class App {
   async joinAsMember(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
     await this.pressButton("Continue")
-    await this.pressLinkButton("Join a team")
+    await this.pressButton("Join a team")
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")
   }

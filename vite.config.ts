@@ -1,3 +1,4 @@
+import { NodeGlobalsPolyfillPlugin as nodeGlobalsPolyfillPlugin } from "@esbuild-plugins/node-globals-polyfill"
 import { vitePlugin as remix, type VitePluginConfig } from "@remix-run/dev"
 import { flatRoutes } from "remix-flat-routes"
 import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
@@ -76,6 +77,18 @@ export default defineConfig({
   optimizeDeps: {
     // use route files as entry points when crawling for dependencies
     entries: ["**/routes/**/*.tsx"],
+    esbuildOptions: {
+      // Node.js global to browser globalThis
+      define: {
+        global: "globalThis",
+      },
+      // Enable esbuild polyfill plugins
+      plugins: [
+        nodeGlobalsPolyfillPlugin({
+          buffer: true,
+        }),
+      ],
+    },
   },
   build: {
     target: "esnext",

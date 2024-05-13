@@ -18,7 +18,7 @@ export const UserNameForm = ({ userName = "", onSubmit }: Props) => {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <CardHeader>
-            <CardTitle>Welcome to XDev</CardTitle>
+            <CardTitle>Welcome to XDev in a pre-production environment</CardTitle>
             <CardDescription>
               Enter your <Munge>name</Munge> to get started.
             </CardDescription>

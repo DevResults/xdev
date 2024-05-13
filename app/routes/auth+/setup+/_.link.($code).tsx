@@ -8,15 +8,10 @@ import { useLocalState } from "hooks/useLocalState"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function AuthorizeDevice() {
-  const { userName, updateLocalState } = useLocalState()
+  const { userName = "", updateLocalState } = useLocalState()
   const navigate = useNavigate()
 
   // hooks ↑
-
-  if (!userName) {
-    navigate("/auth/begin")
-    return
-  }
 
   return (
     <InvitationForm

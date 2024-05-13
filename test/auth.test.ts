@@ -86,3 +86,19 @@ test("sees new members when they join", async ({ context }) => {
 
   await herb.expect.toSeeContact("Ritika Bhasker")
 })
+
+test("can't use a revoked invitation to join as member", async ({ context }) => {
+  // This ensures that there's more than one team on the sync server, since that was causing
+  // intermittent test failures at one point.
+  const noise = await newBrowser(context)
+  await noise.createTeam("noise", `Noise team`)
+
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  const invitationCode = await herb.invite("Ritika Bhasker")
+  await herb.revoke("Ritika Bhasker")
+
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+  await ritika.expect.toBeLoggedOut()
+})

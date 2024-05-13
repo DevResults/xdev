@@ -33,5 +33,20 @@ export const expect = (app: App) => {
         }
       }
     },
+    async toBeLoggedOut() {
+      const sidebar = await app.sidebar()
+      try {
+        await _expect(sidebar).toBeHidden()
+        return {
+          message: () => "user is not logged in",
+          pass: true,
+        }
+      } catch {
+        return {
+          message: () => `user is logged in`,
+          pass: false,
+        }
+      }
+    },
   })
 }

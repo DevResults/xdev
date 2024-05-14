@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "route": "/assets/*",
+      "route": "/assets/*.{woff,woff2}",
       "headers": {
         "cache-control": "must-revalidate, max-age=15770000"
       }

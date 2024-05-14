@@ -255,6 +255,107 @@ npm.
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill
     know if that's not the case.
 
+## Debugging
+
+It can be frustrating to figure out what's going on in a decentralized system like this one. Here
+are a couple of debugging techniques that I've found helpful:
+
+### Simplifying logs
+
+If you can capture the behavior you're trying to understand in a single Playwright test, you can run
+the output from that test through the `clean-log.js` script in order to make it easier to understand.
+Here's an example of how you'd do that in a zsh terminal.
+
+```zsh
+pnpm test:pw -g "uses an invitation" |& node ./scripts/clean-log.js > ./logs/log.txt
+```
+
+(TODO add the PowerShell equivalent)
+
+This script takes raw output like this:
+
+```
+localfirst:auth-provider:herb instantiating %o +0ms   {userName: herb, deviceId: ap1nrzldu0ec9q44wwhzaovh}
+localfirst:auth-provider:noise instantiating %o +0ms   {userName: noise, deviceId: lij2z7fgoeel33h1zvxinrnu}
+automerge-repo:websocket:browser:ws://localhost:3030 connecting +0ms
+automerge-repo:websocket:browser:ws://localhost:3030 connecting +0ms
+[2m[WebServer] [22m  [38;5;163;1mautomerge-repo:network:localhost [0mAdapters ready:  1 / 1 [38;5;163m+0ms[0m
+automerge-repo:websocket:browser:ws://localhost:3030 open +2ms
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mpeer-candidate 'ap1nrzldu0ec9q44wwhzaovh' [38;5;166m+3s[0m
+automerge-repo:websocket:browser:ws://localhost:3030 open +2ms
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mpeer-candidate 'lij2z7fgoeel33h1zvxinrnu' [38;5;166m+1ms[0m
+automerge-repo:websocket:browser:ws://localhost:3030 peer: localhost +3ms
+automerge-repo:websocket:browser:ws://localhost:3030 peer: localhost +2ms
+automerge-repo:network:ap1nrzldu0ec9q44wwhzaovh Adapters ready:  +0ms    1 / 1
+localfirst:auth-provider:herb peer-candidate %o +7ms   localhost
+automerge-repo:network:lij2z7fgoeel33h1zvxinrnu Adapters ready:  +0ms    1 / 1
+localfirst:auth-provider:noise peer-candidate %o +8ms   localhost
+localfirst:auth-provider:herb adding team CfHVyEgQU2Vv +5ms
+localfirst:auth-provider:noise adding team 6dCCp3rBRsdv +4ms
+localfirst:auth-provider:herb createConnectionsForShare +2ms    CfHVyEgQU2Vv
+localfirst:auth-provider:herb creating connections for %o +0ms   [localhost]
+localfirst:auth-provider:noise createConnectionsForShare +2ms    6dCCp3rBRsdv
+localfirst:auth-provider:herb sending join message %o +0ms   {type: join-shares, senderId: ap1nrzldu0ec9q44wwhzaovh, targetId: localhost, shareIdHashes: Array(1)}
+localfirst:auth-provider:noise creating connections for %o +0ms   [localhost]
+localfirst:auth-provider:noise sending join message %o +0ms   {type: join-shares, senderId: lij2z7fgoeel33h1zvxinrnu, targetId: localhost, shareIdHashes: Array(1)}
+[2m[WebServer] [22m  [38;5;185;1mlocalfirst:auth:syncserver [0mGET /keys {} [38;5;185m+0ms[0m
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mmessage from adapter { type: 'join-shares', senderId: 'ap1nrzldu0ec9q44wwhzaovh', targetId: 'localhost', shareIdHashes: [ '46HdqFy8rzX4jJuQPySe1XihTYVUEkWzyCGve6WeXHZh' ] } [38;5;166m+9ms[0m
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mreceived join message { type: 'join-shares', senderId: 'ap1nrzldu0ec9q44wwhzaovh', targetId: 'localhost', shareIdHashes: [ '46HdqFy8rzX4jJuQPySe1XihTYVUEkWzyCGve6WeXHZh' ] } [38;5;166m+0ms[0m
+localfirst:auth-provider:herb peer %o does not have share %o +2ms   localhost CfHVyEgQU2Vv
+[2m[WebServer] [22m  [38;5;185;1mlocalfirst:auth:syncserver [0mGET /keys {} [38;5;185m+1ms[0m
+localfirst:auth-provider:noise peer %o does not have share %o +2ms   localhost 6dCCp3rBRsdv
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mmessage from adapter { type: 'join-shares', senderId: 'lij2z7fgoeel33h1zvxinrnu', targetId: 'localhost', shareIdHashes: [ '8wkphSfk3NAxnEQSxrwfPhkEACTStWYWF3rqt62oghZ5' ] } [38;5;166m+1ms[0m
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0mreceived join message { type: 'join-shares', senderId: 'lij2z7fgoeel33h1zvxinrnu', targetId: 'localhost', shareIdHashes: [ '8wkphSfk3NAxnEQSxrwfPhkEACTStWYWF3rqt62oghZ5' ] } [38;5;166m+0ms[0m
+[2m[WebServer] [22m  [38;5;185;1mlocalfirst:auth:syncserver [0mPOST /teams { serializedGraph: { '0': 222, '1': 0, ...}, teamKeyring: { '4PziJ9bi4Pp1PrmfC3eCDV8LwZpG57dCqTc5hG1apmq6': { type: 'TEAM', name: 'TEAM', generation: 0, signature: [Object], encryption: [Object], secretKey: 'FHYmALpqdGwSdXMXxn9HvFUS4yxSw1in1qw4rb6ZAJpW' } } } [38;5;185m+6ms[0m
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0madding team CfHVyEgQU2Vv [38;5;166m+17ms[0m
+[2m[WebServer] [22m  [38;5;185;1mlocalfirst:auth:syncserver [0mPOST /teams { serializedGraph: { '0': 222, '1': 0, ...}, teamKeyring: { EDLEY3fYpqzoxHe4iU5mDVZNFL3BdG4uDuAw7iGBjGM9: { type: 'TEAM', name: 'TEAM', generation: 0, signature: [Object], encryption: [Object], secretKey: '5jy2dgxKSubKrDpcECjLYB6cXmYbWLkHVYMsDR28wWa9' } } } [38;5;185m+14ms[0m
+[2m[WebServer] [22m  [38;5;166;1mlocalfirst:auth-provider:localhost [0madding team 6dCCp3rBRsdv [38;5;166m+8ms[0m
+```
+
+and turns it into this:
+
+```
+auth-prov | 🤓 instantiating {userName: 🤓, deviceId: 🤓}
+network   | 🤖 Adapters ready: 1 / 1
+auth-prov | 🤖 peer-candidate 🤓
+network   | 🤓 Adapters ready: 1 / 1
+auth-prov | 🤓 peer-candidate 🤖
+auth-prov | 🤓 adding team TEAM-1
+auth-prov | 🤓 createConnectionsForShare TEAM-1
+auth-prov | 🤓 creating connections for [🤖]
+auth-prov | 🤓 sending join message {type: join-shares, senderId: 🤓, targetId: 🤖, shareIdHashes: Array(1)}
+server    | GET /keys {}
+auth-prov | 🤖 message from adapter { type: join-shares, senderId: 🤓, targetId: 🤖, shareIdHashes: [ A ] }
+auth-prov | 🤖 received join message { type: join-shares, senderId: 🤓, targetId: 🤖, shareIdHashes: [ A ] }
+auth-prov | 🤓 peer does not have share 🤖 TEAM-1
+server    | POST /teams { serializedGraph: { 0: 222, 1: 0, ...}, teamKeyring: { B: { type: TEAM, name: TEAM, generation: 0, signature: {...}, encryption: {...}, secretKey: C } } }
+auth-prov | 🤖 adding team TEAM-1
+```
+
+- GUIDs, hashes, and other encoded strings are replaced with tokens like `TEAM-1`, so that you can get a useful diff against subsequent runs of the test
+- User IDs are replaced with the corresponding user names
+- Names like "Alice" and "Herb" are replaced with emoji to make it easier to scan
+- In general visual noise is reduced to a minimum to make the logs more readable
+
+### Debugging flaky tests
+
+When you have intermittent failures in a test, you can take this a step further by using the
+`flaky.js` script to rerun the test until you have captured the logs of one successful run and one
+failure. These runs can then be diffed to see what's happening differently between the two.
+
+This command will produce `good.txt` and `bad.txt` files, which you can then compare:
+
+```
+node ./scripts/flaky.js "pnpm test:pw -g 'uses an invitation'"
+```
+
+This command reuses the last test run, reprocesses the logs and reoutputs `good.txt` and `bad.txt`;
+this is useful for tweaking the cleanup script without having to wait for tests to rerun.
+
+```
+ node ./scripts/flaky.js -r
+```
+
 ## Deployment
 
 We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and

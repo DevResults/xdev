@@ -349,12 +349,13 @@ This command will produce `good.txt` and `bad.txt` files, which you can then com
 node ./scripts/flaky.js "pnpm test:pw -g 'uses an invitation'"
 ```
 
-This command reuses the last test run, reprocesses the logs and reoutputs `good.txt` and `bad.txt`;
-this is useful for tweaking the cleanup script without having to wait for tests to rerun.
+This command reuses the last test run, reprocesses the logs and reoutputs `good.txt` and `bad.txt`:
 
 ```
  node ./scripts/flaky.js -r
 ```
+
+This is useful for tweaking the cleanup script without having to wait for tests to rerun.
 
 ## Deployment
 

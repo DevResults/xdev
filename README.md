@@ -264,13 +264,11 @@ are a couple of debugging techniques that I've found helpful:
 
 If you can capture the behavior you're trying to understand in a single Playwright test, you can run
 the output from that test through the `clean-log.js` script in order to make it easier to understand.
-Here's an example of how you'd do that in a zsh terminal.
+Here's an example of how you'd do that in a zsh or PowerShell terminal.
 
 ```zsh
-pnpm test:pw -g "uses an invitation" |& node ./scripts/clean-log.js > ./logs/log.txt
+pnpm test:pw -g "uses an invitation" 2>&1 node ./scripts/clean-log.js > ./logs/log.txt
 ```
-
-(TODO add the PowerShell equivalent)
 
 This script takes raw output like this:
 

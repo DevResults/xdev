@@ -258,19 +258,15 @@ npm.
 ## Deployment
 
 We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and
-build every time changes are pushed to the repo. The configuration lives in the
-[workflow file](https://github.com/DevResults/xdev/blob/main/.github/workflows/build-and-deploy_devresults-xdev.yml)
-and there is additional context in [the PR that hooked things up](https://github.com/DevResults/xdev/pull/7).
+build every time changes are pushed to this repo. The configuration lives in the
+[workflow file](https://github.com/DevResults/xdev/blob/main/.github/workflows/build-and-deploy_devresults-xdev.yml).
+
+Additional information about deploying this app and the [XDev sync server](https://github.com/DevResults/xdev-syncserver)
+is available in the [XDev Hosting wiki page](https://github.com/DevResults/xdev/wiki/XDev-Hosting).
 
 There is significant overlap to how we do things in [DevResults](https://github.com/DevResults/DevResults),
 at least at a high level.
 
-NOTE: there is no deployment at this time (automatic or otherwise), and we need to figure out
-
-- where to serve the app
-- where to serve the sync server
-- how to put those two things in those two places
-
 ---
 
-<small>Readme last updated 2024-05-08</small>
+<small>Readme last updated 2024-05-14</small>

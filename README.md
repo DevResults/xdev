@@ -244,7 +244,8 @@ linking for each package of that monorepo:
 You only need to do that part once.
 
 Then as needed, in the root directory of this repository, you can run `pnpm linklocal` to link to
-your local clones of both dependencies.
+your local clones of both dependencies. You can use e.g., `--include @localfirst --include provider`
+to link only the packages that match one (or more) of the provided includes.
 
 **You will also need to [force](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-force)
 vite to optimize dependencies in `vite.config.ts`!!**

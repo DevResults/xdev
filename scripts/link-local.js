@@ -1,5 +1,7 @@
 import { execSync } from "child_process"
+import { parseArgs } from "node:util"
 import chalk from "chalk"
+import { exit } from "process"
 
 const remotePackages = [
   "@localfirst/auth",
@@ -14,18 +16,34 @@ const remotePackages = [
   "@automerge/automerge-repo-react-hooks",
   "@automerge/automerge-repo-storage-indexeddb",
   "@automerge/automerge-repo-storage-nodefs",
-].join(" ")
+]
 
-const isUnlink = process.argv.includes("--unlink")
+const args = parseArgs({
+  options: { unlink: { type: "boolean" }, include: { type: "string", multiple: true } },
+})
+
+const { unlink: isUnlink, include } = args.values
+const packagesToChange =
+  include ?
+    remotePackages.filter(packageName =>
+      include.some(includeString => packageName.includes(includeString)),
+    )
+  : remotePackages
+
+if (packagesToChange.length === 0) {
+  log(chalk.yellow("No packages to change... is your 'include' correct?"), "")
+  exit(1)
+}
 
 log(
   chalk.yellow(
-    `${isUnlink ? "Unlinking from" : "Linking to"} local automerge-repo and localfirst/auth packages`,
+    `${isUnlink ? "Unlinking from" : "Linking to"} local automerge-repo and localfirst/auth packages:`,
+    ...packagesToChange,
   ),
 )
 
 run("pnpm install")
-run(`pnpm ${isUnlink ? "unlink" : "link"} --global ${remotePackages}`)
+run(`pnpm ${isUnlink ? "unlink" : "link"} --global ${packagesToChange.join(" ")}`)
 
 function log(...lines) {
   console.log([""].concat(lines).join("\n"))

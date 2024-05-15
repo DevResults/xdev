@@ -237,6 +237,8 @@ linking for each package of that monorepo:
    pnpm -C ./packages/auth-provider-automerge-repo link --global
    pnpm -C ./packages/auth-syncserver link --global
    pnpm -C ./packages/crypto link --global
+   pnpm -C ./packages/crdx link --global
+   pnpm -C ./packages/shared link --global
    ```
 
 You only need to do that part once.
@@ -244,12 +246,15 @@ You only need to do that part once.
 Then as needed, in the root directory of this repository, you can run `pnpm linklocal` to link to
 your local clones of both dependencies.
 
+**You will also need to [force](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-force)
+vite to optimize dependencies in `vite.config.ts`!!**
+
 To further speed up the feedback loop, you can run `pnpm watch` on the dependency while running
 `pnpm dev` on XDev; this way your code changes in the dependency will be immediately reflected in
 XDev, sometimes without even requiring a reload.
 
 Run `pnpm unlinklocal` to unlink both dependencies and reinstall the latest versions published on
-npm.
+npm. Discard the changes you made to `vite.config.ts`
 
 [^1]:
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill

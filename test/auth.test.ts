@@ -74,6 +74,21 @@ test("uses an invitation to join as member", async ({ context }) => {
   await ritika.expect.toBeLoggedIn("Ritika Bhasker")
 })
 
+test("can't use a junk invitation to join as member", async ({ context }) => {
+  // not long enough to be an invite
+  let junkee = await newBrowser(context)
+  await junkee.joinAsMember("some member", "junk")
+  await junkee.expect.toSeeErrorMessage("at least 8 characters")
+  // client can tell this code is bad because we don't have a share that matches
+  junkee = await newBrowser(context)
+  await junkee.joinAsMember("some member", "junkadeedoo")
+  await junkee.expect.toSeeErrorMessage("code doesn't look right")
+  // client can tell this code is bad because it isn't base58
+  junkee = await newBrowser(context)
+  await junkee.joinAsMember("some member", "lots of junk")
+  await junkee.expect.toSeeErrorMessage("only have letters and numbers")
+})
+
 test("sees new members when they join", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")

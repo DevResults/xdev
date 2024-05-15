@@ -33,5 +33,20 @@ export const expect = (app: App) => {
         }
       }
     },
+    async toSeeErrorMessage(page: Page, text: string) {
+      const error = page.getByText(text)
+      try {
+        await _expect(error).toBeVisible()
+        return {
+          message: () => "expected error is visible",
+          pass: true,
+        }
+      } catch {
+        return {
+          message: () => `${text} not found`,
+          pass: false,
+        }
+      }
+    },
   })
 }

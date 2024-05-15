@@ -89,6 +89,20 @@ test("can't use a junk invitation to join as member", async ({ context }) => {
   await junkee.expect.toSeeErrorMessage("only have letters and numbers")
 })
 
+test.fail("can't use a typo-ed invitation to join as member", async ({ context }) => {
+  // note: the user bootstrapping means a devresults user has to do the team creation
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  // we also have to invite a real member of devresults team
+  const invitationCode = await herb.invite("Ritika Bhasker")
+
+  const typomaker = await newBrowser(context)
+  // replace the last 4 (the actual invitation) so the client thinks the code could be valid (the first part matches a known share)
+  await typomaker.joinAsMember("some member", invitationCode.slice(0, -4) + "xxxx")
+  // this error doesn't show up because the server doesn't tell us the code is bad
+  await typomaker.expect.toSeeErrorMessage("code doesn't look right")
+})
+
 test("sees new members when they join", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")

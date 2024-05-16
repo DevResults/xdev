@@ -37,9 +37,16 @@ export const DoneImporter = ({
   }
 
   const csvToDones = (csv: string) => {
-    const userLookup = new Map<string, string>(
-      contacts.map(c => [c.firstName.toLowerCase(), c.userId]),
-    )
+    const userLookup = {
+      _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
+      getId(name: string) {
+        if (this._map.has(name)) {
+          return this._map.get(name)
+        }
+
+        return new Error(`Expected one of ${[...this._map.keys()].join(", ")}`)
+      },
+    }
 
     const parsed = parse(csv, {
       columns: ["userId", "date", "content", "sLikes", "timestamp"],
@@ -51,12 +58,11 @@ export const DoneImporter = ({
     return parsed.map((d, i) => {
       const line = i + 1
       // check userId
-      if (userLookup.has(d.userId)) {
-        d.userId = userLookup.get(d.userId)!
+      const userId = userLookup.getId(d.userId)
+      if (typeof userId === "string") {
+        d.userId = userId
       } else {
-        return new Error(
-          `[Line ${line}] Invalid user: ${d.userId}. Expected one of ${[...userLookup.keys()].join(", ")}`,
-        )
+        return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
       }
 
       // check date
@@ -71,10 +77,18 @@ export const DoneImporter = ({
 
       // check likes
       try {
-        const likes = JSON.parse(d.sLikes) as string[]
-        d.likes = likes.map(user => userLookup.get(user)!)
+        d.likes = JSON.parse(d.sLikes) as string[]
       } catch {
         return new Error(`[Line ${line}] Likes should be a stringified array of users`)
+      }
+
+      for (const [i, user] of d.likes.entries()) {
+        const userId = userLookup.getId(user)
+        if (typeof userId === "string") {
+          d.likes[i] = userId
+        } else {
+          return new Error(`[Line ${line}] Invalid likes user: ${user}. ${userId?.message}}`)
+        }
       }
 
       return d

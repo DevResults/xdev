@@ -42,11 +42,11 @@ export const DoneImporter = ({
     )
 
     const parsed = parse(csv, {
-      columns: ["userId", "date", "content"],
+      columns: ["userId", "date", "content", "sLikes", "timestamp"],
       skip_empty_lines: true,
       rtrim: true,
       ltrim: true,
-    }) as Array<Pick<DoneData, "userId" | "date" | "content">>
+    }) as Array<Omit<DoneData, "documentId"> & { sLikes: string }>
 
     return parsed.map((d, i) => {
       const line = i + 1
@@ -68,6 +68,14 @@ export const DoneImporter = ({
 
       // check content
       if (!d.content) return new Error(`[Line ${line}] Empty content`)
+
+      // check likes
+      try {
+        const likes = JSON.parse(d.sLikes) as string[]
+        d.likes = likes.map(user => userLookup.get(user)!)
+      } catch {
+        return new Error(`[Line ${line}] Likes should be a stringified array of users`)
+      }
 
       return d
     })

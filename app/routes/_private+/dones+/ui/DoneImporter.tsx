@@ -49,11 +49,12 @@ export const DoneImporter = ({
     }
 
     const parsed = parse(csv, {
-      columns: ["userId", "date", "content", "sLikes", "timestamp"],
+      columns: ["userId", "date", "content", "sLikes", false, "rest"],
       skip_empty_lines: true,
+      relax_column_count: true, // we provide our own column mismatch errors
       rtrim: true,
       ltrim: true,
-    }) as Array<Omit<DoneData, "documentId"> & { sLikes: string }>
+    }) as Array<Omit<DoneData, "documentId"> & { sLikes: string; rest: string }>
 
     return parsed.map((d, i) => {
       const line = i + 1
@@ -75,20 +76,29 @@ export const DoneImporter = ({
       // check content
       if (!d.content) return new Error(`[Line ${line}] Empty content`)
 
-      // check likes
-      try {
-        d.likes = JSON.parse(d.sLikes) as string[]
-      } catch {
-        return new Error(`[Line ${line}] Likes should be a stringified array of users`)
+      // check likes (empty is fine)
+      if (d.sLikes) {
+        try {
+          d.likes = JSON.parse(d.sLikes) as string[]
+        } catch {
+          return new Error(`[Line ${line}] Likes should be a stringified array of users`)
+        }
+
+        for (const [i, user] of d.likes.entries()) {
+          const userId = userLookup.getId(user)
+          if (typeof userId === "string") {
+            d.likes[i] = userId
+          } else {
+            return new Error(`[Line ${line}] Invalid likes user: ${user}. ${userId?.message}}`)
+          }
+        }
       }
 
-      for (const [i, user] of d.likes.entries()) {
-        const userId = userLookup.getId(user)
-        if (typeof userId === "string") {
-          d.likes[i] = userId
-        } else {
-          return new Error(`[Line ${line}] Invalid likes user: ${user}. ${userId?.message}}`)
-        }
+      // barf if the record is too long
+      if (d.rest) {
+        return new Error(
+          `[Line ${line}] Too many fields... make sure you quote content with commas`,
+        )
       }
 
       return d

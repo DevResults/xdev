@@ -1,7 +1,10 @@
-import { execSync } from "child_process"
-import { parseArgs } from "node:util"
 import chalk from "chalk"
+import { execSync } from "child_process"
+import { rmSync } from "fs"
+import { parseArgs } from "node:util"
+import { dirname, join } from "path"
 import { exit } from "process"
+import { fileURLToPath } from "url"
 
 const remotePackages = [
   "@localfirst/auth",
@@ -44,6 +47,10 @@ log(
 
 run("pnpm install")
 run(`pnpm ${isUnlink ? "unlink" : "link"} --global ${packagesToChange.join(" ")}`)
+
+// wipe the vite cache so it looks for the newly linked/unlinked dependencies
+const __filename = fileURLToPath(import.meta.url)
+rmSync(join(dirname(__filename), "..", "node_modules", ".vite"), { recursive: true })
 
 function log(...lines) {
   console.log([""].concat(lines).join("\n"))

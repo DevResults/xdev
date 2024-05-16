@@ -247,15 +247,12 @@ Then as needed, in the root directory of this repository, you can run `pnpm link
 your local clones of both dependencies. You can use e.g., `--include @localfirst --include provider`
 to link only the packages that match one (or more) of the provided includes.
 
-**You will also need to [force](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-force)
-vite to optimize dependencies in `vite.config.ts`!!**
-
 To further speed up the feedback loop, you can run `pnpm watch` on the dependency while running
 `pnpm dev` on XDev; this way your code changes in the dependency will be immediately reflected in
 XDev, sometimes without even requiring a reload.
 
 Run `pnpm unlinklocal` to unlink both dependencies and reinstall the latest versions published on
-npm. Discard the changes you made to `vite.config.ts`
+npm.
 
 [^1]:
     DevResults staff working on XDev should have commit rights to both of these; let @HerbCaudill

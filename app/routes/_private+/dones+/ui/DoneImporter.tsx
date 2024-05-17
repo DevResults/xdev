@@ -37,26 +37,33 @@ export const DoneImporter = ({
   }
 
   const csvToDones = (csv: string) => {
-    const userLookup = new Map<string, string>(
-      contacts.map(c => [c.firstName.toLowerCase(), c.userId]),
-    )
+    const userLookup = {
+      _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
+      getId(name: string) {
+        if (this._map.has(name)) {
+          return this._map.get(name)
+        }
+
+        return new Error(`Expected one of ${[...this._map.keys()].join(", ")}`)
+      },
+    }
 
     const parsed = parse(csv, {
-      columns: ["userId", "date", "content"],
+      columns: ["userId", "date", "content", "sLikes", false, "rest"],
       skip_empty_lines: true,
+      relax_column_count: true, // we provide our own column mismatch errors
       rtrim: true,
       ltrim: true,
-    }) as Array<Pick<DoneData, "userId" | "date" | "content">>
+    }) as Array<Omit<DoneData, "documentId"> & { sLikes: string; rest: string }>
 
     return parsed.map((d, i) => {
       const line = i + 1
       // check userId
-      if (userLookup.has(d.userId)) {
-        d.userId = userLookup.get(d.userId)!
+      const userId = userLookup.getId(d.userId)
+      if (typeof userId === "string") {
+        d.userId = userId
       } else {
-        return new Error(
-          `[Line ${line}] Invalid user: ${d.userId}. Expected one of ${[...userLookup.keys()].join(", ")}`,
-        )
+        return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
       }
 
       // check date
@@ -68,6 +75,31 @@ export const DoneImporter = ({
 
       // check content
       if (!d.content) return new Error(`[Line ${line}] Empty content`)
+
+      // check likes (empty is fine)
+      if (d.sLikes) {
+        try {
+          d.likes = JSON.parse(d.sLikes) as string[]
+        } catch {
+          return new Error(`[Line ${line}] Likes should be a stringified array of users`)
+        }
+
+        for (const [i, user] of d.likes.entries()) {
+          const userId = userLookup.getId(user)
+          if (typeof userId === "string") {
+            d.likes[i] = userId
+          } else {
+            return new Error(`[Line ${line}] Invalid likes user: ${user}. ${userId?.message}}`)
+          }
+        }
+      }
+
+      // barf if the record is too long
+      if (d.rest) {
+        return new Error(
+          `[Line ${line}] Too many fields... make sure you quote content with commas`,
+        )
+      }
 
       return d
     })

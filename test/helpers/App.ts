@@ -133,7 +133,7 @@ export class App {
     const revokeButtonLink = contactRow.getByRole("link", { name: "Revoke" })
     await pwExpect(revokeButtonLink).toBeVisible()
     await revokeButtonLink.click()
-    await this.page.getByRole("dialog").getByRole("button", { name: "Revoke" }).click()
+    await this.pressButton("OK")
   }
 
   async createDeviceInvitation() {

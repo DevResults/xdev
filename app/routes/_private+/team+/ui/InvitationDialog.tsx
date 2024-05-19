@@ -1,15 +1,6 @@
-import { Button } from "@ui/button"
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@ui/dialog"
-import { useEffect, useState } from "react"
 import { type Contact } from "types/types"
 import { type Invitation } from "@localfirst/auth"
+import { ConfirmDialog } from "ui/ConfirmDialog"
 
 export function InvitationDialog({
   onClose = () => {},
@@ -18,55 +9,20 @@ export function InvitationDialog({
   revoke = () => {},
   defaultOpen = false,
 }: Props) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
-  useEffect(() => {
-    setIsOpen(defaultOpen)
-  }, [contact])
-
   if (!invitation) return null
 
   return (
-    <Dialog
-      open={isOpen}
-      onOpenChange={open => {
-        setIsOpen(open)
-        if (!open) onClose()
+    <ConfirmDialog
+      title="Revoke Invitation"
+      body={`${contact.firstName} will no longer be able to join with this invitation`}
+      intent="danger"
+      onConfirm={() => {
+        revoke()
+        onClose()
       }}
-    >
-      <DialogContent className="max-w-xl">
-        <DialogHeader>
-          <DialogTitle>Revoke invitation</DialogTitle>
-        </DialogHeader>
-        <DialogBody>
-          <div className="flex flex-col space-y-4">
-            <p>{contact.firstName} is invited.</p>
-          </div>
-        </DialogBody>
-        <DialogFooter>
-          <Button
-            intent="neutral"
-            size="md"
-            onClick={() => {
-              onClose()
-              setIsOpen(false)
-            }}
-          >
-            Cancel
-          </Button>
-          <Button
-            intent="danger"
-            size="md"
-            onClick={() => {
-              revoke()
-              onClose()
-              setIsOpen(false)
-            }}
-          >
-            Revoke
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      onCancel={onClose}
+      defaultOpen={defaultOpen}
+    ></ConfirmDialog>
   )
 }
 

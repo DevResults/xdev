@@ -1,10 +1,10 @@
 import { type Invitation } from "@localfirst/auth"
 import type { Meta, StoryObj } from "@storybook/react"
 import { storyContact } from "ui/stories/util/storyContact"
-import { InvitationDialog } from "../InvitationDialog"
+import { RevokeInvitationDialog } from "../RevokeInvitationDialog"
 
-const meta: Meta<typeof InvitationDialog> = {
-  component: InvitationDialog,
+const meta: Meta<typeof RevokeInvitationDialog> = {
+  component: RevokeInvitationDialog,
 }
 
 export default meta
@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>
 
 const invitation = {}
 
-export const _InvitationDialog: Story = {
+export const _RevokeInvitationDialog: Story = {
   args: {
     contact: storyContact("herb"),
     invitation: invitation as Invitation,

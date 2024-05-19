@@ -2,7 +2,7 @@ import { type Contact } from "types/types"
 import { type Invitation } from "@localfirst/auth"
 import { ConfirmDialog } from "ui/ConfirmDialog"
 
-export function InvitationDialog({
+export function RevokeInvitationDialog({
   onClose = () => {},
   contact,
   invitation,

@@ -1,7 +1,7 @@
 import { useInvitation } from "hooks/useInvitation"
 import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
-import { InvitationDialog } from "./ui/InvitationDialog"
+import { RevokeInvitationDialog } from "./ui/RevokeInvitationDialog"
 
 export default function RevokeInvitation() {
   const { userId } = useLocation().state as { userId: string }
@@ -20,7 +20,7 @@ export default function RevokeInvitation() {
   if (!invitation) return null
 
   return (
-    <InvitationDialog
+    <RevokeInvitationDialog
       defaultOpen={true}
       onClose={() => navigate("..")}
       contact={contact}

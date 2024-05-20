@@ -32,7 +32,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const navigate = useNavigate()
 
   // Persisted state
-  const { user, device, shareId } = useLocalState()
+  const { user, device, shareId, signOut } = useLocalState()
 
   // Internal component state
   const [state, setState] = useState<{ team: Auth.Team; auth: AuthProvider; repo: Repo }>()
@@ -65,10 +65,30 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
     }
   }, [])
 
+  const signOutIfNotAMember = (team: Auth.Team) => {
+    if (user && team.memberWasRemoved(user.userId)) {
+      // we've been removed.. so sign out
+
+      // remove our user & device info from local storage
+      signOut()
+
+      // nuke indexeddb
+      indexedDB.deleteDatabase("xdev")
+      indexedDB.deleteDatabase("automerge")
+
+      navigate("/")
+    }
+  }
+
   // hooks ↑
 
   if (device && user && state) {
     const { team, auth, repo } = state
+
+    signOutIfNotAMember(team)
+    team.on("updated", () => {
+      signOutIfNotAMember(team)
+    })
     return (
       <RepoContext.Provider value={repo}>
         <AuthContext.Provider value={{ device, user, team, auth }}>{children}</AuthContext.Provider>

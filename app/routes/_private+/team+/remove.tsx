@@ -1,9 +1,11 @@
-import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
+import { useTeam } from "hooks/useTeam"
+import { useRootDocument } from "hooks/useRootDocument"
 import { RemoveMemberDialog } from "./ui/RemoveMemberDialog"
 
 export default function RemoveMember() {
   const { userId } = useLocation().state as { userId: string }
+  const [_, changeRootDocument] = useRootDocument()
 
   const { getContact, self, team } = useTeam()
   const navigate = useNavigate()
@@ -12,6 +14,9 @@ export default function RemoveMember() {
   function remove() {
     if (contact) {
       team.remove(contact.userId)
+      changeRootDocument(s => {
+        s.contacts = s.contacts.filter(d => d !== contact.documentId)
+      })
     }
   }
 

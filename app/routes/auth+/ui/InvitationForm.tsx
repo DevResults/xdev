@@ -11,6 +11,7 @@ export function InvitationForm({
   heading,
   description,
   invitationCode = "",
+  buttonText,
   readOnly = false,
   onSubmit,
   error: _error,
@@ -65,7 +66,7 @@ export function InvitationForm({
               submittingText="Connecting..."
               isSubmitting={formState.isSubmitting}
             >
-              Join team
+              {buttonText}
             </SubmitButton>
           </CardFooter>
         </form>
@@ -87,6 +88,7 @@ type Props = {
   heading: React.ReactNode
   description?: React.ReactNode
   invitationCode?: string
+  buttonText: string
   readOnly?: boolean
   onSubmit: SubmitHandler<Schema>
   error?: string

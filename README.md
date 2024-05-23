@@ -358,20 +358,6 @@ This command reuses the last test run, reprocesses the logs and reoutputs `good.
 
 This is useful for tweaking the cleanup script without having to wait for tests to rerun.
 
-## Deployment
-
-We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and
-build every time changes are pushed to this repo. The configuration lives in the
-[workflow file](https://github.com/DevResults/xdev/blob/main/.github/workflows/build-and-deploy_devresults-xdev.yml).
-
-Additional information about deploying this app and the [XDev sync server](https://github.com/DevResults/xdev-syncserver)
-is available in the [XDev Hosting wiki page](https://github.com/DevResults/xdev/wiki/XDev-Hosting).
-
-There is significant overlap to how we do things in [DevResults](https://github.com/DevResults/DevResults),
-at least at a high level.
-
----
-
 ## Tools and packages
 
 Below is a quick summary of the tools and packages we're using to build XDev and `@localfirst/auth`, broken down by repository.
@@ -419,5 +405,19 @@ Below is a quick summary of the tools and packages we're using to build XDev and
 - [@automerge-repo](https://github.com/automerge/automerge-repo): Automerge Repo is a wrapper for the Automerge CRDT library which provides facilities to support working with many documents at once, as well as pluggable networking and storage.
 - [XState](https://stately.ai/docs/xstate): XState is a state management and orchestration solution for JavaScript and TypeScript apps.  
    The [XState VSCode extension](https://marketplace.visualstudio.com/items?itemName=statelyai.stately-vscode) provides some nice enhancements for working with the state machines.
+
+## Deployment
+
+We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and
+build every time changes are pushed to this repo. The configuration lives in the
+[workflow file](https://github.com/DevResults/xdev/blob/main/.github/workflows/build-and-deploy_devresults-xdev.yml).
+
+Additional information about deploying this app and the [XDev sync server](https://github.com/DevResults/xdev-syncserver)
+is available in the [XDev Hosting wiki page](https://github.com/DevResults/xdev/wiki/XDev-Hosting).
+
+There is significant overlap to how we do things in [DevResults](https://github.com/DevResults/DevResults),
+at least at a high level.
+
+---
 
 <small>Readme last updated 2024-05-22</small>

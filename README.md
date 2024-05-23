@@ -4,7 +4,7 @@ This is a local-first application for internal use by DevResults staff.
 
 ## Developing
 
-After cloning this repo and installing VS Code recommended extensions:
+After cloning this repo,  installing VS Code recommended extensions, and installing pnpm globally (`npm i -g pnpm`):
 
 ```
 pnpm install

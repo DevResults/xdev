@@ -4,7 +4,9 @@ This is a local-first application for internal use by DevResults staff.
 
 ## Developing
 
-After cloning this repo and installing VS Code recommended extensions:
+1. Clone this repo
+2. Open VS Code and click "install" for VS Code recommended extensions
+3. Install pnpm if needed `npm i -g pnpm`, then
 
 ```
 pnpm install
@@ -358,6 +360,54 @@ This command reuses the last test run, reprocesses the logs and reoutputs `good.
 
 This is useful for tweaking the cleanup script without having to wait for tests to rerun.
 
+## Tools and packages
+
+Below is a quick summary of the tools and packages we're using to build XDev and `@localfirst/auth`, broken down by repository.
+
+### XDev
+
+#### Dev Tools
+
+- [Playwright](https://playwright.dev/): Playwright enables reliable end-to-end testing for modern web apps.  
+   The [Playwright VS Code extension](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) is the easiest way to run these tests.
+- [pnpm](https://pnpm.io/): Fast, disk space efficient package manager.
+- [Storybook](https://storybook.js.org/): Storybook is a frontend workshop for building UI components and pages in isolation.
+- [Vite](https://vitejs.dev/): Next generation frontend tooling for building and packaging the client app.
+- [xo](https://github.com/xojs/xo): JavaScript/TypeScript linter (ESLint wrapper) with great defaults  
+  The [xo VS Code extension](https://marketplace.visualstudio.com/items?itemName=samverschueren.linter-xo) can help run the linter while you're working.
+
+#### Dependencies
+
+- [@automerge-repo](https://github.com/automerge/automerge-repo): Automerge Repo is a wrapper for the Automerge CRDT library which provides facilities to support working with many documents at once, as well as pluggable networking and storage.
+- [@localfirst/auth](https://github.com/local-first-web/auth): @localfirst/auth is a TypeScript library providing decentralized authentication and authorization for team collaboration, using a secure chain of cryptographic signatures.
+- [React](https://react.dev/): The library for web and native user interfaces
+- [Remix](https://remix.run/): Remix is a full stack web framework that lets you focus on the user interface and work back through web standards to deliver a fast, slick, and resilient user experience.
+- [Tailwind CSS](https://tailwindcss.com/): Rapidly build modern websites without ever leaving your HTML.
+- [zod](https://www.npmjs.com/package/zod): TypeScript-first schema validation with static type inference
+
+### XDev Sync Server
+
+#### Dev Tools
+
+- [pnpm](https://pnpm.io/): Fast, disk space efficient package manager
+
+#### Dependencies
+
+- [@localfirst/auth](https://github.com/local-first-web/auth): @localfirst/auth is a TypeScript library providing decentralized authentication and authorization for team collaboration, using a secure chain of cryptographic signatures.
+
+### @localfirst/auth
+
+#### Dev Tools
+
+- [lerna](https://lerna.js.org/docs/introduction): Lerna is a fast, modern build system for managing and publishing multiple JavaScript/TypeScript packages from the same repository.
+- [pnpm](https://pnpm.io/): Fast, disk space efficient package manager
+
+#### Dependencies
+
+- [@automerge-repo](https://github.com/automerge/automerge-repo): Automerge Repo is a wrapper for the Automerge CRDT library which provides facilities to support working with many documents at once, as well as pluggable networking and storage.
+- [XState](https://stately.ai/docs/xstate): XState is a state management and orchestration solution for JavaScript and TypeScript apps.  
+   The [XState VSCode extension](https://marketplace.visualstudio.com/items?itemName=statelyai.stately-vscode) provides some nice enhancements for working with the state machines.
+
 ## Deployment
 
 We've configured [GitHub Actions](https://github.com/DevResults/xdev/actions) to lint, test, and
@@ -372,4 +422,4 @@ at least at a high level.
 
 ---
 
-<small>Readme last updated 2024-05-14</small>
+<small>Readme last updated 2024-05-22</small>

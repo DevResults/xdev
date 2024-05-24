@@ -15,6 +15,6 @@ export function useLocalState() {
     rootDocumentId,
 
     updateLocalState: (s: Partial<LocalState>) => setState({ ...state, ...s }),
-    signOut: () => setState(initialState),
+    reset: () => setState(initialState),
   }
 }

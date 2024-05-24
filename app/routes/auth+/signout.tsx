@@ -3,7 +3,7 @@ import { useState } from "react"
 import { Signout } from "./ui/Signout"
 
 export default function SignOutPage() {
-  const { signOut } = useLocalState()
+  const localState = useLocalState()
   const [confirmed, setConfirmed] = useState(false)
 
   // hooks ↑
@@ -12,7 +12,7 @@ export default function SignOutPage() {
     setConfirmed(true)
 
     // remove our user & device info from local storage
-    signOut()
+    localState.reset()
 
     // nuke indexeddb
     indexedDB.deleteDatabase("xdev")

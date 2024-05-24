@@ -26,7 +26,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const navigate = useNavigate()
 
   // Persisted state
-  const { user, device, shareId, signOut } = useLocalState()
+  const { user, device, shareId, reset } = useLocalState()
 
   // Internal component state
   const [state, setState] = useState<{ team: Auth.Team; auth: AuthProvider; repo: Repo }>()
@@ -66,7 +66,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
       // we've been removed.. so sign out
 
       // remove our user & device info from local storage
-      signOut()
+      reset()
 
       // nuke indexeddb
       indexedDB.deleteDatabase("xdev")

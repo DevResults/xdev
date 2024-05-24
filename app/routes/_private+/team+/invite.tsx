@@ -4,15 +4,19 @@ import { useLocation, useNavigate } from "react-router-dom"
 import { InviteMemberDialog } from "./ui/InviteMemberDialog"
 
 export default function InviteMember() {
+  // the userId of the contact we're inviting is passed in the location state
   const { userId } = useLocation().state as { userId: string }
 
   const { getContact, self } = useTeam()
   const navigate = useNavigate()
 
+  // look up the contact information for the user we're inviting
   const contact = getContact(userId)
+
+  // generate an invitation code for the contact
   const invitationCode = useMemberInvitationGenerator(contact)
 
-  // ----- ↑ hooks
+  // ↑ hooks
 
   // Only admins can invite new members
   if (!self?.isAdmin) return null

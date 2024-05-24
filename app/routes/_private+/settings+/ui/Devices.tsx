@@ -6,14 +6,13 @@ import { getBrowserIcon, getDeviceIcon, getOsIcon } from "lib/getDeviceIcon"
 import type UAParser from "ua-parser-js"
 import { MetadataList } from "./MetadataList"
 
-export const Devices = ({ self, devices = [], onRemove }: Props) => {
-  onRemove ??= () => {}
+export const Devices = ({ ownDevice, devices = [] }: Props) => {
   return (
     <div className="w-full max-w-xl ">
       <div className="flex flex-row items-center">
         <h2 className="flex-1">Devices</h2>
-        <Button intent="primary" onClick={() => {}}>
-          Link another device
+        <Button asChild intent="primary">
+          <Link to="/settings/invite">Link another device</Link>
         </Button>
       </div>
       <div
@@ -22,16 +21,19 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
           gridTemplateColumns: "1fr min-content",
         }}
       >
-        {devices?.sort(selfFirst(self)).map(device => {
+        {devices?.sort(selfFirst(ownDevice)).map(device => {
           const { deviceName, deviceId, created } = device
           const deviceInfo = device.deviceInfo as UAParser.IResult // should Device be generic over deviceInfo?
           return (
-            <div className="col-span-2 grid grid-cols-subgrid items-center border-b p-2">
+            <div
+              key={deviceId}
+              className="col-span-2 grid grid-cols-subgrid items-center border-b p-2"
+            >
               <div className="flex flex-1 flex-row items-center gap-2">
                 <div
                   className={cx(
                     "text-3xl",
-                    deviceId === self.deviceId ? "text-primary-500" : "text-gray-400",
+                    deviceId === ownDevice.deviceId ? "text-primary-500" : "text-gray-400",
                   )}
                 >
                   {getDeviceIcon(deviceInfo)}
@@ -52,7 +54,7 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
                 </div>
               </div>
               <div>
-                {self.deviceId === deviceId ? null : (
+                {ownDevice.deviceId === deviceId ? null : (
                   <Link
                     to="/team/remove"
                     state={{ deviceId }}
@@ -71,9 +73,8 @@ export const Devices = ({ self, devices = [], onRemove }: Props) => {
 }
 
 type Props = {
-  self: DeviceWithSecrets
+  ownDevice: DeviceWithSecrets
   devices?: Array<Device | DeviceWithSecrets>
-  onRemove: (deviceId: string) => void
 }
 
 const toDate = (timestamp?: UnixTimestamp) =>

@@ -44,7 +44,14 @@ export function InviteDeviceDialog({ onClose, invitationCode, defaultOpen = fals
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button intent="primary" size="md" onClick={() => setIsOpen(false)}>
+          <Button
+            intent="primary"
+            size="md"
+            onClick={() => {
+              onClose?.()
+              setIsOpen(false)
+            }}
+          >
             Done
           </Button>
         </DialogFooter>

@@ -30,7 +30,6 @@ export function ErrorScreen({ error, isDevelopment = false }: Props) {
     }
   }
 
-  console.log("***", JSON.stringify(error))
   const output =
     isRouteError ?
       {

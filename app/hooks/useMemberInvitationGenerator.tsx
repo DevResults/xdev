@@ -10,7 +10,7 @@ import { type Contact, type ExtendedContact } from "types/types"
 import { useEffect, useState } from "react"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 
-export function useInvitationGenerator(contact?: ExtendedContact) {
+export function useMemberInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()
 
   const { team, self } = useTeam()

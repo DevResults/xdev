@@ -25,10 +25,7 @@ export const Devices = ({ ownDevice, devices = [] }: Props) => {
           const { deviceName, deviceId, created } = device
           const deviceInfo = device.deviceInfo as UAParser.IResult // should Device be generic over deviceInfo?
           return (
-            <div
-              key={deviceId}
-              className="col-span-2 grid grid-cols-subgrid items-center border-b p-2"
-            >
+            <div className="col-span-2 grid grid-cols-subgrid items-center border-b p-2">
               <div className="flex flex-1 flex-row items-center gap-2">
                 <div
                   className={cx(

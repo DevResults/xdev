@@ -59,6 +59,8 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
     }
   }, [])
 
+  // hooks ↑
+
   const signOutIfNotAMember = (team: Auth.Team) => {
     if (user && team.memberWasRemoved(user.userId)) {
       // we've been removed.. so sign out
@@ -73,8 +75,6 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
       navigate("/")
     }
   }
-
-  // hooks ↑
 
   if (device && user && state) {
     const { team, auth, repo } = state

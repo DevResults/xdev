@@ -10,10 +10,12 @@ import {
 import { useEffect, useState } from "react"
 
 export function ConfirmDialog({
+  confirmButtonText = "Yes, do it",
+  cancelButtonText = "No, cancel",
   onConfirm = () => {},
   onCancel = () => {},
-  title = "Are you sure?",
-  body = "Press 'Ok' to confirm",
+  title = "Are you sure you want to do this?",
+  body = "Press 'OK' to confirm",
   intent = "primary",
   defaultOpen = false,
 }: Props) {
@@ -46,9 +48,8 @@ export function ConfirmDialog({
               onCancel()
               setIsOpen(false)
             }}
-          >
-            Cancel
-          </Button>
+            children={cancelButtonText}
+          />
           <Button
             intent={intent}
             size="md"
@@ -56,9 +57,8 @@ export function ConfirmDialog({
               onConfirm()
               setIsOpen(false)
             }}
-          >
-            Ok
-          </Button>
+            children={confirmButtonText}
+          />
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -66,6 +66,8 @@ export function ConfirmDialog({
 }
 
 export type Props = {
+  confirmButtonText?: React.ReactNode
+  cancelButtonText?: React.ReactNode
   onConfirm?: () => void
   onCancel?: () => void
   title?: string

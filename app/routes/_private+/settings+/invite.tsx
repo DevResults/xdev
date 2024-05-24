@@ -1,18 +1,13 @@
-import { useLocation, useNavigate } from "@remix-run/react"
-import { useInvitationGenerator } from "hooks/useInvitationGenerator"
+import { useNavigate } from "@remix-run/react"
+import { useDeviceInvitationGenerator } from "hooks/useDeviceInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "./ui/InviteDeviceDialog"
 
-export default function InviteMember() {
-  const { userId } = useLocation().state as { userId: string }
-
-  const { getContact, self } = useTeam()
+export default function InviteDevice() {
+  const { self } = useTeam()
   const navigate = useNavigate()
 
-  const contact = getContact(userId)
-  const invitationCode = useInvitationGenerator(contact)
-
-  // ----- ↑ hooks
+  const invitationCode = useDeviceInvitationGenerator()
 
   // Only admins can invite new members
   if (!self?.isAdmin) return null

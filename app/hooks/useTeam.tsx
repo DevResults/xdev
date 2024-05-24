@@ -8,7 +8,7 @@ import { getInvitationStatus } from "../lib/getInvitationStatus"
 import { useAuth } from "./useAuth"
 
 export function useTeam() {
-  const { user, team } = useAuth()
+  const { device, user, team } = useAuth()
   const [rootDoc] = useRootDocument()
 
   // Team members
@@ -52,12 +52,18 @@ export function useTeam() {
   const { devices } = team.members(user.userId)
 
   return {
-    team,
+    // auth state
+    device,
     user,
-    self,
+    team,
+
+    // device list from team
     devices,
+
+    // extended contacts
     contacts,
     contactMap,
     getContact,
+    self,
   }
 }

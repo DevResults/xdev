@@ -18,7 +18,7 @@ const meta: Meta<typeof Devices> = {
     layout: "padded",
     controls: { disable: true },
   },
-  args: { self: herbLaptop },
+  args: { ownDevice: herbLaptop },
 }
 
 export default meta

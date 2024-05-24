@@ -1,4 +1,4 @@
-import { useInvitationGenerator } from "hooks/useInvitationGenerator"
+import { useMemberInvitationGenerator } from "hooks/useMemberInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
 import { InviteMemberDialog } from "./ui/InviteMemberDialog"
@@ -10,7 +10,7 @@ export default function InviteMember() {
   const navigate = useNavigate()
 
   const contact = getContact(userId)
-  const invitationCode = useInvitationGenerator(contact)
+  const invitationCode = useMemberInvitationGenerator(contact)
 
   // ----- ↑ hooks
 

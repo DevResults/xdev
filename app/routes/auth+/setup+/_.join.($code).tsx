@@ -91,15 +91,18 @@ export default function JoinTeam() {
     navigate("/")
   }
 
-  // Take invitation code from URL & confirm
-  return (
-    <InvitationForm
-      heading="Join a team"
-      buttonText="Join team"
-      error={error}
-      invitationCode={invitationCodeFromUrl}
-      readOnly={invitationCodeFromUrl !== undefined}
-      onSubmit={async ({ invitationCode }) => joinWithCode(invitationCodeFromUrl ?? invitationCode)}
-    />
-  )
+  return invitationCodeFromUrl ?
+      // Take invitation code from URL & confirm
+      <InvitationForm
+        heading="Join a team"
+        error={error}
+        invitationCode={invitationCodeFromUrl}
+        readOnly={true}
+        onSubmit={async () => joinWithCode(invitationCodeFromUrl)}
+      /> // Show input for entering invitation code
+    : <InvitationForm
+        heading="Join a team"
+        error={error}
+        onSubmit={async ({ invitationCode }) => joinWithCode(invitationCode)}
+      />
 }

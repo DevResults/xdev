@@ -17,7 +17,7 @@ import { type Contact, type SharedState } from "types/types"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
-  const { userName = "", updateLocalState } = useLocalState()
+  const { userName = "", update } = useLocalState()
   const navigate = useNavigate()
   const invitationCodeFromUrl = useParams().code
   const [error, setError] = useState<string | undefined>(undefined)
@@ -86,7 +86,7 @@ export default function JoinTeam() {
       s.userId = user.userId
     })
 
-    updateLocalState({ user, device, rootDocumentId, shareId })
+    update({ user, device, rootDocumentId, shareId })
 
     navigate("/")
   }

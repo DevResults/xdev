@@ -10,7 +10,7 @@ export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
           <div className="flex-shrink-0">
             <IconExclamationCircle className="size-12" aria-hidden="true" />
           </div>
-          <div className="ml-3">Are you sure?</div>
+          <div className="ml-3">Sign out?</div>
         </CardTitle>
       </CardHeader>
       <CardContent>

@@ -14,8 +14,8 @@ export function ConfirmDialog({
   cancelButtonText = "No, cancel",
   onConfirm = () => {},
   onCancel = () => {},
-  title = "Are you sure you want to do this?",
-  body = "Press 'OK' to confirm",
+  title = "Do irreversible thing?",
+  body = "Here are some consequences you might not have considered.",
   intent = "primary",
   defaultOpen = false,
 }: Props) {

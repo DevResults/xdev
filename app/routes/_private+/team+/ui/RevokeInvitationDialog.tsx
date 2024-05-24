@@ -13,7 +13,7 @@ export function RevokeInvitationDialog({
 
   return (
     <ConfirmDialog
-      title="Are you sure you want to revoke this invitation?"
+      title={`Revoke ${contact.firstName}’s invitation?`}
       body={`${contact.firstName} will no longer be able to use it to join.`}
       intent="danger"
       onConfirm={() => {

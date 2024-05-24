@@ -4,6 +4,7 @@ import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { useNavigate } from "@remix-run/react"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { useLocalState } from "hooks/useLocalState"
+import { useSignOut } from "hooks/useSignOut"
 import { assert } from "lib/assert"
 import { createContext, useEffect, useState } from "react"
 import { type AuthState } from "types/types"
@@ -24,9 +25,10 @@ import { type Repo } from "./Repo"
  */
 export function AuthContextProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate()
+  const signOut = useSignOut()
 
   // Persisted state
-  const { user, device, shareId, reset } = useLocalState()
+  const { user, device, shareId } = useLocalState()
 
   // Internal component state
   const [state, setState] = useState<{ team: Auth.Team; auth: AuthProvider; repo: Repo }>()
@@ -63,15 +65,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
 
   const signOutIfNotAMember = (team: Auth.Team) => {
     if (user && team.memberWasRemoved(user.userId)) {
-      // we've been removed.. so sign out
-
-      // remove our user & device info from local storage
-      reset()
-
-      // nuke indexeddb
-      indexedDB.deleteDatabase("xdev")
-      indexedDB.deleteDatabase("automerge")
-
+      signOut()
       navigate("/")
     }
   }

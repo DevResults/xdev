@@ -1,8 +1,8 @@
-import { useAuth } from "hooks/useAuth"
+import { useTeam } from "hooks/useTeam"
 import { likesDescription } from "../lib/likesDescription"
 
 export function Likes({ likes }: Props) {
-  const { user } = useAuth()
+  const { user } = useTeam()
   const { userId } = user
 
   const numLikes = likes?.length ?? 0

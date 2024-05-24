@@ -1,12 +1,12 @@
 import { LocalDate } from "@js-joda/core"
-import { useAuth } from "hooks/useAuth"
+import { useTeam } from "hooks/useTeam"
 import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useDones } from "./hooks/useDones"
 import { CalendarWeek } from "./ui/CalendarWeek"
 
 export default function MyDones() {
-  const { user } = useAuth()
+  const { user } = useTeam()
   const { start, end } = useSelectedWeek()
   const { forDateRange } = useDones()
 

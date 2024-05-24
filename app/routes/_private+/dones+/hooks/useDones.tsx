@@ -1,7 +1,7 @@
 import type { DocumentId } from "@automerge/automerge-repo"
 import { useRepo } from "@automerge/automerge-repo-react-hooks"
 import type { LocalDate } from "@js-joda/core"
-import { useAuth } from "hooks/useAuth"
+import { useTeam } from "hooks/useTeam"
 import { useDb } from "context/db/useDb"
 import { useRootDocument } from "hooks/useRootDocument"
 import type { DoneData, ExtendedArray, PartialDoneData, SharedState, Timestamp } from "types/types"
@@ -9,7 +9,7 @@ import type { DoneData, ExtendedArray, PartialDoneData, SharedState, Timestamp }
 export const useDones = () => {
   const repo = useRepo()
   const db = useDb()
-  const { user } = useAuth()
+  const { user } = useTeam()
   const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids

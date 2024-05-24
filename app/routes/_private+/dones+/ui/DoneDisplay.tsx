@@ -1,12 +1,12 @@
 import type { DocumentId } from "@automerge/automerge-repo"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
-import { useAuth } from "hooks/useAuth"
+import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
 import { type DoneData } from "types/types"
 import { Likes } from "./Likes"
 
 export function DoneDisplay({ className = "", doneId }: Props) {
-  const { user } = useAuth()
+  const { user } = useTeam()
   const { userId } = user
   const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 

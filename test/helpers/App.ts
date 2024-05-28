@@ -128,6 +128,14 @@ export class App {
     return invitationCode
   }
 
+  async revoke(userName: string) {
+    const contactRow = await this.getContactRow(userName)
+    const revokeButtonLink = contactRow.getByRole("link", { name: "Revoke" })
+    await pwExpect(revokeButtonLink).toBeVisible()
+    await revokeButtonLink.click()
+    await this.pressButton("Yes")
+  }
+
   async createDeviceInvitation() {
     await this.pressButton("Add device")
     await this.pressButton("Copy")

@@ -86,3 +86,14 @@ test("sees new members when they join", async ({ context }) => {
 
   await herb.expect.toSeeContact("Ritika Bhasker")
 })
+
+test("can't use a revoked invitation to join as member", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  const invitationCode = await herb.invite("Ritika Bhasker")
+  await herb.revoke("Ritika Bhasker")
+
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+  await ritika.expect.toBeLoggedOut()
+})

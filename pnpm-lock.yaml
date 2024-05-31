@@ -59,17 +59,17 @@ importers:
         specifier: ^2.18.2
         version: 2.18.3(@js-joda/core@5.6.2)
       '@localfirst/auth':
-        specifier: 6.0.0-alpha.5
-        version: 6.0.0-alpha.5
+        specifier: 6.0.0-alpha.6
+        version: 6.0.0-alpha.6
       '@localfirst/auth-provider-automerge-repo':
-        specifier: 6.0.0-alpha.5
-        version: 6.0.0-alpha.5(@types/node@20.11.27)(typescript@5.4.5)
+        specifier: 6.0.0-alpha.6
+        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.4.5)
       '@localfirst/auth-syncserver':
-        specifier: 6.0.0-alpha.5
-        version: 6.0.0-alpha.5(@types/node@20.11.27)(typescript@5.4.5)
+        specifier: 6.0.0-alpha.6
+        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.4.5)
       '@localfirst/crypto':
-        specifier: 6.0.0-alpha.5
-        version: 6.0.0-alpha.5
+        specifier: 6.0.0-alpha.6
+        version: 6.0.0-alpha.6
       '@playwright/test':
         specifier: ^1.42.0
         version: 1.42.1
@@ -1780,28 +1780,28 @@ packages:
   '@jspm/core@2.0.1':
     resolution: {integrity: sha512-Lg3PnLp0QXpxwLIAuuJboLeRaIhrgJjeuh797QADg3xz8wGLugQOS5DpsE8A6i6Adgzf+bacllkKZG3J0tGfDw==}
 
-  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.5':
-    resolution: {integrity: sha512-QN/ZunA74pNVEd8u7LpMCpImEpNs2Jfvfiixa42DfJaeKYVAQgrsyPj4U7GQu6HLvQqNxWQU1tfFFKg6JPT1nQ==}
+  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.6':
+    resolution: {integrity: sha512-roYk+4qgh88SCU4hAAe9G8nuH5xR3HTrsp+Y1eQURVxH5Ep+hwAt4pnwAhWGra1ngz6sxwKpSB5N8JEpOWBBlA==}
     engines: {node: '>=18'}
 
-  '@localfirst/auth-syncserver@6.0.0-alpha.5':
-    resolution: {integrity: sha512-6X5h23mppLAUuiy+/bT7StYlKTNqCA5eUimpDwPaw85/OfiCQT4/Ik0hHUSu8Su53KhmURvLJPwiSx8+jKqqeQ==}
+  '@localfirst/auth-syncserver@6.0.0-alpha.6':
+    resolution: {integrity: sha512-a+vDgCCKPAobCGASqRVkqsrvcieHFc2s9z/fAmnORPn3aF8JPnn+vQZj+SAM5bp1k9xbxUVkyQ1ckbyPDwlizA==}
     engines: {node: '>=18'}
 
-  '@localfirst/auth@6.0.0-alpha.5':
-    resolution: {integrity: sha512-Ndk0KmAZees5UBvWxg+/g4H7Fle7Oi575Qm9EUUDBW1nwpEKDUb0YH8n+ogSLN5pVFsNdPM18qGOH8Ol9N/+jA==}
+  '@localfirst/auth@6.0.0-alpha.6':
+    resolution: {integrity: sha512-+G1dTBQ0PO0sJFj2mja2PL6Krcox+pO9h4Zax1xjv3ZXHi4tGwdkJdsPpEXu7qp4luU/UB9lFsoIz3iAe97Pkg==}
     engines: {node: '>=18'}
 
-  '@localfirst/crdx@6.0.0-alpha.5':
-    resolution: {integrity: sha512-GSM0BV5beXUPIspfIhqzt2OLk6F9uMngMiPHJPM/CMnKpdpiCycNzpur6s89yfRvQOYGL7yxNSslHfWhcuSpzw==}
+  '@localfirst/crdx@6.0.0-alpha.6':
+    resolution: {integrity: sha512-zLMxoVcr1ihnGgv+MXpPFPZ6hXvDmzDV1dla2oAYbidy5DBDWnzXPVlhhzLGt0lh2KeyPdZgXnxDcXIOpi1w9Q==}
     engines: {node: '>=18'}
 
-  '@localfirst/crypto@6.0.0-alpha.5':
-    resolution: {integrity: sha512-AyeWaAfm225uvRzL0Su5ZED5oDdhci+Q39VvdvyeCGjicd9mrju+POSwFA4aPS7QNQ0T95pJP/vvzsiTYanBYA==}
+  '@localfirst/crypto@6.0.0-alpha.6':
+    resolution: {integrity: sha512-3BQSJHvwzeLa7UQXkiSn3GzwYzxXuanmKQqBocfMBLVRHnX+BGjulh4FDr1W60TyMJmHKazd2mIxXv6nIvElXg==}
     engines: {node: '>=18'}
 
-  '@localfirst/shared@6.0.0-alpha.5':
-    resolution: {integrity: sha512-70hUmknbDXku+SqL2nwWxVYo0S6DVhiyBR2iF30NX0xMen2YXtPLxOL7UfhEvBJ/beX1QQFlG354eOXqmaxcAQ==}
+  '@localfirst/shared@6.0.0-alpha.6':
+    resolution: {integrity: sha512-I9d/eJ6OwGAls0JHYSTSIqBn+gES+BwCnURElRyRRfvLqmoM2Cd5wzFJNGkKG4Y4zt/2aCknAxEgcltOqNMBhQ==}
 
   '@mdx-js/mdx@2.3.0':
     resolution: {integrity: sha512-jLuwRlz8DQfQNiUCJR50Y09CGPq3fLtmtUQfVrj79E0JWu3dvsVcxVIcfhR5h0iXu+/z++zDrYeiJqifRynJkA==}
@@ -9809,13 +9809,13 @@ snapshots:
 
   '@jspm/core@2.0.1': {}
 
-  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.5(@types/node@20.11.27)(typescript@5.4.5)':
+  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.4.5)':
     dependencies:
       '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.4.5)
       '@herbcaudill/eventemitter42': 0.3.1
-      '@localfirst/auth': 6.0.0-alpha.5
-      '@localfirst/crypto': 6.0.0-alpha.5
-      '@localfirst/shared': 6.0.0-alpha.5
+      '@localfirst/auth': 6.0.0-alpha.6
+      '@localfirst/crypto': 6.0.0-alpha.6
+      '@localfirst/shared': 6.0.0-alpha.6
       msgpackr: 1.10.1
     transitivePeerDependencies:
       - '@swc/core'
@@ -9824,14 +9824,14 @@ snapshots:
       - supports-color
       - typescript
 
-  '@localfirst/auth-syncserver@6.0.0-alpha.5(@types/node@20.11.27)(typescript@5.4.5)':
+  '@localfirst/auth-syncserver@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.4.5)':
     dependencies:
       '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.4.5)
       '@automerge/automerge-repo-network-websocket': 1.1.2(@types/node@20.11.27)(typescript@5.4.5)
       '@automerge/automerge-repo-storage-nodefs': 1.1.2(@types/node@20.11.27)(typescript@5.4.5)
-      '@localfirst/auth': 6.0.0-alpha.5
-      '@localfirst/auth-provider-automerge-repo': 6.0.0-alpha.5(@types/node@20.11.27)(typescript@5.4.5)
-      '@localfirst/shared': 6.0.0-alpha.5
+      '@localfirst/auth': 6.0.0-alpha.6
+      '@localfirst/auth-provider-automerge-repo': 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.4.5)
+      '@localfirst/shared': 6.0.0-alpha.6
       body-parser: 1.20.2
       chalk: 5.3.0
       cors: 2.8.5
@@ -9846,12 +9846,12 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@localfirst/auth@6.0.0-alpha.5':
+  '@localfirst/auth@6.0.0-alpha.6':
     dependencies:
       '@herbcaudill/eventemitter42': 0.3.1
-      '@localfirst/crdx': 6.0.0-alpha.5
-      '@localfirst/crypto': 6.0.0-alpha.5
-      '@localfirst/shared': 6.0.0-alpha.5
+      '@localfirst/crdx': 6.0.0-alpha.6
+      '@localfirst/crypto': 6.0.0-alpha.6
+      '@localfirst/shared': 6.0.0-alpha.6
       '@paralleldrive/cuid2': 2.2.2
       lodash-es: 4.17.21
       msgpackr: 1.10.1
@@ -9859,11 +9859,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@localfirst/crdx@6.0.0-alpha.5':
+  '@localfirst/crdx@6.0.0-alpha.6':
     dependencies:
       '@herbcaudill/eventemitter42': 0.3.1
-      '@localfirst/crypto': 6.0.0-alpha.5
-      '@localfirst/shared': 6.0.0-alpha.5
+      '@localfirst/crypto': 6.0.0-alpha.6
+      '@localfirst/shared': 6.0.0-alpha.6
       '@paralleldrive/cuid2': 2.2.2
       '@types/lodash-es': 4.17.12
       lodash-es: 4.17.21
@@ -9871,9 +9871,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@localfirst/crypto@6.0.0-alpha.5':
+  '@localfirst/crypto@6.0.0-alpha.6':
     dependencies:
-      '@localfirst/shared': 6.0.0-alpha.5
+      '@localfirst/shared': 6.0.0-alpha.6
       '@types/lodash-es': 4.17.12
       bs58: 5.0.0
       libsodium-wrappers-sumo: 0.7.13
@@ -9882,7 +9882,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@localfirst/shared@6.0.0-alpha.5':
+  '@localfirst/shared@6.0.0-alpha.6':
     dependencies:
       '@herbcaudill/eventemitter42': 0.3.1
       cd: 0.3.3
@@ -12994,12 +12994,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1)(webpack@5.91.0(esbuild@0.20.1)):
+  eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)):
     dependencies:
       array.prototype.find: 2.2.2
       debug: 3.2.7
       enhanced-resolve: 0.9.1
-      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8)(eslint@8.57.0)
+      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       find-root: 1.1.0
       hasown: 2.0.2
       interpret: 1.4.0
@@ -13012,14 +13012,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-module-utils@2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1)(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
+  eslint-module-utils@2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
       '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.4.5)
       eslint: 8.57.0
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1)(webpack@5.91.0(esbuild@0.20.1))
+      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
     transitivePeerDependencies:
       - supports-color
 
@@ -13048,7 +13048,7 @@ snapshots:
       eslint: 8.57.0
       ignore: 5.3.1
 
-  eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8)(eslint@8.57.0):
+  eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
     dependencies:
       array-includes: 3.1.7
       array.prototype.findlastindex: 1.2.4
@@ -13058,7 +13058,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 8.57.0
       eslint-import-resolver-node: 0.3.9
-      eslint-module-utils: 2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1)(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
+      eslint-module-utils: 2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       hasown: 2.0.2
       is-core-module: 2.13.1
       is-glob: 4.0.3
@@ -17252,10 +17252,10 @@ snapshots:
       eslint-config-xo: 0.44.0(eslint@8.57.0)
       eslint-config-xo-typescript: 4.0.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0)(typescript@5.4.5))(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0)(typescript@5.4.5)
       eslint-formatter-pretty: 6.0.1
-      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1)(webpack@5.91.0(esbuild@0.20.1))
+      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
       eslint-plugin-ava: 14.0.0(eslint@8.57.0)
       eslint-plugin-eslint-comments: 3.2.0(eslint@8.57.0)
-      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8)(eslint@8.57.0)
+      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.4.5))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       eslint-plugin-n: 16.6.2(eslint@8.57.0)
       eslint-plugin-no-use-extend-native: 0.5.0
       eslint-plugin-prettier: 5.1.3(@types/eslint@8.56.10)(eslint-config-prettier@9.1.0(eslint@8.57.0))(eslint@8.57.0)(prettier@3.2.5)

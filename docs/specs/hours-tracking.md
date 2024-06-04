@@ -55,6 +55,7 @@ We're shooting for rough feature parity with the existing [spreadsheet](https://
 - When typing a client or project tag, I get an autocomplete popup showing options to choose from
 - If I enter an invalid entry (can't parse or fails validation rules), the text is preserved and flagged, along with information about what's wrong, so I can fix it
 - If I paste in a set of entries as multiple lines (e.g. exported from a system like Toggl), they are parsed into individual entries
+- I can move entries from one day to another in the same week by dragging and dropping
 - I can easily duplicate hours entries (click to select then ctrl-C/ctrl-V ? or alt-drag?)
 
 ![](./mockup.png)

@@ -83,6 +83,13 @@ export class App {
     return textbox
   }
 
+  async enterInvitationDeviceCode(invitationDeviceCode: string) {
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(invitationDeviceCode)
+    return textbox
+  }
+
   async enterTeamName(teamName: string) {
     const textbox = this.page.getByRole("textbox")
     await pwExpect(textbox).toBeVisible()
@@ -107,6 +114,15 @@ export class App {
     await this.pressButton("Create")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
+    await this.page.getByRole("heading", { name: "Dones" }).isVisible()
+  }
+
+  async linkDevice(userName: string, invitationDeviceCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton("Continue")
+    await this.pressButton("Link this device")
+    await this.enterInvitationDeviceCode(invitationDeviceCode)
+    await this.pressButton("Join team")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 

@@ -166,6 +166,11 @@ export class App {
     return this.page.locator(".Members")
   }
 
+  async devices() {
+    await this.navigateTo("Settings")
+    return this.page.locator(".DeviceInfo")
+  }
+
   // DONES
 
   async firstDoneEntry() {

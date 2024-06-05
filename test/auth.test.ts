@@ -117,8 +117,12 @@ test("can join in a second browser instance with a device code invitation", asyn
   await chromiumBrowser2.expect.toBeLoggedIn("Herb Caudill")
   await chromiumBrowser2.navigateTo("Settings")
 
+  // verify device count on new device
   const devicesListBrowser2 = await chromiumBrowser2.devices()
   deviceCount = await devicesListBrowser2.count()
+  test.expect(deviceCount).toBe(2)
 
+  // verify device count has increased on original device
+  deviceCount = await devicesListBrowser1.count()
   test.expect(deviceCount).toBe(2)
 })

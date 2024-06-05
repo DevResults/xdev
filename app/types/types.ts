@@ -66,8 +66,8 @@ export type Client = {
   id: string
   /** The display code for the `Client`. Used for imports and references */
   code: string
-  /** A free-test field for describing the client */
   description: string
+  /** A free-text field for describing the client */
   /** Optional: The parent organization for the client. Used to group clients together (e.g. instances for an enterprise customer) */
   organization?: string
   /** Internal automerge timestamp */
@@ -79,8 +79,8 @@ export type Project = {
   id: string
   /** The display code for the `Project`. Used for imports and references */
   code: string
-  /** A free-test field for describing the project */
   description: string
+  /** A free-text field for describing the project */
   /** If `true`, a {@link Client} code will be required for an associated {@link TimeEntry} */
   requiresClient?: boolean
   /** Internal automerge timestamp */

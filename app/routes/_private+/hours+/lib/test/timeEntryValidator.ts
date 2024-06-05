@@ -15,14 +15,22 @@ const DURATION_12_HOURS = 12 * 60
  * entry: A TimeEntry entity to be validated
  * return: -1 (invalid), 0 (invalid, because it is incomplete), 1 (valid)
  * ***/
+const getClient = (clientId: string) => {
+  return CLIENTS.find(c => c.code === clientId)
+}
+
+const getProject = (projectId: string) => {
+  return PROJECTS.find(c => c.code === projectId)
+}
+
 export function isValid(entry: TimeEntry) {
   let valid = -1
   if (entry.projectId) {
-    const currentProject = PROJECTS.find(c => c.code === entry.projectId)
+    const currentProject = getProject(entry.projectId)
     if (currentProject) {
       if (currentProject.requiresClient) {
         if (entry.clientId) {
-          const currentClient = CLIENTS.find(c => c.code === entry.clientId)
+          const currentClient = getClient(entry.clientId)
           valid = currentClient ? 1 : -1
         } else {
           valid = -1
@@ -32,7 +40,7 @@ export function isValid(entry: TimeEntry) {
       }
     }
   } else if (entry.clientId) {
-    const currentClient = CLIENTS.find(c => c.code === entry.clientId)
+    const currentClient = getClient(entry.clientId)
     if (currentClient) {
       valid = 1
     }

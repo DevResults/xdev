@@ -83,6 +83,13 @@ export class App {
     return textbox
   }
 
+  async enterInvitationDeviceCode(invitationDeviceCode: string) {
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(invitationDeviceCode)
+    return textbox
+  }
+
   async enterTeamName(teamName: string) {
     const textbox = this.page.getByRole("textbox")
     await pwExpect(textbox).toBeVisible()
@@ -107,6 +114,15 @@ export class App {
     await this.pressButton("Create")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
+    await this.page.getByRole("heading", { name: "Dones" }).isVisible()
+  }
+
+  async linkDevice(userName: string, invitationDeviceCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton("Continue")
+    await this.pressButton("Link this device")
+    await this.enterInvitationDeviceCode(invitationDeviceCode)
+    await this.pressButton("Join team")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
@@ -137,8 +153,8 @@ export class App {
   }
 
   async createDeviceInvitation() {
-    await this.pressButton("Add device")
-    await this.pressButton("Copy")
+    await this.pressButton("Link another device")
+    await this.pressButton("Copy code")
     await pause(100)
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -164,6 +180,11 @@ export class App {
   async contacts() {
     await this.navigateTo("Team")
     return this.page.locator(".Members")
+  }
+
+  async devices() {
+    await this.navigateTo("Settings")
+    return this.page.locator(".DeviceInfo")
   }
 
   // DONES

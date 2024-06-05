@@ -20,12 +20,34 @@ describe("timeEntryValidator", () => {
     expect(isValid(entry)).toBe(-1)
   })
 
-  test("with an valid project return 1", () => {
+  test("with a valid project return 1", () => {
     entry.projectId = "Overhead"
     entry.clientId = undefined
     entry.durationMins = 15
     expect(isValid(entry)).toBe(1)
   })
+
+  test("with a valid project that requires client but no clientId return -1", () => {
+    entry.projectId = "Support: Setup"
+    entry.clientId = undefined
+    entry.durationMins = 15
+    expect(isValid(entry)).toBe(-1)
+  })
+
+  test("with a valid project that requires client but invalid clientId return -1", () => {
+    entry.projectId = "Support: Setup"
+    entry.clientId = "client1"
+    entry.durationMins = 15
+    expect(isValid(entry)).toBe(-1)
+  })
+
+  test("with a valid project that requires client and with valid clientId return 1", () => {
+    entry.projectId = "Support: Setup"
+    entry.clientId = "aba"
+    entry.durationMins = 15
+    expect(isValid(entry)).toBe(1)
+  })
+
   test("with an invalid client return -1", () => {
     entry.projectId = ""
     entry.clientId = "client1"
@@ -33,7 +55,7 @@ describe("timeEntryValidator", () => {
     expect(isValid(entry)).toBe(-1)
   })
 
-  test("with an valid client return 1", () => {
+  test("with a valid client return 1", () => {
     entry.clientId = "aba"
     entry.projectId = ""
     entry.durationMins = 35
@@ -47,14 +69,14 @@ describe("timeEntryValidator", () => {
     expect(isValid(entry)).toBe(-1)
   })
 
-  test("with an duration of 0 return 0", () => {
+  test("with a duration of 0 return 0", () => {
     entry.clientId = "aba"
     entry.projectId = "Overhead"
     entry.durationMins = 0
     expect(isValid(entry)).toBe(0)
   })
 
-  test("with an valid duration return 1", () => {
+  test("with a valid duration return 1", () => {
     entry.clientId = "aba"
     entry.projectId = "Overhead"
     entry.durationMins = 60

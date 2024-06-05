@@ -61,6 +61,51 @@ export type PartialDoneData = Omit<
   "id" | "timestamp"
 >
 
+/** Represents a customer of the company  */
+export type Client = {
+  id: string
+  /** The display code for the `Client`. Used for imports and references */
+  code: string
+  /** A free-text field for describing the client */
+  description?: string
+  /** Optional: The parent organization for the client. Used to group clients together (e.g. instances for an enterprise customer) */
+  organization?: string
+  /** Internal automerge timestamp */
+  timestamp: Timestamp
+}
+
+/** A "project" for categorizing a TimeEntry */
+export type Project = {
+  id: string
+  /** The display code for the `Project`. Used for imports and references */
+  code: string
+  /** A free-text field for describing the project */
+  description?: string
+  /** If `true`, a {@link Client} code will be required for an associated {@link TimeEntry} */
+  requiresClient?: boolean
+  /** Internal automerge timestamp */
+  timestamp: Timestamp
+}
+
+/** An individual entry for hours tracking */
+export type TimeEntry = {
+  id: string
+  /** Reference to the {@link Contact} that the entry belongs to */
+  userId: string
+  /** Serialized `LocalDate` of when the entry occurred */
+  date: string
+  /** The duration of the time entry in minutes */
+  durationMins: number
+  /** Reference to the {@link Project} assigned to the entry */
+  projectId: string
+  /** Reference to the {@link Client} assigned to the entry */
+  clientId?: string
+  /** Notes about what happened during the entry */
+  description?: string
+  /** Internal automerge timestamp */
+  timestamp: Timestamp
+}
+
 /** The "staff directory" record of a user. */
 export type Contact = {
   /** Reference to the Automerge document containing their staff contact info */

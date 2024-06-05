@@ -68,6 +68,8 @@ export type Client = {
   code: string
   /** A free-test field for describing the client */
   description: string
+  /** Optional: The parent organization for the client. Used to group clients together (e.g. instances for an enterprise customer) */
+  organization?: string
   /** Internal automerge timestamp */
   timestamp: Timestamp
 }

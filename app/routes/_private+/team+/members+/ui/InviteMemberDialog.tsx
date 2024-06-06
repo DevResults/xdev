@@ -10,7 +10,7 @@ import {
 import { useEffect, useState } from "react"
 import QRCode from "react-qr-code"
 import { type Contact } from "types/types"
-import { CopyCode } from "../../../../../ui/CopyCode"
+import { CopyCode } from "ui/CopyCode"
 
 export function InviteMemberDialog({
   onClose,

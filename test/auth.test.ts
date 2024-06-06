@@ -43,6 +43,7 @@ test("is populated with DevResults team", async ({ context }) => {
   await herb.createTeam("herb", "DevResults")
   await herb.expect.toBeLoggedIn("Herb")
   await herb.navigateTo("Team")
+  await herb.navigateToFromSecondNav("Members")
   await herb.expect.toSeeContact("Herb Caudill")
   await herb.expect.toSeeContact("Ritika Bhasker")
   await herb.expect.toSeeContact("Fred Pinto")

@@ -29,8 +29,8 @@ export function csvToTimeEntries(csvData: string, options: Params) {
       projects.map(c => [c.code.toLowerCase(), c]),
     ),
     getId(name: string) {
-      if (this._map.has(name.toLocaleLowerCase())) {
-        return this._map.get(name.toLocaleLowerCase())
+      if (this._map.has(name.toLowerCase())) {
+        return this._map.get(name.toLowerCase())
       }
 
       return new Error(`Unknown project code "${name}"`)
@@ -40,8 +40,8 @@ export function csvToTimeEntries(csvData: string, options: Params) {
   const clientLookup = {
     _map: new Map<string, string>(clients.map(c => [c.code.toLowerCase(), c.id])),
     getId(name: string) {
-      if (this._map.has(name.toLocaleLowerCase())) {
-        return this._map.get(name.toLocaleLowerCase())
+      if (this._map.has(name.toLowerCase())) {
+        return this._map.get(name.toLowerCase())
       }
 
       return new Error(`Unknown client code "${name}"`)

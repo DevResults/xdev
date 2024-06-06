@@ -9,7 +9,7 @@ describe("timeEntryValidator", () => {
     id: "",
     userId: "",
     date: "",
-    durationMins: 13 * 60,
+    durationMins: -1,
     projectId: "",
     timestamp,
   }
@@ -60,6 +60,13 @@ describe("timeEntryValidator", () => {
     entry.projectId = ""
     entry.durationMins = 35
     expect(isValid(entry)).toBe(1)
+  })
+
+  test("with an invalid duration return -1", () => {
+    entry.clientId = "aba"
+    entry.projectId = "Overhead"
+    entry.durationMins = -1
+    expect(isValid(entry)).toBe(-1)
   })
 
   test("with an invalid duration return -1", () => {

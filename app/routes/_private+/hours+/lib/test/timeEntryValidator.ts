@@ -51,7 +51,7 @@ export function isValid(entry: TimeEntry) {
   if (valid === 1) {
     if (entry.durationMins === 0) {
       valid = 0
-    } else if (entry.durationMins <= DURATION_12_HOURS) {
+    } else if (entry.durationMins > 0 && entry.durationMins <= DURATION_12_HOURS) {
       valid = 1
     } else {
       valid = -1

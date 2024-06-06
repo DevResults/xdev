@@ -11,7 +11,6 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
   if (!self || !contacts) return null
   return (
     <>
-      <h2>Members</h2>
       <div
         className="Members my-3 grid w-full max-w-xl gap-x-4 border-t text-sm"
         style={{

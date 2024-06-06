@@ -9,8 +9,8 @@ export function Sidebar({ self, close }: Props) {
 
   const navigation: NavItem[] = [
     { name: "My week", to: "/dones/me", icon: IconCalendarSmile },
-    { name: "Team dones", to: "/dones/team", icon: IconCircleCheck },
-    { name: "Team hours", to: "/hours", icon: IconClock2 },
+    { name: "Dones", to: "/dones/team", icon: IconCircleCheck },
+    { name: "Hours", to: "/hours", icon: IconClock2 },
   ]
 
   const userNavigation: NavItem[] = [

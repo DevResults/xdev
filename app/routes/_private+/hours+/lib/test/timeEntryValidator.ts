@@ -9,6 +9,7 @@ const DURATION_12_HOURS = 12 * 60
  * The following rules are considered here:
  * - An entry with an unknown project is not valid
  * - An entry with an unknown client is not valid
+ * - An entry with a negative duration is not valid
  * - An entry with a duration of over 12 hours is not valid
  * - An entry with an empty or zero duration is not valid
  * - An entry tagged with a project that has requireClient:true and no client tag is not valid

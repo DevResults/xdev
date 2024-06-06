@@ -71,6 +71,11 @@ export class App {
     await sidebar.getByRole("link", { name }).click()
   }
 
+  async navigateToFromSecondNav(name?: string) {
+    const secondNav = await this.secondNav()
+    await secondNav.getByRole("link", { name }).click()
+  }
+
   async pressEnter(locator: Locator) {
     await locator.press("Enter")
   }
@@ -104,6 +109,10 @@ export class App {
 
   async sidebar() {
     return this.page.locator(".Sidebar")
+  }
+
+  async secondNav() {
+    return this.page.locator(".SecondNav")
   }
 
   // AUTH

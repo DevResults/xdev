@@ -16,8 +16,8 @@ export function csvToTimeEntries(csvData: string, options: Params) {
   const userLookup = {
     _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
     getId(name: string) {
-      if (this._map.has(name)) {
-        return this._map.get(name)
+      if (this._map.has(name.toLowerCase())) {
+        return this._map.get(name.toLowerCase())
       }
 
       return new Error(`Expected one of ${[...this._map.keys()].join(", ")}`)

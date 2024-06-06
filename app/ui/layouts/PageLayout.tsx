@@ -1,11 +1,14 @@
-export const PageLayout = ({ nav, children }: Props) => (
+import { cx } from "lib/cx"
+
+export const PageLayout = ({ nav, children, removePadding = false }: Props) => (
   <>
-    <div className="h-12 border-b px-4">{nav}</div>
-    <div className="grow px-4 py-2">{children}</div>
+    <div className="h-12 border-b px-4 max-lg:pl-16">{nav}</div>
+    <div className={cx("grow", { "p-4": !removePadding })}>{children}</div>
   </>
 )
 
 type Props = {
   nav: React.ReactNode
   children: React.ReactNode
+  removePadding?: boolean
 }

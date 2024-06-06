@@ -5,7 +5,7 @@ import { Members } from "./ui/Members"
 export default function Team() {
   const { contacts, self } = useTeam()
   return (
-    <div className="px-4 py-2">
+    <>
       <Members
         contacts={contacts}
         self={self}
@@ -16,6 +16,6 @@ export default function Team() {
         onRevokeInvitation={() => {}}
       />
       <Outlet />
-    </div>
+    </>
   )
 }

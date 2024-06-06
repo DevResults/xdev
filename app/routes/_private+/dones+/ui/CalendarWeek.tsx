@@ -12,7 +12,7 @@ export const CalendarWeek = ({ start, dones }: Props) => (
       // desktop
       "sm:grid-flow-col sm:grid-cols-7 sm:grid-rows-[auto_1fr] sm:divide-x ",
       // common
-      "h-full w-full border border-b-0",
+      "-ml-px h-full w-full",
     )}
   >
     {getDaysOfWeek(start).map(date => {

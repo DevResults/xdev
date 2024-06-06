@@ -6,7 +6,7 @@ import { WeekNav } from "./ui/WeekNav"
 export default function Dones() {
   useRedirect({ from: "/dones", to: "/dones/me" })
   return (
-    <PageLayout nav={<WeekNav />}>
+    <PageLayout removePadding={true} nav={<WeekNav />}>
       <Outlet />
     </PageLayout>
   )

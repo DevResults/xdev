@@ -98,7 +98,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
               <div className="text-center">
                 {!contact.isMember && !contact.isSelf && contact.invitationStatus !== "PENDING" ?
                   <Button asChild intent="primary" size="xs">
-                    <Link to="/team/invite" state={{ userId: contact.userId }}>
+                    <Link to="/team/members/invite" state={{ userId: contact.userId }}>
                       Invite
                     </Link>
                   </Button>
@@ -108,7 +108,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
                 {contact.invitationStatus === "PENDING" ?
                   <Button asChild intent="danger" size="xs">
                     <Link
-                      to="/team/revoke"
+                      to="/team/members/revoke"
                       state={{ userId: contact.userId }}
                       title="Revoke invitation"
                     >
@@ -122,7 +122,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
               <div className="">
                 {contact.isMember && self.isAdmin && !contact.isSelf ?
                   <Link
-                    to="/team/remove"
+                    to="/team/members/remove"
                     state={{ userId: contact.userId }}
                     title="Remove member from team"
                     className="opacity-10 hover:text-danger-500 hover:opacity-100"

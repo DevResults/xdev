@@ -1,12 +1,13 @@
 import { useRedirect } from "hooks/useRedirect"
 import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
+import { PageLayout } from "ui/layouts/PageLayout"
 
-export default function Dones() {
+export default function Team() {
   useRedirect({ from: "/team", to: "/team/members" })
   return (
-    <>
-      <div className="px-2">
+    <PageLayout
+      nav={
         <SecondaryNav
           heading="Team"
           items={[
@@ -15,10 +16,9 @@ export default function Dones() {
             { to: `/team/projects`, label: "Projects" },
           ]}
         />
-      </div>
-      <div className="grow px-2">
-        <Outlet />
-      </div>
-    </>
+      }
+    >
+      <Outlet />
+    </PageLayout>
   )
 }

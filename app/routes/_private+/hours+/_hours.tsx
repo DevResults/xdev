@@ -1,17 +1,10 @@
-import { SecondaryNav } from "ui/SecondaryNav"
+import { ComingSoon } from "ui/ComingSoon"
 
+/** This will be the hours completeness report */
 export default function Hours() {
   return (
-    <>
-      <SecondaryNav heading="Hours" items={[]} />
-      <main className="flex h-screen flex-col items-center justify-center gap-2 px-2 pb-[10%] sm:px-12">
-        <p className="flex flex-col items-center">
-          <span className="text-6xl text-gray-400">
-            <IconCalendarSmile />
-          </span>
-          <span className="text-sm">Coming soon!</span>
-        </p>
-      </main>
-    </>
+    <ComingSoon>
+      <IconCalendarSmile />
+    </ComingSoon>
   )
 }

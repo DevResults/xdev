@@ -8,7 +8,9 @@ type Params = {
   clients: Array<Pick<Client, "id" | "code">>
   contacts: Array<Pick<Contact, "userId" | "firstName">>
   projects: Array<Pick<Project, "id" | "code" | "requiresClient">>
+  /** If `true`, return an Error for any rows that don't match a known user. If `false`, the `userId` will be set to `UNKNOWN` when a no match is found  */
   failOnUnknownContacts?: boolean
+  /** If `true`, filter out any rows that result in an Error */
   omitErrorEntries?: boolean
 }
 
@@ -64,12 +66,10 @@ export function csvToTimeEntries(csvData: string, options: Params) {
       const userId = userLookup.getId(d.userId)
       if (typeof userId === "string") {
         d.userId = userId
-      } else {
-        if (!failOnUnknownContacts) {
-          d.userId = UNKNOWN
-        }
-
+      } else if (failOnUnknownContacts) {
         return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
+      } else {
+        d.userId = UNKNOWN
       }
 
       // check date
@@ -123,6 +123,6 @@ export function csvToTimeEntries(csvData: string, options: Params) {
         return !omitErrorEntries
       }
 
-      return d.userId !== UNKNOWN
+      return !failOnUnknownContacts || d.userId !== UNKNOWN
     })
 }

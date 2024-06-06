@@ -9,10 +9,11 @@ type Params = {
   contacts: Array<Pick<Contact, "userId" | "firstName">>
   projects: Array<Pick<Project, "id" | "code" | "requiresClient">>
   failOnUnknownContacts?: boolean
+  omitErrorEntries?: boolean
 }
 
 export function csvToTimeEntries(csvData: string, options: Params) {
-  const { clients, contacts, projects, failOnUnknownContacts } = options
+  const { clients, contacts, projects, failOnUnknownContacts, omitErrorEntries } = options
   const userLookup = {
     _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
     getId(name: string) {
@@ -118,6 +119,10 @@ export function csvToTimeEntries(csvData: string, options: Params) {
       return d
     })
     .filter(d => {
-      return d instanceof Error || d.userId !== UNKNOWN
+      if (d instanceof Error) {
+        return !omitErrorEntries
+      }
+
+      return d.userId !== UNKNOWN
     })
 }

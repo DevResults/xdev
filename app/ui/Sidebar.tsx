@@ -8,14 +8,12 @@ export function Sidebar({ self, close }: Props) {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
-    { name: "Dones", to: "/dones", icon: IconCircleCheck },
-    // { name: "Cadence", to: "/cadence", icon: IconRun },
-    { name: "Hours", to: "/hours", icon: IconCalendarSmile },
-    // { name: "Weekly", to: "/weekly", icon: IconListCheck },
+    { name: "My week", to: "/dones/me", icon: IconCalendarSmile },
+    { name: "Team dones", to: "/dones/team", icon: IconCircleCheck },
+    { name: "Team hours", to: "/hours", icon: IconClock2 },
   ]
 
   const userNavigation: NavItem[] = [
-    { name: "Profile", to: "/profile", icon: IconUserCircle },
     { name: "Settings", to: "/settings", icon: IconAdjustments },
     { name: "Team", to: "/team", icon: IconUsersGroup },
     { name: "Sign out", to: "/auth/signout", icon: IconLogout2 },

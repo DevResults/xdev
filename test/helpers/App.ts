@@ -162,6 +162,8 @@ export class App {
   }
 
   async createDeviceInvitation() {
+    await this.navigateTo("Settings")
+    await this.navigateToFromSecondNav("Devices")
     await this.pressButton("Link another device")
     await this.pressButton("Copy code")
     await pause(100)
@@ -193,6 +195,7 @@ export class App {
 
   async devices() {
     await this.navigateTo("Settings")
+    await this.navigateToFromSecondNav("Devices")
     return this.page.locator(".DeviceInfo")
   }
 

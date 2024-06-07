@@ -1,23 +1,44 @@
 import { describe, expect, test } from "vitest"
-// import * as CLIENTS from "../../../../../data/csv/actual-clients.csv?url"
-import { CLIENTS } from "../../../../../data/clients"
 import { CONTACTS } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
+import clientsCsv from "../../../../../data/csv/actual-clients.csv?raw"
+import projectsCsv from "../../../../../data/csv/actual-projects.csv?raw"
 import hoursCsv from "../../../../../data/csv/actual-hours.csv?raw"
+import { csvToClients } from "../csvToClients"
+import { csvToProjects } from "../csvToProjects"
 import { csvToTimeEntries } from "../csvToTimeEntries"
+import { type Client, type Project } from "../../../../../types/types"
 
 describe("csvToTimeEntries", () => {
-  const hoursData = hoursCsv
+  const clients: Array<Omit<Client, "timestamp">> = []
+  const clientData = csvToClients(clientsCsv)
+  for (const [index, x] of clientData.entries()) {
+    if (x instanceof Error) continue
+    clients.push({
+      id: index.toString(),
+      code: x.code,
+    })
+  }
 
-  // TODO: Parse actual client and project csv files
+  const projects: Array<Omit<Project, "timestamp">> = []
+  const projectData = csvToProjects(projectsCsv)
+  for (const [index, x] of projectData.entries()) {
+    if (x instanceof Error) continue
+    projects.push({
+      id: index.toString(),
+      code: x.code,
+      requiresClient: x.requiresClient,
+    })
+  }
+
+  const hoursData = hoursCsv
 
   test("parses properly formed csv data", () => {
     const actual = csvToTimeEntries(hoursData, {
-      clients: CLIENTS,
+      clients,
       contacts: CONTACTS,
-      projects: PROJECTS,
+      projects,
       omitErrorEntries: true,
     })
-    expect(actual).toHaveLength(20_995)
+    expect(actual).toHaveLength(36_114)
   })
 })

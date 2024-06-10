@@ -19,9 +19,9 @@ export const expect = (app: App) => {
       }
     },
     async toBeLoggedIn(page: Page, name: string) {
-      const sidebar = await app.sidebar()
+      const header = await app.header()
       try {
-        await _expect(sidebar).toContainText(name)
+        await _expect(header).toContainText(name)
         return {
           message: () => "user is logged in",
           pass: true,
@@ -34,9 +34,9 @@ export const expect = (app: App) => {
       }
     },
     async toBeLoggedOut() {
-      const sidebar = await app.sidebar()
+      const header = await app.header()
       try {
-        await _expect(sidebar).toBeHidden()
+        await _expect(header).toBeHidden()
         return {
           message: () => "user is not logged in",
           pass: true,

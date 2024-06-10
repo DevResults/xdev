@@ -43,7 +43,7 @@ test("is populated with DevResults team", async ({ context }) => {
   await herb.createTeam("herb", "DevResults")
   await herb.expect.toBeLoggedIn("Herb")
   await herb.navigateTo("Team")
-  await herb.navigateToFromSecondNav("Members")
+  await herb.navigateTo("Members")
   await herb.expect.toSeeContact("Herb Caudill")
   await herb.expect.toSeeContact("Ritika Bhasker")
   await herb.expect.toSeeContact("Fred Pinto")
@@ -116,7 +116,7 @@ test("can join in a second browser instance with a device code invitation", asyn
   await chromiumBrowser2.linkDevice("herb", deviceCodeInvitation)
   await chromiumBrowser2.expect.toBeLoggedIn("Herb Caudill")
   await chromiumBrowser2.navigateTo("Settings")
-  await chromiumBrowser2.navigateToFromSecondNav("Devices")
+  await chromiumBrowser2.navigateTo("Devices")
 
   // verify device count on new device
   const devicesListBrowser2 = await chromiumBrowser2.devices()

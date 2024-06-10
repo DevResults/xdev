@@ -67,13 +67,8 @@ export class App {
   }
 
   async navigateTo(name?: string) {
-    const sidebar = await this.sidebar()
-    await sidebar.getByRole("link", { name }).click()
-  }
-
-  async navigateToFromSecondNav(name?: string) {
-    const secondNav = await this.secondNav()
-    await secondNav.getByRole("link", { name }).click()
+    const nav = this.page.locator("nav")
+    await nav.getByRole("link", { name }).click()
   }
 
   async pressEnter(locator: Locator) {
@@ -108,11 +103,11 @@ export class App {
   }
 
   async sidebar() {
-    return this.page.locator(".Sidebar")
+    return this.page.locator("aside")
   }
 
-  async secondNav() {
-    return this.page.locator(".SecondNav")
+  async header() {
+    return this.page.locator("header")
   }
 
   // AUTH
@@ -163,7 +158,7 @@ export class App {
 
   async createDeviceInvitation() {
     await this.navigateTo("Settings")
-    await this.navigateToFromSecondNav("Devices")
+    await this.navigateTo("Devices")
     await this.pressButton("Link another device")
     await this.pressButton("Copy code")
     await pause(100)
@@ -195,7 +190,7 @@ export class App {
 
   async devices() {
     await this.navigateTo("Settings")
-    await this.navigateToFromSecondNav("Devices")
+    await this.navigateTo("Devices")
     return this.page.locator(".DeviceInfo")
   }
 

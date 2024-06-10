@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom"
 
 export function SecondaryNav({ heading, items = [] }: Props) {
   return (
-    <div className="SecondNav flex h-12 w-full shrink-0 flex-row items-stretch gap-2 ">
+    <nav className="flex h-12 w-full shrink-0 flex-row items-stretch gap-2 ">
       <div className="mr-4 flex items-center border-b-4 border-transparent font-semibold ">
         {heading}
       </div>
@@ -24,7 +24,7 @@ export function SecondaryNav({ heading, items = [] }: Props) {
           <span>{label}</span>
         </NavLink>
       ))}
-    </div>
+    </nav>
   )
 }
 

@@ -20,14 +20,14 @@ export function Sidebar({ self, close }: Props) {
   ]
 
   return (
-    <aside className="Sidebar flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
+    <aside className="flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
       {/* avatar & name */}
-      <div className="flex h-12 flex-row items-center border-b px-2">
+      <header className="flex h-12 flex-row items-center border-b px-2">
         <span className="w-11">
           <Avatar size="sm" contact={self} className="mx-auto" />
         </span>
         <span className="truncate text-sm font-semibold text-black">{self.fullName}</span>
-      </div>
+      </header>
 
       {/* app navigation */}
       <div className="grow">

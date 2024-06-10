@@ -1,8 +1,9 @@
 import { type TimeEntry } from "types/types"
-import { CLIENTS } from "../../../../../data/clients"
-import { PROJECTS } from "../../../../../data/projects"
+import { CLIENTS } from "data/clients"
+import { PROJECTS } from "data/projects"
 
 const DURATION_12_HOURS = 12 * 60
+
 /***
  * Function isValid (TimeEntry)
  * Checks if a given entry of type {@link TimeEntry} is valid
@@ -16,15 +17,15 @@ const DURATION_12_HOURS = 12 * 60
  * entry: A TimeEntry entity to be validated
  * return: -1 (invalid), 0 (invalid, because it is incomplete), 1 (valid)
  * ***/
-const getClient = (clientId: string) => {
-  return CLIENTS.find(c => c.code === clientId)
-}
-
-const getProject = (projectId: string) => {
-  return PROJECTS.find(c => c.code === projectId)
-}
-
 export function isValid(entry: TimeEntry) {
+  const getClient = (clientId: string) => {
+    return CLIENTS.find(c => c.code === clientId)
+  }
+
+  const getProject = (projectId: string) => {
+    return PROJECTS.find(c => c.code === projectId)
+  }
+
   let valid = -1
   if (entry.projectId) {
     const currentProject = getProject(entry.projectId)

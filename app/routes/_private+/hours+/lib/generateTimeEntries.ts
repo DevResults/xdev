@@ -1,6 +1,7 @@
-import { LocalDate } from "@js-joda/core"
+import { DayOfWeek, LocalDate } from "@js-joda/core"
 import { dummyData } from "data/dummyData"
 import { getSunday } from "lib/getSunday"
+import { isWeekend } from "lib/isWeekend"
 import { randomElement } from "lib/randomElement"
 import { type TimeEntry, type Client, type Project } from "types/types"
 
@@ -74,9 +75,8 @@ function getWorkDays(count: number, startDate: LocalDate = LocalDate.now()) {
   let date = getSunday(startDate)
   while (weeks < count) {
     date = date.plusDays(1)
-    const dayOfWeek = date.dayOfWeek().value()
-    if (dayOfWeek > 1 && dayOfWeek < 7) dates.push(date)
-    if (dayOfWeek === 7) weeks++
+    if (!isWeekend(date)) dates.push(date)
+    if (date.dayOfWeek() === DayOfWeek.SATURDAY) weeks++
   }
 
   return dates

@@ -71,7 +71,7 @@ export type Client = {
   /** Optional: The parent organization for the client. Used to group clients together (e.g. instances for an enterprise customer) */
   organization?: string
   /** Internal automerge timestamp */
-  timestamp: Timestamp
+  timestamp?: Timestamp
 }
 
 /** A "project" for categorizing a TimeEntry */
@@ -84,7 +84,7 @@ export type Project = {
   /** If `true`, a {@link Client} code will be required for an associated {@link TimeEntry} */
   requiresClient?: boolean
   /** Internal automerge timestamp */
-  timestamp: Timestamp
+  timestamp?: Timestamp
 }
 
 /** An individual entry for hours tracking */
@@ -103,7 +103,7 @@ export type TimeEntry = {
   /** Notes about what happened during the entry */
   description?: string
   /** Internal automerge timestamp */
-  timestamp: Timestamp
+  timestamp?: Timestamp
 }
 
 /** The "staff directory" record of a user. */

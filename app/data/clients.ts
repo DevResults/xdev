@@ -23,4 +23,9 @@ export const CLIENTS: Array<Omit<Client, "timestamp">> = [
     code: "inl",
     description: "",
   },
+  {
+    id: "0005",
+    code: "globalwaterpartnership",
+    description: "",
+  },
 ]

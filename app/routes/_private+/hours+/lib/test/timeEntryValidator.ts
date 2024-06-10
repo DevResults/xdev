@@ -16,7 +16,7 @@ const DURATION_12_HOURS = 12 * 60
  * entry: A TimeEntry entity to be validated
  * return: -1 (invalid), 0 (invalid, because it is incomplete), 1 (valid)
  * ***/
-const getClient = (clientId: string) => {
+export const getClient = (clientId: string) => {
   return CLIENTS.find(c => c.code === clientId)
 }
 

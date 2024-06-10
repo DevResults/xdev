@@ -1,6 +1,4 @@
-import { type TimeEntry } from "types/types"
-import { CLIENTS } from "data/clients"
-import { PROJECTS } from "data/projects"
+import { type Client, type Project, type TimeEntry } from "types/types"
 
 const DURATION_12_HOURS = 12 * 60
 
@@ -17,13 +15,14 @@ const DURATION_12_HOURS = 12 * 60
  * entry: A TimeEntry entity to be validated
  * return: -1 (invalid), 0 (invalid, because it is incomplete), 1 (valid)
  * ***/
-export function isValid(entry: TimeEntry) {
+export function isValid(entry: TimeEntry, context: Context) {
+  const { clients, projects } = context
   const getClient = (clientId: string) => {
-    return CLIENTS.find(c => c.code === clientId)
+    return clients.find(c => c.code === clientId)
   }
 
   const getProject = (projectId: string) => {
-    return PROJECTS.find(c => c.code === projectId)
+    return projects.find(c => c.code === projectId)
   }
 
   let valid = -1
@@ -61,4 +60,9 @@ export function isValid(entry: TimeEntry) {
   }
 
   return valid
+}
+
+type Context = {
+  clients: Array<Omit<Client, "timestamp">>
+  projects: Array<Omit<Project, "timestamp">>
 }

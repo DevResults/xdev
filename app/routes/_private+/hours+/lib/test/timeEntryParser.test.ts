@@ -65,4 +65,58 @@ describe("timeEntryParser", () => {
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
+
+  test("with a string having two projects should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #aFirstProject, #aSecondProject"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having a project tag but that is invalid should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #aFirstProject, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having an empty project tag should return undefined", () => {
+    text = "@inl, #, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having a valid client tag and project tag should return TimeEntry with that client and project info", () => {
+    text = "@inl, #Business: Proposals, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "inl",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having a valid client tag or project tag in CAPITAL should return TimeEntry with that client and project info", () => {
+    text = "@INL, #BUSINESS: PROPOSALS, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "inl",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having a client tag and project tags in any string format that matches a valid client and project should return TimeEntry with that client and project info", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
 })

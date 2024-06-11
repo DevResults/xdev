@@ -1,0 +1,5382 @@
+[
+  {
+    "id": "2024-04-08-herb-0",
+    "userId": "herb",
+    "date": "2024-04-08",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-08-shane-0",
+    "userId": "shane",
+    "date": "2024-04-08",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Fixed X-axis spacing in dashboard tiles"
+  },
+  {
+    "id": "2024-04-08-shane-1",
+    "userId": "shane",
+    "date": "2024-04-08",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Inculcated a cutting edge solution for Expertise France."
+  },
+  {
+    "id": "2024-04-08-shane-2",
+    "userId": "shane",
+    "date": "2024-04-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Generated a wealth of custom data solutions for ChildFund."
+  },
+  {
+    "id": "2024-04-08-shane-3",
+    "userId": "shane",
+    "date": "2024-04-08",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Cold calls and working on connecting prospects from '22"
+  },
+  {
+    "id": "2024-04-08-shane-4",
+    "userId": "shane",
+    "date": "2024-04-08",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Followed up on proposals (Mexico SURGES OAS Deliotte Digital Guidehouse)"
+  },
+  {
+    "id": "2024-04-08-brent-0",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Dispatched the hydra of challenging code bugs."
+  },
+  {
+    "id": "2024-04-08-brent-1",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Met with Expertise France and agreed to optimize their data storage and retrieval for their agriculture programs"
+  },
+  {
+    "id": "2024-04-08-brent-2",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Discovered a new dimension of data visualization for OSF"
+  },
+  {
+    "id": "2024-04-08-brent-3",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Undertook an epic journey with Plan on improving their data analysis capabilities."
+  },
+  {
+    "id": "2024-04-08-brent-4",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Reconciled the differences between data and evaluation with USAID."
+  },
+  {
+    "id": "2024-04-08-brent-5",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Delved into the depths of data analysis for MCC to uncover new insights"
+  },
+  {
+    "id": "2024-04-08-brent-6",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Conquered the unruly beast of the cross-browser compatibility issue"
+  },
+  {
+    "id": "2024-04-08-brent-7",
+    "userId": "brent",
+    "date": "2024-04-08",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Found out we didn't win the AASIT bid, but learned that we need to improve our proposal writing skills."
+  },
+  {
+    "id": "2024-04-08-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-08",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Resolved a 500 error that was preventing Abdool Karim from accessing the custom reports"
+  },
+  {
+    "id": "2024-04-08-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-08",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "inl",
+    "description": "Collaborated with IESC to streamline their M&E processes through data automation"
+  },
+  {
+    "id": "2024-04-08-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-08",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Met with USAID and agreed to enhance their data security protocols for sensitive information"
+  },
+  {
+    "id": "2024-04-08-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Developed a solution to help JSI manage their data better."
+  },
+  {
+    "id": "2024-04-08-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-08",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Answered CEPPS linked table questions"
+  },
+  {
+    "id": "2024-04-08-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Tackled the thorny problem of data normalization"
+  },
+  {
+    "id": "2024-04-08-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Created custom queries for data analysis"
+  },
+  {
+    "id": "2024-04-08-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Conceived a vision of data clarity with Counterpart."
+  },
+  {
+    "id": "2024-04-08-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Implemented custom data visualization techniques"
+  },
+  {
+    "id": "2024-04-08-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Researched new data analysis techniques"
+  },
+  {
+    "id": "2024-04-08-ritika-5",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Concluded a peace treaty between data and analysis with ACDIVOCA."
+  },
+  {
+    "id": "2024-04-08-ritika-6",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Implemented a radiant system for counting data points for Global Water Partnership."
+  },
+  {
+    "id": "2024-04-08-ritika-7",
+    "userId": "ritika",
+    "date": "2024-04-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Submitted proposal to World Vision ($180,000/yr)"
+  },
+  {
+    "id": "2024-04-09-herb-0",
+    "userId": "herb",
+    "date": "2024-04-09",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Singularitized 57 black hole event horizons"
+  },
+  {
+    "id": "2024-04-09-herb-1",
+    "userId": "herb",
+    "date": "2024-04-09",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Twisted and turned in a game of cat-and-mouse with the browser"
+  },
+  {
+    "id": "2024-04-09-shane-0",
+    "userId": "shane",
+    "date": "2024-04-09",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-04-09-shane-1",
+    "userId": "shane",
+    "date": "2024-04-09",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Submitted proposal to Green Climate Fund ($240,000/yr)"
+  },
+  {
+    "id": "2024-04-09-shane-2",
+    "userId": "shane",
+    "date": "2024-04-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Researched new data analysis techniques"
+  },
+  {
+    "id": "2024-04-09-shane-3",
+    "userId": "shane",
+    "date": "2024-04-09",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "IndicatorDefinition: allow data tables that don't have geography columns"
+  },
+  {
+    "id": "2024-04-09-shane-4",
+    "userId": "shane",
+    "date": "2024-04-09",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Soared to new heights with the soaring power of React"
+  },
+  {
+    "id": "2024-04-09-brent-0",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Developed a solution to help JSI manage their data better."
+  },
+  {
+    "id": "2024-04-09-brent-1",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Emancipated 9 nanoseconds of temporal anomalies"
+  },
+  {
+    "id": "2024-04-09-brent-2",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-04-09-brent-3",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Redeemed 20 lines of rogue code for ABT."
+  },
+  {
+    "id": "2024-04-09-brent-4",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "inl",
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-09-brent-5",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Submitted proposal to World Vision ($180,000/yr)"
+  },
+  {
+    "id": "2024-04-09-brent-6",
+    "userId": "brent",
+    "date": "2024-04-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Elevated the standard of data management for Counterpart."
+  },
+  {
+    "id": "2024-04-09-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-09",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-09-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-09",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Researched more into password managers"
+  },
+  {
+    "id": "2024-04-09-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-04-09-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Wrote release note/comms for transfer of saved reports"
+  },
+  {
+    "id": "2024-04-09-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Empowered the Green Climate Fund to make data-driven decisions."
+  },
+  {
+    "id": "2024-04-09-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Empowered the Green Climate Fund to make data-driven decisions."
+  },
+  {
+    "id": "2024-04-10-herb-0",
+    "userId": "herb",
+    "date": "2024-04-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Explored the unknown territories of uncharted data sets"
+  },
+  {
+    "id": "2024-04-10-herb-1",
+    "userId": "herb",
+    "date": "2024-04-10",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Met with CHISU Program and agreed to assist with data validation and cleaning for their maternal and child health indicators"
+  },
+  {
+    "id": "2024-04-10-herb-2",
+    "userId": "herb",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Deployed a dynamic data dashboard for IAVDI to improve their decision-making"
+  },
+  {
+    "id": "2024-04-10-herb-3",
+    "userId": "herb",
+    "date": "2024-04-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Synchronized 17 chronometric chronometers"
+  },
+  {
+    "id": "2024-04-10-herb-4",
+    "userId": "herb",
+    "date": "2024-04-10",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-10-shane-0",
+    "userId": "shane",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Fixed Accenture script"
+  },
+  {
+    "id": "2024-04-10-shane-1",
+    "userId": "shane",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Quantized 17 exabytes of non-euclidean holography"
+  },
+  {
+    "id": "2024-04-10-brent-0",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Adjusted custom query & add to inlmexico"
+  },
+  {
+    "id": "2024-04-10-brent-1",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Unleashed the power of the rainbow unicorn API"
+  },
+  {
+    "id": "2024-04-10-brent-2",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Delved into the depths of data analysis for MCC to uncover new insights"
+  },
+  {
+    "id": "2024-04-10-brent-3",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Magnamimetically oscillated 63 gigacycle electromagnets"
+  },
+  {
+    "id": "2024-04-10-brent-4",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Answered target publication question"
+  },
+  {
+    "id": "2024-04-10-brent-5",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Had a delightful chat with Lab on modernizing their data management practices."
+  },
+  {
+    "id": "2024-04-10-brent-6",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Had technical meeting with Aspiration "
+  },
+  {
+    "id": "2024-04-10-brent-7",
+    "userId": "brent",
+    "date": "2024-04-10",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Infinitesimally regulated 45 aleph zero fluctuations"
+  },
+  {
+    "id": "2024-04-10-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-10",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 240,
+    "description": "Answered questions about ARP with no data question"
+  },
+  {
+    "id": "2024-04-10-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-10",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "cepps",
+    "description": "Found out we didn't win the AASIT bid, but learned that we need to improve our proposal writing skills."
+  },
+  {
+    "id": "2024-04-10-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Fostered an alliance with Aba to improve their data management."
+  },
+  {
+    "id": "2024-04-10-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Fixed Accenture script"
+  },
+  {
+    "id": "2024-04-10-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Conquered the Hydra of nested queries for Advancing Nutrition"
+  },
+  {
+    "id": "2024-04-10-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Implemented more ATAP linkages"
+  },
+  {
+    "id": "2024-04-10-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Deconstructed 56 semi-autonomous quasicrystals"
+  },
+  {
+    "id": "2024-04-10-ritika-5",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Added Avatar component and display in header"
+  },
+  {
+    "id": "2024-04-10-ritika-6",
+    "userId": "ritika",
+    "date": "2024-04-10",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Inculcated a cutting edge solution for Expertise France."
+  },
+  {
+    "id": "2024-04-11-herb-0",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Delivered a coup de grace to the massive software bug for LMH."
+  },
+  {
+    "id": "2024-04-11-herb-1",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Composed a lyrical solution to a stubborn coding issue"
+  },
+  {
+    "id": "2024-04-11-herb-2",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Dispelled the illusion of data discrepancies with IFDC."
+  },
+  {
+    "id": "2024-04-11-herb-3",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Reviewed tenable scan"
+  },
+  {
+    "id": "2024-04-11-herb-4",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Inscribed 21 hyperbolic logarithmic spirals"
+  },
+  {
+    "id": "2024-04-11-herb-5",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Successfully closed the deal with NCA ($75,000/yr) after several rounds of negotiation."
+  },
+  {
+    "id": "2024-04-11-herb-6",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Solved the Rubik's cube of complex queries"
+  },
+  {
+    "id": "2024-04-11-herb-7",
+    "userId": "herb",
+    "date": "2024-04-11",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Conceived a visionary approach to data privacy for shejehSalam"
+  },
+  {
+    "id": "2024-04-11-shane-0",
+    "userId": "shane",
+    "date": "2024-04-11",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-04-11-shane-1",
+    "userId": "shane",
+    "date": "2024-04-11",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-11-shane-2",
+    "userId": "shane",
+    "date": "2024-04-11",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Singled-handedly defeated the army of error messages"
+  },
+  {
+    "id": "2024-04-11-shane-3",
+    "userId": "shane",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Deciphered the mysteries of cryptic code and fixed a reporting issue for Cordaid"
+  },
+  {
+    "id": "2024-04-11-shane-4",
+    "userId": "shane",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Infinitesimally regulated 45 aleph zero fluctuations"
+  },
+  {
+    "id": "2024-04-11-brent-0",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Rode the wave of cutting-edge technology"
+  },
+  {
+    "id": "2024-04-11-brent-1",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Researched analytics options"
+  },
+  {
+    "id": "2024-04-11-brent-2",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Wrote query & enterprise linkage for projects"
+  },
+  {
+    "id": "2024-04-11-brent-3",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Cold calls and working on connecting prospects from '22"
+  },
+  {
+    "id": "2024-04-11-brent-4",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Submitted proposal to Green Climate Fund ($240,000/yr)"
+  },
+  {
+    "id": "2024-04-11-brent-5",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Reviewed 2022 contracts in process"
+  },
+  {
+    "id": "2024-04-11-brent-6",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Discovered a new dimension of data visualization for OSF"
+  },
+  {
+    "id": "2024-04-11-brent-7",
+    "userId": "brent",
+    "date": "2024-04-11",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Elevated the state of data management with Restless Development."
+  },
+  {
+    "id": "2024-04-11-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Empowered the Green Climate Fund to make data-driven decisions."
+  },
+  {
+    "id": "2024-04-11-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-04-11-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Created custom data visualization tools"
+  },
+  {
+    "id": "2024-04-11-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Plenitudinously augmented 42 hyperdimensional hyperrealities"
+  },
+  {
+    "id": "2024-04-11-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Conceived a visionary approach to data privacy for shejehSalam"
+  },
+  {
+    "id": "2024-04-11-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Elevated the state of data management with Restless Development."
+  },
+  {
+    "id": "2024-04-11-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Amplified the phase transition of 9 dodecahedral polyhedrons"
+  },
+  {
+    "id": "2024-04-11-leslie-7",
+    "userId": "leslie",
+    "date": "2024-04-11",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Canonically commuted 14 non commutative geometries"
+  },
+  {
+    "id": "2024-04-11-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Prepped for Aspiration team meeting"
+  },
+  {
+    "id": "2024-04-11-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Catalyzed the reaction of 14 tetrahedral fullerenes"
+  },
+  {
+    "id": "2024-04-11-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Concocted a potion of quality control for IFAW."
+  },
+  {
+    "id": "2024-04-11-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Emboldened the code to overcome the quagmire of data inefficiency for LMH."
+  },
+  {
+    "id": "2024-04-11-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Fabricated 19 decagrams of dolomite"
+  },
+  {
+    "id": "2024-04-11-ritika-5",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Organized a summit with 2SCALE to discuss data integration strategies."
+  },
+  {
+    "id": "2024-04-11-ritika-6",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-04-11-ritika-7",
+    "userId": "ritika",
+    "date": "2024-04-11",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-04-12-herb-0",
+    "userId": "herb",
+    "date": "2024-04-12",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Excited 13 yottavolts of subatomic quasiparticles"
+  },
+  {
+    "id": "2024-04-12-herb-1",
+    "userId": "herb",
+    "date": "2024-04-12",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Soothed the jagged edges of the ChildFund dashboard."
+  },
+  {
+    "id": "2024-04-12-shane-0",
+    "userId": "shane",
+    "date": "2024-04-12",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-12-brent-0",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-12-brent-1",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Signed contract with Advancing Nutrition for three years!!"
+  },
+  {
+    "id": "2024-04-12-brent-2",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-12-brent-3",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "cepps",
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-04-12-brent-4",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Soothed the jagged edges of the ChildFund dashboard."
+  },
+  {
+    "id": "2024-04-12-brent-5",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Cold calls and working on connecting prospects from '22"
+  },
+  {
+    "id": "2024-04-12-brent-6",
+    "userId": "brent",
+    "date": "2024-04-12",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Polarized 72 quasiperiodic fractals"
+  },
+  {
+    "id": "2024-04-12-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-12",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Delved into the depths of data analysis for MCC to uncover new insights"
+  },
+  {
+    "id": "2024-04-12-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-12",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Quantized 9 heptagonal dichroic lenses"
+  },
+  {
+    "id": "2024-04-12-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-12",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Adjusted custom query & add to inlmexico"
+  },
+  {
+    "id": "2024-04-12-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-12",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Established a friendly partnership with CHISUProgram for custom data solutions."
+  },
+  {
+    "id": "2024-04-12-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-12",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Inscribed 21 hyperbolic logarithmic spirals"
+  },
+  {
+    "id": "2024-04-12-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-12",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Revolutionized the realm of data management with ChildFund."
+  },
+  {
+    "id": "2024-04-12-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-12",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Fostered an alliance with Aba to improve their data management."
+  },
+  {
+    "id": "2024-04-12-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-12",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Adjudicated the dispute between databases and user interfaces for BAO."
+  },
+  {
+    "id": "2024-04-12-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-12",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Promulgated a solution for counting data points for Corps Africa."
+  },
+  {
+    "id": "2024-04-15-herb-0",
+    "userId": "herb",
+    "date": "2024-04-15",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Added routing to the app"
+  },
+  {
+    "id": "2024-04-15-herb-1",
+    "userId": "herb",
+    "date": "2024-04-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Dispatched the hydra of challenging code bugs."
+  },
+  {
+    "id": "2024-04-15-herb-2",
+    "userId": "herb",
+    "date": "2024-04-15",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Found out we didn't win the Project Hope bid, they decided to partner with another vendor"
+  },
+  {
+    "id": "2024-04-15-herb-3",
+    "userId": "herb",
+    "date": "2024-04-15",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Decapitated 25 zettabytes of information"
+  },
+  {
+    "id": "2024-04-15-shane-0",
+    "userId": "shane",
+    "date": "2024-04-15",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Successfully negotiated a higher budget with Cordaid ($450,000/yr)"
+  },
+  {
+    "id": "2024-04-15-shane-1",
+    "userId": "shane",
+    "date": "2024-04-15",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Synchronized 17 chronometric chronometers"
+  },
+  {
+    "id": "2024-04-15-shane-2",
+    "userId": "shane",
+    "date": "2024-04-15",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Added bulk import of Dones"
+  },
+  {
+    "id": "2024-04-15-shane-3",
+    "userId": "shane",
+    "date": "2024-04-15",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Magnamimetically oscillated 63 gigacycle electromagnets"
+  },
+  {
+    "id": "2024-04-15-shane-4",
+    "userId": "shane",
+    "date": "2024-04-15",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Fixed: Attacker cannot use Undo API to undo privileged operations"
+  },
+  {
+    "id": "2024-04-15-brent-0",
+    "userId": "brent",
+    "date": "2024-04-15",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "inl",
+    "description": "Brewed a pot of fresh, piping hot code"
+  },
+  {
+    "id": "2024-04-15-brent-1",
+    "userId": "brent",
+    "date": "2024-04-15",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Followed up on proposals (Mexico SURGES OAS Deliotte Digital Guidehouse)"
+  },
+  {
+    "id": "2024-04-15-brent-2",
+    "userId": "brent",
+    "date": "2024-04-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Polarized 72 quasiperiodic fractals"
+  },
+  {
+    "id": "2024-04-15-brent-3",
+    "userId": "brent",
+    "date": "2024-04-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Wrote a haiku about the harmony of code and design"
+  },
+  {
+    "id": "2024-04-15-brent-4",
+    "userId": "brent",
+    "date": "2024-04-15",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Implemented a new feature for World Vision International to compare annual data trends"
+  },
+  {
+    "id": "2024-04-15-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Detonated 20 yottagrams of antimatter"
+  },
+  {
+    "id": "2024-04-15-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Had a powerful dialogue with HRSM on improving their data collection processes."
+  },
+  {
+    "id": "2024-04-15-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-04-15-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Collaborated with IESC to streamline their M&E processes through data automation"
+  },
+  {
+    "id": "2024-04-15-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "aba",
+    "description": "Conquered the Hydra of nested queries for Advancing Nutrition"
+  },
+  {
+    "id": "2024-04-15-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-15",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Escape more text in api endpoints"
+  },
+  {
+    "id": "2024-04-15-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-15",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Mitigated 16 terawatts of energy"
+  },
+  {
+    "id": "2024-04-15-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-15",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Wrote a haiku about the harmony of code and design"
+  },
+  {
+    "id": "2024-04-15-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Met with Global Water Partnership and agreed to help them improve the efficiency of their data analysis workflow"
+  },
+  {
+    "id": "2024-04-16-herb-0",
+    "userId": "herb",
+    "date": "2024-04-16",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Answered how do admin divisions work?"
+  },
+  {
+    "id": "2024-04-16-herb-1",
+    "userId": "herb",
+    "date": "2024-04-16",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "cepps",
+    "description": "Detonated 20 yottagrams of antimatter"
+  },
+  {
+    "id": "2024-04-16-shane-0",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Implemented a new feature for World Vision International to compare annual data trends"
+  },
+  {
+    "id": "2024-04-16-shane-1",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Singled-handedly defeated the army of error messages"
+  },
+  {
+    "id": "2024-04-16-shane-2",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Negotiated a deal with ASASIT to extend their contract for an additional year with a 10% discount."
+  },
+  {
+    "id": "2024-04-16-shane-3",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Submitted proposal to LMH ($100,000/yr) detailing our services and the benefits they would receive."
+  },
+  {
+    "id": "2024-04-16-shane-4",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Negotiated a deal with ASASIT to extend their contract for an additional year with a 10% discount."
+  },
+  {
+    "id": "2024-04-16-shane-5",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Delivered a coup de grace to the massive software bug for LMH."
+  },
+  {
+    "id": "2024-04-16-shane-6",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Diaphanously illuminated 27 luminescent lissajous curves"
+  },
+  {
+    "id": "2024-04-16-shane-7",
+    "userId": "shane",
+    "date": "2024-04-16",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Adjudicated the dispute between databases and user interfaces for BAO."
+  },
+  {
+    "id": "2024-04-16-brent-0",
+    "userId": "brent",
+    "date": "2024-04-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Defeated the cyclopean demon of data inaccuracies for EPISCOPAL RELIEF"
+  },
+  {
+    "id": "2024-04-16-brent-1",
+    "userId": "brent",
+    "date": "2024-04-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Resonated 8 gigahertz of tachyonic antiparticles"
+  },
+  {
+    "id": "2024-04-16-brent-2",
+    "userId": "brent",
+    "date": "2024-04-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Constructed a towering monument of data accuracy for Green Climate Fund"
+  },
+  {
+    "id": "2024-04-16-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Masterminded a new system for managing project data for Heifer."
+  },
+  {
+    "id": "2024-04-16-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Discovered a new dimension of data visualization for OSF"
+  },
+  {
+    "id": "2024-04-16-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Surpassed the bounds of data limitations with Food the Children."
+  },
+  {
+    "id": "2024-04-16-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Wrote query & enterprise linkage for projects"
+  },
+  {
+    "id": "2024-04-16-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-04-16-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Signed contract with Advancing Nutrition for three years!!"
+  },
+  {
+    "id": "2024-04-16-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-16",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Singularitized 57 black hole event horizons"
+  },
+  {
+    "id": "2024-04-16-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-16",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-17-herb-0",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Resonated 8 gigahertz of tachyonic antiparticles"
+  },
+  {
+    "id": "2024-04-17-herb-1",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "chemonics",
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-04-17-herb-2",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Carved out a path of optimization for NDI's M&E system."
+  },
+  {
+    "id": "2024-04-17-herb-3",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Business: Proposals",
+    "durationMins": 80,
+    "clientId": "chemonics",
+    "description": "Researched dataelevates proposal"
+  },
+  {
+    "id": "2024-04-17-herb-4",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "inl",
+    "description": "Signed contract with Advancing Nutrition for three years!!"
+  },
+  {
+    "id": "2024-04-17-herb-5",
+    "userId": "herb",
+    "date": "2024-04-17",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Magnamimetically oscillated 63 gigacycle electromagnets"
+  },
+  {
+    "id": "2024-04-17-shane-0",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Escape more text in api endpoints"
+  },
+  {
+    "id": "2024-04-17-shane-1",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Tackled the thorny problem of data normalization"
+  },
+  {
+    "id": "2024-04-17-shane-2",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Submitted proposal to Green Climate Fund ($240,000/yr)"
+  },
+  {
+    "id": "2024-04-17-shane-3",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Wrote release note/comms for transfer of saved reports"
+  },
+  {
+    "id": "2024-04-17-shane-4",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Canonically commuted 14 non commutative geometries"
+  },
+  {
+    "id": "2024-04-17-shane-5",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Created standard process for undeleting subnational"
+  },
+  {
+    "id": "2024-04-17-shane-6",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Sailed the seas of technical jargon with ChildFund."
+  },
+  {
+    "id": "2024-04-17-shane-7",
+    "userId": "shane",
+    "date": "2024-04-17",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Researched dataelevates proposal"
+  },
+  {
+    "id": "2024-04-17-brent-0",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Twisted and turned in a game of cat-and-mouse with the browser"
+  },
+  {
+    "id": "2024-04-17-brent-1",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Mastered the art of creating beautiful, intuitive interfaces"
+  },
+  {
+    "id": "2024-04-17-brent-2",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Integrated more data into dashboard"
+  },
+  {
+    "id": "2024-04-17-brent-3",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "inl",
+    "description": "Amorphized 34 hectopascals of atmospheric pressure"
+  },
+  {
+    "id": "2024-04-17-brent-4",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Vanquished the evil race of missing semicolons."
+  },
+  {
+    "id": "2024-04-17-brent-5",
+    "userId": "brent",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-04-17-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-17",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "inl",
+    "description": "Researched SDR"
+  },
+  {
+    "id": "2024-04-17-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-17",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 240,
+    "description": "Signed contract with WINROCK for three years, with an annual budget of $180,000."
+  },
+  {
+    "id": "2024-04-17-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Exfoliated 15 nanoliters of epidermal cells"
+  },
+  {
+    "id": "2024-04-17-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Wrote a sonnet to the beauty of efficient algorithms"
+  },
+  {
+    "id": "2024-04-17-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Built Accenture site"
+  },
+  {
+    "id": "2024-04-17-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Singled-handedly defeated the army of error messages"
+  },
+  {
+    "id": "2024-04-17-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "inl",
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-04-17-ritika-5",
+    "userId": "ritika",
+    "date": "2024-04-17",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Conceived a visionary approach to data privacy for shejehSalam"
+  },
+  {
+    "id": "2024-04-18-herb-0",
+    "userId": "herb",
+    "date": "2024-04-18",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "inl",
+    "description": "Researched data visualization software"
+  },
+  {
+    "id": "2024-04-18-herb-1",
+    "userId": "herb",
+    "date": "2024-04-18",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Adjudicated the dispute between databases and user interfaces for BAO."
+  },
+  {
+    "id": "2024-04-18-herb-2",
+    "userId": "herb",
+    "date": "2024-04-18",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Quantized 17 exabytes of non-euclidean holography"
+  },
+  {
+    "id": "2024-04-18-shane-0",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-04-18-shane-1",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Wrote code-signed export script"
+  },
+  {
+    "id": "2024-04-18-shane-2",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Fought the good fight against the forces of tech debt"
+  },
+  {
+    "id": "2024-04-18-shane-3",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Had a productive call with GUIDEHOUSE to discuss potential future collaboration."
+  },
+  {
+    "id": "2024-04-18-shane-4",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Magnamimetically oscillated 63 gigacycle electromagnets"
+  },
+  {
+    "id": "2024-04-18-shane-5",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Prepped for Aspiration team meeting"
+  },
+  {
+    "id": "2024-04-18-shane-6",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Detonated 20 yottagrams of antimatter"
+  },
+  {
+    "id": "2024-04-18-shane-7",
+    "userId": "shane",
+    "date": "2024-04-18",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Rallied the data to new levels of accessibility and insight with Open Doors."
+  },
+  {
+    "id": "2024-04-18-brent-0",
+    "userId": "brent",
+    "date": "2024-04-18",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Researched and created new scripts for data analysis"
+  },
+  {
+    "id": "2024-04-18-brent-1",
+    "userId": "brent",
+    "date": "2024-04-18",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Discussed INL NOC document "
+  },
+  {
+    "id": "2024-04-18-brent-2",
+    "userId": "brent",
+    "date": "2024-04-18",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Amplified the phase transition of 9 dodecahedral polyhedrons"
+  },
+  {
+    "id": "2024-04-18-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-18",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-18-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-18",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Mitigated 16 terawatts of energy"
+  },
+  {
+    "id": "2024-04-18-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-18",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Built Accenture site"
+  },
+  {
+    "id": "2024-04-18-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-18",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Streamlined the data flow for Raleigh International."
+  },
+  {
+    "id": "2024-04-19-herb-0",
+    "userId": "herb",
+    "date": "2024-04-19",
+    "projectId": "Support: Training",
+    "durationMins": 120,
+    "description": "Fixed: Attacker cannot use Undo API to undo privileged operations"
+  },
+  {
+    "id": "2024-04-19-herb-1",
+    "userId": "herb",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Dismantled the labyrinth of interdependent data dependencies for Carter Center"
+  },
+  {
+    "id": "2024-04-19-herb-2",
+    "userId": "herb",
+    "date": "2024-04-19",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-04-19-herb-3",
+    "userId": "herb",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Manifested an elegant and efficient solution for Global Communities."
+  },
+  {
+    "id": "2024-04-19-shane-0",
+    "userId": "shane",
+    "date": "2024-04-19",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Organized a summit with 2SCALE to discuss data integration strategies."
+  },
+  {
+    "id": "2024-04-19-shane-1",
+    "userId": "shane",
+    "date": "2024-04-19",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "inl",
+    "description": "Resolved a 500 error that was preventing Abdool Karim from accessing the custom reports"
+  },
+  {
+    "id": "2024-04-19-brent-0",
+    "userId": "brent",
+    "date": "2024-04-19",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Conquered the unruly beast of the cross-browser compatibility issue"
+  },
+  {
+    "id": "2024-04-19-brent-1",
+    "userId": "brent",
+    "date": "2024-04-19",
+    "projectId": "Out",
+    "durationMins": 240,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-19-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Configured the automatic data syncing for ChildFund to streamline their data collection process"
+  },
+  {
+    "id": "2024-04-19-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Built a bridge of data connectivity between Feed the Children and their partners"
+  },
+  {
+    "id": "2024-04-19-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Quantized 25 petaflops of computational power"
+  },
+  {
+    "id": "2024-04-19-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Exorcised the demon of data duplication from Expertise France."
+  },
+  {
+    "id": "2024-04-19-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Tranquilized the tempest of data disorganization for Expertise France."
+  },
+  {
+    "id": "2024-04-19-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Presented demos: OAS Mexico SURGES URC"
+  },
+  {
+    "id": "2024-04-19-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Researched dataelevates proposal"
+  },
+  {
+    "id": "2024-04-19-leslie-7",
+    "userId": "leslie",
+    "date": "2024-04-19",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Unleashed a whirlwind of data-driven insights for Childfund"
+  },
+  {
+    "id": "2024-04-19-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Secured a meeting with Heifer International to discuss potential partnership"
+  },
+  {
+    "id": "2024-04-19-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Engaged with Guidehouse to build an advanced reporting system."
+  },
+  {
+    "id": "2024-04-19-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Subdued the dragon of data errors with World Learning."
+  },
+  {
+    "id": "2024-04-19-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Answered questions about ARP with no data question"
+  },
+  {
+    "id": "2024-04-19-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Deployed a new API integration for Plan to improve data connectivity"
+  },
+  {
+    "id": "2024-04-19-ritika-5",
+    "userId": "ritika",
+    "date": "2024-04-19",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Added routing to the app"
+  },
+  {
+    "id": "2024-04-22-herb-0",
+    "userId": "herb",
+    "date": "2024-04-22",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Fixed data analysis scripts"
+  },
+  {
+    "id": "2024-04-22-herb-1",
+    "userId": "herb",
+    "date": "2024-04-22",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Cast a spell of organization on Mercy Corps' database structure."
+  },
+  {
+    "id": "2024-04-22-herb-2",
+    "userId": "herb",
+    "date": "2024-04-22",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "cepps",
+    "description": "Innovated new solutions for ABT's data analysis challenges."
+  },
+  {
+    "id": "2024-04-22-shane-0",
+    "userId": "shane",
+    "date": "2024-04-22",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "inl",
+    "description": "Wrestled with the beast of the sprawling codebase"
+  },
+  {
+    "id": "2024-04-22-shane-1",
+    "userId": "shane",
+    "date": "2024-04-22",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Angularized contactForm"
+  },
+  {
+    "id": "2024-04-22-shane-2",
+    "userId": "shane",
+    "date": "2024-04-22",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "aba",
+    "description": "Eradicated 17 instances of paradoxical taxonomy"
+  },
+  {
+    "id": "2024-04-22-shane-3",
+    "userId": "shane",
+    "date": "2024-04-22",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Polarized 72 quasiperiodic fractals"
+  },
+  {
+    "id": "2024-04-22-brent-0",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Promulgated a solution for counting data points for Corps Africa."
+  },
+  {
+    "id": "2024-04-22-brent-1",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Evolved the data architecture for HT to optimize their reporting capabilities"
+  },
+  {
+    "id": "2024-04-22-brent-2",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Answered reporting status target upload & partner access questions"
+  },
+  {
+    "id": "2024-04-22-brent-3",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Added Avatar component and display in header"
+  },
+  {
+    "id": "2024-04-22-brent-4",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Pacified the chaos of data fragmentation with Durham University."
+  },
+  {
+    "id": "2024-04-22-brent-5",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Fostered an alliance with Aba to improve their data management."
+  },
+  {
+    "id": "2024-04-22-brent-6",
+    "userId": "brent",
+    "date": "2024-04-22",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-04-22-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-22",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Tangled with the knotty problem of spaghetti code"
+  },
+  {
+    "id": "2024-04-22-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-22",
+    "projectId": "Overhead",
+    "durationMins": 240,
+    "description": "Researched and created new scripts for data analysis"
+  },
+  {
+    "id": "2024-04-22-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-22",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "cepps",
+    "description": "Masterminded a new system for managing project data for Heifer."
+  },
+  {
+    "id": "2024-04-22-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-22",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 240,
+    "description": "Cold calls and working on connecting prospects from '22"
+  },
+  {
+    "id": "2024-04-23-herb-0",
+    "userId": "herb",
+    "date": "2024-04-23",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Excited 13 yottavolts of subatomic quasiparticles"
+  },
+  {
+    "id": "2024-04-23-herb-1",
+    "userId": "herb",
+    "date": "2024-04-23",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "chemonics",
+    "description": "Added Avatar component and display in header"
+  },
+  {
+    "id": "2024-04-23-herb-2",
+    "userId": "herb",
+    "date": "2024-04-23",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "chemonics",
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-04-23-shane-0",
+    "userId": "shane",
+    "date": "2024-04-23",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Found out we didn't win the Project Hope bid, they decided to partner with another vendor"
+  },
+  {
+    "id": "2024-04-23-shane-1",
+    "userId": "shane",
+    "date": "2024-04-23",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Created a symphony of elegant, functional code"
+  },
+  {
+    "id": "2024-04-23-shane-2",
+    "userId": "shane",
+    "date": "2024-04-23",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Composed a lyrical solution to a stubborn coding issue"
+  },
+  {
+    "id": "2024-04-23-shane-3",
+    "userId": "shane",
+    "date": "2024-04-23",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Had technical meeting with Aspiration "
+  },
+  {
+    "id": "2024-04-23-shane-4",
+    "userId": "shane",
+    "date": "2024-04-23",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Integrated new data sources into analysis"
+  },
+  {
+    "id": "2024-04-23-brent-0",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Deconstructed 56 semi-autonomous quasicrystals"
+  },
+  {
+    "id": "2024-04-23-brent-1",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Business: Proposals",
+    "durationMins": 80,
+    "clientId": "chemonics",
+    "description": "Emboldened the code to overcome the quagmire of data inefficiency for LMH."
+  },
+  {
+    "id": "2024-04-23-brent-2",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Submitted proposal to LMH ($100,000/yr) detailing our services and the benefits they would receive."
+  },
+  {
+    "id": "2024-04-23-brent-3",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Escape more text in api endpoints"
+  },
+  {
+    "id": "2024-04-23-brent-4",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Resonated 8 gigahertz of tachyonic antiparticles"
+  },
+  {
+    "id": "2024-04-23-brent-5",
+    "userId": "brent",
+    "date": "2024-04-23",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-23-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "inl",
+    "description": "Surpassed the bounds of data limitations with Food the Children."
+  },
+  {
+    "id": "2024-04-23-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Fought the good fight against the forces of tech debt"
+  },
+  {
+    "id": "2024-04-23-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Implemented more ATAP linkages"
+  },
+  {
+    "id": "2024-04-23-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Rode the wave of cutting-edge technology"
+  },
+  {
+    "id": "2024-04-23-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Brewed a pot of fresh, piping hot code"
+  },
+  {
+    "id": "2024-04-23-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-23",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Manifested an elegant and efficient solution for Global Communities."
+  },
+  {
+    "id": "2024-04-23-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-23",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Deployed this goofy thing"
+  },
+  {
+    "id": "2024-04-23-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-23",
+    "projectId": "Overhead",
+    "durationMins": 240,
+    "description": "Singled-handedly defeated the army of error messages"
+  },
+  {
+    "id": "2024-04-24-herb-0",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-04-24-herb-1",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Established a friendly partnership with CHISUProgram for custom data solutions."
+  },
+  {
+    "id": "2024-04-24-herb-2",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Fixed Accenture script"
+  },
+  {
+    "id": "2024-04-24-herb-3",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-04-24-herb-4",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-24-herb-5",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Wrote a haiku about the harmony of code and design"
+  },
+  {
+    "id": "2024-04-24-herb-6",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Created reports for data analysis"
+  },
+  {
+    "id": "2024-04-24-herb-7",
+    "userId": "herb",
+    "date": "2024-04-24",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Manifested an elegant and efficient solution for Global Communities."
+  },
+  {
+    "id": "2024-04-24-shane-0",
+    "userId": "shane",
+    "date": "2024-04-24",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Researched analytics options"
+  },
+  {
+    "id": "2024-04-24-shane-1",
+    "userId": "shane",
+    "date": "2024-04-24",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-24-shane-2",
+    "userId": "shane",
+    "date": "2024-04-24",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Tranquilized the tempest of data disorganization for Expertise France."
+  },
+  {
+    "id": "2024-04-24-brent-0",
+    "userId": "brent",
+    "date": "2024-04-24",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Exorcised the demon of data duplication from Expertise France."
+  },
+  {
+    "id": "2024-04-24-brent-1",
+    "userId": "brent",
+    "date": "2024-04-24",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-04-24-brent-2",
+    "userId": "brent",
+    "date": "2024-04-24",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Dreamt up a data-driven solution for LMH to monitor their programs"
+  },
+  {
+    "id": "2024-04-24-brent-3",
+    "userId": "brent",
+    "date": "2024-04-24",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-04-24-brent-4",
+    "userId": "brent",
+    "date": "2024-04-24",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "inl",
+    "description": "Fixed Accenture script"
+  },
+  {
+    "id": "2024-04-24-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Answered how do admin divisions work?"
+  },
+  {
+    "id": "2024-04-24-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-24",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Integrated more data into dashboard"
+  },
+  {
+    "id": "2024-04-24-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Initiated 3 terawatts of megaparsec propulsion"
+  },
+  {
+    "id": "2024-04-24-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Met with World Vision and decided to streamline their data collection processes using our custom forms feature"
+  },
+  {
+    "id": "2024-04-24-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-24",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Co-created a comprehensive data strategy with IBTI to boost their impact measurement"
+  },
+  {
+    "id": "2024-04-24-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-24",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Emancipated 9 nanoseconds of temporal anomalies"
+  },
+  {
+    "id": "2024-04-24-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-24",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Explored inclusive end date for RPs"
+  },
+  {
+    "id": "2024-04-24-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-24",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Lifted the curse of the broken data pipeline for GPE."
+  },
+  {
+    "id": "2024-04-24-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-24",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Tangled with the knotty problem of spaghetti code"
+  },
+  {
+    "id": "2024-04-24-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-24",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Met with the Carter Center and discussed implementing advanced data visualization for their malaria program"
+  },
+  {
+    "id": "2024-04-25-herb-0",
+    "userId": "herb",
+    "date": "2024-04-25",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Dispatched the hydra of challenging code bugs."
+  },
+  {
+    "id": "2024-04-25-herb-1",
+    "userId": "herb",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Implemented a radiant system for counting data points for Global Water Partnership."
+  },
+  {
+    "id": "2024-04-25-herb-2",
+    "userId": "herb",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "inl",
+    "description": "Organized a summit with 2SCALE to discuss data integration strategies."
+  },
+  {
+    "id": "2024-04-25-herb-3",
+    "userId": "herb",
+    "date": "2024-04-25",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "cepps",
+    "description": "Catalyzed the reaction of 14 tetrahedral fullerenes"
+  },
+  {
+    "id": "2024-04-25-shane-0",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Planned local-first workshop"
+  },
+  {
+    "id": "2024-04-25-shane-1",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "cepps",
+    "description": "Incorporated a grand design for Advancing Nutrition's data analysis."
+  },
+  {
+    "id": "2024-04-25-shane-2",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Researched RFPs for 2023"
+  },
+  {
+    "id": "2024-04-25-shane-3",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-04-25-shane-4",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "cepps",
+    "description": "Implemented more ATAP linkages"
+  },
+  {
+    "id": "2024-04-25-shane-5",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Incorporated a grand design for Advancing Nutrition's data analysis."
+  },
+  {
+    "id": "2024-04-25-shane-6",
+    "userId": "shane",
+    "date": "2024-04-25",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Revamped of Data Table Access help page"
+  },
+  {
+    "id": "2024-04-25-brent-0",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Catalyzed the reaction of 14 tetrahedral fullerenes"
+  },
+  {
+    "id": "2024-04-25-brent-1",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Quantized 9 heptagonal dichroic lenses"
+  },
+  {
+    "id": "2024-04-25-brent-2",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Synchronized 57 millivolts of interstitial circuitry"
+  },
+  {
+    "id": "2024-04-25-brent-3",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Conquered the unruly beast of the cross-browser compatibility issue"
+  },
+  {
+    "id": "2024-04-25-brent-4",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Wrote release note/comms for transfer of saved reports"
+  },
+  {
+    "id": "2024-04-25-brent-5",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Created blog/model for INL and other narratives"
+  },
+  {
+    "id": "2024-04-25-brent-6",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Fixed data analysis scripts"
+  },
+  {
+    "id": "2024-04-25-brent-7",
+    "userId": "brent",
+    "date": "2024-04-25",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Created standard process for undeleting subnational"
+  },
+  {
+    "id": "2024-04-25-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-25",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "cepps",
+    "description": "Fixed Accenture script"
+  },
+  {
+    "id": "2024-04-25-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Rode the wild stallion of technology to victory"
+  },
+  {
+    "id": "2024-04-25-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-25",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Deployed a dynamic data dashboard for IAVDI to improve their decision-making"
+  },
+  {
+    "id": "2024-04-25-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-25",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 240,
+    "description": "Surpassed the bounds of data limitations with Food the Children."
+  },
+  {
+    "id": "2024-04-25-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-25",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Created reports for data analysis"
+  },
+  {
+    "id": "2024-04-26-herb-0",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Integrated more data into dashboard"
+  },
+  {
+    "id": "2024-04-26-herb-1",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "inl",
+    "description": "Polarized 72 quasiperiodic fractals"
+  },
+  {
+    "id": "2024-04-26-herb-2",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Met with Global Water Partnership and agreed to help them improve the efficiency of their data analysis workflow"
+  },
+  {
+    "id": "2024-04-26-herb-3",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Had a successful pitch with PMSPIRAQ on providing customized reporting tools."
+  },
+  {
+    "id": "2024-04-26-herb-4",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Excited 13 yottavolts of subatomic quasiparticles"
+  },
+  {
+    "id": "2024-04-26-herb-5",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Negotiated a deal with ASASIT to extend their contract for an additional year with a 10% discount."
+  },
+  {
+    "id": "2024-04-26-herb-6",
+    "userId": "herb",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Deployed a new API integration for Plan to improve data connectivity"
+  },
+  {
+    "id": "2024-04-26-shane-0",
+    "userId": "shane",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-26-brent-0",
+    "userId": "brent",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Surpassed the bounds of data limitations with Food the Children."
+  },
+  {
+    "id": "2024-04-26-brent-1",
+    "userId": "brent",
+    "date": "2024-04-26",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "chemonics",
+    "description": "Deconstructed 56 semi-autonomous quasicrystals"
+  },
+  {
+    "id": "2024-04-26-brent-2",
+    "userId": "brent",
+    "date": "2024-04-26",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Amorphized 34 hectopascals of atmospheric pressure"
+  },
+  {
+    "id": "2024-04-26-brent-3",
+    "userId": "brent",
+    "date": "2024-04-26",
+    "projectId": "Security",
+    "durationMins": 120,
+    "description": "Optimized 42 nanoseconds of latency"
+  },
+  {
+    "id": "2024-04-26-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Implemented a radiant system for counting data points for Global Water Partnership."
+  },
+  {
+    "id": "2024-04-26-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Dehydrated 29 deciliters of dihydrogen oxide"
+  },
+  {
+    "id": "2024-04-26-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-26-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Implemented more ATAP linkages"
+  },
+  {
+    "id": "2024-04-26-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Created custom queries for data analysis"
+  },
+  {
+    "id": "2024-04-26-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Polarized 72 quasiperiodic fractals"
+  },
+  {
+    "id": "2024-04-26-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Researched new data sources for dashboard"
+  },
+  {
+    "id": "2024-04-26-leslie-7",
+    "userId": "leslie",
+    "date": "2024-04-26",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Wrote a haiku about the harmony of code and design"
+  },
+  {
+    "id": "2024-04-26-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-26",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Composed a lyrical solution to a stubborn coding issue"
+  },
+  {
+    "id": "2024-04-26-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Arranged a liaison with Advance Nutrition to streamline their reporting process."
+  },
+  {
+    "id": "2024-04-26-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-26",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Quantized 17 exabytes of non-euclidean holography"
+  },
+  {
+    "id": "2024-04-26-ritika-3",
+    "userId": "ritika",
+    "date": "2024-04-26",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Created standard process for undeleting subnational"
+  },
+  {
+    "id": "2024-04-26-ritika-4",
+    "userId": "ritika",
+    "date": "2024-04-26",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Engaged with Guidehouse to build an advanced reporting system."
+  },
+  {
+    "id": "2024-04-29-herb-0",
+    "userId": "herb",
+    "date": "2024-04-29",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Implemented a new feature for World Vision International to compare annual data trends"
+  },
+  {
+    "id": "2024-04-29-herb-1",
+    "userId": "herb",
+    "date": "2024-04-29",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Added bulk import of Dones"
+  },
+  {
+    "id": "2024-04-29-herb-2",
+    "userId": "herb",
+    "date": "2024-04-29",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Submitted proposal to Green Climate Fund ($240,000/yr)"
+  },
+  {
+    "id": "2024-04-29-herb-3",
+    "userId": "herb",
+    "date": "2024-04-29",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "cepps",
+    "description": "Researched new data visualization techniques"
+  },
+  {
+    "id": "2024-04-29-shane-0",
+    "userId": "shane",
+    "date": "2024-04-29",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Organized a summit with 2SCALE to discuss data integration strategies."
+  },
+  {
+    "id": "2024-04-29-shane-1",
+    "userId": "shane",
+    "date": "2024-04-29",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Added routing to the app"
+  },
+  {
+    "id": "2024-04-29-shane-2",
+    "userId": "shane",
+    "date": "2024-04-29",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Built a bridge of data connectivity between Feed the Children and their partners"
+  },
+  {
+    "id": "2024-04-29-shane-3",
+    "userId": "shane",
+    "date": "2024-04-29",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "inl",
+    "description": "Flourished the fields of data growth with Heifer."
+  },
+  {
+    "id": "2024-04-29-shane-4",
+    "userId": "shane",
+    "date": "2024-04-29",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Fixed: App doesn't check localStorage for an existing rootDocId so it bootstraps a new root doc unless you have the hash in the URL"
+  },
+  {
+    "id": "2024-04-29-brent-0",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Had a successful pitch with PMSPIRAQ on providing customized reporting tools."
+  },
+  {
+    "id": "2024-04-29-brent-1",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "inl",
+    "description": "Fostered an alliance with Aba to improve their data management."
+  },
+  {
+    "id": "2024-04-29-brent-2",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Dispelled the illusion of data discrepancies with IFDC."
+  },
+  {
+    "id": "2024-04-29-brent-3",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Celebrated a victory over the bug that was hindering JSI's project tracking."
+  },
+  {
+    "id": "2024-04-29-brent-4",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Created blog/model for INL and other narratives"
+  },
+  {
+    "id": "2024-04-29-brent-5",
+    "userId": "brent",
+    "date": "2024-04-29",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Infinitesimally regulated 45 aleph zero fluctuations"
+  },
+  {
+    "id": "2024-04-29-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Wrote INL CIRT Log Query"
+  },
+  {
+    "id": "2024-04-29-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Wrote a haiku about the harmony of code and design"
+  },
+  {
+    "id": "2024-04-29-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "cepps",
+    "description": "Met with Advancing Nutrition and agreed to support their monitoring of food security indicators in real-time"
+  },
+  {
+    "id": "2024-04-29-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Revolutionized the realm of data management with ChildFund."
+  },
+  {
+    "id": "2024-04-29-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Assembled a team of algorithms to conquer the monolithic task of data aggregation"
+  },
+  {
+    "id": "2024-04-29-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-04-29-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-29",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close"
+  },
+  {
+    "id": "2024-04-29-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-29",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Singularitized 57 black hole event horizons"
+  },
+  {
+    "id": "2024-04-29-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-29",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Harmonized the digital dichotomy of Green Climate Fund's data."
+  },
+  {
+    "id": "2024-04-29-ritika-2",
+    "userId": "ritika",
+    "date": "2024-04-29",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Won the bid for a two-year contract with World Renew"
+  },
+  {
+    "id": "2024-04-30-herb-0",
+    "userId": "herb",
+    "date": "2024-04-30",
+    "projectId": "Security",
+    "durationMins": 120,
+    "description": "Encrypted the sensitive data of World Renew to ensure privacy and security"
+  },
+  {
+    "id": "2024-04-30-herb-1",
+    "userId": "herb",
+    "date": "2024-04-30",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "inl",
+    "description": "Inculcated a cutting edge solution for Expertise France."
+  },
+  {
+    "id": "2024-04-30-herb-2",
+    "userId": "herb",
+    "date": "2024-04-30",
+    "projectId": "Security",
+    "durationMins": 120,
+    "description": "Concocted a potion of quality control for IFAW."
+  },
+  {
+    "id": "2024-04-30-herb-3",
+    "userId": "herb",
+    "date": "2024-04-30",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Encrypted the sensitive data of World Renew to ensure privacy and security"
+  },
+  {
+    "id": "2024-04-30-shane-0",
+    "userId": "shane",
+    "date": "2024-04-30",
+    "projectId": "Out",
+    "durationMins": 240,
+    "description": "Created reports for data analysis"
+  },
+  {
+    "id": "2024-04-30-shane-1",
+    "userId": "shane",
+    "date": "2024-04-30",
+    "projectId": "Out",
+    "durationMins": 240,
+    "description": "Synchronized 57 millivolts of interstitial circuitry"
+  },
+  {
+    "id": "2024-04-30-brent-0",
+    "userId": "brent",
+    "date": "2024-04-30",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-04-30-leslie-0",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Played a game of cat-and-mouse with the elusive bug"
+  },
+  {
+    "id": "2024-04-30-leslie-1",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Promulgated a solution for counting data points for Corps Africa."
+  },
+  {
+    "id": "2024-04-30-leslie-2",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Conducted a site visit with WINROCK to understand their current needs and discuss potential services."
+  },
+  {
+    "id": "2024-04-30-leslie-3",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Presented demo for Aspiration"
+  },
+  {
+    "id": "2024-04-30-leslie-4",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Vanquished the evil race of missing semicolons."
+  },
+  {
+    "id": "2024-04-30-leslie-5",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Deployed a new API integration for Plan to improve data connectivity"
+  },
+  {
+    "id": "2024-04-30-leslie-6",
+    "userId": "leslie",
+    "date": "2024-04-30",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Encrypted the sensitive data of World Renew to ensure privacy and security"
+  },
+  {
+    "id": "2024-04-30-ritika-0",
+    "userId": "ritika",
+    "date": "2024-04-30",
+    "projectId": "Support: Ongoing",
+    "durationMins": 240,
+    "description": "Explored the unknown territories of uncharted data sets"
+  },
+  {
+    "id": "2024-04-30-ritika-1",
+    "userId": "ritika",
+    "date": "2024-04-30",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Generated a wealth of custom data solutions for ChildFund."
+  },
+  {
+    "id": "2024-05-01-herb-0",
+    "userId": "herb",
+    "date": "2024-05-01",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Conducted a workshop with 2SCALE on improving their monitoring and evaluation processes."
+  },
+  {
+    "id": "2024-05-01-herb-1",
+    "userId": "herb",
+    "date": "2024-05-01",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Revamped of Data Table Access help page"
+  },
+  {
+    "id": "2024-05-01-herb-2",
+    "userId": "herb",
+    "date": "2024-05-01",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "aba",
+    "description": "Conquered the unruly beast of the cross-browser compatibility issue"
+  },
+  {
+    "id": "2024-05-01-shane-0",
+    "userId": "shane",
+    "date": "2024-05-01",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-01-brent-0",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "IndicatorDefinition: allow data tables that don't have geography columns"
+  },
+  {
+    "id": "2024-05-01-brent-1",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Met with Expertise France and agreed to optimize their data storage and retrieval for their agriculture programs"
+  },
+  {
+    "id": "2024-05-01-brent-2",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Organized a summit with 2SCALE to discuss data integration strategies."
+  },
+  {
+    "id": "2024-05-01-brent-3",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Met with Proximity Designs and agreed to incorporate their feedback into improving the user experience for data entry"
+  },
+  {
+    "id": "2024-05-01-brent-4",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Interpolated 42 nonlinear differential equations"
+  },
+  {
+    "id": "2024-05-01-brent-5",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Exfoliated 15 nanoliters of epidermal cells"
+  },
+  {
+    "id": "2024-05-01-brent-6",
+    "userId": "brent",
+    "date": "2024-05-01",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Inscribed 21 hyperbolic logarithmic spirals"
+  },
+  {
+    "id": "2024-05-01-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-01",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-01-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-01",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-02-herb-0",
+    "userId": "herb",
+    "date": "2024-05-02",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "inl",
+    "description": "Delivered a coup de grace to the massive software bug for LMH."
+  },
+  {
+    "id": "2024-05-02-herb-1",
+    "userId": "herb",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "chemonics",
+    "description": "Juggled an array of complex data structures"
+  },
+  {
+    "id": "2024-05-02-shane-0",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Rode the wave of cutting-edge technology"
+  },
+  {
+    "id": "2024-05-02-shane-1",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Dispatched the hydra of challenging code bugs."
+  },
+  {
+    "id": "2024-05-02-shane-2",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Wrestled with the beast of the sprawling codebase"
+  },
+  {
+    "id": "2024-05-02-shane-3",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Discovered a new dimension of data visualization for OSF"
+  },
+  {
+    "id": "2024-05-02-shane-4",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Wrote a sonnet to the beauty of efficient algorithms"
+  },
+  {
+    "id": "2024-05-02-shane-5",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Signed contract with Caritas for one year ($120,000/yr)"
+  },
+  {
+    "id": "2024-05-02-shane-6",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-05-02-shane-7",
+    "userId": "shane",
+    "date": "2024-05-02",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Dreamt up a data-driven solution for LMH to monitor their programs"
+  },
+  {
+    "id": "2024-05-02-brent-0",
+    "userId": "brent",
+    "date": "2024-05-02",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Generated a wealth of custom data solutions for ChildFund."
+  },
+  {
+    "id": "2024-05-02-brent-1",
+    "userId": "brent",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "chemonics",
+    "description": "Deployed a dynamic data dashboard for IAVDI to improve their decision-making"
+  },
+  {
+    "id": "2024-05-02-brent-2",
+    "userId": "brent",
+    "date": "2024-05-02",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Mitigated 16 terawatts of energy"
+  },
+  {
+    "id": "2024-05-02-brent-3",
+    "userId": "brent",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "inl",
+    "description": "De-orbited 25 zettabytes of subspace anomalies"
+  },
+  {
+    "id": "2024-05-02-brent-4",
+    "userId": "brent",
+    "date": "2024-05-02",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Fixed data analysis scripts"
+  },
+  {
+    "id": "2024-05-02-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-02",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Presented demos: OAS Mexico SURGES URC"
+  },
+  {
+    "id": "2024-05-02-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-02",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "chemonics",
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-05-02-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-02",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Escape more text in api endpoints"
+  },
+  {
+    "id": "2024-05-02-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-02",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Imported passwords into 1Password"
+  },
+  {
+    "id": "2024-05-02-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-02",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "chemonics",
+    "description": "Tangled with the knotty problem of spaghetti code"
+  },
+  {
+    "id": "2024-05-02-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-02",
+    "projectId": "Support: Training",
+    "durationMins": 240,
+    "description": "Rematerialized 21 gigaparsecs of quasilinear superstrings"
+  },
+  {
+    "id": "2024-05-03-herb-0",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Deconstructed 56 semi-autonomous quasicrystals"
+  },
+  {
+    "id": "2024-05-03-herb-1",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Detonated 20 yottagrams of antimatter"
+  },
+  {
+    "id": "2024-05-03-herb-2",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Set up ATAP linkage"
+  },
+  {
+    "id": "2024-05-03-herb-3",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Had a successful pitch with PMSPIRAQ on providing customized reporting tools."
+  },
+  {
+    "id": "2024-05-03-herb-4",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Diaphanously illuminated 27 luminescent lissajous curves"
+  },
+  {
+    "id": "2024-05-03-herb-5",
+    "userId": "herb",
+    "date": "2024-05-03",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Navigated the maze of documentation with aplomb"
+  },
+  {
+    "id": "2024-05-03-shane-0",
+    "userId": "shane",
+    "date": "2024-05-03",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Had technical meeting with Aspiration "
+  },
+  {
+    "id": "2024-05-03-shane-1",
+    "userId": "shane",
+    "date": "2024-05-03",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Discovered a new dimension of data visualization for OSF"
+  },
+  {
+    "id": "2024-05-03-shane-2",
+    "userId": "shane",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Vanquished the evil race of missing semicolons."
+  },
+  {
+    "id": "2024-05-03-shane-3",
+    "userId": "shane",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Revamped of Data Table Access help page"
+  },
+  {
+    "id": "2024-05-03-shane-4",
+    "userId": "shane",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Conducted a workshop with 2SCALE on improving their monitoring and evaluation processes."
+  },
+  {
+    "id": "2024-05-03-brent-0",
+    "userId": "brent",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-03-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Deployed a new API integration for Plan to improve data connectivity"
+  },
+  {
+    "id": "2024-05-03-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Implemented new data visualization software"
+  },
+  {
+    "id": "2024-05-03-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Conquered the Hydra of nested queries for Advancing Nutrition"
+  },
+  {
+    "id": "2024-05-03-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Updated reporting dashboard"
+  },
+  {
+    "id": "2024-05-03-leslie-4",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Won the bid for a two-year contract with World Renew"
+  },
+  {
+    "id": "2024-05-03-leslie-5",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Deployed a new API integration for Plan to improve data connectivity"
+  },
+  {
+    "id": "2024-05-03-leslie-6",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Fought the good fight against the forces of tech debt"
+  },
+  {
+    "id": "2024-05-03-leslie-7",
+    "userId": "leslie",
+    "date": "2024-05-03",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Amplified the phase transition of 9 dodecahedral polyhedrons"
+  },
+  {
+    "id": "2024-05-03-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Deployed this goofy thing"
+  },
+  {
+    "id": "2024-05-03-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Researched RFPs for 2023"
+  },
+  {
+    "id": "2024-05-03-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Met with the Carter Center and discussed implementing advanced data visualization for their malaria program"
+  },
+  {
+    "id": "2024-05-03-ritika-3",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Elevated the state of data management with Restless Development."
+  },
+  {
+    "id": "2024-05-03-ritika-4",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Ornamented the code with a beautiful solution for Plan."
+  },
+  {
+    "id": "2024-05-03-ritika-5",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Fought the good fight against the forces of tech debt"
+  },
+  {
+    "id": "2024-05-03-ritika-6",
+    "userId": "ritika",
+    "date": "2024-05-03",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Integrated more data into dashboard"
+  },
+  {
+    "id": "2024-05-06-herb-0",
+    "userId": "herb",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Concluded a peace treaty between data and analysis with ACDIVOCA."
+  },
+  {
+    "id": "2024-05-06-herb-1",
+    "userId": "herb",
+    "date": "2024-05-06",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Mitigated 16 terawatts of energy"
+  },
+  {
+    "id": "2024-05-06-herb-2",
+    "userId": "herb",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Angularized contactForm"
+  },
+  {
+    "id": "2024-05-06-herb-3",
+    "userId": "herb",
+    "date": "2024-05-06",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Created custom function for INL reports"
+  },
+  {
+    "id": "2024-05-06-herb-4",
+    "userId": "herb",
+    "date": "2024-05-06",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Arranged a liaison with Advance Nutrition to streamline their reporting process."
+  },
+  {
+    "id": "2024-05-06-shane-0",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Resonated 8 gigahertz of tachyonic antiparticles"
+  },
+  {
+    "id": "2024-05-06-shane-1",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Researched data visualization software"
+  },
+  {
+    "id": "2024-05-06-shane-2",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Implemented new data visualization software"
+  },
+  {
+    "id": "2024-05-06-shane-3",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Rode the wave of cutting-edge technology"
+  },
+  {
+    "id": "2024-05-06-shane-4",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Integrated new data sources into analysis"
+  },
+  {
+    "id": "2024-05-06-shane-5",
+    "userId": "shane",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Fixed: Attacker cannot use Undo API to undo privileged operations"
+  },
+  {
+    "id": "2024-05-06-brent-0",
+    "userId": "brent",
+    "date": "2024-05-06",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Optimized the database query for Plan to retrieve large datasets for their annual evaluations"
+  },
+  {
+    "id": "2024-05-06-brent-1",
+    "userId": "brent",
+    "date": "2024-05-06",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Lifted the curse of the broken data pipeline for GPE."
+  },
+  {
+    "id": "2024-05-06-brent-2",
+    "userId": "brent",
+    "date": "2024-05-06",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Updated reporting dashboard"
+  },
+  {
+    "id": "2024-05-06-brent-3",
+    "userId": "brent",
+    "date": "2024-05-06",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Elevated the state of data management with Restless Development."
+  },
+  {
+    "id": "2024-05-06-brent-4",
+    "userId": "brent",
+    "date": "2024-05-06",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Met with the Carter Center and discussed implementing advanced data visualization for their malaria program"
+  },
+  {
+    "id": "2024-05-06-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-06",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Established a friendly partnership with CHISUProgram for custom data solutions."
+  },
+  {
+    "id": "2024-05-06-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-06",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "aba",
+    "description": "Canonically commuted 14 non commutative geometries"
+  },
+  {
+    "id": "2024-05-06-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-06",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Fixed X-axis spacing in dashboard tiles"
+  },
+  {
+    "id": "2024-05-06-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-06",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Added Avatar component and display in header"
+  },
+  {
+    "id": "2024-05-06-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-06",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-07-herb-0",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Flourished the fields of data growth with Heifer."
+  },
+  {
+    "id": "2024-05-07-herb-1",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Dispatched the hydra of challenging code bugs."
+  },
+  {
+    "id": "2024-05-07-herb-2",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Researched SDR"
+  },
+  {
+    "id": "2024-05-07-herb-3",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Implemented custom data analysis techniques"
+  },
+  {
+    "id": "2024-05-07-herb-4",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Met with Advancing Nutrition and agreed to support their monitoring of food security indicators in real-time"
+  },
+  {
+    "id": "2024-05-07-herb-5",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-05-07-herb-6",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Reviewed 2022 contracts in process"
+  },
+  {
+    "id": "2024-05-07-herb-7",
+    "userId": "herb",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Wrote code-signed export script"
+  },
+  {
+    "id": "2024-05-07-shane-0",
+    "userId": "shane",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Pacified the chaos of data fragmentation with Durham University."
+  },
+  {
+    "id": "2024-05-07-shane-1",
+    "userId": "shane",
+    "date": "2024-05-07",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Implemented custom data visualization techniques"
+  },
+  {
+    "id": "2024-05-07-shane-2",
+    "userId": "shane",
+    "date": "2024-05-07",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Recalibrated 12 yottabytes of topological quantifiers"
+  },
+  {
+    "id": "2024-05-07-brent-0",
+    "userId": "brent",
+    "date": "2024-05-07",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Promulgated a solution for counting data points for Corps Africa."
+  },
+  {
+    "id": "2024-05-07-brent-1",
+    "userId": "brent",
+    "date": "2024-05-07",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Optimized the database query for Plan to retrieve large datasets for their annual evaluations"
+  },
+  {
+    "id": "2024-05-07-brent-2",
+    "userId": "brent",
+    "date": "2024-05-07",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "cepps",
+    "description": "Implemented a new feature for World Vision International to compare annual data trends"
+  },
+  {
+    "id": "2024-05-07-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-07",
+    "projectId": "Support: Training",
+    "durationMins": 120,
+    "description": "Evolved the data architecture for HT to optimize their reporting capabilities"
+  },
+  {
+    "id": "2024-05-07-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-07",
+    "projectId": "Support: Training",
+    "durationMins": 120,
+    "description": "Orchestrated a flawless integration for Cordaid's data management."
+  },
+  {
+    "id": "2024-05-07-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-07",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Synchronized 57 millivolts of interstitial circuitry"
+  },
+  {
+    "id": "2024-05-07-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-07",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "inl",
+    "description": "Answered questions about ARP with no data question"
+  },
+  {
+    "id": "2024-05-07-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-07",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Quantized 17 exabytes of non-euclidean holography"
+  },
+  {
+    "id": "2024-05-07-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-07",
+    "projectId": "Overhead",
+    "durationMins": 120,
+    "description": "Integrated new data sources into reports"
+  },
+  {
+    "id": "2024-05-07-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-07",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Eradicated 17 instances of paradoxical taxonomy"
+  },
+  {
+    "id": "2024-05-07-ritika-3",
+    "userId": "ritika",
+    "date": "2024-05-07",
+    "projectId": "Support: Setup",
+    "durationMins": 120,
+    "clientId": "chemonics",
+    "description": "Elevated the state of data management with Restless Development."
+  },
+  {
+    "id": "2024-05-08-herb-0",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "chemonics",
+    "description": "Composed a lyrical solution to a stubborn coding issue"
+  },
+  {
+    "id": "2024-05-08-herb-1",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Subdued the dragon of data errors with World Learning."
+  },
+  {
+    "id": "2024-05-08-herb-2",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Cast a spell of organization on Mercy Corps' database structure."
+  },
+  {
+    "id": "2024-05-08-herb-3",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Business: Proposals",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Inscribed 21 hyperbolic logarithmic spirals"
+  },
+  {
+    "id": "2024-05-08-herb-4",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Brewed a pot of fresh, piping hot code"
+  },
+  {
+    "id": "2024-05-08-herb-5",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Empowered the Green Climate Fund to make data-driven decisions."
+  },
+  {
+    "id": "2024-05-08-herb-6",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Solved the Rubik's cube of complex queries"
+  },
+  {
+    "id": "2024-05-08-herb-7",
+    "userId": "herb",
+    "date": "2024-05-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Amplified the phase transition of 9 dodecahedral polyhedrons"
+  },
+  {
+    "id": "2024-05-08-shane-0",
+    "userId": "shane",
+    "date": "2024-05-08",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-08-brent-0",
+    "userId": "brent",
+    "date": "2024-05-08",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "aba",
+    "description": "Added routing to the app"
+  },
+  {
+    "id": "2024-05-08-brent-1",
+    "userId": "brent",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Added bulk import of Dones"
+  },
+  {
+    "id": "2024-05-08-brent-2",
+    "userId": "brent",
+    "date": "2024-05-08",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Inscribed 18 platonic solids onto the event horizon"
+  },
+  {
+    "id": "2024-05-08-brent-3",
+    "userId": "brent",
+    "date": "2024-05-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Optimized the database query for Plan to retrieve large datasets for their annual evaluations"
+  },
+  {
+    "id": "2024-05-08-brent-4",
+    "userId": "brent",
+    "date": "2024-05-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "IndicatorDefinition: allow data tables that don't have geography columns"
+  },
+  {
+    "id": "2024-05-08-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Deployed a dynamic data dashboard for IAVDI to improve their decision-making"
+  },
+  {
+    "id": "2024-05-08-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Had technical meeting with Aspiration "
+  },
+  {
+    "id": "2024-05-08-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Deconstructed 56 semi-autonomous quasicrystals"
+  },
+  {
+    "id": "2024-05-08-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Found out we didn't win the AASIT bid, but learned that we need to improve our proposal writing skills."
+  },
+  {
+    "id": "2024-05-08-leslie-4",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Twisted and turned in a game of cat-and-mouse with the browser"
+  },
+  {
+    "id": "2024-05-08-leslie-5",
+    "userId": "leslie",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Wrote an ode to the beauty of simple, clean code"
+  },
+  {
+    "id": "2024-05-08-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-08",
+    "projectId": "Support: Ongoing",
+    "durationMins": 240,
+    "description": "Presented demos: OAS Mexico SURGES URC"
+  },
+  {
+    "id": "2024-05-08-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-08",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Assembled a team of algorithms to conquer the monolithic task of data aggregation"
+  },
+  {
+    "id": "2024-05-09-herb-0",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Fixed data analysis scripts"
+  },
+  {
+    "id": "2024-05-09-herb-1",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Implemented new data visualization software"
+  },
+  {
+    "id": "2024-05-09-herb-2",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Conducted a workshop with 2SCALE on improving their monitoring and evaluation processes."
+  },
+  {
+    "id": "2024-05-09-herb-3",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Answered reporting status target upload & partner access questions"
+  },
+  {
+    "id": "2024-05-09-herb-4",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Concocted a potion of quality control for IFAW."
+  },
+  {
+    "id": "2024-05-09-herb-5",
+    "userId": "herb",
+    "date": "2024-05-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Optimized 19 petaflops of quantum chromodynamics"
+  },
+  {
+    "id": "2024-05-09-shane-0",
+    "userId": "shane",
+    "date": "2024-05-09",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "inl",
+    "description": "Plenitudinously augmented 42 hyperdimensional hyperrealities"
+  },
+  {
+    "id": "2024-05-09-shane-1",
+    "userId": "shane",
+    "date": "2024-05-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-05-09-shane-2",
+    "userId": "shane",
+    "date": "2024-05-09",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Conducted a site visit with WINROCK to understand their current needs and discuss potential services."
+  },
+  {
+    "id": "2024-05-09-brent-0",
+    "userId": "brent",
+    "date": "2024-05-09",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "aba",
+    "description": "Optimized the production of 12 hyperdimensional matrices"
+  },
+  {
+    "id": "2024-05-09-brent-1",
+    "userId": "brent",
+    "date": "2024-05-09",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "chemonics",
+    "description": "Implemented a new feature for World Vision International to compare annual data trends"
+  },
+  {
+    "id": "2024-05-09-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Adjusted custom query & add to inlmexico"
+  },
+  {
+    "id": "2024-05-09-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-09",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-05-09-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-09",
+    "projectId": "Business: Proposals",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Implemented a radiant system for counting data points for Global Water Partnership."
+  },
+  {
+    "id": "2024-05-09-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-09",
+    "projectId": "Out",
+    "durationMins": 96,
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-05-09-leslie-4",
+    "userId": "leslie",
+    "date": "2024-05-09",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Explored inclusive end date for RPs"
+  },
+  {
+    "id": "2024-05-09-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-05-09-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-09",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Signed contract with Advancing Nutrition for three years!!"
+  },
+  {
+    "id": "2024-05-09-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-09",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Dismantled the labyrinth of interdependent data dependencies for Carter Center"
+  },
+  {
+    "id": "2024-05-10-herb-0",
+    "userId": "herb",
+    "date": "2024-05-10",
+    "projectId": "Support: Ongoing",
+    "durationMins": 240,
+    "description": "Designed a data pipeline for Raleigh International to increase their data transparency"
+  },
+  {
+    "id": "2024-05-10-herb-1",
+    "userId": "herb",
+    "date": "2024-05-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "inl",
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-05-10-shane-0",
+    "userId": "shane",
+    "date": "2024-05-10",
+    "projectId": "Support: Training",
+    "durationMins": 120,
+    "description": "Exorcised the demon of data duplication from Expertise France."
+  },
+  {
+    "id": "2024-05-10-shane-1",
+    "userId": "shane",
+    "date": "2024-05-10",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Had technical meeting with Aspiration "
+  },
+  {
+    "id": "2024-05-10-shane-2",
+    "userId": "shane",
+    "date": "2024-05-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "chemonics",
+    "description": "Fueled the engine of innovation for Expertise France."
+  },
+  {
+    "id": "2024-05-10-shane-3",
+    "userId": "shane",
+    "date": "2024-05-10",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Implemented custom data analysis techniques"
+  },
+  {
+    "id": "2024-05-10-brent-0",
+    "userId": "brent",
+    "date": "2024-05-10",
+    "projectId": "Security",
+    "durationMins": 120,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-05-10-brent-1",
+    "userId": "brent",
+    "date": "2024-05-10",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Brokered a data exchange agreement between Lab and their partners"
+  },
+  {
+    "id": "2024-05-10-brent-2",
+    "userId": "brent",
+    "date": "2024-05-10",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 120,
+    "description": "Evolved the data architecture for HT to optimize their reporting capabilities"
+  },
+  {
+    "id": "2024-05-10-brent-3",
+    "userId": "brent",
+    "date": "2024-05-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 120,
+    "clientId": "chemonics",
+    "description": "Implemented custom data analysis techniques"
+  },
+  {
+    "id": "2024-05-10-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Delved into the depths of data analysis for MCC to uncover new insights"
+  },
+  {
+    "id": "2024-05-10-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Conceived a visionary approach to data privacy for shejehSalam"
+  },
+  {
+    "id": "2024-05-10-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Revamped of Data Table Access help page"
+  },
+  {
+    "id": "2024-05-10-leslie-3",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Lost the bid for ChildFund, but received positive feedback for future opportunities"
+  },
+  {
+    "id": "2024-05-10-leslie-4",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Support: Training",
+    "durationMins": 68.57142857142857,
+    "description": "Conducted a site visit with WINROCK to understand their current needs and discuss potential services."
+  },
+  {
+    "id": "2024-05-10-leslie-5",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "inl",
+    "description": "Found out we didn't win the AASIT bid, but learned that we need to improve our proposal writing skills."
+  },
+  {
+    "id": "2024-05-10-leslie-6",
+    "userId": "leslie",
+    "date": "2024-05-10",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Met with the Carter Center and discussed implementing advanced data visualization for their malaria program"
+  },
+  {
+    "id": "2024-05-10-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-10",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Arranged a liaison with Advance Nutrition to streamline their reporting process."
+  },
+  {
+    "id": "2024-05-10-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-10",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Wrote a sonnet to the beauty of efficient algorithms"
+  },
+  {
+    "id": "2024-05-10-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-10",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Eradicated 17 instances of paradoxical taxonomy"
+  },
+  {
+    "id": "2024-05-13-herb-0",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Deployed a dynamic data dashboard for IAVDI to improve their decision-making"
+  },
+  {
+    "id": "2024-05-13-herb-1",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Created reports for data analysis"
+  },
+  {
+    "id": "2024-05-13-herb-2",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Researched and created new scripts for data analysis"
+  },
+  {
+    "id": "2024-05-13-herb-3",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "chemonics",
+    "description": "Met with Expertise France and agreed to optimize their data storage and retrieval for their agriculture programs"
+  },
+  {
+    "id": "2024-05-13-herb-4",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Business: Proposals",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Established a data governance framework for OpenDoors to ensure data quality"
+  },
+  {
+    "id": "2024-05-13-herb-5",
+    "userId": "herb",
+    "date": "2024-05-13",
+    "projectId": "Overhead",
+    "durationMins": 80,
+    "description": "Emboldened the code to overcome the quagmire of data inefficiency for LMH."
+  },
+  {
+    "id": "2024-05-13-shane-0",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Wrote an ode to the beauty of simple, clean code"
+  },
+  {
+    "id": "2024-05-13-shane-1",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Inculcated a cutting edge solution for Expertise France."
+  },
+  {
+    "id": "2024-05-13-shane-2",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Orchestrated a flawless integration for Cordaid's data management."
+  },
+  {
+    "id": "2024-05-13-shane-3",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Researched data visualization software"
+  },
+  {
+    "id": "2024-05-13-shane-4",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Met with World Vision and decided to streamline their data collection processes using our custom forms feature"
+  },
+  {
+    "id": "2024-05-13-shane-5",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 68.57142857142857,
+    "description": "Wrote INL CIRT Log Query"
+  },
+  {
+    "id": "2024-05-13-shane-6",
+    "userId": "shane",
+    "date": "2024-05-13",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Cast a spell of organization on Mercy Corps' database structure."
+  },
+  {
+    "id": "2024-05-13-brent-0",
+    "userId": "brent",
+    "date": "2024-05-13",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-13-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-13",
+    "projectId": "Overhead",
+    "durationMins": 240,
+    "description": "Cut the Gordian knot of data integration for CRR"
+  },
+  {
+    "id": "2024-05-13-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-13",
+    "projectId": "Out",
+    "durationMins": 240,
+    "description": "Wrote release note/comms for transfer of saved reports"
+  },
+  {
+    "id": "2024-05-13-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 80,
+    "description": "Soared to new heights with the soaring power of React"
+  },
+  {
+    "id": "2024-05-13-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Pacified the chaos of data fragmentation with Durham University."
+  },
+  {
+    "id": "2024-05-13-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Out",
+    "durationMins": 80,
+    "description": "Met with Guidehouse and discussed options for integrating their existing M&E tools into our platform"
+  },
+  {
+    "id": "2024-05-13-ritika-3",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Excited 13 yottavolts of subatomic quasiparticles"
+  },
+  {
+    "id": "2024-05-13-ritika-4",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Resolved an issue with the map visualization for Raleigh International that was preventing them from mapping their projects."
+  },
+  {
+    "id": "2024-05-13-ritika-5",
+    "userId": "ritika",
+    "date": "2024-05-13",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Answered reporting status target upload & partner access questions"
+  },
+  {
+    "id": "2024-05-14-herb-0",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "chemonics",
+    "description": "Presented demos: OAS Mexico SURGES URC"
+  },
+  {
+    "id": "2024-05-14-herb-1",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Support: Setup",
+    "durationMins": 68.57142857142857,
+    "clientId": "aba",
+    "description": "Dismantled the labyrinth of interdependent data dependencies for Carter Center"
+  },
+  {
+    "id": "2024-05-14-herb-2",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Out",
+    "durationMins": 68.57142857142857,
+    "description": "Singled-handedly defeated the army of error messages"
+  },
+  {
+    "id": "2024-05-14-herb-3",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Overhead",
+    "durationMins": 68.57142857142857,
+    "description": "Ameliorated the system for collecting data for WIAAM."
+  },
+  {
+    "id": "2024-05-14-herb-4",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Business: Proposals",
+    "durationMins": 68.57142857142857,
+    "clientId": "cepps",
+    "description": "Angularized contactForm"
+  },
+  {
+    "id": "2024-05-14-herb-5",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Security",
+    "durationMins": 68.57142857142857,
+    "description": "Researched dataelevates proposal"
+  },
+  {
+    "id": "2024-05-14-herb-6",
+    "userId": "herb",
+    "date": "2024-05-14",
+    "projectId": "Support: Ongoing",
+    "durationMins": 68.57142857142857,
+    "description": "Defeated the cyclopean demon of data inaccuracies for EPISCOPAL RELIEF"
+  },
+  {
+    "id": "2024-05-14-shane-0",
+    "userId": "shane",
+    "date": "2024-05-14",
+    "projectId": "Security",
+    "durationMins": 160,
+    "description": "Imported passwords into 1Password"
+  },
+  {
+    "id": "2024-05-14-shane-1",
+    "userId": "shane",
+    "date": "2024-05-14",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Wrestled with the beast of the sprawling codebase"
+  },
+  {
+    "id": "2024-05-14-shane-2",
+    "userId": "shane",
+    "date": "2024-05-14",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Added logos to site"
+  },
+  {
+    "id": "2024-05-14-brent-0",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Support: Ongoing",
+    "durationMins": 60,
+    "description": "Promulgated a solution for counting data points for Corps Africa."
+  },
+  {
+    "id": "2024-05-14-brent-1",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 60,
+    "description": "Cut the Gordian knot of data integration for CRR"
+  },
+  {
+    "id": "2024-05-14-brent-2",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Prepped for Aspiration team meeting"
+  },
+  {
+    "id": "2024-05-14-brent-3",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Created a symphony of elegant, functional code"
+  },
+  {
+    "id": "2024-05-14-brent-4",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "cepps",
+    "description": "Inculcated a cutting edge solution for Expertise France."
+  },
+  {
+    "id": "2024-05-14-brent-5",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Pacified the chaos of data fragmentation with Durham University."
+  },
+  {
+    "id": "2024-05-14-brent-6",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "aba",
+    "description": "Optimized 19 petaflops of quantum chromodynamics"
+  },
+  {
+    "id": "2024-05-14-brent-7",
+    "userId": "brent",
+    "date": "2024-05-14",
+    "projectId": "Out",
+    "durationMins": 60,
+    "description": "Danced the tango with the terse but elegant Python language"
+  },
+  {
+    "id": "2024-05-14-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-14",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "inl",
+    "description": "Answered reporting status target upload & partner access questions"
+  },
+  {
+    "id": "2024-05-14-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-14",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "aba",
+    "description": "Researched more into password managers"
+  },
+  {
+    "id": "2024-05-14-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-14",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Synchronized 57 millivolts of interstitial circuitry"
+  },
+  {
+    "id": "2024-05-14-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-14",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 96,
+    "description": "Added Avatar component and display in header"
+  },
+  {
+    "id": "2024-05-14-ritika-2",
+    "userId": "ritika",
+    "date": "2024-05-14",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Followed up on proposals (Mexico SURGES OAS Deliotte Digital Guidehouse)"
+  },
+  {
+    "id": "2024-05-14-ritika-3",
+    "userId": "ritika",
+    "date": "2024-05-14",
+    "projectId": "Support: Training",
+    "durationMins": 96,
+    "description": "Diaphanously illuminated 27 luminescent lissajous curves"
+  },
+  {
+    "id": "2024-05-14-ritika-4",
+    "userId": "ritika",
+    "date": "2024-05-14",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Rode the wild stallion of technology to victory"
+  },
+  {
+    "id": "2024-05-15-herb-0",
+    "userId": "herb",
+    "date": "2024-05-15",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Answered CEPPS linked table questions"
+  },
+  {
+    "id": "2024-05-15-herb-1",
+    "userId": "herb",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "cepps",
+    "description": "Signed contract with WINROCK for three years, with an annual budget of $180,000."
+  },
+  {
+    "id": "2024-05-15-herb-2",
+    "userId": "herb",
+    "date": "2024-05-15",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Secured a meeting with Heifer International to discuss potential partnership"
+  },
+  {
+    "id": "2024-05-15-shane-0",
+    "userId": "shane",
+    "date": "2024-05-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Encoded a software solution for counting data points for CRR."
+  },
+  {
+    "id": "2024-05-15-shane-1",
+    "userId": "shane",
+    "date": "2024-05-15",
+    "projectId": "Security",
+    "durationMins": 96,
+    "description": "Juggled an array of complex data structures"
+  },
+  {
+    "id": "2024-05-15-shane-2",
+    "userId": "shane",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 96,
+    "clientId": "cepps",
+    "description": "Submitted proposal to World Vision ($180,000/yr)"
+  },
+  {
+    "id": "2024-05-15-shane-3",
+    "userId": "shane",
+    "date": "2024-05-15",
+    "projectId": "Overhead",
+    "durationMins": 96,
+    "description": "Dismantled the labyrinth of interdependent data dependencies for Carter Center"
+  },
+  {
+    "id": "2024-05-15-shane-4",
+    "userId": "shane",
+    "date": "2024-05-15",
+    "projectId": "Support: Ongoing",
+    "durationMins": 96,
+    "description": "Researched RFPs for 2023"
+  },
+  {
+    "id": "2024-05-15-brent-0",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Vanquished the evil race of missing semicolons."
+  },
+  {
+    "id": "2024-05-15-brent-1",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Support: Training",
+    "durationMins": 60,
+    "description": "Rode the wave of cutting-edge technology"
+  },
+  {
+    "id": "2024-05-15-brent-2",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Revolutionized the realm of data management with ChildFund."
+  },
+  {
+    "id": "2024-05-15-brent-3",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 60,
+    "clientId": "inl",
+    "description": "Submitted proposal to World Vision ($180,000/yr)"
+  },
+  {
+    "id": "2024-05-15-brent-4",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Overhead",
+    "durationMins": 60,
+    "description": "Singularitized 57 black hole event horizons"
+  },
+  {
+    "id": "2024-05-15-brent-5",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Masterminded a new system for managing project data for Heifer."
+  },
+  {
+    "id": "2024-05-15-brent-6",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Met with Expertise France and agreed to optimize their data storage and retrieval for their agriculture programs"
+  },
+  {
+    "id": "2024-05-15-brent-7",
+    "userId": "brent",
+    "date": "2024-05-15",
+    "projectId": "Security",
+    "durationMins": 60,
+    "description": "Implemented custom data analysis techniques"
+  },
+  {
+    "id": "2024-05-15-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-15",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "aba",
+    "description": "Dismantled the labyrinth of interdependent data dependencies for Carter Center"
+  },
+  {
+    "id": "2024-05-15-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-15",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "inl",
+    "description": "Signed contract with Advancing Nutrition for three years!!"
+  },
+  {
+    "id": "2024-05-15-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-15",
+    "projectId": "Overhead",
+    "durationMins": 160,
+    "description": "Answered reporting status target upload & partner access questions"
+  },
+  {
+    "id": "2024-05-15-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-15",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-16-herb-0",
+    "userId": "herb",
+    "date": "2024-05-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Quantized 17 exabytes of non-euclidean holography"
+  },
+  {
+    "id": "2024-05-16-herb-1",
+    "userId": "herb",
+    "date": "2024-05-16",
+    "projectId": "Support: Training",
+    "durationMins": 120,
+    "description": "Battled the dragon of complex systems architecture"
+  },
+  {
+    "id": "2024-05-16-herb-2",
+    "userId": "herb",
+    "date": "2024-05-16",
+    "projectId": "Out",
+    "durationMins": 120,
+    "description": "Emancipated 9 nanoseconds of temporal anomalies"
+  },
+  {
+    "id": "2024-05-16-herb-3",
+    "userId": "herb",
+    "date": "2024-05-16",
+    "projectId": "Support: Ongoing",
+    "durationMins": 120,
+    "description": "Researched SDR"
+  },
+  {
+    "id": "2024-05-16-shane-0",
+    "userId": "shane",
+    "date": "2024-05-16",
+    "projectId": "Business: Proposals",
+    "durationMins": 240,
+    "clientId": "cepps",
+    "description": "Collaborated with IESC to streamline their M&E processes through data automation"
+  },
+  {
+    "id": "2024-05-16-shane-1",
+    "userId": "shane",
+    "date": "2024-05-16",
+    "projectId": "Security",
+    "durationMins": 240,
+    "description": "Lifted the curse of the broken data pipeline for GPE."
+  },
+  {
+    "id": "2024-05-16-brent-0",
+    "userId": "brent",
+    "date": "2024-05-16",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Rematerialized 21 gigaparsecs of quasilinear superstrings"
+  },
+  {
+    "id": "2024-05-16-brent-1",
+    "userId": "brent",
+    "date": "2024-05-16",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Composed a lyrical solution to a stubborn coding issue"
+  },
+  {
+    "id": "2024-05-16-brent-2",
+    "userId": "brent",
+    "date": "2024-05-16",
+    "projectId": "Business: Proposals",
+    "durationMins": 160,
+    "clientId": "chemonics",
+    "description": "Wrote an ode to the beauty of simple, clean code"
+  },
+  {
+    "id": "2024-05-16-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-16",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-16-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-16",
+    "projectId": "Out",
+    "durationMins": 240,
+    "description": "Emancipated 9 nanoseconds of temporal anomalies"
+  },
+  {
+    "id": "2024-05-16-ritika-1",
+    "userId": "ritika",
+    "date": "2024-05-16",
+    "projectId": "Support: Setup",
+    "durationMins": 240,
+    "clientId": "cepps",
+    "description": "Harmonized the digital dichotomy of Green Climate Fund's data."
+  },
+  {
+    "id": "2024-05-17-herb-0",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Cultivated a lush garden of seamless user experiences"
+  },
+  {
+    "id": "2024-05-17-herb-1",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Security",
+    "durationMins": 80,
+    "description": "Catalyzed the reaction of 14 tetrahedral fullerenes"
+  },
+  {
+    "id": "2024-05-17-herb-2",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Support: Setup",
+    "durationMins": 80,
+    "clientId": "cepps",
+    "description": "Subdued the dragon of data errors with World Learning."
+  },
+  {
+    "id": "2024-05-17-herb-3",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Support: Ongoing",
+    "durationMins": 80,
+    "description": "Presented demos: OAS Mexico SURGES URC"
+  },
+  {
+    "id": "2024-05-17-herb-4",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Secured a meeting with Heifer International to discuss potential partnership"
+  },
+  {
+    "id": "2024-05-17-herb-5",
+    "userId": "herb",
+    "date": "2024-05-17",
+    "projectId": "Support: Training",
+    "durationMins": 80,
+    "description": "Orchestrated a flawless integration for Cordaid's data management."
+  },
+  {
+    "id": "2024-05-17-shane-0",
+    "userId": "shane",
+    "date": "2024-05-17",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  },
+  {
+    "id": "2024-05-17-brent-0",
+    "userId": "brent",
+    "date": "2024-05-17",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Initiated 3 terawatts of megaparsec propulsion"
+  },
+  {
+    "id": "2024-05-17-brent-1",
+    "userId": "brent",
+    "date": "2024-05-17",
+    "projectId": "Out",
+    "durationMins": 160,
+    "description": "Optimized the database query for Plan to retrieve large datasets for their annual evaluations"
+  },
+  {
+    "id": "2024-05-17-brent-2",
+    "userId": "brent",
+    "date": "2024-05-17",
+    "projectId": "Support: Training",
+    "durationMins": 160,
+    "description": "Lifted the curse of the broken data pipeline for GPE."
+  },
+  {
+    "id": "2024-05-17-leslie-0",
+    "userId": "leslie",
+    "date": "2024-05-17",
+    "projectId": "Tech wealth: Bug fixin",
+    "durationMins": 160,
+    "description": "Created a symphony of elegant, functional code"
+  },
+  {
+    "id": "2024-05-17-leslie-1",
+    "userId": "leslie",
+    "date": "2024-05-17",
+    "projectId": "Support: Setup",
+    "durationMins": 160,
+    "clientId": "chemonics",
+    "description": "Fixed X-axis spacing in dashboard tiles"
+  },
+  {
+    "id": "2024-05-17-leslie-2",
+    "userId": "leslie",
+    "date": "2024-05-17",
+    "projectId": "Support: Ongoing",
+    "durationMins": 160,
+    "description": "Developed a new data collection tool for Inlap to optimize their data collection"
+  },
+  {
+    "id": "2024-05-17-ritika-0",
+    "userId": "ritika",
+    "date": "2024-05-17",
+    "projectId": "Out",
+    "durationMins": 480,
+    "description": "Out"
+  }
+]

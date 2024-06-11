@@ -12,6 +12,8 @@ import { getClient, getProject, isValid } from "./test/timeEntryValidator"
  * - An entry with an unknown project tag is not valid
  * - An entry with more than on project tag is not valid
  * - An entry with a valid partial project tag is valid. A partial project tag is all after the ":" character like in "Business: Proposals"
+ * - An entry with only one negative duration or positive duration greater than 12 hours is not valid
+ * - An entry with only one duration information as decimal (2.25, .5) format is valid
  * entry: A text string value (expected to be in the format @clientTag , #project, hours, description) to be parsed and creating a TimeEntry if it's valid
  * return: A TimeEntry object if the parsed text generates a valid TimeEntry and undefined if the text generates a invalid TimeEntry
  * ***/
@@ -21,6 +23,8 @@ import { getClient, getProject, isValid } from "./test/timeEntryValidator"
 const clientTagsRegex = /^@(\w+)/
 // Expects to find a project with a # prefix and with a pattern of "Project: a project description" or "a project description"
 const projectTagsRegex = /^#((\w+):( ?)((\w+)( ?))*|((\w+)( ?))*)/
+// Expects to find a text in the decimal format like 2.15 or .25
+const decimalRegex = /(\d+)?.(\d+)/
 
 export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | undefined {
   if (text.length === 0) return undefined
@@ -28,7 +32,7 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   // and replacing the first whitespace when we have a string like @client, #aProject, A given description
   // so we only get the information we want to
   const tokenStrings = text.split(",").map(t => t.toLowerCase().replace(/^\s/i, ""))
-  const durationMins = 1 // assuming that we will allow for partial entries we set a default duration of 1h
+  let durationMins = 1 // assuming that we will allow for partial entries we set a default duration of 1h
   let index = 0
   let clientTags = 0
   let projectTags = 0
@@ -43,6 +47,11 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     if (projectTagsRegex.test(token)) {
       projectTags++
       projectTagIndex = index
+    }
+
+    if (decimalRegex.test(token)) {
+      const hours = Number(token)
+      durationMins = hours * 60
     }
 
     index++

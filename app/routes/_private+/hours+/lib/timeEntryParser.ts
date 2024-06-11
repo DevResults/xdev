@@ -40,33 +40,10 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   // and replacing the first whitespace when we have a string like @client, #aProject, A given description
   // so we only get the information we want to
   const tokenStrings = text.split(",").map(t => t.toLowerCase().replace(/^\s/i, ""))
-  let durationMins = 1 // assuming that we will allow for partial entries we set a default duration of 1h
-  let index = 0
-  let clientTags = 0
-  let projectTags = 0
-  let clientTagIndex = -1
-  let projectTagIndex = -1
-  for (const token of tokenStrings) {
-    if (clientTagsRegex.test(token)) {
-      clientTags++
-      clientTagIndex = index
-    }
+  // let durationMins = 1
 
-    if (projectTagsRegex.test(token)) {
-      projectTags++
-      projectTagIndex = index
-    }
-
-    if (
-      decimalRegex.test(token) ||
-      hoursMinNumericRegex.test(token) ||
-      hoursMinLiteralRegex.test(token)
-    ) {
-      durationMins = calculateDuration(token)
-    }
-
-    index++
-  }
+  const { clientTags, projectTags, durationTags, clientTagIndex, projectTagIndex, durationMins } =
+    getTimeEntryInfoFromTags(tokenStrings)
 
   let hasError = false
   if (clientTags > 1) {
@@ -106,6 +83,45 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   }
 
   return isValid(timeEntry as TimeEntry) === 1 ? timeEntry : undefined
+}
+
+function getTimeEntryInfoFromTags(tokenStrings: string[]) {
+  // We would like to change this to a valid duration but if it's stay as -1 it means that there is no duration tag
+  let durationMins = -1
+  let index = 0
+  let clientTags = 0
+  let projectTags = 0
+  let durationTags = 0
+  let clientTagIndex = -1
+  let projectTagIndex = -1
+  for (const token of tokenStrings) {
+    if (clientTagsRegex.test(token)) {
+      clientTags++
+      clientTagIndex = index
+    }
+
+    if (projectTagsRegex.test(token.replace(/^\s/i, ""))) {
+      projectTags++
+      projectTagIndex = index
+    }
+
+    if (
+      decimalRegex.test(token) ||
+      hoursMinNumericRegex.test(token) ||
+      hoursMinLiteralRegex.test(token) ||
+      onlyMinLiteralRegex.test(token)
+    ) {
+      durationTags++
+      durationMins = calculateDuration(token)
+    }
+
+    index++
+  }
+
+  // If no duration tags have partial entries (without duration tags) we set a default duration of 1h
+  durationMins = durationMins === -1 ? 1 : durationMins
+
+  return { clientTags, projectTags, durationTags, clientTagIndex, projectTagIndex, durationMins }
 }
 
 function calculateDuration(token: string) {

@@ -436,4 +436,63 @@ describe("timeEntryParser", () => {
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
+
+  test("with a string having only a project tag that matches a valid project should return TimeEntry with that project info", () => {
+    text = "#Out,"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "",
+      date: "",
+      durationMins: 1,
+      projectId: "out",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having a project tag that matches a valid project and duration should return TimeEntry with that project and duration (in min) info", () => {
+    text = "#Out, 1.25"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "",
+      date: "",
+      durationMins: 75,
+      projectId: "out",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having a project tag that matches a valid project a duration and description should return TimeEntry with that project, duration (in min) and description info", () => {
+    text = "#Out, 3.25, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "",
+      date: "",
+      durationMins: 195,
+      projectId: "out",
+      description: "A description",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having only a project tag that matches a valid project but requires a client undefined", () => {
+    text = "#Business: Proposals,"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having only a project tag that matches a valid project and a description should return TimeEntry with that project and description info", () => {
+    text = "#Out, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "",
+      date: "",
+      durationMins: 1,
+      projectId: "out",
+      description: "A description",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
 })

@@ -20,8 +20,8 @@ export const getClient = (clientId: string) => {
   return CLIENTS.find(c => c.code === clientId)
 }
 
-const getProject = (projectId: string) => {
-  return PROJECTS.find(c => c.code === projectId)
+export const getProject = (projectId: string) => {
+  return PROJECTS.find(c => c.code.toLowerCase() === projectId)
 }
 
 export function isValid(entry: TimeEntry) {

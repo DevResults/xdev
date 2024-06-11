@@ -193,4 +193,85 @@ describe("timeEntryParser", () => {
     text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1.01, A description"
     expect(timeEntryParser(text)).toBe(undefined)
   })
+
+  test("with a string having valid client and project tags and with duration in format 1h should return TimeEntry with that client, project and duration (in min) info", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 60,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having valid client and project tags and with duration in format 1h30 should return TimeEntry with that client, project and duration (in min) info", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h30, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 90,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having valid client and project tags and with duration in format 12h01 should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 12h01, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having valid client and project tags and with duration in format -1h should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1h01, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+  test("with a string having valid client and project tags and with duration in format -1h31 should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1h31, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having valid client and project tags and with duration in format :45 should return TimeEntry with that client, project and duration (in min) info", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, :45, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 45,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having valid client and project tags and with duration in format 2:15 should return TimeEntry with that client, project and duration (in min) info", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 2:15, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 135,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having valid client and project tags and duration of 12:01 should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 12:01, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having valid client and project tags and with duration in format -1:45 should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1:45, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string having valid client and project tags and with duration in format -:45 should return undefined", () => {
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -:45, A description"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
 })

@@ -1,5 +1,5 @@
 import { type TimeEntry, type Client, type Project } from "types/types"
-import { getClient, getProject, isValid } from "./test/timeEntryValidator"
+import { getClient, getProject, isValid } from "./timeEntryValidator"
 
 /***
  * Function timeEntryParser

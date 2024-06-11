@@ -1,6 +1,6 @@
 import { type TimeEntry } from "types/types"
-import { CLIENTS } from "../../../../../data/clients"
-import { PROJECTS } from "../../../../../data/projects"
+import { CLIENTS } from "../../../../data/clients"
+import { PROJECTS } from "../../../../data/projects"
 
 const DURATION_12_HOURS = 12 * 60
 /***

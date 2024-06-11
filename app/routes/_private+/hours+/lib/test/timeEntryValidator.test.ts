@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import { type TimeEntry, type Timestamp } from "types/types"
-import { isValid } from "./timeEntryValidator"
+import { isValid } from "../timeEntryValidator"
 
 describe("timeEntryValidator", () => {
   const timestamp: Timestamp = Date.now() as Timestamp

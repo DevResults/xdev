@@ -40,11 +40,32 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   // Split the text string by ',', set all text to lower case because the comparisons will be case-insensitive
   // and replacing the first whitespace when we have a string like @client, #aProject, A given description
   // so we only get the information we want to
-  const tokenStrings = text.split(",").map(t => t.toLowerCase().replace(/^\s/i, ""))
+  const tokenStrings = text.split(",").map(t => {
+    const tWithoutBegginingWhiteSpace = t.replace(/^\s/i, "")
+
+    return (
+        clientTagsRegex.test(tWithoutBegginingWhiteSpace) ||
+          projectTagsRegex.test(tWithoutBegginingWhiteSpace) ||
+          decimalRegex.test(tWithoutBegginingWhiteSpace) ||
+          hoursMinNumericRegex.test(tWithoutBegginingWhiteSpace) ||
+          hoursMinLiteralRegex.test(tWithoutBegginingWhiteSpace) ||
+          onlyMinLiteralRegex.test(tWithoutBegginingWhiteSpace)
+      ) ?
+        tWithoutBegginingWhiteSpace.toLowerCase()
+      : tWithoutBegginingWhiteSpace
+  })
   // let durationMins = 1
 
-  const { clientTags, projectTags, durationTags, clientTagIndex, projectTagIndex, durationMins } =
-    getTimeEntryInfoFromTags(tokenStrings)
+  const {
+    clientTags,
+    projectTags,
+    durationTags,
+    clientTagIndex,
+    projectTagIndex,
+    durationMins,
+    hasDescription,
+    description,
+  } = getTimeEntryInfoFromTags(tokenStrings)
 
   let hasError = false
   if (clientTags > 1) {
@@ -59,7 +80,7 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     hasError = true
   }
 
-  if (tokenStrings.length === 1 || hasError) return undefined
+  if (tokenStrings.length === 1 || tokenStrings.length > 4 || hasError) return undefined
 
   let client: Omit<Client, "timestamp"> | undefined
   // Removing the @ of the clientTag before checking if the client exists
@@ -87,6 +108,8 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     projectId: projectTags === 1 ? project!.code.toLowerCase() : "",
   }
 
+  if (hasDescription) timeEntry.description = description
+
   return isValid(timeEntry as TimeEntry) === 1 ? timeEntry : undefined
 }
 
@@ -99,18 +122,16 @@ function getTimeEntryInfoFromTags(tokenStrings: string[]) {
   let durationTags = 0
   let clientTagIndex = -1
   let projectTagIndex = -1
+  let description = ""
+  let hasDescription = false
   for (const token of tokenStrings) {
     if (clientTagsRegex.test(token)) {
       clientTags++
       clientTagIndex = index
-    }
-
-    if (projectTagsRegex.test(token.replace(/^\s/i, ""))) {
+    } else if (projectTagsRegex.test(token.replace(/^\s/i, ""))) {
       projectTags++
       projectTagIndex = index
-    }
-
-    if (
+    } else if (
       decimalRegex.test(token) ||
       hoursMinNumericRegex.test(token) ||
       hoursMinLiteralRegex.test(token) ||
@@ -118,6 +139,9 @@ function getTimeEntryInfoFromTags(tokenStrings: string[]) {
     ) {
       durationTags++
       durationMins = calculateDuration(token)
+    } else if (token.length > 0) {
+      hasDescription = true
+      description = token
     }
 
     index++
@@ -126,7 +150,16 @@ function getTimeEntryInfoFromTags(tokenStrings: string[]) {
   // If no duration tags have partial entries (without duration tags) we set a default duration of 1h
   durationMins = durationMins === -1 ? 1 : durationMins
 
-  return { clientTags, projectTags, durationTags, clientTagIndex, projectTagIndex, durationMins }
+  return {
+    clientTags,
+    projectTags,
+    durationTags,
+    clientTagIndex,
+    projectTagIndex,
+    durationMins,
+    hasDescription,
+    description,
+  }
 }
 
 function calculateDuration(token: string) {

@@ -28,7 +28,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having only a client tag that matches a valid client should return TimeEntry with that client info", () => {
-    text = "@inl, A description"
+    text = "@inl,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -41,7 +41,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having only a client tag in CAPITAL that matches a valid client should return TimeEntry with that client info", () => {
-    text = "@INL, A description"
+    text = "@INL,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -54,7 +54,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having only a client tag in any string format that matches a valid client should return TimeEntry with that client info", () => {
-    text = "@GlobAlWateRPArtnerShip, A description"
+    text = "@GlobAlWateRPArtnerShip,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -82,7 +82,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having a valid client tag and project tag should return TimeEntry with that client and project info", () => {
-    text = "@inl, #Business: Proposals, A description"
+    text = "@inl, #Business: Proposals,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -95,7 +95,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having a valid client tag or project tag in CAPITAL should return TimeEntry with that client and project info", () => {
-    text = "@INL, #BUSINESS: PROPOSALS, A description"
+    text = "@INL, #BUSINESS: PROPOSALS,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -108,7 +108,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having a client tag and project tags in any string format that matches a valid client and project should return TimeEntry with that client and project info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -121,7 +121,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having a valid client tag and a valid partial project tag should return TimeEntry with that client and project info", () => {
-    text = "@inl, #Proposals, A description"
+    text = "@inl, #Proposals,"
     const timeEntry = {
       id: "",
       userId: "",
@@ -134,7 +134,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having a valid client tag and a valid partial project tag both in CAPITAL should return TimeEntry with that client and project info", () => {
-    text = "@INL, #PROPOSALS, A description"
+    text = "@INL, #PROPOSALS, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -146,7 +146,7 @@ describe("timeEntryParser", () => {
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
   test("with a string having a client tag and a valid partial project tag in any string format that matches a valid client and project should return TimeEntry with that client and project info", () => {
-    text = "@GlobAlWateRPArtnerShip, #PrOpOsAlS, A description"
+    text = "@GlobAlWateRPArtnerShip, #PrOpOsAlS, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -159,7 +159,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 1.15 should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1.15, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1.15, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -172,7 +172,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format .25 should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, .25, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, .25, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -195,7 +195,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 1h should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -208,7 +208,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 1h30 should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h30, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 1h30, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -235,7 +235,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format :45 should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, :45, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, :45, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -248,7 +248,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 2:15 should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 2:15, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 2:15 "
     const timeEntry = {
       id: "",
       userId: "",
@@ -276,7 +276,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 55min should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 55min, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 55min "
     const timeEntry = {
       id: "",
       userId: "",
@@ -289,7 +289,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 95MIN should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 95MIN, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 95MIN, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -302,7 +302,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 105mIn should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 105mIn, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 105mIn "
     const timeEntry = {
       id: "",
       userId: "",
@@ -320,7 +320,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 240m should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 240m, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 240m, "
     const timeEntry = {
       id: "",
       userId: "",
@@ -333,7 +333,7 @@ describe("timeEntryParser", () => {
   })
 
   test("with a string having valid client and project tags and with duration in format 360M should return TimeEntry with that client, project and duration (in min) info", () => {
-    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 360M, A description"
+    text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 360M, "
     const timeEntry = {
       id: "",
       userId: "",

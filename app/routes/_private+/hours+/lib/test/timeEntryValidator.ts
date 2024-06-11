@@ -21,7 +21,12 @@ export const getClient = (clientId: string) => {
 }
 
 export const getProject = (projectId: string) => {
-  return PROJECTS.find(c => c.code.toLowerCase() === projectId)
+  return PROJECTS.find(
+    c =>
+      c.code.toLowerCase() === projectId ||
+      (c.code.split(":").length > 1 &&
+        c.code.split(":")[1].replace(/^\s/i, "").toLowerCase() === projectId),
+  )
 }
 
 export function isValid(entry: TimeEntry) {

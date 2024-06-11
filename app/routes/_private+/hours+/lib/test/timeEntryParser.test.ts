@@ -119,4 +119,42 @@ describe("timeEntryParser", () => {
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
+
+  test("with a string having a valid client tag and a valid partial project tag should return TimeEntry with that client and project info", () => {
+    text = "@inl, #Proposals, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "inl",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+
+  test("with a string having a valid client tag and a valid partial project tag both in CAPITAL should return TimeEntry with that client and project info", () => {
+    text = "@INL, #PROPOSALS, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "inl",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
+  test("with a string having a client tag and a valid partial project tag in any string format that matches a valid client and project should return TimeEntry with that client and project info", () => {
+    text = "@GlobAlWateRPArtnerShip, #PrOpOsAlS, A description"
+    const timeEntry = {
+      id: "",
+      userId: "",
+      clientId: "globalwaterpartnership",
+      date: "",
+      durationMins: 1,
+      projectId: "business: proposals",
+    }
+    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+  })
 })

@@ -11,6 +11,7 @@ import { getClient, getProject, isValid } from "./test/timeEntryValidator"
  * - An entry with an empty project tag is not valid
  * - An entry with an unknown project tag is not valid
  * - An entry with more than on project tag is not valid
+ * - An entry with a valid partial project tag is valid. A partial project tag is all after the ":" character like in "Business: Proposals"
  * entry: A text string value (expected to be in the format @clientTag , #project, hours, description) to be parsed and creating a TimeEntry if it's valid
  * return: A TimeEntry object if the parsed text generates a valid TimeEntry and undefined if the text generates a invalid TimeEntry
  * ***/

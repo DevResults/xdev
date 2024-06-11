@@ -32,7 +32,7 @@ export const getProject = (projectId: string) => {
 export function isValid(entry: TimeEntry) {
   let valid = -1
   if (entry.projectId) {
-    const currentProject = getProject(entry.projectId)
+    const currentProject = getProject(entry.projectId.toLowerCase())
     if (currentProject) {
       if (currentProject.requiresClient) {
         if (entry.clientId) {

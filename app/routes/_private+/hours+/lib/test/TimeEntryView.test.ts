@@ -13,4 +13,48 @@ describe("TimeEntryView", () => {
 
     expect(actual.entries()).toHaveLength(127)
   })
+
+  test("byUser", () => {
+    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const actual = view.byUser("herb")
+
+    expect(actual.entries()).toHaveLength(136)
+  })
+
+  test("byYear", () => {
+    const sampleData: TimeEntry[] = [
+      {
+        id: "2023-05-17-leslie-0",
+        userId: "leslie",
+        date: "2023-05-17",
+        projectId: "Tech wealth: Bug fixin",
+        durationMins: 160,
+      },
+      {
+        id: "2023-05-17-leslie-1",
+        userId: "leslie",
+        date: "2023-05-17",
+        projectId: "Support: Setup",
+        durationMins: 160,
+      },
+      {
+        id: "2024-05-17-leslie-2",
+        userId: "leslie",
+        date: "2024-05-17",
+        projectId: "Support: Ongoing",
+        durationMins: 160,
+      },
+      {
+        id: "2024-05-17-leslie-3",
+        userId: "leslie",
+        date: "2024-05-17",
+        projectId: "Support: Ongoing",
+        durationMins: 160,
+      },
+    ]
+    const view = new TimeEntryView(sampleData)
+    const actual = view.byYear(2023)
+
+    expect(actual.entries()).toHaveLength(2)
+  })
 })

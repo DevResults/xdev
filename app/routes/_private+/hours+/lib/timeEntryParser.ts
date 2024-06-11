@@ -15,6 +15,7 @@ import { getClient, getProject, isValid } from "./test/timeEntryValidator"
  * - An entry with only one negative duration or positive duration greater than 12 hours is not valid
  * - An entry with only one duration information as decimal (2.25, .5) format is valid
  * - An entry with only one duration information as hours:minutes (2:15, :30 or 1h, 1h30) is valid
+ * - An entry with only one duration information as min (90m, 30min) is valid
  * entry: A text string value (expected to be in the format @clientTag , #project, hours, description) to be parsed and creating a TimeEntry if it's valid
  * return: A TimeEntry object if the parsed text generates a valid TimeEntry and undefined if the text generates a invalid TimeEntry
  * ***/
@@ -30,6 +31,8 @@ const decimalRegex = /(\d+)?.(\d+)/
 const hoursMinNumericRegex = /(\d+)?:(\d+)/
 // Expects to find a duration text in the format like 1h45 or 1h
 const hoursMinLiteralRegex = /(\d+)h(\d+)|(\d+)h/
+// Expects to find a duration text in the format like 45min or 15m
+const onlyMinLiteralRegex = /(\d+)min|m/
 
 export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | undefined {
   if (text.length === 0) return undefined
@@ -134,6 +137,12 @@ function calculateDuration(token: string) {
     }
 
     durationMins = duration
+  } else if (onlyMinLiteralRegex.test(token)) {
+    const minText = token.replace("min", "").replace("m", "")
+
+    const min = Number(minText)
+
+    durationMins = min - Math.floor(min) === 0 ? min : 0
   } else if (decimalRegex.test(token)) {
     const hours = Number(token)
     durationMins = hours * 60

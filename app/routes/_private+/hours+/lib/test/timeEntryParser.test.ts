@@ -12,6 +12,11 @@ describe("timeEntryParser", () => {
     expect(timeEntryParser(text)).toBe(undefined)
   })
 
+  test("with a string having an empty client tag should return undefined", () => {
+    text = "@,"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
   test("with a string having two client tags should return undefined", () => {
     text = "@someclient, @anotherclient"
     expect(timeEntryParser(text)).toBe(undefined)

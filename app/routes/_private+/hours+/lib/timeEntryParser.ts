@@ -10,12 +10,13 @@ import { getClient, getProject, isValid } from "./test/timeEntryValidator"
  * - An entry with more than one client tag is not valid
  * - An entry with an empty project tag is not valid
  * - An entry with an unknown project tag is not valid
- * - An entry with more than on project tag is not valid
+ * - An entry with more than one project tag is not valid
  * - An entry with a valid partial project tag is valid. A partial project tag is all after the ":" character like in "Business: Proposals"
  * - An entry with only one negative duration or positive duration greater than 12 hours is not valid
  * - An entry with only one duration information as decimal (2.25, .5) format is valid
  * - An entry with only one duration information as hours:minutes (2:15, :30 or 1h, 1h30) is valid
  * - An entry with only one duration information as min (90m, 30min) is valid
+ * - An entry with more than one duration tag or with invalid duration pattern is not valid
  * entry: A text string value (expected to be in the format @clientTag , #project, hours, description) to be parsed and creating a TimeEntry if it's valid
  * return: A TimeEntry object if the parsed text generates a valid TimeEntry and undefined if the text generates a invalid TimeEntry
  * ***/
@@ -51,6 +52,10 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   }
 
   if (projectTags > 1) {
+    hasError = true
+  }
+
+  if (durationTags > 1 || durationMins === -1) {
     hasError = true
   }
 

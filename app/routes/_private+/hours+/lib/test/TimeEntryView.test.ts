@@ -66,4 +66,23 @@ describe("TimeEntryView", () => {
     expect(actual[0].toString()).toEqual("2024-04-07")
     expect(actual[5].toString()).toEqual("2024-05-12")
   })
+
+  test("fluent queries", () => {
+    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const sundays = view.getSundays()
+
+    const week1 = view.byWeek(sundays[0].toString())
+    const herbWeek1Entries = week1.byUser("herb").entries()
+    const leslie1Entries = week1.byUser("leslie").entries()
+
+    expect(herbWeek1Entries).toHaveLength(18)
+    expect(leslie1Entries).toHaveLength(21)
+
+    const week2 = view.byWeek(sundays[1].toString())
+    const herbWeek2Entries = week2.byUser("herb").entries()
+    const leslie2Entries = week2.byUser("leslie").entries()
+
+    expect(herbWeek2Entries).toHaveLength(19)
+    expect(leslie2Entries).toHaveLength(24)
+  })
 })

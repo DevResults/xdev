@@ -40,4 +40,10 @@ export class TimeEntryView {
   entries() {
     return this.records
   }
+
+  /** Returns a sorted list of distinct Sundays within the current entries in `LocalDate` format */
+  getSundays() {
+    const sundays = new Set(this.records.map(d => getSunday(LocalDate.parse(d.date)).toString()))
+    return [...sundays].map(d => LocalDate.parse(d)).sort((a, b) => a.compareTo(b))
+  }
 }

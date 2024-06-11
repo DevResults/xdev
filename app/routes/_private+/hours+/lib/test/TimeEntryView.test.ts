@@ -57,4 +57,13 @@ describe("TimeEntryView", () => {
 
     expect(actual.entries()).toHaveLength(2)
   })
+
+  test("getSundays", () => {
+    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const actual = view.getSundays()
+
+    expect(actual).toHaveLength(6)
+    expect(actual[0].toString()).toEqual("2024-04-07")
+    expect(actual[5].toString()).toEqual("2024-05-12")
+  })
 })

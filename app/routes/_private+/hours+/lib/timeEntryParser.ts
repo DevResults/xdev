@@ -1,5 +1,7 @@
 import { type TimeEntry, type Client, type Project } from "types/types"
-import { getClient, getProject, isValid } from "./timeEntryValidator"
+import { CLIENTS } from "data/clients"
+import { PROJECTS } from "data/projects"
+import { isValid } from "./timeEntryValidator"
 
 /***
  * Function timeEntryParser
@@ -36,6 +38,20 @@ const hoursMinLiteralRegex = /(\d+)h(\d+)|(\d+)h/
 const onlyMinLiteralRegex = /(\d+)min|m/
 
 export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | undefined {
+  const { clients, projects } = { clients: CLIENTS, projects: PROJECTS }
+  const getClient = (clientId: string) => {
+    return clients.find(c => c.code === clientId)
+  }
+
+  const getProject = (projectId: string) => {
+    return projects.find(
+      c =>
+        c.code.toLowerCase() === projectId ||
+        (c.code.split(":").length > 1 &&
+          c.code.split(":")[1].replace(/^\s/i, "").toLowerCase() === projectId),
+    )
+  }
+
   if (text.length === 0) return undefined
   // Split the text string by ',', set all text to lower case because the comparisons will be case-insensitive
   // and replacing the first whitespace when we have a string like @client, #aProject, A given description
@@ -110,7 +126,7 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
 
   if (hasDescription) timeEntry.description = description
 
-  return isValid(timeEntry as TimeEntry) === 1 ? timeEntry : undefined
+  return isValid(timeEntry as TimeEntry, { clients, projects }) === 1 ? timeEntry : undefined
 }
 
 function getTimeEntryInfoFromTags(tokenStrings: string[]) {

@@ -19,7 +19,7 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "xyz",
+      projectId: "1234",
       clientId: undefined,
       timestamp,
     }
@@ -32,7 +32,7 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Overhead",
+      projectId: "0003",
       clientId: undefined,
       timestamp,
     }
@@ -45,7 +45,7 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Support: Setup",
+      projectId: "0006",
       clientId: undefined,
       timestamp,
     }
@@ -58,8 +58,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Support: Setup",
-      clientId: "xyz",
+      projectId: "0006",
+      clientId: "1234",
       timestamp,
     }
 
@@ -73,8 +73,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Support: Setup",
-      clientId: "aba",
+      projectId: "0006",
+      clientId: "0001",
       timestamp,
     }
 
@@ -87,8 +87,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Support: Setup",
-      clientId: "xyz",
+      projectId: "0006",
+      clientId: "1234",
       timestamp,
     }
 
@@ -101,8 +101,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 15,
-      projectId: "Support: Setup",
-      clientId: "aba",
+      projectId: "0006",
+      clientId: "0001",
       timestamp,
     }
 
@@ -115,8 +115,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: -1,
-      projectId: "Overhead",
-      clientId: "aba",
+      projectId: "0003",
+      clientId: "0001",
       timestamp,
     }
     expect(isValid(entry, context)).toBe(-1)
@@ -128,8 +128,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 13 * 60,
-      projectId: "Overhead",
-      clientId: "aba",
+      projectId: "0003",
+      clientId: "0001",
       timestamp,
     }
     expect(isValid(entry, context)).toBe(-1)
@@ -141,8 +141,8 @@ describe("timeEntryValidator", () => {
       userId,
       date,
       durationMins: 0,
-      projectId: "Overhead",
-      clientId: "aba",
+      projectId: "0003",
+      clientId: "0001",
       timestamp,
     }
     expect(isValid(entry, context)).toBe(0)

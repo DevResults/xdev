@@ -1,4 +1,5 @@
 import { type Client, type Project, type TimeEntry } from "types/types"
+import { ValidationError } from "types/ValidationResult"
 
 const DURATION_12_HOURS = 12 * 60
 
@@ -18,11 +19,11 @@ const DURATION_12_HOURS = 12 * 60
 export function isValid(entry: TimeEntry, context: Context) {
   const { clients, projects } = context
   const getClient = (clientId: string) => {
-    return clients.find(c => c.code === clientId)
+    return clients.find(c => c.id === clientId)
   }
 
   const getProject = (projectId: string) => {
-    return projects.find(c => c.code === projectId)
+    return projects.find(c => c.id === projectId)
   }
 
   let valid = -1
@@ -65,4 +66,8 @@ export function isValid(entry: TimeEntry, context: Context) {
 type Context = {
   clients: Array<Omit<Client, "timestamp">>
   projects: Array<Omit<Project, "timestamp">>
+}
+
+export class TimeEntryValidator extends ValidationError {
+  public type = "Time entry validation error"
 }

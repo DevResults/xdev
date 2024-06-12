@@ -33,15 +33,34 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
-
-    /* Allow clipboard acces */
-    permissions: ["clipboard-read", "clipboard-write"],
   },
 
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        permissions: ["clipboard-read", "clipboard-write"],
+      },
+    },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        launchOptions: {
+          firefoxUserPrefs: {
+            "dom.events.asyncClipboard.readText": true,
+            "dom.events.testing.asyncClipboard": true,
+          },
+        },
+        permissions: [],
+      },
+    },
+    { name: "webkit", use: { ...devices["Desktop Safari"], permissions: [] } },
+    {
+      name: "edge",
+      use: { ...devices["Desktop Edge"], permissions: ["clipboard-read", "clipboard-write"] },
+    },
   ],
 
   webServer:

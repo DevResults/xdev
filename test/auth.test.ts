@@ -97,3 +97,32 @@ test("can't use a revoked invitation to join as member", async ({ context }) => 
   await ritika.joinAsMember("ritika", invitationCode)
   await ritika.expect.toBeLoggedOut()
 })
+
+test("can join in a second browser instance with a device code invitation", async ({ context }) => {
+  const chromiumBrowser = await newBrowser(context)
+  await chromiumBrowser.createTeam("herb", "DevResults")
+  await chromiumBrowser.navigateTo("Settings")
+
+  const deviceCodeInvitation = await chromiumBrowser.createDeviceInvitation()
+
+  const devicesListBrowser1 = await chromiumBrowser.devices()
+  let deviceCount = await devicesListBrowser1.count()
+
+  test.expect(deviceCount).toBe(1)
+
+  // Spinning up a second browser instance (an incognito window)
+  const chromiumBrowserContext2 = await context.browser()!.newContext()
+  const chromiumBrowser2 = await newBrowser(chromiumBrowserContext2)
+  await chromiumBrowser2.linkDevice("herb", deviceCodeInvitation)
+  await chromiumBrowser2.expect.toBeLoggedIn("Herb Caudill")
+  await chromiumBrowser2.navigateTo("Settings")
+
+  // verify device count on new device
+  const devicesListBrowser2 = await chromiumBrowser2.devices()
+  deviceCount = await devicesListBrowser2.count()
+  test.expect(deviceCount).toBe(2)
+
+  // verify device count has increased on original device
+  deviceCount = await devicesListBrowser1.count()
+  test.expect(deviceCount).toBe(2)
+})

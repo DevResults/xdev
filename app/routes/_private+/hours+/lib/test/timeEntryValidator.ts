@@ -1,5 +1,9 @@
 import { type Client, type Project, type TimeEntry } from "types/types"
-import { ValidationError } from "types/ValidationResult"
+import {
+  TimeEntryValidatorErrors,
+  ValidationError,
+  type ValidationResult,
+} from "types/ValidationResult"
 
 const DURATION_12_HOURS = 12 * 60
 
@@ -14,9 +18,9 @@ const DURATION_12_HOURS = 12 * 60
  * - An entry with an empty or zero duration is not valid
  * - An entry tagged with a project that has requireClient:true and no client tag is not valid
  * entry: A TimeEntry entity to be validated
- * return: -1 (invalid), 0 (invalid, because it is incomplete), 1 (valid)
+ * return: An entry of type {@link ValidationResult} with validation result information
  * ***/
-export function isValid(entry: TimeEntry, context: Context) {
+export function isValid(entry: TimeEntry, context: Context): ValidationResult {
   const { clients, projects } = context
   const getClient = (clientId: string) => {
     return clients.find(c => c.id === clientId)
@@ -26,41 +30,63 @@ export function isValid(entry: TimeEntry, context: Context) {
     return projects.find(c => c.id === projectId)
   }
 
-  let valid = -1
+  let isValid = false
+  let errorMessage = ""
   if (entry.projectId) {
     const currentProject = getProject(entry.projectId)
     if (currentProject) {
       if (currentProject.requiresClient) {
         if (entry.clientId) {
           const currentClient = getClient(entry.clientId)
-          valid = currentClient ? 1 : -1
+          isValid = Boolean(currentClient)
+          errorMessage = isValid ? "" : TimeEntryValidatorErrors.CLIENT_NOT_FOUND
         } else {
-          valid = -1
+          isValid = false
+          errorMessage = TimeEntryValidatorErrors.PROJECT_REQUIRES_CLIENT_BUT_NO_CLIENT_PROVIDED
         }
       } else {
-        valid = 1
+        isValid = true
       }
+    } else {
+      isValid = false
+      errorMessage = TimeEntryValidatorErrors.PROJECT_NOT_FOUND
     }
   } else if (entry.clientId) {
     const currentClient = getClient(entry.clientId)
     if (currentClient) {
-      valid = 1
+      isValid = true
+    } else {
+      isValid = false
+      errorMessage = TimeEntryValidatorErrors.CLIENT_NOT_FOUND
     }
   }
 
   // We only check the duration in case other checks are looking good
   // because for now duration can't be null on TimeEntry
-  if (valid === 1) {
+  if (isValid) {
     if (entry.durationMins === 0) {
-      valid = 0
+      isValid = false
+      errorMessage = TimeEntryValidatorErrors.DURATION_IS_ZERO
     } else if (entry.durationMins > 0 && entry.durationMins <= DURATION_12_HOURS) {
-      valid = 1
+      isValid = true
+    } else if (entry.durationMins < 0) {
+      isValid = false
+      errorMessage = TimeEntryValidatorErrors.DURATION_IS_NEGATIVE
     } else {
-      valid = -1
+      isValid = false
+      errorMessage = TimeEntryValidatorErrors.DURATION_OVER_12_H
     }
   }
 
-  return valid
+  const result: ValidationResult =
+    isValid ?
+      { isValid }
+    : {
+        isValid,
+        error: new TimeEntryValidatorError(errorMessage),
+      }
+
+  return result
 }
 
 type Context = {

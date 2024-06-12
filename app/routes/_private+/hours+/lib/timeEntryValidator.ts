@@ -22,7 +22,12 @@ export function isValid(entry: TimeEntry, context: Context) {
   }
 
   const getProject = (projectId: string) => {
-    return projects.find(c => c.code === projectId)
+    return projects.find(
+      c =>
+        c.code.toLowerCase() === projectId ||
+        (c.code.split(":").length > 1 &&
+          c.code.split(":")[1].replace(/^\s/i, "").toLowerCase() === projectId),
+    )
   }
 
   let valid = -1

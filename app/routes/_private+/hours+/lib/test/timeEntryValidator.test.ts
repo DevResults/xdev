@@ -2,7 +2,7 @@ import { type TimeEntry, type Timestamp } from "types/types"
 import { describe, expect, test } from "vitest"
 import { CLIENTS } from "data/clients"
 import { PROJECTS } from "data/projects"
-import { isValid } from "./timeEntryValidator"
+import { isValid } from "../timeEntryValidator"
 
 const context = { clients: CLIENTS, projects: PROJECTS }
 

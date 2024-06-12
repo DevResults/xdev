@@ -12,7 +12,7 @@ export const Devices = ({ ownDevice, devices = [] }: Props) => {
       <div className="flex flex-row items-center">
         <h2 className="flex-1">Devices</h2>
         <Button asChild intent="primary">
-          <Link to="/settings/invite">Link another device</Link>
+          <Link to="/settings/devices/invite">Link another device</Link>
         </Button>
       </div>
       <div

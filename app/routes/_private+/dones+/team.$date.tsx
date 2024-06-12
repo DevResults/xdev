@@ -25,8 +25,21 @@ export default function TeamDones() {
   }, {})
 
   return (
-    <>
-      <div className="gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-5">
+    <div className="flex flex-col gap-2 p-4">
+      <div className="flex flex-row items-center gap-2">
+        <h2 className="flex-1"></h2>
+        <div className="absolute right-0 top-0 flex gap-2 p-3">
+          {/* TODO hide these buttons after launch */}
+          <Button asChild intent="neutral" size="xs">
+            <Link to="import">Import</Link>
+          </Button>
+          <Button asChild intent="neutral" size="xs">
+            <Link to="generate">Generate</Link>
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex grow flex-col gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-5">
         {contacts.map(contact => (
           <Card key={contact.userId}>
             <CardHeader>
@@ -48,12 +61,6 @@ export default function TeamDones() {
         ))}
       </div>
       <Outlet />
-      <Button asChild intent="primary" size="xs">
-        <Link to="import">Import Dones</Link>
-      </Button>
-      <Button asChild intent="primary" size="xs">
-        <Link to="generate">Generate Dones</Link>
-      </Button>
-    </>
+    </div>
   )
 }

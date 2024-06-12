@@ -9,7 +9,7 @@ import {
 } from "@ui/dialog"
 import { useEffect, useState } from "react"
 import QRCode from "react-qr-code"
-import { CopyCode } from "../../team+/ui/CopyCode"
+import { CopyCode } from "ui/CopyCode"
 
 export function InviteDeviceDialog({ onClose, invitationCode, defaultOpen = false }: Props) {
   const [isOpen, setIsOpen] = useState(defaultOpen)

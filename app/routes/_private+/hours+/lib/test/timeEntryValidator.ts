@@ -68,6 +68,6 @@ type Context = {
   projects: Array<Omit<Project, "timestamp">>
 }
 
-export class TimeEntryValidator extends ValidationError {
+export class TimeEntryValidatorError extends ValidationError {
   public type = "Time entry validation error"
 }

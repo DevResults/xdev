@@ -1,9 +1,9 @@
 import { LocalDate } from "@js-joda/core"
 import { CLIENTS } from "data/clients"
 import { PROJECTS } from "data/projects"
+import { isInvalidResult } from "types/ValidationResult"
 import { type TimeEntry, type Timestamp } from "types/types"
-import { TimeEntryValidatorErrors, type InvalidResult } from "types/ValidationResult"
-import { describe, expect, test } from "vitest"
+import { assert, describe, expect, test } from "vitest"
 import { isValid } from "../timeEntryValidator"
 
 const context = { clients: CLIENTS, projects: PROJECTS }
@@ -25,10 +25,8 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.PROJECT_NOT_FOUND,
-    )
+    assert(isInvalidResult(validationResult))
+    expect(validationResult.error.message).toBe("PROJECT_NOT_FOUND")
   })
 
   test("with a valid project return isValid  true", () => {
@@ -56,10 +54,9 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.PROJECT_REQUIRES_CLIENT_BUT_NO_CLIENT_PROVIDED,
-    )
+
+    assert(isInvalidResult(validationResult))
+    expect(validationResult.error.message).toBe("CLIENT_REQUIRED_FOR_PROJECT")
   })
 
   test("with a valid project that requires client but invalid clientId return isValid false", () => {
@@ -73,10 +70,8 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.CLIENT_NOT_FOUND,
-    )
+    assert(isInvalidResult(validationResult))
+    expect(validationResult.error.message).toBe("CLIENT_NOT_FOUND")
   })
 
   test("with a valid project that requires client and with valid clientId return isValid true", () => {
@@ -105,10 +100,9 @@ describe("timeEntryValidator", () => {
     }
 
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.CLIENT_NOT_FOUND,
-    )
+    assert(isInvalidResult(validationResult))
+
+    expect(validationResult.error.message).toBe("CLIENT_NOT_FOUND")
   })
 
   test("with a valid client return isValid true", () => {
@@ -137,10 +131,9 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.DURATION_IS_NEGATIVE,
-    )
+    assert(isInvalidResult(validationResult))
+
+    expect(validationResult.error.message).toBe("DURATION_IS_NEGATIVE")
   })
 
   test("with a duration over 12 hours return isValid false", () => {
@@ -154,10 +147,9 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.DURATION_OVER_12_H,
-    )
+    assert(isInvalidResult(validationResult))
+
+    expect(validationResult.error.message).toBe("DURATION_TOO_LARGE")
   })
 
   test("with a duration of 0 return isValid false", () => {
@@ -171,9 +163,8 @@ describe("timeEntryValidator", () => {
       timestamp,
     }
     const validationResult = isValid(entry, context)
-    expect(validationResult.isValid).toBe(false)
-    expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.DURATION_IS_ZERO,
-    )
+    assert(isInvalidResult(validationResult))
+
+    expect(validationResult.error.message).toBe("DURATION_IS_ZERO")
   })
 })

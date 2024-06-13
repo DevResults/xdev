@@ -1,17 +1,23 @@
-import { useTeam } from "hooks/useTeam"
+import { useRedirect } from "hooks/useRedirect"
 import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
-import { Devices } from "./ui/Devices"
+import { PageLayout } from "ui/layouts/PageLayout"
 
 export default function Settings() {
-  const { device, devices } = useTeam()
+  useRedirect({ from: "/settings", to: "/settings/profile" })
   return (
-    <>
-      <SecondaryNav heading="Settings" items={[]} />
-      <div className="px-2">
-        <Devices ownDevice={device} devices={devices} />
-        <Outlet />
-      </div>
-    </>
+    <PageLayout
+      nav={
+        <SecondaryNav
+          heading="Settings"
+          items={[
+            { to: "/settings/profile", label: "Profile" },
+            { to: "/settings/devices", label: "Devices" },
+          ]}
+        />
+      }
+    >
+      <Outlet />
+    </PageLayout>
   )
 }

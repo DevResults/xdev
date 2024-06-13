@@ -43,6 +43,7 @@ test("is populated with DevResults team", async ({ context }) => {
   await herb.createTeam("herb", "DevResults")
   await herb.expect.toBeLoggedIn("Herb")
   await herb.navigateTo("Team")
+  await herb.navigateTo("Members")
   await herb.expect.toSeeContact("Herb Caudill")
   await herb.expect.toSeeContact("Ritika Bhasker")
   await herb.expect.toSeeContact("Fred Pinto")
@@ -101,7 +102,6 @@ test("can't use a revoked invitation to join as member", async ({ context }) => 
 test("can join in a second browser instance with a device code invitation", async ({ context }) => {
   const chromiumBrowser = await newBrowser(context)
   await chromiumBrowser.createTeam("herb", "DevResults")
-  await chromiumBrowser.navigateTo("Settings")
 
   const deviceCodeInvitation = await chromiumBrowser.createDeviceInvitation()
 
@@ -116,6 +116,7 @@ test("can join in a second browser instance with a device code invitation", asyn
   await chromiumBrowser2.linkDevice("herb", deviceCodeInvitation)
   await chromiumBrowser2.expect.toBeLoggedIn("Herb Caudill")
   await chromiumBrowser2.navigateTo("Settings")
+  await chromiumBrowser2.navigateTo("Devices")
 
   // verify device count on new device
   const devicesListBrowser2 = await chromiumBrowser2.devices()

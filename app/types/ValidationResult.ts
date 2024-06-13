@@ -1,30 +1,31 @@
-export type ValidationResult = ValidResult | InvalidResult
+type ErrorPayload = Record<string, any>
 
-export type InvalidResult = {
+export type ValidationResult<D extends ErrorPayload> = ValidResult | InvalidResult<D>
+
+export type InvalidResult<D extends ErrorPayload> = {
   isValid: false
-  error: ValidationError
+  error: ValidationError<D>
 }
 
-export type ValidResult = {
-  isValid: true
-}
+export const VALID = { isValid: true }
 
-export abstract class ValidationError<D = Record<string, any>> extends Error {
-  public details?: D
+export type ValidResult = typeof VALID
+
+export abstract class ValidationError<D extends ErrorPayload, K extends keyof D = keyof D> {
   public abstract type: string
 
-  constructor(message: string, details?: D) {
-    super()
+  constructor(
+    public message: K,
+    public details?: D[K],
+  ) {
     this.message = message
     this.details = details
   }
 }
 
-export enum TimeEntryValidatorErrors {
-  PROJECT_NOT_FOUND = "Project not found",
-  CLIENT_NOT_FOUND = "Client not found",
-  PROJECT_REQUIRES_CLIENT_BUT_NO_CLIENT_PROVIDED = "Project requires client but no client provided",
-  DURATION_IS_ZERO = "Duration is 0. Please update it to be a valid amount of time",
-  DURATION_IS_NEGATIVE = "Duration is negative. Please update it to be a valid amount of time",
-  DURATION_OVER_12_H = "Duration is over 12hours limit. Please update the duration to be less than that",
+// type guard
+export function isInvalidResult<D extends ErrorPayload>(
+  result: ValidationResult<D>,
+): result is InvalidResult<D> {
+  return !result.isValid
 }

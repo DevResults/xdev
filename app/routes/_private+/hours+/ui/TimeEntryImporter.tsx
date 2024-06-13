@@ -7,10 +7,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { LocalDate } from "@js-joda/core"
-import { parse } from "csv-parse/sync"
 import { useState } from "react"
 import { type Client, type Contact, type Project, type TimeEntry } from "types/types"
+import { csvToTimeEntries } from "../lib/csvToTimeEntries"
 
 export const TimeEntryImporter = ({
   defaultOpen = false,
@@ -29,115 +28,18 @@ export const TimeEntryImporter = ({
     const csv = event.target.value
     setImportData(csv)
     try {
-      const entriesAndErrors = csvToTimeEntries(csv)
+      const entriesAndErrors = csvToTimeEntries(csv, {
+        clients,
+        contacts,
+        projects,
+        failOnUnknownContacts: true,
+      })
       setErrors(entriesAndErrors.filter(d => d instanceof Error) as Error[])
       setTimeEntries(entriesAndErrors.filter(d => !(d instanceof Error)) as TimeEntry[])
     } catch {
       setErrors([])
       setTimeEntries([])
     }
-  }
-
-  const csvToTimeEntries = (csv: string) => {
-    const userLookup = {
-      _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
-      getId(name: string) {
-        if (this._map.has(name)) {
-          return this._map.get(name)
-        }
-
-        return new Error(`Expected one of ${[...this._map.keys()].join(", ")}`)
-      },
-    }
-
-    const projectLookup = {
-      _map: new Map<string, Pick<Project, "id" | "code" | "requiresClient">>(
-        projects.map(c => [c.code.toLowerCase(), c]),
-      ),
-      getId(name: string) {
-        if (this._map.has(name.toLocaleLowerCase())) {
-          return this._map.get(name.toLocaleLowerCase())
-        }
-
-        return new Error(`Unknown project code "${name}"`)
-      },
-    }
-
-    const clientLookup = {
-      _map: new Map<string, string>(clients.map(c => [c.code.toLowerCase(), c.id])),
-      getId(name: string) {
-        if (this._map.has(name.toLocaleLowerCase())) {
-          return this._map.get(name.toLocaleLowerCase())
-        }
-
-        return new Error(`Unknown client code "${name}"`)
-      },
-    }
-
-    const parsed = parse(csv, {
-      columns: ["userId", "date", "durationMins", "projectId", "clientId", "description", "rest"],
-      skip_empty_lines: true,
-      relax_column_count: true, // we provide our own column mismatch errors
-      rtrim: true,
-      ltrim: true,
-    }) as Array<Omit<TimeEntry, "documentId"> & { rest: string }>
-
-    return parsed.map((d, i) => {
-      const line = i + 1
-      // check userId
-      const userId = userLookup.getId(d.userId)
-      if (typeof userId === "string") {
-        d.userId = userId
-      } else {
-        return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
-      }
-
-      // check date
-      try {
-        LocalDate.parse(d.date)
-      } catch {
-        return new Error(`[Line ${line}] Invalid date: ${d.date}`)
-      }
-
-      // check duration
-      if (!d.durationMins) return new Error(`[Line ${line}] Empty duration`)
-      // convert decimal hours into minutes (e.g. 1.5h -> 90m)
-      const hours = Math.floor(d.durationMins) * 60
-      const mins = (d.durationMins % 1) * 60
-      d.durationMins = mins + hours
-
-      // check client if one was provided
-      if (d.clientId) {
-        const clientId = clientLookup.getId(d.clientId)
-        if (typeof clientId === "string") {
-          d.clientId = clientId
-        } else {
-          return new Error(`[Line ${line}] ${clientId?.message}`)
-        }
-      }
-
-      // check project
-      const project = projectLookup.getId(d.projectId)
-      if (project instanceof Error) {
-        return new Error(`[Line ${line}] ${project?.message}`)
-      }
-
-      d.projectId = project!.id
-      if (project!.requiresClient && !d.clientId) {
-        return new Error(
-          `[Line ${line}] Project "${project!.code}" requires a client but none was provided`,
-        )
-      }
-
-      // barf if the record is too long
-      if (d.rest) {
-        return new Error(
-          `[Line ${line}] Too many fields... make sure you quote descriptions with commas`,
-        )
-      }
-
-      return d
-    })
   }
 
   const getTotalHours = () => {

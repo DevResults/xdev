@@ -58,7 +58,7 @@ describe("timeEntryValidator", () => {
     const validationResult = isValid(entry, context)
     expect(validationResult.isValid).toBe(false)
     expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.PROJECT_REQUIRES_CLIENT_BUT_NO_CLIENT_PROVIDED,
+      TimeEntryValidatorErrors.CLIENT_REQUIRED_FOR_PROJECT,
     )
   })
 
@@ -156,7 +156,7 @@ describe("timeEntryValidator", () => {
     const validationResult = isValid(entry, context)
     expect(validationResult.isValid).toBe(false)
     expect((validationResult as InvalidResult).error.message).toBe(
-      TimeEntryValidatorErrors.DURATION_OVER_12_H,
+      TimeEntryValidatorErrors.DURATION_TOO_LARGE,
     )
   })
 

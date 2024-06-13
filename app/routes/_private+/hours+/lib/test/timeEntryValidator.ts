@@ -42,7 +42,7 @@ export function isValid(entry: TimeEntry, context: Context): ValidationResult {
           errorMessage = isValid ? "" : TimeEntryValidatorErrors.CLIENT_NOT_FOUND
         } else {
           isValid = false
-          errorMessage = TimeEntryValidatorErrors.PROJECT_REQUIRES_CLIENT_BUT_NO_CLIENT_PROVIDED
+          errorMessage = TimeEntryValidatorErrors.CLIENT_REQUIRED_FOR_PROJECT
         }
       } else {
         isValid = true
@@ -74,7 +74,7 @@ export function isValid(entry: TimeEntry, context: Context): ValidationResult {
       errorMessage = TimeEntryValidatorErrors.DURATION_IS_NEGATIVE
     } else {
       isValid = false
-      errorMessage = TimeEntryValidatorErrors.DURATION_OVER_12_H
+      errorMessage = TimeEntryValidatorErrors.DURATION_TOO_LARGE
     }
   }
 

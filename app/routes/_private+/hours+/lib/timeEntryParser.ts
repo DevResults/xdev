@@ -1,6 +1,7 @@
 import { type TimeEntry, type Client, type Project } from "types/types"
 import { CLIENTS } from "data/clients"
 import { PROJECTS } from "data/projects"
+import { VALID } from "types/ValidationResult"
 import { isValid } from "./timeEntryValidator"
 
 /***
@@ -58,7 +59,6 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   // so we only get the information we want to
   const tokenStrings = text.split(",").map(t => {
     const tWithoutBegginingWhiteSpace = t.replace(/^\s/i, "")
-
     return (
         clientTagsRegex.test(tWithoutBegginingWhiteSpace) ||
           projectTagsRegex.test(tWithoutBegginingWhiteSpace) ||
@@ -111,22 +111,21 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     // Removing the # of the projectTag before checking if the project exists
     const projectId = tokenStrings[projectTagIndex].replace("#", "")
     project = getProject(projectId)
-
     if (!project && projectTags === 1) return undefined
   }
 
   const timeEntry: Omit<TimeEntry, "timestamp"> = {
     id: "",
     userId: "",
-    clientId: clientTags === 1 ? client!.code.toLowerCase() : "",
+    clientId: clientTags === 1 ? client!.id : "",
     date: "",
     durationMins,
-    projectId: projectTags === 1 ? project!.code.toLowerCase() : "",
+    projectId: projectTags === 1 ? project!.id : "",
   }
 
   if (hasDescription) timeEntry.description = description
 
-  return isValid(timeEntry as TimeEntry, { clients, projects }) === 1 ? timeEntry : undefined
+  return isValid(timeEntry as TimeEntry, { clients, projects }) === VALID ? timeEntry : undefined
 }
 
 function getTimeEntryInfoFromTags(tokenStrings: string[]) {
@@ -183,30 +182,36 @@ function calculateDuration(token: string) {
   if (hoursMinLiteralRegex.test(token)) {
     const hoursText = token.split("h")[0]
     const minText = token.split("h")[1]
-    const hours = Number(hoursText)
-    let duration = hours * 60
 
-    if (minText) {
+    if (Number.isNaN(Number(hoursText)) || Number.isNaN(Number(minText))) {
+      durationMins = 0
+    } else {
+      let duration = 0
+
+      const hours = Number(hoursText)
+      duration = hours * 60
+
       const min = Number(minText)
       duration += min
-    }
 
-    durationMins = duration
+      durationMins = duration
+    }
   } else if (hoursMinNumericRegex.test(token)) {
     const hoursText = token.split(":")[0]
     const minText = token.split(":")[1]
-    let duration = 0
-    if (hoursText) {
+    if (Number.isNaN(Number(hoursText)) || Number.isNaN(Number(minText))) {
+      durationMins = 0
+    } else {
+      let duration = 0
+
       const hours = Number(hoursText)
       duration = hours * 60
-    }
 
-    if (minText) {
       const min = Number(minText)
       duration += min
-    }
 
-    durationMins = duration
+      durationMins = duration
+    }
   } else if (onlyMinLiteralRegex.test(token)) {
     const minText = token.replace("min", "").replace("m", "")
 

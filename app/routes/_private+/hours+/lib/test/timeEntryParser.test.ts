@@ -27,45 +27,49 @@ describe("timeEntryParser", () => {
     expect(timeEntryParser(text)).toBe(undefined)
   })
 
-  test("with a string having only a client tag that matches a valid client should return TimeEntry with that client info", () => {
+  test("with a string having only a client tag that matches a valid client should return undefined", () => {
     const text = "@inl,"
+    expect(timeEntryParser(text)).toBe(undefined)
+  })
+
+  test("with a string a client and a project tag that matches a valid client and project should return TimeEntry with client and project info", () => {
+    const text = "@inl, #overhead"
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "",
+      projectId: "0003",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
 
-  test("with a string having only a client tag in CAPITAL that matches a valid client should return TimeEntry with that client info", () => {
-    const text = "@INL,"
+  test("with a string having only a client tag in CAPITAL and a project tag that matches a valid client and project should return TimeEntry with that client and project info", () => {
+    const text = "@INL, #overhead"
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "",
+      projectId: "0003",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
 
   test("with a string having only a client tag in any string format that matches a valid client should return TimeEntry with that client info", () => {
-    const text = "@GlobAlWateRPArtnerShip,"
+    const text = "@GlobAlWateRPArtnerShip, #overhead"
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 1,
-      projectId: "",
+      projectId: "0003",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
-
   test("with a string having two projects should return undefined", () => {
     const text = "@GlobAlWateRPArtnerShip, #aFirstProject, #aSecondProject"
     expect(timeEntryParser(text)).toBe(undefined)
@@ -86,10 +90,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -99,10 +103,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -112,10 +116,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -125,10 +129,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -138,10 +142,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "inl",
+      clientId: "0004",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -151,10 +155,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -164,10 +168,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 69,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -177,19 +181,17 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 15,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
-
   test("with a string having valid client and project tags and duration of 12.01 should return undefined", () => {
     const text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 12.01, A description"
     expect(timeEntryParser(text)).toBe(undefined)
   })
-
   test("with a string having valid client and project tags and negative duration should return undefined", () => {
     const text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1.01, A description"
     expect(timeEntryParser(text)).toBe(undefined)
@@ -200,10 +202,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 60,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -213,10 +215,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 90,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -241,10 +243,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 45,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -254,10 +256,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 135,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -282,10 +284,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 55,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -295,10 +297,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 95,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -308,10 +310,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 105,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -326,10 +328,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 240,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -339,10 +341,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 360,
-      projectId: "business: proposals",
+      projectId: "0001",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -397,18 +399,9 @@ describe("timeEntryParser", () => {
     expect(timeEntryParser(text)).toBe(undefined)
   })
 
-  test("with a string having only a valid client tag and a description should return TimeEntry with that client and description info", () => {
+  test("with a string having only a valid client tag and a description should return TimeEntry with undefined", () => {
     const text = "@GlobAlWateRPArtnerShip, A description"
-    const timeEntry = {
-      id: "",
-      userId: "",
-      clientId: "globalwaterpartnership",
-      date: "",
-      durationMins: 1,
-      projectId: "",
-      description: "A description",
-    }
-    expect(timeEntryParser(text)).toStrictEqual(timeEntry)
+    expect(timeEntryParser(text)).toBe(undefined)
   })
 
   test("with a string having a valid client, project tags and a description should return TimeEntry with that client and description info", () => {
@@ -416,10 +409,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 1,
-      projectId: "business: proposals",
+      projectId: "0001",
       description: "A description",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
@@ -430,10 +423,10 @@ describe("timeEntryParser", () => {
     const timeEntry = {
       id: "",
       userId: "",
-      clientId: "globalwaterpartnership",
+      clientId: "0005",
       date: "",
       durationMins: 360,
-      projectId: "business: proposals",
+      projectId: "0001",
       description: "A description",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
@@ -447,7 +440,7 @@ describe("timeEntryParser", () => {
       clientId: "",
       date: "",
       durationMins: 1,
-      projectId: "out",
+      projectId: "0002",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -460,7 +453,7 @@ describe("timeEntryParser", () => {
       clientId: "",
       date: "",
       durationMins: 75,
-      projectId: "out",
+      projectId: "0002",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
   })
@@ -473,7 +466,7 @@ describe("timeEntryParser", () => {
       clientId: "",
       date: "",
       durationMins: 195,
-      projectId: "out",
+      projectId: "0002",
       description: "A description",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)
@@ -492,7 +485,7 @@ describe("timeEntryParser", () => {
       clientId: "",
       date: "",
       durationMins: 1,
-      projectId: "out",
+      projectId: "0002",
       description: "A description",
     }
     expect(timeEntryParser(text)).toStrictEqual(timeEntry)

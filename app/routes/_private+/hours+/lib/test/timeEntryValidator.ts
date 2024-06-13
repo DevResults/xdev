@@ -1,9 +1,5 @@
 import { type Client, type Project, type TimeEntry } from "types/types"
-import {
-  TimeEntryValidatorErrors,
-  ValidationError,
-  type ValidationResult,
-} from "types/ValidationResult"
+import { ValidationError, type ValidationResult } from "types/ValidationResult"
 
 const DURATION_12_HOURS = 12 * 60
 
@@ -96,4 +92,13 @@ type Context = {
 
 export class TimeEntryValidatorError extends ValidationError {
   public type = "Time entry validation error"
+}
+
+export enum TimeEntryValidatorErrors {
+  PROJECT_NOT_FOUND = "Project not found",
+  CLIENT_NOT_FOUND = "Client not found",
+  CLIENT_REQUIRED_FOR_PROJECT = "A client is required for this project",
+  DURATION_IS_ZERO = "Duration cannot be zero",
+  DURATION_IS_NEGATIVE = "Duration cannot be negative",
+  DURATION_TOO_LARGE = "Duration cannot be over 12 hours",
 }

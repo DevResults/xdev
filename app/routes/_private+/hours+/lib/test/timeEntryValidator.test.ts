@@ -1,10 +1,10 @@
 import { LocalDate } from "@js-joda/core"
 import { CLIENTS } from "data/clients"
 import { PROJECTS } from "data/projects"
+import { type InvalidResult } from "types/ValidationResult"
 import { type TimeEntry, type Timestamp } from "types/types"
-import { TimeEntryValidatorErrors, type InvalidResult } from "types/ValidationResult"
 import { describe, expect, test } from "vitest"
-import { isValid } from "./timeEntryValidator"
+import { TimeEntryValidatorErrors, isValid } from "./timeEntryValidator"
 
 const context = { clients: CLIENTS, projects: PROJECTS }
 

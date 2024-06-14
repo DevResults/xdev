@@ -8,28 +8,26 @@ export function Sidebar({ self, close }: Props) {
   if (self === undefined) return <Loading />
 
   const navigation: NavItem[] = [
-    { name: "Dones", to: "/dones", icon: IconCircleCheck },
-    // { name: "Cadence", to: "/cadence", icon: IconRun },
-    { name: "Hours", to: "/hours", icon: IconCalendarSmile },
-    // { name: "Weekly", to: "/weekly", icon: IconListCheck },
+    { name: "My week", to: "/dones/me", icon: IconCalendarSmile },
+    { name: "Dones", to: "/dones/team", icon: IconCircleCheck },
+    { name: "Hours", to: "/hours", icon: IconClock2 },
   ]
 
   const userNavigation: NavItem[] = [
-    { name: "Profile", to: "/profile", icon: IconUserCircle },
     { name: "Settings", to: "/settings", icon: IconAdjustments },
     { name: "Team", to: "/team", icon: IconUsersGroup },
     { name: "Sign out", to: "/auth/signout", icon: IconLogout2 },
   ]
 
   return (
-    <aside className="Sidebar flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
+    <aside className="flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
       {/* avatar & name */}
-      <div className="flex h-12 flex-row items-center border-b px-2">
+      <header className="flex h-12 flex-row items-center border-b px-2">
         <span className="w-11">
           <Avatar size="sm" contact={self} className="mx-auto" />
         </span>
         <span className="truncate text-sm font-semibold text-black">{self.fullName}</span>
-      </div>
+      </header>
 
       {/* app navigation */}
       <div className="grow">

@@ -46,4 +46,9 @@ export class TimeEntryView {
     const sundays = new Set(this.records.map(d => getSunday(LocalDate.parse(d.date)).toString()))
     return [...sundays].map(d => LocalDate.parse(d)).sort((a, b) => a.compareTo(b))
   }
+
+  /** Returns a list of distinct userIds within the current entries */
+  getUsers() {
+    return [...new Set(this.records.map(d => d.userId))]
+  }
 }

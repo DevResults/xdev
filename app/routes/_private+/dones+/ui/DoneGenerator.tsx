@@ -13,6 +13,7 @@ import { Button } from "@ui/button"
 import { type Contact, type PartialDoneData } from "types/types"
 import { randomElement } from "lib/randomElement"
 import { dummyData } from "data/dummyData"
+import { isWeekend } from "lib/isWeekend"
 
 export const DoneGenerator = ({
   defaultOpen = false,
@@ -140,12 +141,6 @@ const getRandomWorkday = (weeks: number): LocalDate => {
   const days = weeks * 7
   const date = now.minusDays(Math.floor(Math.random() * days))
   return isWeekend(date) ? getRandomWorkday(weeks) : date
-}
-
-/** does the given date fall on a weekend? */
-const isWeekend = (date: LocalDate) => {
-  const dayOfWeek = date.dayOfWeek().value()
-  return dayOfWeek === 6 || dayOfWeek === 7
 }
 
 type Props = {

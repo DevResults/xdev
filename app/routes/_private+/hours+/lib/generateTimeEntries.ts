@@ -32,7 +32,7 @@ export function generateTimeEntries(options: Inputs) {
       console.log(`${percentComplete}%`)
     }
 
-    // // generate hrs of timeEntries for each user
+    // generate hrs of timeEntries for each user
     for (const userId of userIds) {
       const userDayEntryCount = Math.ceil(Math.random() * 8)
       if (userDayEntryCount === 1) {

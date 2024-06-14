@@ -29,6 +29,13 @@ type UserSummary = {
   totalMins: number
 }
 
+type WeekSummary = {
+  totalMins: number
+  userMins: Record<string, number>
+  completedUserWeeks: number
+  isCompleted: boolean
+}
+
 /** Returns `true` if duration is at least 30 hours */
 function isCompletedWeekDuration(durationMins: number) {
   return durationMins >= 60 * 30
@@ -70,5 +77,31 @@ export class TimeEntryReport {
 
       if (isCompletedWeek) this.completeWeeks++
     }
+  }
+
+  /** Returns a summary of the week containing information about user participation and overall completion */
+  getWeek(sundayDate: string) {
+    if (!this.weeks.some(d => d.toString() === sundayDate))
+      throw new Error(`Date not found: ${sundayDate}`)
+
+    const week: WeekSummary = {
+      totalMins: 0,
+      userMins: {},
+      isCompleted: false,
+      completedUserWeeks: 0,
+    }
+
+    for (const userData of this.userData) {
+      const userMins = userData.weeks[sundayDate]
+      if (userMins !== undefined) {
+        week.totalMins += userMins
+        if (isCompletedWeekDuration(userMins)) week.completedUserWeeks++
+        week.userMins[userData.userId] = userMins
+      }
+    }
+
+    week.isCompleted = week.completedUserWeeks === Object.keys(week.userMins).length
+
+    return week
   }
 }

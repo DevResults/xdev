@@ -25,8 +25,6 @@ import { isValid } from "./timeEntryValidator"
  * ***/
 
 /** Defining regex patterns for the timeEntryParser **/
-// Expects to find a client with a @ prefix and with text data
-const clientTagsRegex = /^@(\w+)/
 // Expects to find a project with a # prefix and with a pattern of "Project: a project description" or "a project description"
 const projectTagsRegex = /^#((\w+):( ?)((\w+)( ?))*|((\w+)( ?))*)/
 // Expects to find a duration text in the decimal format like 2.15 or .25
@@ -39,12 +37,17 @@ const hoursMinLiteralRegex = /(\d+)h(\d+)|(\d+)h/
 const onlyMinLiteralRegex = /(\d+)min|m/
 
 export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | undefined {
+  if (text.length === 0) return undefined
+  // For now we are assuming that the pattern is a string separated by spaces and with client,
+  // project, duration tags anywhere in the text and that anything other than taga
+  /** TODO: Handle cases where we copy  */
+  let parsedText = text
   const { clients, projects } = { clients: CLIENTS, projects: PROJECTS }
-  const getClient = (clientId: string) => {
-    return clients.find(c => c.code === clientId)
-  }
 
-  const getProject = (projectId: string) => {
+  const { clientCodes, clientParsedText } = getClientTags(clients, parsedText)
+  parsedText = clientParsedText
+
+  if (clientCodes.length > 1) return undefined
     return projects.find(
       c =>
         c.code.toLowerCase() === projectId ||
@@ -128,26 +131,26 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   return isValid(timeEntry as TimeEntry, { clients, projects }) === VALID ? timeEntry : undefined
 }
 
-function getTimeEntryInfoFromTags(tokenStrings: string[]) {
-  // We would like to change this to a valid duration but if it's stay as -1 it means that there is no duration tag
-  let durationMins = -1
-  let index = 0
-  let clientTags = 0
-  let projectTags = 0
-  let durationTags = 0
-  let clientTagIndex = -1
-  let projectTagIndex = -1
-  let description = ""
-  let hasDescription = false
-  for (const token of tokenStrings) {
-    if (clientTagsRegex.test(token)) {
-      clientTags++
-      clientTagIndex = index
-    } else if (projectTagsRegex.test(token.replace(/^\s/i, ""))) {
-      projectTags++
-      projectTagIndex = index
-    } else if (
-      decimalRegex.test(token) ||
+function getClientTags(clients: Array<Omit<Client, "timestamp">>, parsedText: string) {
+  const buildClientsRegex = () => {
+    return clients.map(d => {
+      return new RegExp("@" + d.code + "([\\s|,]?)", "i")
+    })
+  }
+
+  const clientsRegex = buildClientsRegex()
+  const clientCodes: string[] = []
+  for (const regx of clientsRegex) {
+    const matches = parsedText.match(regx)
+    if (matches) {
+      const clientTag = matches[0]
+      parsedText = parsedText.replace(clientTag, "")
+      clientCodes.push(clientTag.toLowerCase().replace("@", "").replace(" ", "").replace(",", ""))
+    }
+  }
+
+  return { clientCodes, clientParsedText: parsedText }
+}
       hoursMinNumericRegex.test(token) ||
       hoursMinLiteralRegex.test(token) ||
       onlyMinLiteralRegex.test(token)

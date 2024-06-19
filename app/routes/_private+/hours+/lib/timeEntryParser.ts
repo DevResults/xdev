@@ -25,8 +25,6 @@ import { isValid } from "./timeEntryValidator"
  * ***/
 
 /** Defining regex patterns for the timeEntryParser **/
-// Expects to find a project with a # prefix and with a pattern of "Project: a project description" or "a project description"
-const projectTagsRegex = /^#((\w+):( ?)((\w+)( ?))*|((\w+)( ?))*)/
 // Expects to find a duration text in the decimal format like 2.15 or .25
 const decimalRegex = /(\d+)?.(\d+)/
 // Expects to find a duration text in the hours:minutes format like 2:45 or :55
@@ -107,7 +105,10 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     const clientId = tokenStrings[clientTagIndex].replace("@", "")
     client = getClient(clientId)
     if (!client) return undefined
-  }
+  const { projectCodes, projectParsedText } = getProjectTags(projects, parsedText)
+  parsedText = projectParsedText
+
+  if (projectCodes.length > 1) return undefined
 
   let project: Omit<Project, "timestamp"> | undefined
   if (projectTagIndex > -1) {
@@ -151,33 +152,34 @@ function getClientTags(clients: Array<Omit<Client, "timestamp">>, parsedText: st
 
   return { clientCodes, clientParsedText: parsedText }
 }
-      hoursMinNumericRegex.test(token) ||
-      hoursMinLiteralRegex.test(token) ||
-      onlyMinLiteralRegex.test(token)
-    ) {
-      durationTags++
-      durationMins = calculateDuration(token)
-    } else if (token.length > 0) {
-      hasDescription = true
-      description = token
+
+function getProjectTags(projects: Array<Omit<Project, "timestamp">>, parsedText: string) {
+  const buildProjectsRegex = () => {
+    return projects.map(d => {
+      if (d.code.includes(":")) {
+        const colonIndex = d.code.indexOf(":")
+        const codePartTwo = d.code.slice(colonIndex + 2)
+        return new RegExp("#(" + d.code + "([\\s|,]?)|" + codePartTwo + "([\\s|,]?))", "i")
+      }
+
+      return new RegExp("#" + d.code + "([\\s|,]?)", "i")
+    })
+  }
+
+  const projectsRegex = buildProjectsRegex()
+  const projectCodes: string[] = []
+
+  for (const regx of projectsRegex) {
+    const matches = parsedText.match(regx)
+    if (matches) {
+      const projectTag = matches[0]
+
+      parsedText = parsedText.replace(projectTag, "")
+      projectCodes.push(projectTag.toLowerCase().replace("#", "").replace(",", ""))
     }
-
-    index++
   }
 
-  // If no duration tags have partial entries (without duration tags) we set a default duration of 1h
-  durationMins = durationMins === -1 ? 1 : durationMins
-
-  return {
-    clientTags,
-    projectTags,
-    durationTags,
-    clientTagIndex,
-    projectTagIndex,
-    durationMins,
-    hasDescription,
-    description,
-  }
+  return { projectCodes, projectParsedText: parsedText }
 }
 
 function calculateDuration(token: string) {

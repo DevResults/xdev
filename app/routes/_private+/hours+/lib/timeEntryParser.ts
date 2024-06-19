@@ -46,65 +46,7 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   parsedText = clientParsedText
 
   if (clientCodes.length > 1) return undefined
-    return projects.find(
-      c =>
-        c.code.toLowerCase() === projectId ||
-        (c.code.split(":").length > 1 &&
-          c.code.split(":")[1].replace(/^\s/i, "").toLowerCase() === projectId),
-    )
-  }
 
-  if (text.length === 0) return undefined
-  // Split the text string by ',', set all text to lower case because the comparisons will be case-insensitive
-  // and replacing the first whitespace when we have a string like @client, #aProject, A given description
-  // so we only get the information we want to
-  const tokenStrings = text.split(",").map(t => {
-    const tWithoutBegginingWhiteSpace = t.replace(/^\s/i, "")
-    return (
-        clientTagsRegex.test(tWithoutBegginingWhiteSpace) ||
-          projectTagsRegex.test(tWithoutBegginingWhiteSpace) ||
-          decimalRegex.test(tWithoutBegginingWhiteSpace) ||
-          hoursMinNumericRegex.test(tWithoutBegginingWhiteSpace) ||
-          hoursMinLiteralRegex.test(tWithoutBegginingWhiteSpace) ||
-          onlyMinLiteralRegex.test(tWithoutBegginingWhiteSpace)
-      ) ?
-        tWithoutBegginingWhiteSpace.toLowerCase()
-      : tWithoutBegginingWhiteSpace
-  })
-  // let durationMins = 1
-
-  const {
-    clientTags,
-    projectTags,
-    durationTags,
-    clientTagIndex,
-    projectTagIndex,
-    durationMins,
-    hasDescription,
-    description,
-  } = getTimeEntryInfoFromTags(tokenStrings)
-
-  let hasError = false
-  if (clientTags > 1) {
-    hasError = true
-  }
-
-  if (projectTags > 1) {
-    hasError = true
-  }
-
-  if (durationTags > 1 || durationMins === -1) {
-    hasError = true
-  }
-
-  if (tokenStrings.length === 1 || tokenStrings.length > 4 || hasError) return undefined
-
-  let client: Omit<Client, "timestamp"> | undefined
-  // Removing the @ of the clientTag before checking if the client exists
-  if (clientTagIndex > -1) {
-    const clientId = tokenStrings[clientTagIndex].replace("@", "")
-    client = getClient(clientId)
-    if (!client) return undefined
   const { projectCodes, projectParsedText } = getProjectTags(projects, parsedText)
   parsedText = projectParsedText
 
@@ -122,21 +64,36 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
     description = parsedText.trimStart().trimEnd()
   }
 
+  let client: Omit<Client, "timestamp"> | undefined
+  if (clientCodes.length === 1) {
+    const clientCode = clientCodes[0]
+    client = clients.find(c => c.code.toLowerCase() === clientCode.toLowerCase())
+  }
+
   let project: Omit<Project, "timestamp"> | undefined
-  if (projectTagIndex > -1) {
-    // Removing the # of the projectTag before checking if the project exists
-    const projectId = tokenStrings[projectTagIndex].replace("#", "")
-    project = getProject(projectId)
-    if (!project && projectTags === 1) return undefined
+  if (projectCodes.length === 1) {
+    let projectCode = projectCodes[0]
+    if (projectCode.endsWith(" ")) projectCode = projectCode.slice(0, -1)
+    project = projects.find(d => {
+      const colonIndex = d.code.indexOf(":")
+      if (colonIndex !== -1) {
+        const codePartTwo = d.code.slice(colonIndex + 2)
+        return d.code.includes(":") && projectCode.includes(":") ?
+            d.code.toLowerCase() === projectCode.toLowerCase()
+          : codePartTwo.toLowerCase() === projectCode.toLowerCase()
+      }
+
+      return d.code.toLowerCase() === projectCode.toLowerCase()
+    })
   }
 
   const timeEntry: Omit<TimeEntry, "timestamp"> = {
     id: "",
     userId: "",
-    clientId: clientTags === 1 ? client!.id : "",
+    clientId: client ? client.id : "",
     date: "",
     durationMins,
-    projectId: projectTags === 1 ? project!.id : "",
+    projectId: project ? project.id : "",
   }
 
   if (hasDescription) timeEntry.description = description

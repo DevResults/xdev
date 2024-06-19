@@ -330,6 +330,17 @@ describe("timeEntryParser", () => {
     const text = "@GlobAlWateRPArtnerShip #BuSIneSs: PrOpOsAlS -:45 A description"
     expect(timeEntryParser(text)).toBeUndefined()
   })
+
+  test("with a string having valid client and project tags and duration of 12:01 should return undefined", () => {
+    const text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, 12:01, A description"
+    expect(timeEntryParser(text)).toBeUndefined()
+  })
+
+  test("with a string having valid client and project tags and with duration in format -1:45 should return undefined", () => {
+    const text = "@GlobAlWateRPArtnerShip, #BuSIneSs: PrOpOsAlS, -1:45, A description"
+    expect(timeEntryParser(text)).toBeUndefined()
+  })
+
   test("with a string having valid client and project tags and with duration in format 55min should return TimeEntry with that client, project and duration (in min) info", () => {
     const text = "@GlobAlWateRPArtnerShip #BuSIneSs: PrOpOsAlS 55min "
     const timeEntry = {

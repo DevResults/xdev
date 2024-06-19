@@ -24,15 +24,15 @@ import { isValid } from "./timeEntryValidator"
  * return: A TimeEntry object if the parsed text generates a valid TimeEntry and undefined if the text generates a invalid TimeEntry
  * ***/
 
-/** Defining regex patterns for the timeEntryParser **/
+/** Defining regex patterns for the duration patterns**/
 // Expects to find a duration text in the decimal format like 2.15 or .25
-const decimalRegex = /(\d+)?.(\d+)/
+const decimalRegex = /[-.]?\b(\d+)(\.\d+)?\b(?!h)/gi
 // Expects to find a duration text in the hours:minutes format like 2:45 or :55
-const hoursMinNumericRegex = /(\d+)?:(\d+)/
+const hoursMinNumericRegex = /-?(\d{1,2})?:(\d{1,2})/gi
 // Expects to find a duration text in the format like 1h45 or 1h
-const hoursMinLiteralRegex = /(\d+)h(\d+)|(\d+)h/
+const hoursMinLiteralRegex = /([ |,]{1,2})?-?(\d+)h(\d+)|(\d+)h([ |,]{1,2})?/gi
 // Expects to find a duration text in the format like 45min or 15m
-const onlyMinLiteralRegex = /(\d+)min|m/
+const onlyMinLiteralRegex = /(\d{1,3})(min|m)[\s|,]?/gi
 
 export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | undefined {
   if (text.length === 0) return undefined
@@ -110,6 +110,12 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
 
   if (projectCodes.length > 1) return undefined
 
+  const { durationTags, durationMins, durationParsedText } = checkDurationTags(parsedText)
+
+  parsedText = durationParsedText
+
+  if (durationTags > 1) return undefined
+
   let project: Omit<Project, "timestamp"> | undefined
   if (projectTagIndex > -1) {
     // Removing the # of the projectTag before checking if the project exists
@@ -182,51 +188,83 @@ function getProjectTags(projects: Array<Omit<Project, "timestamp">>, parsedText:
   return { projectCodes, projectParsedText: parsedText }
 }
 
-function calculateDuration(token: string) {
-  let durationMins = -1
-  if (hoursMinLiteralRegex.test(token)) {
-    const hoursText = token.split("h")[0]
-    const minText = token.split("h")[1]
+function checkDurationTags(text: string) {
+  let durationMins = 1
+  let durationTags = 0
 
-    if (Number.isNaN(Number(hoursText)) || Number.isNaN(Number(minText))) {
-      durationMins = 0
-    } else {
-      let duration = 0
+  const hoursMinLiteralMatches = text.matchAll(hoursMinLiteralRegex)
 
-      const hours = Number(hoursText)
-      duration = hours * 60
+  if ([hoursMinLiteralMatches].length > 0) {
+    for (const match of hoursMinLiteralMatches) {
+      const parsedText = match[0].toLowerCase().replaceAll(" ", "").replace(",", "")
+      const hoursText = parsedText.split("h")[0]
+      const minText = parsedText.split("h")[1]
+      if (
+        Number.isNaN(Number(hoursText)) ||
+        (Number.isNaN(Number(minText)) && minText.length > 0)
+      ) {
+        durationMins = 0
+      } else {
+        let duration = 0
+        const hours = Number(hoursText)
+        duration = hours * 60
+        const min = Number(minText)
+        duration += min
+        durationMins = duration
+      }
 
-      const min = Number(minText)
-      duration += min
-
-      durationMins = duration
+      durationTags++
+      text = text.replace(match[0], "")
     }
-  } else if (hoursMinNumericRegex.test(token)) {
-    const hoursText = token.split(":")[0]
-    const minText = token.split(":")[1]
-    if (Number.isNaN(Number(hoursText)) || Number.isNaN(Number(minText))) {
-      durationMins = 0
-    } else {
-      let duration = 0
-
-      const hours = Number(hoursText)
-      duration = hours * 60
-
-      const min = Number(minText)
-      duration += min
-
-      durationMins = duration
-    }
-  } else if (onlyMinLiteralRegex.test(token)) {
-    const minText = token.replace("min", "").replace("m", "")
-
-    const min = Number(minText)
-
-    durationMins = min - Math.floor(min) === 0 ? min : 0
-  } else if (decimalRegex.test(token)) {
-    const hours = Number(token)
-    durationMins = hours * 60
   }
 
-  return durationMins
+  const onlyMinLiteralMatches = text.matchAll(onlyMinLiteralRegex)
+  if ([onlyMinLiteralMatches].length > 0) {
+    for (const match of onlyMinLiteralMatches) {
+      const minText = match[0].toLowerCase().replace("min", "").replace("m", "").replace(",", "")
+
+      const min = Number(minText)
+
+      durationMins = min - Math.floor(min) === 0 ? min : 0
+      durationTags++
+      text = text.replace(match[0], "")
+    }
+  }
+
+  const hoursMinNumericMatches = text.matchAll(hoursMinNumericRegex)
+
+  if ([hoursMinNumericMatches].length > 0) {
+    for (const match of hoursMinNumericMatches) {
+      const parsedText = match[0]
+      const hoursText = parsedText.split(":")[0]
+      const minText = parsedText.split(":")[1]
+      if (Number.isNaN(Number(hoursText)) || Number.isNaN(Number(minText))) {
+        durationMins = 0
+      } else {
+        let duration = 0
+        const hours = Number(hoursText)
+        duration = hours * 60
+        const min = Number(minText)
+        duration += min
+        durationMins = duration
+        durationTags++
+        text = text.replace(match[0], "")
+      }
+    }
+  }
+
+  const decimalMatches = text.matchAll(decimalRegex)
+  if ([decimalMatches].length > 0) {
+    for (const match of decimalMatches) {
+      const parsedText = match[0].replaceAll(" ", "").replace(",", "")
+      if (!Number.isNaN(Number(parsedText))) {
+        const hours = Number(parsedText)
+        durationMins = hours * 60
+        durationTags++
+        text = text.replace(match[0], "")
+      }
+    }
+  }
+
+  return { durationTags, durationMins, durationParsedText: text }
 }

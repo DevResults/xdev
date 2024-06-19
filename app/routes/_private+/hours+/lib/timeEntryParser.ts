@@ -115,6 +115,12 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   parsedText = durationParsedText
 
   if (durationTags > 1) return undefined
+  let hasDescription = false
+  let description = ""
+  if (parsedText.trimStart().length > 0) {
+    hasDescription = true
+    description = parsedText.trimStart().trimEnd()
+  }
 
   let project: Omit<Project, "timestamp"> | undefined
   if (projectTagIndex > -1) {

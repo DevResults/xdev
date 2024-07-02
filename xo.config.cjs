@@ -11,8 +11,8 @@ module.exports = {
   // use existing prettier config
   prettier: true,
 
-  // not bothering with config files & scripts for now, also ignore data files
-  ignore: ["*.cjs", "*.js", "app/data/generated/*.json"],
+  // not bothering with config files & scripts for now, also ignore benchmark and data files
+  ignore: ["*.cjs", "*.js", "**/*.benchmark.ts", "app/data/generated/*.json"],
 
   rules: {
     // ADDED RULES

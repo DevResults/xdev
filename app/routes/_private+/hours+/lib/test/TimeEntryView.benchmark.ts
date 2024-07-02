@@ -1,9 +1,5 @@
 import { bench, describe, expect } from "vitest"
 import { type TimeEntry } from "types/types"
-import timeEntryData1yr from "../../../../../data/generated/time-entries-1yr.json"
-import timeEntryData5yr from "../../../../../data/generated/time-entries-5yr.json"
-import timeEntryData10yr from "../../../../../data/generated/time-entries-10yr.json"
-import timeEntryData20yr from "../../../../../data/generated/time-entries-20yr.json"
 import { TimeEntryView } from "../TimeEntryView"
 
 const doWork = (data: TimeEntry[], expectedCounts: number[]) => {
@@ -26,19 +22,23 @@ const doWork = (data: TimeEntry[], expectedCounts: number[]) => {
 }
 
 describe("TimeEntryView benchmarks", () => {
-  bench("fluent queries against 1yr generated data", () => {
-    doWork(timeEntryData1yr as TimeEntry[], [20, 13, 26, 22])
+  bench("fluent queries against 1yr generated data", async () => {
+    const timeEntryData1yr = await import("../../../../../data/generated/time-entries-1yr.json")
+    doWork(timeEntryData1yr.default as TimeEntry[], [20, 13, 26, 22])
   })
 
-  bench("fluent queries against 5yr generated data", () => {
-    doWork(timeEntryData5yr as TimeEntry[], [21, 17, 20, 18])
+  bench("fluent queries against 5yr generated data", async () => {
+    const timeEntryData5yr = await import("../../../../../data/generated/time-entries-5yr.json")
+    doWork(timeEntryData5yr.default as TimeEntry[], [21, 17, 20, 18])
   })
 
-  bench("fluent queries against 10yr generated data", () => {
-    doWork(timeEntryData10yr as TimeEntry[], [12, 19, 30, 30])
+  bench("fluent queries against 10yr generated data", async () => {
+    const timeEntryData10yr = await import("../../../../../data/generated/time-entries-10yr.json")
+    doWork(timeEntryData10yr.default as TimeEntry[], [12, 19, 30, 30])
   })
 
-  bench("fluent queries against 20yr generated data", () => {
-    doWork(timeEntryData20yr as TimeEntry[], [21, 28, 19, 26])
+  bench("fluent queries against 20yr generated data", async () => {
+    const timeEntryData20yr = await import("../../../../../data/generated/time-entries-20yr.json")
+    doWork(timeEntryData20yr.default as TimeEntry[], [21, 28, 19, 26])
   })
 })

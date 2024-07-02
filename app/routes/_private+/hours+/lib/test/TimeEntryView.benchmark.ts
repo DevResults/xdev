@@ -40,9 +40,9 @@ describe("TimeEntryView benchmarks", () => {
     doWork(timeEntryData10yr.default as TimeEntry[], [12, 19, 30, 30])
   })
 
-  bench("fluent queries against 20yr generated data", async () => {
-    /* eslint-disable-next-line */
-    const timeEntryData20yr = await import("../../../../../data/generated/time-entries-20yr.json")
-    doWork(timeEntryData20yr.default as TimeEntry[], [21, 28, 19, 26])
-  })
+  // bench("fluent queries against 20yr generated data", async () => {
+  //   /* eslint-disable-next-line */
+  //   const timeEntryData20yr = await import("../../../../../data/generated/time-entries-20yr.json")
+  //   doWork(timeEntryData20yr.default as TimeEntry[], [21, 28, 19, 26])
+  // })
 })

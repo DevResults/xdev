@@ -2,6 +2,8 @@ import { bench, describe, expect } from "vitest"
 import { type TimeEntry } from "types/types"
 import timeEntryData1yr from "../../../../../data/generated/time-entries-1yr.json"
 import timeEntryData5yr from "../../../../../data/generated/time-entries-5yr.json"
+import timeEntryData10yr from "../../../../../data/generated/time-entries-10yr.json"
+import timeEntryData20yr from "../../../../../data/generated/time-entries-20yr.json"
 import { TimeEntryView } from "../TimeEntryView"
 
 const doWork = (data: TimeEntry[], expectedCounts: number[]) => {

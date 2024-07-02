@@ -44,6 +44,16 @@ Vitest tests are in `app/**/lib/tests`. To run them in the command line in watch
 pnpm test
 ```
 
+#### Performance benchmarks
+
+Vitest includes a `bench` mode that performs benchmark tests. We're using this to run some performance
+tests that we don't want to be run during normal test runs. These tests live in files named with
+`*.benchmark.ts`. To run them in the command line in watch mode:
+
+```
+pnpm benchmark
+```
+
 #### Linter
 
 The repository is set up to use XO for linting. The [XO VS Code

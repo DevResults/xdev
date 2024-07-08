@@ -66,13 +66,13 @@ export class TimeEntryReport {
 
       for (const userData of this.userData) {
         const userWeekView = weekView.byUser(userData.userId)
-        const totalMins = userWeekView
-          .entries()
-          .reduce((total, entry) => total + (entry?.durationMins ?? 0), 0)
+        const totalMins = Math.round(
+          userWeekView.entries().reduce((total, entry) => total + (entry?.durationMins ?? 0), 0),
+        )
 
         userData.weeks[sunday] = totalMins
         userData.totalMins += totalMins
-        userData.averageMins = Math.floor(userData.totalMins / Object.keys(userData.weeks).length)
+        userData.averageMins = Math.round(userData.totalMins / Object.keys(userData.weeks).length)
         if (isCompletedWeekDuration(totalMins)) userData.completedWeeks++
         else isCompletedWeek = false
       }

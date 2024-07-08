@@ -4,14 +4,6 @@ import { randomElement } from "lib/randomElement"
 import { type Client, type Project, type TimeEntry } from "types/types"
 import { getWorkDays } from "./getWorkDays"
 
-type Inputs = {
-  userIds: string[]
-  projects: Project[]
-  clients: Client[]
-  startDate: LocalDate
-  weekCount: number
-}
-
 export function generateTimeEntries(options: Inputs) {
   const { userIds, projects, clients, startDate, weekCount } = options
 
@@ -66,4 +58,12 @@ export function generateTimeEntries(options: Inputs) {
 
   // console.log("Done")
   return timeEntries
+}
+
+type Inputs = {
+  userIds: string[]
+  projects: Project[]
+  clients: Client[]
+  startDate: LocalDate
+  weekCount: number
 }

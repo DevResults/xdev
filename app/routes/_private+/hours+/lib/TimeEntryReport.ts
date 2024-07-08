@@ -1,22 +1,3 @@
-/*
-
-This means to output a data structure that can be used to summarize hours data pivoted by user and week
-
-Example report:
-
-5 Complete  ✅    ✅   ✅   ✅    ✅
-Weeks
-            Jan                     Feb
-            7     14    21    28    4     11
-6   Aasit | 40    40    40    40    40    40
-5   Herb  | 40    40    40    40    40    24
-____________________________________________
-Completed | 2     2     2     2     2     1
-Weeks
-
-
-*/
-
 import { type TimeEntry } from "types/types"
 import { type LocalDate } from "@js-joda/core"
 import { TimeEntryView } from "./TimeEntryView"
@@ -41,6 +22,22 @@ export function isCompletedWeekDuration(durationMins: number) {
   return durationMins >= 60 * 30
 }
 
+/**
+ * Creates a data structure that can be used render a report summarizing hours data by user and week.
+ *
+ * Example report:
+ *```
+ * 5 Complete  ✅    ✅   ✅   ✅    ✅
+ * Weeks
+ *             Jan                     Feb
+ *             7     14    21    28    4     11
+ * 6   Aasit | 40    40    40    40    40    40
+ * 5   Herb  | 40    40    40    40    40    24
+ * ____________________________________________
+ * Completed | 2     2     2     2     2     1
+ * Weeks
+ * ```
+ */
 export class TimeEntryReport {
   /** Total number of weeks where all users completed their data */
   completeWeeks = 0

@@ -1,11 +1,13 @@
-import { describe, expect, test } from "vitest"
 import { type TimeEntry } from "types/types"
-import timeEntryData from "../../../../../data/generated/time-entries-6w.json"
+import { describe, expect, test } from "vitest"
+import _timeEntryData from "../../../../../data/generated/time-entries-6w.json"
 import { TimeEntryReport } from "../TimeEntryReport"
+
+const timeEntryData = _timeEntryData as TimeEntry[]
 
 describe("TimeEntryReport", () => {
   test("builds a correct report", () => {
-    const report = new TimeEntryReport(timeEntryData as TimeEntry[])
+    const report = new TimeEntryReport(timeEntryData)
 
     expect(report.weeks).toHaveLength(6)
     expect(report.completeWeeks).toEqual(6)

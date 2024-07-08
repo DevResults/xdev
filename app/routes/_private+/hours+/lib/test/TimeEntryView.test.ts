@@ -2,12 +2,14 @@ import { describe, expect, test } from "vitest"
 import { LocalDate } from "@js-joda/core"
 import { getSunday } from "lib/getSunday"
 import { type TimeEntry } from "types/types"
-import timeEntryData from "../../../../../data/generated/time-entries-6w.json"
+import _timeEntryData from "../../../../../data/generated/time-entries-6w.json"
 import { TimeEntryView } from "../TimeEntryView"
+
+const timeEntryData = _timeEntryData as TimeEntry[]
 
 describe("TimeEntryView", () => {
   test("byWeek", () => {
-    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const view = new TimeEntryView(timeEntryData)
     const sunday = getSunday(LocalDate.parse("2024-04-08"))
     const actual = view.byWeek(sunday.toString())
 
@@ -60,7 +62,7 @@ describe("TimeEntryView", () => {
   })
 
   test("byUser", () => {
-    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const view = new TimeEntryView(timeEntryData)
     const actual = view.byUser("herb")
     expect(actual.entries()).toHaveLength(136)
     expect(actual.entries().slice(0, 5)).toMatchInlineSnapshot(`
@@ -165,7 +167,7 @@ describe("TimeEntryView", () => {
   })
 
   test("getSundays", () => {
-    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const view = new TimeEntryView(timeEntryData)
     const actual = view.getSundays()
 
     expect(actual).toHaveLength(6)
@@ -174,14 +176,14 @@ describe("TimeEntryView", () => {
   })
 
   test("getUsers", () => {
-    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const view = new TimeEntryView(timeEntryData)
     const actual = view.getUsers()
 
     expect(actual).toEqual(["herb", "shane", "brent", "leslie", "ritika"])
   })
 
   test("fluent queries", () => {
-    const view = new TimeEntryView(timeEntryData as TimeEntry[])
+    const view = new TimeEntryView(timeEntryData)
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0].toString())

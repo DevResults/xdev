@@ -1,6 +1,7 @@
-import { type TimeEntry } from "types/types"
 import { type LocalDate } from "@js-joda/core"
+import { type TimeEntry } from "types/types"
 import { TimeEntryView } from "./TimeEntryView"
+import { isCompletedWeekDuration } from "./isCompletedWeekDuration"
 
 /**
  * Creates a data structure that can be used render a report summarizing hours data by user and week.
@@ -83,11 +84,6 @@ export class TimeEntryReport {
 
     return week
   }
-}
-
-/** Returns `true` if duration is at least 30 hours */
-export function isCompletedWeekDuration(durationMins: number) {
-  return durationMins >= 60 * 30
 }
 
 type UserSummary = {

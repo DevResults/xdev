@@ -44,8 +44,10 @@ export function isCompletedWeekDuration(durationMins: number) {
 export class TimeEntryReport {
   /** Total number of weeks where all users completed their data */
   completeWeeks = 0
+
   /** Ordered list of LocalDate representing the start of each week */
   weeks: LocalDate[] = []
+
   /** List of user week summaries */
   userData: UserSummary[] = []
 

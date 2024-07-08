@@ -71,12 +71,7 @@ describe("TimeEntryView", () => {
     const view = new TimeEntryView(timeEntryData as TimeEntry[])
     const actual = view.getUsers()
 
-    expect(actual).toHaveLength(5)
-    expect(actual[0]).toEqual("herb")
-    expect(actual[1]).toEqual("shane")
-    expect(actual[2]).toEqual("brent")
-    expect(actual[3]).toEqual("leslie")
-    expect(actual[4]).toEqual("ritika")
+    expect(actual).toEqual(["herb", "shane", "brent", "leslie", "ritika"])
   })
 
   test("fluent queries", () => {
@@ -84,17 +79,17 @@ describe("TimeEntryView", () => {
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0].toString())
-    const herbWeek1Entries = week1.byUser("herb").entries()
-    const leslie1Entries = week1.byUser("leslie").entries()
+    const herbWeek1 = week1.byUser("herb").entries()
+    const leslieWeek1 = week1.byUser("leslie").entries()
 
-    expect(herbWeek1Entries).toHaveLength(18)
-    expect(leslie1Entries).toHaveLength(21)
+    expect(herbWeek1).toHaveLength(18)
+    expect(leslieWeek1).toHaveLength(21)
 
     const week2 = view.byWeek(sundays[1].toString())
-    const herbWeek2Entries = week2.byUser("herb").entries()
-    const leslie2Entries = week2.byUser("leslie").entries()
+    const herbWeek2 = week2.byUser("herb").entries()
+    const leslieWeek2 = week2.byUser("leslie").entries()
 
-    expect(herbWeek2Entries).toHaveLength(19)
-    expect(leslie2Entries).toHaveLength(24)
+    expect(herbWeek2).toHaveLength(19)
+    expect(leslieWeek2).toHaveLength(24)
   })
 })

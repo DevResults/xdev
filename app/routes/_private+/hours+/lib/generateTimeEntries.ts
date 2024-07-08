@@ -21,7 +21,7 @@ export function generateTimeEntries(options: Inputs) {
   const timeEntries: TimeEntry[] = []
 
   const workDays = getWorkDays(weekCount, startDate)
-  console.log(`Generating time entries for ${workDays.length} days...`)
+  // console.log(`Generating time entries for ${workDays.length} days...`)
 
   let percentComplete = 0
   let dayIndex = 0
@@ -29,10 +29,10 @@ export function generateTimeEntries(options: Inputs) {
     const currentPercentComplete = Math.floor((dayIndex / workDays.length) * 10) * 10
     if (currentPercentComplete > percentComplete) {
       percentComplete = currentPercentComplete
-      console.log(`${percentComplete}%`)
+      // console.log(`${percentComplete}%`)
     }
 
-    // // generate hrs of timeEntries for each user
+    // generate hrs of timeEntries for each user
     for (const userId of userIds) {
       const userDayEntryCount = Math.ceil(Math.random() * 8)
       if (userDayEntryCount === 1) {
@@ -65,7 +65,7 @@ export function generateTimeEntries(options: Inputs) {
     dayIndex++
   }
 
-  console.log("Done")
+  // console.log("Done")
   return timeEntries
 }
 

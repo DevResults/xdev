@@ -21,7 +21,7 @@ describe("TimeEntryView", () => {
   test("byWeek", () => {
     const view = new TimeEntryView(data6wks)
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
-    const actual = view.byWeek(sunday.toString())
+    const actual = view.byWeek(sunday)
 
     expect(actual.entries().length).toMatchInlineSnapshot(`101`)
     expect(actual.entries().slice(0, 2)).toMatchInlineSnapshot(`
@@ -81,28 +81,28 @@ describe("TimeEntryView", () => {
       {
         id: "2023-05-17-leslie-0",
         userId: "leslie",
-        date: "2023-05-17",
+        date: LocalDate.parse("2023-05-17"),
         projectId: "Tech wealth: Bug fixin",
         durationMins: 160,
       },
       {
         id: "2023-05-17-leslie-1",
         userId: "leslie",
-        date: "2023-05-17",
+        date: LocalDate.parse("2023-05-17"),
         projectId: "Support: Setup",
         durationMins: 160,
       },
       {
         id: "2024-05-17-leslie-2",
         userId: "leslie",
-        date: "2024-05-17",
+        date: LocalDate.parse("2024-05-17"),
         projectId: "Support: Ongoing",
         durationMins: 160,
       },
       {
         id: "2024-05-17-leslie-3",
         userId: "leslie",
-        date: "2024-05-17",
+        date: LocalDate.parse("2024-05-17"),
         projectId: "Support: Ongoing",
         durationMins: 160,
       },
@@ -150,14 +150,14 @@ describe("TimeEntryView", () => {
     const view = new TimeEntryView(data6wks)
     const sundays = view.getSundays()
 
-    const week1 = view.byWeek(sundays[0].toString())
+    const week1 = view.byWeek(sundays[0])
     const herbWeek1 = week1.byUser("herb").entries()
     const leslieWeek1 = week1.byUser("leslie").entries()
 
     expect(herbWeek1.length).toMatchInlineSnapshot(`22`)
     expect(leslieWeek1.length).toMatchInlineSnapshot(`18`)
 
-    const week2 = view.byWeek(sundays[1].toString())
+    const week2 = view.byWeek(sundays[1])
     const herbWeek2 = week2.byUser("herb").entries()
     const leslieWeek2 = week2.byUser("leslie").entries()
 

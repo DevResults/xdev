@@ -38,7 +38,7 @@ export function generateTimeEntries({
         timeEntries.push({
           id: `${date.toString()}-${userId}-0`,
           userId,
-          date: date.toString(),
+          date,
           projectId: projectOut?.code ?? "out",
           durationMins: 60 * 8,
           description: "Out",
@@ -50,7 +50,7 @@ export function generateTimeEntries({
           timeEntries.push({
             id: `${date.toString()}-${userId}-${index}`,
             userId,
-            date: date.toString(),
+            date,
             projectId: project.code,
             durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
             clientId: project.requiresClient ? random.pick(clients).code : undefined,

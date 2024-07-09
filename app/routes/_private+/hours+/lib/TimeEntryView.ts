@@ -21,19 +21,17 @@ export class TimeEntryView {
   }
 
   /** Returns a new `TimeEntryView` containing the current entries within the given week
-   * @param sundayDate A string representing the date of the Sunday within the desired week
+   * @param sundayDate A LocalDate the Sunday within the desired week
    */
-  byWeek(sundayDate: string) {
-    return new TimeEntryView(
-      this.records.filter(d => getSunday(LocalDate.parse(d.date)).toString() === sundayDate),
-    )
+  byWeek(sundayDate: LocalDate) {
+    return new TimeEntryView(this.records.filter(d => getSunday(d.date).equals(sundayDate)))
   }
 
   /** Returns a new `TimeEntryView` containing the current entries within the given year
    * @param userId The ID of the user whose entries should be returned
    */
   byYear(year: number) {
-    return new TimeEntryView(this.records.filter(d => LocalDate.parse(d.date).year() === year))
+    return new TimeEntryView(this.records.filter(d => d.date.year() === year))
   }
 
   /** Returns the entries for the current view */
@@ -43,7 +41,7 @@ export class TimeEntryView {
 
   /** Returns a sorted list of distinct Sundays within the current entries in `LocalDate` format */
   getSundays() {
-    const sundays = new Set(this.records.map(d => getSunday(LocalDate.parse(d.date)).toString()))
+    const sundays = new Set(this.records.map(d => getSunday(d.date).toString()))
     return [...sundays].map(d => LocalDate.parse(d)).sort((a, b) => a.compareTo(b))
   }
 

@@ -38,7 +38,7 @@ export class TimeEntryReport {
       .map(userId => ({ userId, averageMins: 0, totalMins: 0, completedWeeks: 0, weeks: {} }))
 
     // calculate user data for each week
-    for (const sunday of this.weeks.map(d => d.toString())) {
+    for (const sunday of this.weeks) {
       const weekView = allEntriesView.byWeek(sunday)
       let isCompletedWeek = true
 
@@ -48,7 +48,7 @@ export class TimeEntryReport {
           userWeekView.entries().reduce((total, entry) => total + (entry?.durationMins ?? 0), 0),
         )
 
-        userData.weeks[sunday] = totalMins
+        userData.weeks[sunday.toString()] = totalMins
         userData.totalMins += totalMins
         userData.averageMins = Math.round(userData.totalMins / Object.keys(userData.weeks).length)
         if (isCompletedWeekDuration(totalMins)) userData.completedWeeks++

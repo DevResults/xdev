@@ -1,45 +1,43 @@
-import { bench, describe, expect } from "vitest"
+import { LocalDate } from "@js-joda/core"
 import { type TimeEntry } from "types/types"
+import { bench, describe } from "vitest"
+import { CLIENTS } from "../../../../../data/clients"
+import { CONTACTS } from "../../../../../data/contacts"
+import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryView } from "../TimeEntryView"
+import { generateTimeEntries } from "../generateTimeEntries"
 
-const doWork = (data: TimeEntry[], expectedCounts: number[]) => {
-  const view = new TimeEntryView(data)
-  const sundays = view.getSundays()
-
-  const week1 = view.byWeek(sundays[0].toString())
-  const herbWeek1Entries = week1.byUser("herb").entries()
-  const leslie1Entries = week1.byUser("leslie").entries()
-
-  expect(herbWeek1Entries).toHaveLength(expectedCounts[0])
-  expect(leslie1Entries).toHaveLength(expectedCounts[1])
-
-  const week2 = view.byWeek(sundays[1].toString())
-  const herbWeek2Entries = week2.byUser("herb").entries()
-  const leslie2Entries = week2.byUser("leslie").entries()
-
-  expect(herbWeek2Entries).toHaveLength(expectedCounts[2])
-  expect(leslie2Entries).toHaveLength(expectedCounts[3])
-}
-
-describe("TimeEntryView benchmarks", () => {
-  bench("fluent queries against 1yr generated data", async () => {
-    const timeEntryData1yr = await import("../../../../../data/generated/time-entries-1yr.json")
-    doWork(timeEntryData1yr.default as TimeEntry[], [20, 13, 26, 22])
+const generateData = (years: number) =>
+  generateTimeEntries({
+    clients: CLIENTS,
+    userIds: CONTACTS.map(d => d.userId),
+    projects: PROJECTS,
+    startDate: LocalDate.now(),
+    weekCount: 52 * years,
+    seed: "TimeEntryView.benchmark",
   })
 
-  bench("fluent queries against 5yr generated data", async () => {
-    const timeEntryData5yr = await import("../../../../../data/generated/time-entries-5yr.json")
-    doWork(timeEntryData5yr.default as TimeEntry[], [21, 17, 20, 18])
-  })
+const data1year = generateData(1)
+const data5year = generateData(5)
+const data10year = generateData(10)
+const data20year = generateData(20)
 
-  bench("fluent queries against 10yr generated data", async () => {
-    const timeEntryData10yr = await import("../../../../../data/generated/time-entries-10yr.json")
-    doWork(timeEntryData10yr.default as TimeEntry[], [12, 19, 30, 30])
-  })
+describe("fluent queries", () => {
+  const doWork = (data: TimeEntry[]) => {
+    const view = new TimeEntryView(data)
+    const sundays = view.getSundays()
 
-  // Commenting out this test to prevent xo from blowing up in CI from large file import :(
-  // bench("fluent queries against 20yr generated data", async () => {
-  //   const timeEntryData20yr = await import("../../../../../data/generated/time-entries-20yr.json")
-  //   doWork(timeEntryData20yr.default as TimeEntry[], [21, 28, 19, 26])
-  // })
+    const week1 = view.byWeek(sundays[0].toString())
+    const _herbWeek1 = week1.byUser("herb").entries()
+    const _leslieWeek1 = week1.byUser("leslie").entries()
+
+    const week2 = view.byWeek(sundays[1].toString())
+    const _herbWeek2 = week2.byUser("herb").entries()
+    const _leslieWeek2 = week2.byUser("leslie").entries()
+  }
+
+  bench("1 year", async () => doWork(data1year))
+  bench("5 years", async () => doWork(data5year))
+  bench("10 years", async () => doWork(data10year))
+  bench("20 years", async () => doWork(data20year))
 })

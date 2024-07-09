@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest"
+import { bench, describe, expect } from "vitest"
 import { CONTACTS } from "../../../../../data/contacts"
 import clientsCsv from "../../../../../data/csv/actual-clients.csv?raw"
 import projectsCsv from "../../../../../data/csv/actual-projects.csv?raw"
@@ -32,13 +32,17 @@ describe("csvToTimeEntries", () => {
 
   const hoursData = hoursCsv
 
-  test("parses properly formed csv data", () => {
-    const actual = csvToTimeEntries(hoursData, {
-      clients,
-      contacts: CONTACTS,
-      projects,
-      omitErrorEntries: true,
-    })
-    expect(actual).toHaveLength(36_114)
-  })
+  bench(
+    "parses properly formed csv data",
+    () => {
+      const actual = csvToTimeEntries(hoursData, {
+        clients,
+        contacts: CONTACTS,
+        projects,
+        omitErrorEntries: true,
+      })
+      expect(actual).toHaveLength(36_114)
+    },
+    { iterations: 1 },
+  )
 })

@@ -45,7 +45,7 @@ export function generateTimeEntries(options: Inputs) {
             userId,
             date: date.toString(),
             projectId: project.code,
-            durationMins: 60 * (8 / userDayEntryCount),
+            durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
             clientId: project.requiresClient ? randomElement(clients).code : undefined,
             description: randomElement(dummyData),
           })

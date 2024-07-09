@@ -1,7 +1,7 @@
 import { type LocalDate } from "@js-joda/core"
 import { type TimeEntry } from "types/types"
 import { TimeEntryView } from "./TimeEntryView"
-import { isCompletedWeekDuration } from "./isCompletedWeekDuration"
+import { isCompleteWeek } from "./isCompleteWeek"
 
 /**
  * Creates a data structure that can be used render a report summarizing hours data by user and week.
@@ -51,7 +51,7 @@ export class TimeEntryReport {
         userData.weeks[sunday] = totalMins
         userData.totalMins += totalMins
         userData.averageMins = Math.round(userData.totalMins / Object.keys(userData.weeks).length)
-        if (isCompletedWeekDuration(totalMins)) userData.completedWeeks++
+        if (isCompleteWeek(totalMins)) userData.completedWeeks++
         else isCompletedWeek = false
       }
 
@@ -75,7 +75,7 @@ export class TimeEntryReport {
       const userMins = userData.weeks[sundayDate]
       if (userMins !== undefined) {
         week.totalMins += userMins
-        if (isCompletedWeekDuration(userMins)) week.completedUserWeeks++
+        if (isCompleteWeek(userMins)) week.completedUserWeeks++
         week.userMins[userData.userId] = userMins
       }
     }

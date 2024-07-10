@@ -23,8 +23,8 @@ describe("TimeEntryView", () => {
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
     const actual = view.byWeek(sunday)
 
-    expect(actual.entries().length).toMatchInlineSnapshot(`101`)
-    expect(actual.entries().slice(0, 2)).toMatchInlineSnapshot(`
+    expect(actual.entries.length).toMatchInlineSnapshot(`101`)
+    expect(actual.entries.slice(0, 2)).toMatchInlineSnapshot(`
       [
         {
           "clientId": undefined,
@@ -51,8 +51,8 @@ describe("TimeEntryView", () => {
   test("byUser", () => {
     const view = new TimeEntryView(data6wks)
     const actual = view.byUser("herb")
-    expect(actual.entries().length).toMatchInlineSnapshot(`122`)
-    expect(actual.entries().slice(0, 2)).toMatchInlineSnapshot(`
+    expect(actual.entries.length).toMatchInlineSnapshot(`122`)
+    expect(actual.entries.slice(0, 2)).toMatchInlineSnapshot(`
       [
         {
           "clientId": undefined,
@@ -110,7 +110,7 @@ describe("TimeEntryView", () => {
     const view = new TimeEntryView(sampleData)
     const actual = view.byYear(2023)
 
-    expect(actual.entries()).toMatchInlineSnapshot(`
+    expect(actual.entries).toMatchInlineSnapshot(`
       [
         {
           "date": "2023-05-17",
@@ -151,15 +151,15 @@ describe("TimeEntryView", () => {
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0])
-    const herbWeek1 = week1.byUser("herb").entries()
-    const leslieWeek1 = week1.byUser("leslie").entries()
+    const herbWeek1 = week1.byUser("herb").entries
+    const leslieWeek1 = week1.byUser("leslie").entries
 
     expect(herbWeek1.length).toMatchInlineSnapshot(`22`)
     expect(leslieWeek1.length).toMatchInlineSnapshot(`18`)
 
     const week2 = view.byWeek(sundays[1])
-    const herbWeek2 = week2.byUser("herb").entries()
-    const leslieWeek2 = week2.byUser("leslie").entries()
+    const herbWeek2 = week2.byUser("herb").entries
+    const leslieWeek2 = week2.byUser("leslie").entries
 
     expect(herbWeek2.length).toMatchInlineSnapshot(`23`)
     expect(leslieWeek2.length).toMatchInlineSnapshot(`14`)

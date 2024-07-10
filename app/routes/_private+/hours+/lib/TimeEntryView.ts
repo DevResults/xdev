@@ -1,4 +1,4 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 import { getSunday } from "lib/getSunday"
 import { type TimeEntry } from "types/types"
 
@@ -41,8 +41,20 @@ export class TimeEntryView {
 
   /** Returns a sorted list of distinct Sundays within the current entries in `LocalDate` format */
   getSundays() {
-    const sundays = new Set(this.records.map(d => getSunday(d.date).toString()))
-    return [...sundays].map(d => LocalDate.parse(d)).sort((a, b) => a.compareTo(b))
+    const minDate = this.records.reduce((a, b) => (a.date.isBefore(b.date) ? a : b)).date
+    const maxDate = this.records.reduce((a, b) => (a.date.isAfter(b.date) ? a : b)).date
+    const firstSunday = getSunday(minDate)
+    const lastSunday = getSunday(maxDate)
+    const sundays = []
+    for (
+      let sunday = firstSunday;
+      sunday.isBefore(lastSunday) || sunday.equals(lastSunday);
+      sunday = sunday.plusDays(7)
+    ) {
+      sundays.push(sunday)
+    }
+
+    return sundays
   }
 
   /** Returns a list of distinct userIds within the current entries */

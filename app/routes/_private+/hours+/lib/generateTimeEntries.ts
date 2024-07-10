@@ -1,11 +1,18 @@
+import { makeRandom } from "@herbcaudill/random"
 import { type LocalDate } from "@js-joda/core"
 import { dummyData } from "data/dummyData"
-import { randomElement } from "lib/randomElement"
 import { type Client, type Project, type TimeEntry } from "types/types"
 import { getWorkDays } from "./getWorkDays"
 
-export function generateTimeEntries(options: Inputs) {
-  const { userIds, projects, clients, startDate, weekCount } = options
+export function generateTimeEntries({
+  userIds,
+  projects,
+  clients,
+  startDate,
+  weekCount,
+  seed = "1234",
+}: Inputs) {
+  const random = makeRandom(seed)
 
   const projectOut = projects.find(d => d.code.toLowerCase() === "out")
 
@@ -25,7 +32,7 @@ export function generateTimeEntries(options: Inputs) {
 
     // generate hrs of timeEntries for each user
     for (const userId of userIds) {
-      const userDayEntryCount = Math.ceil(Math.random() * 8)
+      const userDayEntryCount = random.integer(1, 8)
       if (userDayEntryCount === 1) {
         // Single entry, take the day off :)
         timeEntries.push({
@@ -39,15 +46,15 @@ export function generateTimeEntries(options: Inputs) {
       } else {
         // create N entries for the day (with identical durations for simplicity)
         for (let index = 0; index < userDayEntryCount; index++) {
-          const project = randomElement(projects)
+          const project = random.pick(projects)
           timeEntries.push({
             id: `${date.toString()}-${userId}-${index}`,
             userId,
             date: date.toString(),
             projectId: project.code,
             durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
-            clientId: project.requiresClient ? randomElement(clients).code : undefined,
-            description: randomElement(dummyData),
+            clientId: project.requiresClient ? random.pick(clients).code : undefined,
+            description: random.pick(dummyData),
           })
         }
       }
@@ -66,4 +73,5 @@ type Inputs = {
   clients: Client[]
   startDate: LocalDate
   weekCount: number
+  seed?: string
 }

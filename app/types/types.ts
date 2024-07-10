@@ -1,4 +1,5 @@
 import type { DocumentId } from "@automerge/automerge-repo"
+import type { LocalDate } from "@js-joda/core"
 import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
@@ -92,8 +93,8 @@ export type TimeEntry = {
   id: string
   /** Reference to the {@link Contact} that the entry belongs to */
   userId: string
-  /** Serialized `LocalDate` of when the entry occurred */
-  date: string
+  /** `LocalDate` of when the entry occurred */
+  date: LocalDate
   /** The duration of the time entry in minutes */
   durationMins: number
   /** Reference to the {@link Project} assigned to the entry */

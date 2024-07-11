@@ -53,12 +53,11 @@ describe("fluent queries", () => {
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0])
-    const _herbWeek1 = week1.byUser("herb").entries()
-    const _leslieWeek1 = week1.byUser("leslie").entries()
-
+    const _herbWeek1 = week1.byUser("herb").entries
+    const _leslieWeek1 = week1.byUser("leslie").entries
     const week2 = view.byWeek(sundays[1])
-    const _herbWeek2 = week2.byUser("herb").entries()
-    const _leslieWeek2 = week2.byUser("leslie").entries()
+    const _herbWeek2 = week2.byUser("herb").entries
+    const _leslieWeek2 = week2.byUser("leslie").entries
   }
 
   bench("1 year", async () => doWork(data1year))

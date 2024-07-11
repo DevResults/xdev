@@ -5,7 +5,7 @@ import { type TimeEntry } from "types/types"
 /** A fluent-interface view over an array of {@link TimeEntry} records that provides helpful filtering.
  * @example
  * // returns entries for the given week
- * const weekEntries = new TimeEntryView(data).byWeek("2024-04-07").entries()
+ * const weekEntries = new TimeEntryView(data).byWeek("2024-04-07").entries
  */
 export class TimeEntryView {
   /** Create a view

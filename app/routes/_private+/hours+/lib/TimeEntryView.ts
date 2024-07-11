@@ -57,9 +57,12 @@ export class TimeEntryView {
   }
 }
 
+/** Returns the minimum and maximum dates within an array of {@link TimeEntry} records */
 const getDateRange = (entries: TimeEntry[]) =>
-  entries.reduce<{ minDate?: LocalDate; maxDate?: LocalDate }>(({ minDate, maxDate }, { date }) => {
-    if (minDate === undefined || date.isBefore(minDate)) minDate = date
-    if (maxDate === undefined || date.isAfter(maxDate)) maxDate = date
-    return { minDate, maxDate }
-  }, {})
+  entries.reduce<{ minDate?: LocalDate; maxDate?: LocalDate }>(
+    ({ minDate, maxDate }, { date }) => ({
+      minDate: !minDate || date.isBefore(minDate) ? date : minDate,
+      maxDate: !maxDate || date.isAfter(maxDate) ? date : maxDate,
+    }),
+    {},
+  )

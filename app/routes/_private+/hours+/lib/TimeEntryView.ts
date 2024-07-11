@@ -41,8 +41,7 @@ export class TimeEntryView {
 
   /** Returns a sorted list of distinct Sundays within the current entries in `LocalDate` format */
   getSundays() {
-    const minDate = this.records.reduce((a, b) => (a.date.isBefore(b.date) ? a : b)).date
-    const maxDate = this.records.reduce((a, b) => (a.date.isAfter(b.date) ? a : b)).date
+    const { minDate, maxDate } = getDateRange(this.records)
     const firstSunday = getSunday(minDate)
     const lastSunday = getSunday(maxDate)
     const sundays = []
@@ -62,3 +61,10 @@ export class TimeEntryView {
     return [...new Set(this.records.map(d => d.userId))]
   }
 }
+
+const getDateRange = (entries: TimeEntry[]) =>
+  entries.reduce<{ minDate?: LocalDate; maxDate?: LocalDate }>(({ minDate, maxDate }, { date }) => {
+    if (minDate === undefined || date.isBefore(minDate)) minDate = date
+    if (maxDate === undefined || date.isAfter(maxDate)) maxDate = date
+    return { minDate, maxDate }
+  }, {})

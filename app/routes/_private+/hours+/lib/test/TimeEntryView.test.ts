@@ -14,7 +14,7 @@ const data6wks = generateTimeEntries({
   projects: PROJECTS,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,
-  seed: "TimneEntryView.test",
+  seed: "TimeEntryView.test",
 })
 
 describe("TimeEntryView", () => {
@@ -23,25 +23,25 @@ describe("TimeEntryView", () => {
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
     const actual = view.byWeek(sunday)
 
-    expect(actual.entries().length).toMatchInlineSnapshot(`101`)
-    expect(actual.entries().slice(0, 2)).toMatchInlineSnapshot(`
+    expect(actual.entries.length).toMatchInlineSnapshot(`118`)
+    expect(actual.entries.slice(0, 2)).toMatchInlineSnapshot(`
       [
         {
           "clientId": undefined,
           "date": "2024-07-15",
-          "description": "Lost the bid for Counterpart, but received positive feedback for future opportunities",
-          "durationMins": 240,
+          "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close",
+          "durationMins": 120,
           "id": "2024-07-15-herb-0",
-          "projectId": "Tech wealth: Bug fixin",
+          "projectId": "Support: Ongoing",
           "userId": "herb",
         },
         {
-          "clientId": undefined,
+          "clientId": "cepps",
           "date": "2024-07-15",
-          "description": "Adjudicated the dispute between databases and user interfaces for BAO.",
-          "durationMins": 240,
+          "description": "Quantized 25 petaflops of computational power",
+          "durationMins": 120,
           "id": "2024-07-15-herb-1",
-          "projectId": "Support: Ongoing",
+          "projectId": "Support: Setup",
           "userId": "herb",
         },
       ]
@@ -51,25 +51,24 @@ describe("TimeEntryView", () => {
   test("byUser", () => {
     const view = new TimeEntryView(data6wks)
     const actual = view.byUser("herb")
-    expect(actual.entries().length).toMatchInlineSnapshot(`122`)
-    expect(actual.entries().slice(0, 2)).toMatchInlineSnapshot(`
+    expect(actual.entries.length).toMatchInlineSnapshot(`124`)
+    expect(actual.entries.slice(0, 2)).toMatchInlineSnapshot(`
       [
         {
-          "clientId": undefined,
           "date": "2024-07-08",
-          "description": "Reviewed tenable scan",
-          "durationMins": 69,
+          "description": "Out",
+          "durationMins": 480,
           "id": "2024-07-08-herb-0",
-          "projectId": "Support: Training",
+          "projectId": "Out",
           "userId": "herb",
         },
         {
           "clientId": undefined,
-          "date": "2024-07-08",
-          "description": "Streamlined the data entry process for The Carter Center by integrating an API from the Ministry of Health",
-          "durationMins": 69,
-          "id": "2024-07-08-herb-1",
-          "projectId": "Tech wealth: Bug fixin",
+          "date": "2024-07-09",
+          "description": "Answered reporting status target upload & partner access questions",
+          "durationMins": 120,
+          "id": "2024-07-09-herb-0",
+          "projectId": "Support: Ongoing",
           "userId": "herb",
         },
       ]
@@ -110,7 +109,7 @@ describe("TimeEntryView", () => {
     const view = new TimeEntryView(sampleData)
     const actual = view.byYear(2023)
 
-    expect(actual.entries()).toMatchInlineSnapshot(`
+    expect(actual.entries).toMatchInlineSnapshot(`
       [
         {
           "date": "2023-05-17",
@@ -151,17 +150,17 @@ describe("TimeEntryView", () => {
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0])
-    const herbWeek1 = week1.byUser("herb").entries()
-    const leslieWeek1 = week1.byUser("leslie").entries()
+    const herbWeek1 = week1.byUser("herb").entries
+    const leslieWeek1 = week1.byUser("leslie").entries
 
-    expect(herbWeek1.length).toMatchInlineSnapshot(`22`)
-    expect(leslieWeek1.length).toMatchInlineSnapshot(`18`)
+    expect(herbWeek1.length).toMatchInlineSnapshot(`15`)
+    expect(leslieWeek1.length).toMatchInlineSnapshot(`21`)
 
     const week2 = view.byWeek(sundays[1])
-    const herbWeek2 = week2.byUser("herb").entries()
-    const leslieWeek2 = week2.byUser("leslie").entries()
+    const herbWeek2 = week2.byUser("herb").entries
+    const leslieWeek2 = week2.byUser("leslie").entries
 
-    expect(herbWeek2.length).toMatchInlineSnapshot(`23`)
-    expect(leslieWeek2.length).toMatchInlineSnapshot(`14`)
+    expect(herbWeek2.length).toMatchInlineSnapshot(`26`)
+    expect(leslieWeek2.length).toMatchInlineSnapshot(`25`)
   })
 })

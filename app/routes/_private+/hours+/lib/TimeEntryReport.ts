@@ -45,7 +45,7 @@ export class TimeEntryReport {
       for (const userData of this.userData) {
         const userWeekView = weekView.byUser(userData.userId)
         const totalMins = Math.round(
-          userWeekView.entries().reduce((total, entry) => total + (entry?.durationMins ?? 0), 0),
+          userWeekView.entries.reduce((total, entry) => total + (entry?.durationMins ?? 0), 0),
         )
 
         userData.weeks[sunday.toString()] = totalMins

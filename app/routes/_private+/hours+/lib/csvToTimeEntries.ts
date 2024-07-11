@@ -74,9 +74,9 @@ export function csvToTimeEntries(csvData: string, options: Params) {
 
       // check date
       try {
-        LocalDate.parse(d.date)
+        d.date = LocalDate.parse(d.date as unknown as string)
       } catch {
-        return new Error(`[Line ${line}] Invalid date: ${d.date}`)
+        return new Error(`[Line ${line}] Invalid date: ${d.date as unknown as string}`)
       }
 
       // check duration

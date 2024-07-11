@@ -19,7 +19,7 @@ brent,2024-05-30,2.25,Out,,Out
     expect(actual).toHaveLength(2)
     const entry1 = actual[0] as TimeEntry
     expect(entry1.userId).toEqual("brent")
-    expect(entry1.date).toEqual("2024-05-30")
+    expect(entry1.date.toString()).toEqual("2024-05-30")
     expect(entry1.durationMins).toEqual(90)
     expect(entry1.projectId).toEqual("0003")
     expect(entry1.clientId).toEqual("")

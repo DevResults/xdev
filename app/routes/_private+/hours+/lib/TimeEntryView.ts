@@ -1,49 +1,68 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 import { getSunday } from "lib/getSunday"
 import { type TimeEntry } from "types/types"
 
 /** A fluent-interface view over an array of {@link TimeEntry} records that provides helpful filtering.
  * @example
  * // returns entries for the given week
- * const weekEntries = new TimeEntryView(data).byWeek("2024-04-07").entries()
+ * const weekEntries = new TimeEntryView(data).byWeek("2024-04-07").entries
  */
 export class TimeEntryView {
   /** Create a view
-   * @param records - The records to view
+   * @param entries - The records to view
    */
-  constructor(private readonly records: TimeEntry[] = []) {}
+  constructor(public readonly entries: TimeEntry[] = []) {}
 
   /** Returns a new `TimeEntryView` containing the current entries for the given user
    * @param userId The ID of the user whose entries should be returned
    */
   byUser(userId: string) {
-    return new TimeEntryView(this.records.filter(d => d.userId === userId))
+    return new TimeEntryView(this.entries.filter(d => d.userId === userId))
   }
 
   /** Returns a new `TimeEntryView` containing the current entries within the given week
-   * @param sundayDate A string representing the date of the Sunday within the desired week
+   * @param sundayDate A LocalDate the Sunday within the desired week
    */
-  byWeek(sundayDate: string) {
-    return new TimeEntryView(
-      this.records.filter(d => getSunday(LocalDate.parse(d.date)).toString() === sundayDate),
-    )
+  byWeek(sundayDate: LocalDate) {
+    return new TimeEntryView(this.entries.filter(d => getSunday(d.date).equals(sundayDate)))
   }
 
   /** Returns a new `TimeEntryView` containing the current entries within the given year
    * @param userId The ID of the user whose entries should be returned
    */
   byYear(year: number) {
-    return new TimeEntryView(this.records.filter(d => LocalDate.parse(d.date).year() === year))
-  }
-
-  /** Returns the entries for the current view */
-  entries() {
-    return this.records
+    return new TimeEntryView(this.entries.filter(d => d.date.year() === year))
   }
 
   /** Returns a sorted list of distinct Sundays within the current entries in `LocalDate` format */
   getSundays() {
-    const sundays = new Set(this.records.map(d => getSunday(LocalDate.parse(d.date)).toString()))
-    return [...sundays].map(d => LocalDate.parse(d)).sort((a, b) => a.compareTo(b))
+    const { minDate, maxDate } = getDateRange(this.entries)
+    const firstSunday = getSunday(minDate)
+    const lastSunday = getSunday(maxDate)
+    const sundays = []
+    for (
+      let sunday = firstSunday;
+      sunday.isBefore(lastSunday) || sunday.equals(lastSunday);
+      sunday = sunday.plusDays(7)
+    ) {
+      sundays.push(sunday)
+    }
+
+    return sundays
+  }
+
+  /** Returns a list of distinct userIds within the current entries */
+  getUsers() {
+    return [...new Set(this.entries.map(d => d.userId))]
   }
 }
+
+/** Returns the minimum and maximum dates within an array of {@link TimeEntry} records */
+const getDateRange = (entries: TimeEntry[]) =>
+  entries.reduce<{ minDate?: LocalDate; maxDate?: LocalDate }>(
+    ({ minDate, maxDate }, { date }) => ({
+      minDate: !minDate || date.isBefore(minDate) ? date : minDate,
+      maxDate: !maxDate || date.isAfter(maxDate) ? date : maxDate,
+    }),
+    {},
+  )

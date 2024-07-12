@@ -40,6 +40,9 @@ importers:
       '@herbcaudill/eventemitter42':
         specifier: ^0.3.1
         version: 0.3.1
+      '@herbcaudill/random':
+        specifier: ^1.0.5
+        version: 1.0.5
       '@hookform/resolvers':
         specifier: ^3.3.4
         version: 3.3.4(react-hook-form@7.51.3(react@18.2.0))
@@ -1693,6 +1696,9 @@ packages:
 
   '@herbcaudill/eventemitter42@0.3.1':
     resolution: {integrity: sha512-GTe0EupM4v+0Iet2UmFz5ZsPz8MZm/FbYx1yTJ9OyeVbCe5etkEKA2pntuFAjamp08c8Sh2p+QcM5AGMWi3sdA==}
+
+  '@herbcaudill/random@1.0.5':
+    resolution: {integrity: sha512-APF0+++VXT2VXNL8WGpmmqUV8vpZOGgntDj5Sg+mgcWK1u85awDdbtNtaJ4QX7yx8XPvBYby8cQskPl9PvQgqg==}
 
   '@hookform/resolvers@3.3.4':
     resolution: {integrity: sha512-o5cgpGOuJYrd+iMKvkttOclgwRW86EsWJZZRC23prf0uU2i48Htq4PuT73AVb9ionFyZrwYEITuOFGF+BydEtQ==}
@@ -6747,6 +6753,9 @@ packages:
   scule@1.3.0:
     resolution: {integrity: sha512-6FtHJEvt+pVMIB9IBY+IcCJ6Z5f1iQnytgyfKMhDKgmzYG+TeH/wx1y3l27rshSbLiSanrR9ffZDrEsmjlQF2g==}
 
+  seed-random@2.2.0:
+    resolution: {integrity: sha512-34EQV6AAHQGhoc0tn/96a9Fsi6v2xdqe/dMUwljGRaFOzR3EgRmECvD0O8vi8X+/uQ50LGHfkNu/Eue5TPKZkQ==}
+
   semver@5.7.2:
     resolution: {integrity: sha512-cBznnQ9KjJqU67B52RMC65CMarK2600WFnbkcaiwWq3xy/5haFJlshgnpjovMVJ+Hff49d8GEn0b87C5pDQ10g==}
     hasBin: true
@@ -9709,6 +9718,10 @@ snapshots:
       react-dom: 18.2.0(react@18.2.0)
 
   '@herbcaudill/eventemitter42@0.3.1': {}
+
+  '@herbcaudill/random@1.0.5':
+    dependencies:
+      seed-random: 2.2.0
 
   '@hookform/resolvers@3.3.4(react-hook-form@7.51.3(react@18.2.0))':
     dependencies:
@@ -15921,6 +15934,8 @@ snapshots:
       ajv-keywords: 3.5.2(ajv@6.12.6)
 
   scule@1.3.0: {}
+
+  seed-random@2.2.0: {}
 
   semver@5.7.2: {}
 

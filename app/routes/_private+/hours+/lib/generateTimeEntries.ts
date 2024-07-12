@@ -1,27 +1,25 @@
-import { DayOfWeek, LocalDate } from "@js-joda/core"
+import { makeRandom } from "@herbcaudill/random"
+import { type LocalDate } from "@js-joda/core"
 import { dummyData } from "data/dummyData"
-import { getSunday } from "lib/getSunday"
-import { isWeekend } from "lib/isWeekend"
-import { randomElement } from "lib/randomElement"
-import { type TimeEntry, type Client, type Project } from "types/types"
+import { type Client, type Project, type TimeEntry } from "types/types"
+import { getWorkDays } from "./getWorkDays"
 
-type Inputs = {
-  userIds: string[]
-  projects: Project[]
-  clients: Client[]
-  startDate: LocalDate
-  weekCount: number
-}
-
-export function generateTimeEntries(options: Inputs) {
-  const { userIds, projects, clients, startDate, weekCount } = options
+export function generateTimeEntries({
+  userIds,
+  projects,
+  clients,
+  startDate,
+  weekCount,
+  seed = "1234",
+}: Inputs) {
+  const random = makeRandom(seed)
 
   const projectOut = projects.find(d => d.code.toLowerCase() === "out")
 
   const timeEntries: TimeEntry[] = []
 
   const workDays = getWorkDays(weekCount, startDate)
-  console.log(`Generating time entries for ${workDays.length} days...`)
+  // console.log(`Generating time entries for ${workDays.length} days...`)
 
   let percentComplete = 0
   let dayIndex = 0
@@ -29,18 +27,18 @@ export function generateTimeEntries(options: Inputs) {
     const currentPercentComplete = Math.floor((dayIndex / workDays.length) * 10) * 10
     if (currentPercentComplete > percentComplete) {
       percentComplete = currentPercentComplete
-      console.log(`${percentComplete}%`)
+      // console.log(`${percentComplete}%`)
     }
 
     // generate hrs of timeEntries for each user
     for (const userId of userIds) {
-      const userDayEntryCount = Math.ceil(Math.random() * 8)
+      const userDayEntryCount = random.integer(1, 8)
       if (userDayEntryCount === 1) {
         // Single entry, take the day off :)
         timeEntries.push({
           id: `${date.toString()}-${userId}-0`,
           userId,
-          date: date.toString(),
+          date,
           projectId: projectOut?.code ?? "out",
           durationMins: 60 * 8,
           description: "Out",
@@ -48,15 +46,15 @@ export function generateTimeEntries(options: Inputs) {
       } else {
         // create N entries for the day (with identical durations for simplicity)
         for (let index = 0; index < userDayEntryCount; index++) {
-          const project = randomElement(projects)
+          const project = random.pick(projects)
           timeEntries.push({
             id: `${date.toString()}-${userId}-${index}`,
             userId,
-            date: date.toString(),
+            date,
             projectId: project.code,
-            durationMins: 60 * (8 / userDayEntryCount),
-            clientId: project.requiresClient ? randomElement(clients).code : undefined,
-            description: randomElement(dummyData),
+            durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
+            clientId: project.requiresClient ? random.pick(clients).code : undefined,
+            description: random.pick(dummyData),
           })
         }
       }
@@ -65,19 +63,15 @@ export function generateTimeEntries(options: Inputs) {
     dayIndex++
   }
 
-  console.log("Done")
+  // console.log("Done")
   return timeEntries
 }
 
-function getWorkDays(count: number, startDate: LocalDate = LocalDate.now()) {
-  let weeks = 0
-  const dates = []
-  let date = getSunday(startDate)
-  while (weeks < count) {
-    date = date.plusDays(1)
-    if (!isWeekend(date)) dates.push(date)
-    if (date.dayOfWeek() === DayOfWeek.SATURDAY) weeks++
-  }
-
-  return dates
+type Inputs = {
+  userIds: string[]
+  projects: Project[]
+  clients: Client[]
+  startDate: LocalDate
+  weekCount: number
+  seed?: string
 }

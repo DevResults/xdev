@@ -1,4 +1,3 @@
-import type { PeerId } from "@automerge/automerge-repo"
 import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
 import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
 import { eventPromise } from "@herbcaudill/eventemitter42"
@@ -31,7 +30,6 @@ export const initializeAuthRepo = async ({ user, device }: Params) => {
 
   // Create new repo with websocket adapter
   const repo = new Repo({
-    peerId: device.deviceId as PeerId,
     network: [authAdapter],
     storage,
   })

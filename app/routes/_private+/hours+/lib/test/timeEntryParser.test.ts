@@ -14,7 +14,7 @@ describe("timeEntryParser", () => {
       { label: "empty string", input: "" },
       { label: "only client tag", input: "@aba" },
       { label: "multiple projects", input: "#business: proposals #overhead 2.25 @aba" },
-      { label: "project that should be a client", input: "#proposals " },
+      { label: "project that should be a client", input: "#proposals" },
       { label: "two projects", input: "@globalwaterpartnership #proposals #overhead" },
       { label: "client, no project", input: "@INL" },
       { label: "client, description, no project", input: "@globalwaterpartnership description" },
@@ -168,6 +168,11 @@ describe("timeEntryParser", () => {
       {
         label: "non-contiguous description",
         input: "meeting @inl price justification #proposals 2:15",
+        expected: { durationMins: 135, description: "meeting price justification" },
+      },
+      {
+        label: "collapsed whitespace in description",
+        input: "meeting @inl   price   justification #proposals 2:15  ",
         expected: { durationMins: 135, description: "meeting price justification" },
       },
     ]

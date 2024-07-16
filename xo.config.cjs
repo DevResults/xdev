@@ -4,6 +4,9 @@ const ERROR = 2
 const NEVER = "never"
 const ALWAYS = "always"
 
+// TODO: turn no-warning-comments on in CI but not in the editor
+// const isCI =
+
 module.exports = {
   extends: ["plugin:storybook/recommended"],
   plugins: ["unused-imports"],
@@ -38,6 +41,7 @@ module.exports = {
     "n/prefer-global/process": OFF, // not helpful for browser code
     "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
+    "no-warning-comments": OFF, // this should be enabled in CI, not in the editor
 
     // MODIFIED RULES
 

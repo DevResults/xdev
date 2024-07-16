@@ -50,7 +50,11 @@ run(`pnpm ${isUnlink ? "unlink" : "link"} --global ${packagesToChange.join(" ")}
 
 // wipe the vite cache so it looks for the newly linked/unlinked dependencies
 const __filename = fileURLToPath(import.meta.url)
-rmSync(join(dirname(__filename), "..", "node_modules", ".vite"), { recursive: true })
+try {
+  rmSync(join(dirname(__filename), "..", "node_modules", ".vite"), { recursive: true })
+} catch {
+  // ignore errors
+}
 
 function log(...lines) {
   console.log([""].concat(lines).join("\n"))

@@ -4,7 +4,7 @@ import { eventPromise } from "@herbcaudill/eventemitter42"
 import type { DeviceWithSecrets, UserWithSecrets } from "@localfirst/auth"
 import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { Repo } from "./Repo"
-import { server, wsUrl } from "./getSyncServer"
+import { url, wsUrl } from "./getSyncServer"
 
 /**
  * Creates an auth provider, uses it to create an authenticated websocket adapter, and uses that to
@@ -16,7 +16,7 @@ import { server, wsUrl } from "./getSyncServer"
 export const initializeAuthRepo = async ({ user, device }: Params) => {
   // We'll use the same storage adapter for the auth provider and the repo
   const storage = new IndexedDBStorageAdapter()
-  const auth = new AuthProvider({ user, device, storage, server })
+  const auth = new AuthProvider({ user, device, storage, server: url })
 
   auth.on("remoteError", error => {
     throw new Error(error.message)

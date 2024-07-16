@@ -57,11 +57,12 @@ export function timeEntryParser(text: string): Omit<TimeEntry, "timestamp"> | un
   parsedText = durationParsedText
 
   if (durationTags > 1) return undefined
+
   let hasDescription = false
   let description = ""
-  if (parsedText.trimStart().length > 0) {
+  if (parsedText.trim().length > 0) {
     hasDescription = true
-    description = parsedText.trimStart().trimEnd()
+    description = parsedText.trim()
   }
 
   let client: Omit<Client, "timestamp"> | undefined
@@ -231,3 +232,5 @@ function checkDurationTags(text: string) {
 
   return { durationTags, durationMins, durationParsedText: text }
 }
+
+type TimeEntryOrError = TimeEntry | { error: string }

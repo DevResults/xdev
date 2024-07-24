@@ -47,6 +47,7 @@
     "@localfirst/auth-provider-automerge-repo": "6.0.0-alpha.6",
     "@localfirst/auth-syncserver": "6.0.0-alpha.6",
     "@localfirst/crypto": "6.0.0-alpha.6",
+    "@paralleldrive/cuid2": "^2.2.2",
     "@playwright/test": "^1.42.0",
     "@radix-ui/react-avatar": "^1.0.4",
     "@radix-ui/react-dialog": "^1.0.5",

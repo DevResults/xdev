@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "allowJs": true,
+    "exactOptionalPropertyTypes": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
     "lib": ["DOM", "DOM.Iterable", "ESNext", "WebWorker"],

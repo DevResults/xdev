@@ -52,8 +52,8 @@ export default function TeamDones() {
             <CardContent>
               {/* user's dones */}
               <ul className="flex flex-col divide-y font-normal text-neutral-700 ">
-                {byUser[contact.userId]?.map(({ id }) => (
-                  <DoneDisplay key={id} doneId={id} className="py-1" />
+                {byUser[contact.userId]?.map(done => (
+                  <DoneDisplay key={done.id} done={done} className="py-1" />
                 ))}
               </ul>
             </CardContent>

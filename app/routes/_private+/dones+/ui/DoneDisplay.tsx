@@ -1,26 +1,24 @@
-import type { DocumentId } from "@automerge/automerge-repo"
-import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { useAuth } from "hooks/useAuth"
 import { cx } from "lib/cx"
 import { type DoneData } from "types/types"
+import { useDones } from "../hooks/useDones"
 import { Likes } from "./Likes"
 
-export function DoneDisplay({ className = "", doneId }: Props) {
+export function DoneDisplay({ className = "", done }: Props) {
   const { user } = useAuth()
+  const { updateLikes } = useDones()
   const { userId } = user
-  const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 
-  if (doneData === undefined) return null
+  if (done === undefined) return null
 
-  const { content, likes } = doneData
+  const { content, likes } = done
   const likesCount = likes?.length ?? 0
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
     if (!newLikes.delete(userId)) newLikes.add(userId)
-    changeDoneData(d => {
-      d.likes = [...newLikes]
-    })
+    done.likes = [...newLikes]
+    updateLikes(done)
   }
 
   return (
@@ -35,5 +33,5 @@ export function DoneDisplay({ className = "", doneId }: Props) {
 
 type Props = {
   className?: string
-  doneId: DocumentId
+  done: DoneData
 }

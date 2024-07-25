@@ -1,6 +1,5 @@
 import { Link, Outlet } from "@remix-run/react"
 import { Button } from "@ui/button"
-import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
 import { type DoneData } from "types/types"
@@ -11,10 +10,9 @@ import { DoneDisplay } from "./ui/DoneDisplay"
 
 export default function TeamDones() {
   const { start, end } = useSelectedWeek()
-
   const { forDateRange } = useDones()
 
-  const dones = useLiveQuery(forDateRange(start, end), [start, end], []) as DoneData[]
+  const dones = forDateRange(start, end)
 
   const { contacts } = useTeam()
 

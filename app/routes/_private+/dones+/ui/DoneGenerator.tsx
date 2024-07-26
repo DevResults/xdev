@@ -10,10 +10,12 @@ import {
 } from "@ui/dialog"
 import { RadioGroup } from "ui/RadioGroup"
 import { Button } from "@ui/button"
-import { type Contact, type PartialDoneData } from "types/types"
+import { type Contact } from "types/types"
 import { randomElement } from "lib/randomElement"
 import { dummyData } from "data/dummyData"
 import { isWeekend } from "lib/isWeekend"
+import { type UserId } from "schema/User"
+import { type CreateDoneEntry } from "../schema/DoneEntry"
 
 export const DoneGenerator = ({
   defaultOpen = false,
@@ -61,10 +63,12 @@ export const DoneGenerator = ({
       }
 
       const { userId } = randomElement(contacts)
-      const date = getRandomWorkday(weeks).toString()
+      const date = getRandomWorkday(weeks)
       const content = randomElement(dummyData)
-      const likes = contacts.map(u => u.userId).filter(() => Math.random() < enthusiasm)
-      add({ content, date, userId, likes })
+      const likes: UserId[] = contacts
+        .map(u => u.userId as UserId)
+        .filter(() => Math.random() < enthusiasm)
+      add({ content, date, userId: userId as UserId, likes })
     }
 
     console.log("Done")
@@ -147,6 +151,6 @@ type Props = {
   contacts: Array<Pick<Contact, "userId" | "firstName">>
   defaultOpen: boolean
   destroyAll(): void
-  add(done: PartialDoneData): void
+  add(done: CreateDoneEntry): void
   onClose?(): void
 }

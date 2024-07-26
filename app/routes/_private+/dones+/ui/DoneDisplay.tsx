@@ -1,7 +1,8 @@
 import { useAuth } from "hooks/useAuth"
 import { cx } from "lib/cx"
-import { type DoneData } from "types/types"
+import { type UserId } from "schema/User"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
 
 export function DoneDisplay({ className = "", done }: Props) {
@@ -16,9 +17,8 @@ export function DoneDisplay({ className = "", done }: Props) {
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(userId)) newLikes.add(userId)
-    done.likes = [...newLikes]
-    updateLikes(done)
+    if (!newLikes.delete(userId as UserId)) newLikes.add(userId as UserId)
+    updateLikes({ ...done, likes: [...newLikes] })
   }
 
   return (
@@ -33,5 +33,5 @@ export function DoneDisplay({ className = "", done }: Props) {
 
 type Props = {
   className?: string
-  done: DoneData
+  done: DoneEntry
 }

@@ -1,5 +1,5 @@
-import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
@@ -15,8 +15,7 @@ export const DoneEditable = ({ done, ...passthruProps }: Props) => {
   }
 
   const updateDone = (content: string) => {
-    done.content = content
-    updateContent(done)
+    updateContent({ ...done, content })
   }
 
   return (
@@ -33,6 +32,6 @@ export const DoneEditable = ({ done, ...passthruProps }: Props) => {
 type PassthruProps = Pick<InputProps, "isFocused" | "onFocus" | "onFocusNext" | "onFocusPrev">
 
 export type Props = {
-  done: DoneData
+  done: DoneEntry
   index: number
 } & PassthruProps

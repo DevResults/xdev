@@ -1,8 +1,17 @@
-import type { LocalDate } from "@js-joda/core"
+import { LocalDate } from "@js-joda/core"
 import { createId } from "@paralleldrive/cuid2"
 import { useAuth } from "hooks/useAuth"
 import { useRootDocument } from "hooks/useRootDocument"
-import type { DoneData, ExtendedArray, PartialDoneData, SharedState, Timestamp } from "types/types"
+import type { ExtendedArray, SharedState } from "types/types"
+import { type UserId } from "schema/User"
+import { useMemo } from "react"
+import { Schema } from "@effect/schema"
+import {
+  DoneEntry,
+  type DoneEntryEncoded,
+  type CreateDoneEntry,
+  type DoneEntryId,
+} from "../schema/DoneEntry"
 
 export const useDones = () => {
   const { user } = useAuth()
@@ -11,40 +20,47 @@ export const useDones = () => {
   // `state` is our shared state. `state.dones` is a list of ids
   const [state, changeState] = useRootDocument()
 
+  const allDones = useMemo(
+    () => (state?.dones ?? []).map(done => Schema.decodeSync(DoneEntry)(done)),
+    [state],
+  )
+
   // READ
 
   /** Returns all dones we know about  */
   const all = () => {
-    return state?.dones ?? []
+    return allDones
   }
 
   const find = (id: string) => {
-    return state?.dones?.find(d => d.id === id)
+    return allDones.find(d => d.id === id)
   }
 
   /** Returns all dones for the given date range */
   const forDateRange = (start: LocalDate | string, end: LocalDate | string) => {
-    const sStart = start.toString()
-    const sEnd = end.toString()
+    const sStart = start instanceof LocalDate ? start : LocalDate.parse(start)
+    const sEnd = end instanceof LocalDate ? end : LocalDate.parse(end)
     return all()
-      .filter(d => d.date >= sStart && d.date <= sEnd)
-      .sort((a, b) => a.timestamp - b.timestamp)
+      .filter(d => sStart.compareTo(d.date) < 1 && d.date.compareTo(sEnd) < 1)
+      .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
   }
 
   // WRITE
 
   /** Adds a done for a specified user */
-  const add = ({ content, date, userId, likes = [] }: PartialDoneData) => {
+  const add = ({ content, date, userId, likes = [] }: CreateDoneEntry) => {
     // update state with new done
     changeState((s: SharedState) => {
-      s.dones.push({
-        id: createId(),
+      const done: DoneEntry = new DoneEntry({
+        id: createId() as DoneEntryId,
         content,
         date,
         userId,
         likes,
-        timestamp: Date.now() as Timestamp,
+        timestamp: new Date(),
       })
+
+      s.dones.push(Schema.encodeSync(DoneEntry)(done))
     })
   }
 
@@ -52,8 +68,8 @@ export const useDones = () => {
   const addForCurrentUser = (content: string, date: LocalDate) => {
     add({
       content,
-      date: date.toString(),
-      userId,
+      date,
+      userId: userId as UserId,
       likes: [],
     })
   }
@@ -61,7 +77,7 @@ export const useDones = () => {
   /** Removes the done with the given id */
   const destroy = (id: string) => {
     changeState((s: SharedState) => {
-      const dones = s.dones as ExtendedArray<DoneData>
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
       const index = dones.findIndex(d => d.id === id)
       dones.deleteAt(index)
     })
@@ -75,17 +91,17 @@ export const useDones = () => {
   }
 
   // It would be better to have a single `update(done)` method but this is what I could get working quickly
-  const updateContent = (done: DoneData) => {
+  const updateContent = (done: DoneEntry) => {
     changeState((s: SharedState) => {
-      const dones = s.dones as ExtendedArray<DoneData>
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
       const index = dones.findIndex(d => d.id === done.id)
       s.dones[index].content = done.content
     })
   }
 
-  const updateLikes = (done: DoneData) => {
+  const updateLikes = (done: DoneEntry) => {
     changeState((s: SharedState) => {
-      const dones = s.dones as ExtendedArray<DoneData>
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
       const index = dones.findIndex(d => d.id === done.id)
       s.dones[index].likes = done.likes
     })

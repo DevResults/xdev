@@ -17,7 +17,7 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: DocumentId[]
+  dones: DoneData[]
   contacts: DocumentId[]
 }
 
@@ -40,7 +40,7 @@ export type LocalState = {
 
 /** An individual "done" item. */
 export type DoneData = {
-  id: DocumentId
+  id: string
   content: string
   userId: string
   date: string

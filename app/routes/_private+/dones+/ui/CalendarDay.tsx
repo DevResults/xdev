@@ -46,10 +46,10 @@ export const CalendarDay = ({ date, dones }: Props) => {
       </h2>
       <ul className="flex flex-col divide-y border-b p-2 sm:border-b-0">
         {/* existing dones */}
-        {dones.map(({ id }, index) => (
-          <li key={id}>
+        {dones.map((done, index) => (
+          <li key={done.id}>
             <DoneEditable
-              id={id}
+              done={done}
               index={index}
               isFocused={focus === index}
               onFocus={setFocus}

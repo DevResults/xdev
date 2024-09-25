@@ -1,6 +1,5 @@
 import { Link, Outlet } from "@remix-run/react"
 import { Button } from "@ui/button"
-import { useLiveQuery } from "dexie-react-hooks"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
 import { type DoneData } from "types/types"
@@ -11,10 +10,9 @@ import { DoneDisplay } from "./ui/DoneDisplay"
 
 export default function TeamDones() {
   const { start, end } = useSelectedWeek()
-
   const { forDateRange } = useDones()
 
-  const dones = useLiveQuery(forDateRange(start, end), [start, end], []) as DoneData[]
+  const dones = forDateRange(start, end)
 
   const { contacts } = useTeam()
 
@@ -52,8 +50,8 @@ export default function TeamDones() {
             <CardContent>
               {/* user's dones */}
               <ul className="flex flex-col divide-y font-normal text-neutral-700 ">
-                {byUser[contact.userId]?.map(({ id }) => (
-                  <DoneDisplay key={id} doneId={id} className="py-1" />
+                {byUser[contact.userId]?.map(done => (
+                  <DoneDisplay key={done.id} done={done} className="py-1" />
                 ))}
               </ul>
             </CardContent>

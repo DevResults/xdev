@@ -1,6 +1,7 @@
 # XDev: Project X for DevResults
 
-This is a local-first application for internal use by DevResults staff. The objectives of this project are:
+This is a local-first application for internal use by DevResults staff. The objectives of this
+project are:
 
 - Get engineers familiar with the next tech stack and the local-first architecture.
 - Lay the foundation for building a suite of "just-right" internal tools.
@@ -27,10 +28,11 @@ with hot reloading after code changes.
 
 ## Additional topics
 
-- [[Tests and stories]]
-- [[Repository structure]]
-- [[Component architecture]]
-- [[Linking to local dependencies]]
-- [[Debugging]]
-- [[Tools and packages]]
-- [[Deployment]]
+- [Tests and stories](https://github.com/devresults/xdev/wiki/tests-and-stories)
+- [Repository structure](https://github.com/devresults/xdev/wiki/repository-structure)
+- [Component architecture](https://github.com/devresults/xdev/wiki/component-architecture)
+- [Linking to local
+  dependencies](https://github.com/devresults/xdev/wiki/linking-to-local-dependencies)
+- [Debugging](https://github.com/devresults/xdev/wiki/debugging)
+- [Tools and packages](https://github.com/devresults/xdev/wiki/tools-and-packages)
+- [Deployment](https://github.com/devresults/xdev/wiki/deployment)

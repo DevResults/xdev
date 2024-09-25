@@ -4,6 +4,10 @@ import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
 
+/**
+ * Used for displaying the current user's own dones to them so they can edit them. Wraps a
+ * DoneInput and adds the like button and delete button.
+ */
 export const DoneEditable = ({ done, ...passthruProps }: Props) => {
   const { destroy, updateContent } = useDones()
 

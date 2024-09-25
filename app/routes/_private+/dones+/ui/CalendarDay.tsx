@@ -7,6 +7,7 @@ import { type DoneEntry } from "../schema/DoneEntry"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 
+/** Displays a single day of the current user's dones */
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
 

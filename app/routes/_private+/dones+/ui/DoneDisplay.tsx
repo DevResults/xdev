@@ -5,6 +5,9 @@ import { useDones } from "../hooks/useDones"
 import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
 
+/**
+ * Displays a read-only DoneEntry along with the Like button.
+ */
 export function DoneDisplay({ className = "", done }: Props) {
   const { user } = useAuth()
   const { updateLikes } = useDones()

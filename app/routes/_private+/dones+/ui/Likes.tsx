@@ -20,5 +20,5 @@ export function Likes({ likes }: Props) {
 }
 
 type Props = {
-  readonly likes: UserId[]
+  likes: UserId[]
 }

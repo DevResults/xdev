@@ -130,9 +130,6 @@ importers:
       effect:
         specifier: ^3.5.7
         version: 3.5.7
-      fast-check:
-        specifier: ^3.20.0
-        version: 3.20.0
       react:
         specifier: ^18.2.0
         version: 18.2.0

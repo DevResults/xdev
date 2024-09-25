@@ -2,7 +2,7 @@ import { useTeam } from "hooks/useTeam"
 import { Outlet } from "react-router-dom"
 import { Members } from "./ui/Members"
 
-export default function Team() {
+export default function TeamMembers() {
   const { contacts, self } = useTeam()
   return (
     <>

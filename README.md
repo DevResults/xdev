@@ -1,8 +1,17 @@
 # XDev: Project X for DevResults
 
-This is a local-first application for internal use by DevResults staff.
+This is a local-first application for internal use by DevResults staff. The objectives of this project are:
 
-To run locally:
+- Get engineers familiar with the next tech stack and the local-first architecture.
+- Lay the foundation for building a suite of "just-right" internal tools.
+- Begin to put some of our resources towards our next product, whatever that ends up being.
+
+See also:
+
+- [Project X vision](https://github.com/DevResults/DevResults/wiki/Product-vision-Project-X)
+- [Original XDev pitch](https://github.com/DevResults/DevResults/issues/3518)
+
+## Running locally
 
 1. Clone this repo
 2. Open VS Code and click "install" for VS Code recommended extensions
@@ -16,14 +25,12 @@ pnpm dev
 This will start a local sync server, and run `vite` in parallel to build and launch the application
 with hot reloading after code changes.
 
----
+## Additional topics
 
-Additional documentation is available in the [wiki](https://github.com/DevResults/xdev/wiki).
-
-- [Tests and stories](https://github.com/DevResults/xdev/wiki/tests-and-stories)
-- [Repository structure](https://github.com/DevResults/xdev/wiki/repository-structure)
-- [Component architecture](https://github.com/DevResults/xdev/wiki/component-architecture)
-- [Linking to local dependencies](https://github.com/DevResults/xdev/wiki/linking-to-local-dependencies)
-- [Debugging](https://github.com/DevResults/xdev/wiki/debugging)
-- [Tools and packages](https://github.com/DevResults/xdev/wiki/tools-and-packages)
-- [Deployment](https://github.com/DevResults/xdev/wiki/deployment)
+- [[Tests and stories]]
+- [[Repository structure]]
+- [[Component architecture]]
+- [[Linking to local dependencies]]
+- [[Debugging]]
+- [[Tools and packages]]
+- [[Deployment]]

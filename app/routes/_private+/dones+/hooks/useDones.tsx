@@ -95,7 +95,10 @@ export const useDones = () => {
     changeState((s: SharedState) => {
       const dones = s.dones as ExtendedArray<DoneEntryEncoded>
       const index = dones.findIndex(d => d.id === done.id)
-      s.dones[index].content = done.content
+      s.dones[index] = {
+        ...s.dones[index],
+        content: done.content,
+      }
     })
   }
 
@@ -103,7 +106,10 @@ export const useDones = () => {
     changeState((s: SharedState) => {
       const dones = s.dones as ExtendedArray<DoneEntryEncoded>
       const index = dones.findIndex(d => d.id === done.id)
-      s.dones[index].likes = done.likes
+      s.dones[index] = {
+        ...s.dones[index],
+        likes: done.likes,
+      }
     })
   }
 

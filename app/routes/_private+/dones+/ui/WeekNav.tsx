@@ -1,4 +1,3 @@
-import { LocalDate } from "@js-joda/core"
 import { NavLink, useLocation, useParams } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
@@ -7,9 +6,7 @@ import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
 
 export const WeekNav = () => {
-  const week = useSelectedWeek()
-  const start = LocalDate.parse(week.start)
-  const end = LocalDate.parse(week.end)
+  const { start, end } = useSelectedWeek()
 
   const { pathname } = useLocation()
   const { date = "" } = useParams()

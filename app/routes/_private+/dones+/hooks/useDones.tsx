@@ -1,15 +1,15 @@
-import { LocalDate } from "@js-joda/core"
+import { Schema } from "@effect/schema"
+import { type LocalDate } from "@js-joda/core"
 import { createId } from "@paralleldrive/cuid2"
 import { useAuth } from "hooks/useAuth"
 import { useRootDocument } from "hooks/useRootDocument"
-import type { ExtendedArray, SharedState } from "types/types"
-import { type UserId } from "schema/User"
 import { useMemo } from "react"
-import { Schema } from "@effect/schema"
+import { type UserId } from "schema/User"
+import type { ExtendedArray, SharedState } from "types/types"
 import {
   DoneEntry,
-  type DoneEntryEncoded,
   type CreateDoneEntry,
+  type DoneEntryEncoded,
   type DoneEntryId,
 } from "../schema/DoneEntry"
 
@@ -32,16 +32,15 @@ export const useDones = () => {
     return allDones
   }
 
+  /** Looks up a done by ID */
   const find = (id: string) => {
     return allDones.find(d => d.id === id)
   }
 
   /** Returns all dones for the given date range */
-  const forDateRange = (start: LocalDate | string, end: LocalDate | string) => {
-    const sStart = start instanceof LocalDate ? start : LocalDate.parse(start)
-    const sEnd = end instanceof LocalDate ? end : LocalDate.parse(end)
+  const forDateRange = (start: LocalDate, end: LocalDate) => {
     return all()
-      .filter(d => sStart.compareTo(d.date) < 1 && d.date.compareTo(sEnd) < 1)
+      .filter(d => start.compareTo(d.date) < 1 && d.date.compareTo(end) < 1)
       .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
   }
 

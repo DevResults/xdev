@@ -20,6 +20,7 @@ with hot reloading after code changes.
 
 Additional documentation is available in the [wiki](https://github.com/DevResults/xdev/wiki).
 
+- [Tests and stories](https://github.com/DevResults/xdev/wiki/tests-and-stories)
 - [Repository structure](https://github.com/DevResults/xdev/wiki/repository-structure)
 - [Component architecture](https://github.com/DevResults/xdev/wiki/component-architecture)
 - [Linking to local dependencies](https://github.com/DevResults/xdev/wiki/linking-to-local-dependencies)

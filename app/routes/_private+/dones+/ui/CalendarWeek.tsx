@@ -16,7 +16,7 @@ export const CalendarWeek = ({ start, dones }: Props) => (
     )}
   >
     {getDaysOfWeek(start).map(date => {
-      const donesOfDay = dones.filter(d => d.date === date)
+      const donesOfDay = dones.filter(d => d.date.equals(date))
       return <CalendarDay key={date.toString()} date={date} dones={donesOfDay} />
     })}
   </div>

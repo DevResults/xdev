@@ -17,7 +17,7 @@ export const initializeAuthRepo = async ({ user, device }: Params) => {
   // We'll use the same storage adapter for the auth provider and the repo
   const storage = new IndexedDBStorageAdapter()
 
-  const config: ConstructorParameters<typeof AuthProvider>[0] = { device, storage, server: url }
+  const config: AuthProviderConfig = { device, storage, server: url }
   if (user) config.user = user
 
   const auth = new AuthProvider(config)
@@ -49,3 +49,5 @@ type Params = {
   user?: UserWithSecrets | undefined
   device: DeviceWithSecrets
 }
+
+type AuthProviderConfig = ConstructorParameters<typeof AuthProvider>[0]

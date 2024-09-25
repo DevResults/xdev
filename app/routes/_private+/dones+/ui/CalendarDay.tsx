@@ -2,11 +2,12 @@ import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { useEffect, useState } from "react"
-import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 
+/** Displays a single day of the current user's dones */
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
 
@@ -82,5 +83,5 @@ export const CalendarDay = ({ date, dones }: Props) => {
 
 type Props = {
   date: LocalDate
-  dones: DoneData[]
+  dones: DoneEntry[]
 }

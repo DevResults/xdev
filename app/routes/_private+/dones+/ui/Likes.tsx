@@ -1,4 +1,5 @@
 import { useAuth } from "hooks/useAuth"
+import { type UserId } from "schema/User"
 import { likesDescription } from "../lib/likesDescription"
 
 export function Likes({ likes }: Props) {
@@ -19,5 +20,5 @@ export function Likes({ likes }: Props) {
 }
 
 type Props = {
-  likes: string[]
+  likes: UserId[]
 }

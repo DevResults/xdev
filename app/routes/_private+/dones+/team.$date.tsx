@@ -2,11 +2,11 @@ import { Link, Outlet } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
-import { type DoneData } from "types/types"
 import { Avatar } from "ui/Avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
 import { useDones } from "./hooks/useDones"
 import { DoneDisplay } from "./ui/DoneDisplay"
+import { type DoneEntry } from "./schema/DoneEntry"
 
 export default function TeamDones() {
   const { start, end } = useSelectedWeek()
@@ -16,7 +16,7 @@ export default function TeamDones() {
 
   const { contacts } = useTeam()
 
-  const byUser = dones.reduce<Record<string, DoneData[]>>((userDones, doneData) => {
+  const byUser = dones.reduce<Record<string, DoneEntry[]>>((userDones, doneData) => {
     if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
     else userDones[doneData.userId] = [doneData]
     return userDones

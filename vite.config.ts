@@ -69,9 +69,9 @@ export default defineConfig({
   plugins: [
     !isStorybook && remix(remixOptions),
     tsconfigPaths(),
-    wasm(),
+    wasm() as Plugin,
     vitePWA(pwaOptions),
-    autoImport(autoImportOptions),
+    autoImport(autoImportOptions) as Plugin,
     icons({ compiler: "jsx", jsx: "react" }),
   ],
   worker: { format: "es", plugins: () => [wasm() as Plugin] },

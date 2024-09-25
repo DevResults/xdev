@@ -34,7 +34,7 @@ export const TimeEntryImporter = ({
         projects,
         failOnUnknownContacts: true,
       })
-      setErrors(entriesAndErrors.filter(d => d instanceof Error) as Error[])
+      setErrors(entriesAndErrors.filter(d => d instanceof Error))
       setTimeEntries(entriesAndErrors.filter(d => !(d instanceof Error)) as TimeEntry[])
     } catch {
       setErrors([])

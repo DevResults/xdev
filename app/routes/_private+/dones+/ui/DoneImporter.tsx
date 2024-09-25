@@ -10,7 +10,9 @@ import {
 import { LocalDate } from "@js-joda/core"
 import { parse } from "csv-parse/sync"
 import { useState } from "react"
-import { type PartialDoneData, type Contact, type DoneData } from "types/types"
+import { type Contact } from "types/types"
+import { type UserId } from "schema/User"
+import { type CreateDoneEntry } from "../schema/DoneEntry"
 
 export const DoneImporter = ({
   defaultOpen = false,
@@ -21,15 +23,15 @@ export const DoneImporter = ({
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [dones, setDones] = useState<DoneData[]>([])
+  const [dones, setDones] = useState<CreateDoneEntry[]>([])
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
     setImportData(csv)
     try {
       const donesAndErrors = csvToDones(csv)
-      setErrors(donesAndErrors.filter(d => d instanceof Error) as Error[])
-      setDones(donesAndErrors.filter(d => !(d instanceof Error)) as DoneData[])
+      setErrors(donesAndErrors.filter(d => d instanceof Error))
+      setDones(donesAndErrors.filter(d => !(d instanceof Error)) as CreateDoneEntry[])
     } catch {
       setErrors([])
       setDones([])
@@ -49,20 +51,18 @@ export const DoneImporter = ({
     }
 
     const parsed = parse(csv, {
-      columns: ["userId", "date", "content", "sLikes", false, "rest"],
+      columns: ["userId", "date", "content", "likes", false, "rest"],
       skip_empty_lines: true,
       relax_column_count: true, // we provide our own column mismatch errors
       rtrim: true,
       ltrim: true,
-    }) as Array<Omit<DoneData, "documentId"> & { sLikes: string; rest: string }>
+    }) as Array<ParsedEntry & { rest: string }>
 
     return parsed.map((d, i) => {
       const line = i + 1
       // check userId
       const userId = userLookup.getId(d.userId)
-      if (typeof userId === "string") {
-        d.userId = userId
-      } else {
+      if (typeof userId !== "string") {
         return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
       }
 
@@ -77,17 +77,18 @@ export const DoneImporter = ({
       if (!d.content) return new Error(`[Line ${line}] Empty content`)
 
       // check likes (empty is fine)
-      if (d.sLikes) {
+      let likes: UserId[] = []
+      if (d.likes) {
         try {
-          d.likes = JSON.parse(d.sLikes) as string[]
+          likes = JSON.parse(d.likes) as UserId[]
         } catch {
           return new Error(`[Line ${line}] Likes should be a stringified array of users`)
         }
 
-        for (const [i, user] of d.likes.entries()) {
+        for (const [i, user] of likes.entries()) {
           const userId = userLookup.getId(user)
           if (typeof userId === "string") {
-            d.likes[i] = userId
+            likes[i] = userId as UserId
           } else {
             return new Error(`[Line ${line}] Invalid likes user: ${user}. ${userId?.message}}`)
           }
@@ -101,7 +102,12 @@ export const DoneImporter = ({
         )
       }
 
-      return d
+      return {
+        userId: userId as UserId,
+        date: LocalDate.parse(d.date),
+        content: d.content,
+        likes,
+      }
     })
   }
 
@@ -171,9 +177,16 @@ export const DoneImporter = ({
   )
 }
 
+type ParsedEntry = {
+  userId: string
+  date: string
+  content: string
+  likes: string
+}
+
 type Props = {
   defaultOpen: boolean
   contacts: Array<Pick<Contact, "userId" | "firstName">>
-  add(done: PartialDoneData): void
+  add(done: CreateDoneEntry): void
   onClose?(): void
 }

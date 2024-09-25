@@ -1,9 +1,13 @@
 import { useAuth } from "hooks/useAuth"
 import { cx } from "lib/cx"
-import { type DoneData } from "types/types"
+import { type UserId } from "schema/User"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
 
+/**
+ * Displays a read-only DoneEntry along with the Like button.
+ */
 export function DoneDisplay({ className = "", done }: Props) {
   const { user } = useAuth()
   const { updateLikes } = useDones()
@@ -16,16 +20,15 @@ export function DoneDisplay({ className = "", done }: Props) {
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(userId)) newLikes.add(userId)
-    done.likes = [...newLikes]
-    updateLikes(done)
+    if (!newLikes.delete(userId as UserId)) newLikes.add(userId as UserId)
+    updateLikes({ ...done, likes: [...newLikes] })
   }
 
   return (
     <li className={cx(className, "done-entry cursor-pointer hover:bg-white")} onClick={toggleLike}>
       <span className="whitespace-pre-line">{content}</span>
       {likesCount ?
-        <Likes likes={likes} />
+        <Likes likes={[...likes]} />
       : null}
     </li>
   )
@@ -33,5 +36,5 @@ export function DoneDisplay({ className = "", done }: Props) {
 
 type Props = {
   className?: string
-  done: DoneData
+  done: DoneEntry
 }

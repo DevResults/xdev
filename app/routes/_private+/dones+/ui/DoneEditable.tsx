@@ -1,9 +1,13 @@
-import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
 
+/**
+ * Used for displaying the current user's own dones to them so they can edit them. Wraps a
+ * DoneInput and adds the like button and delete button.
+ */
 export const DoneEditable = ({ done, ...passthruProps }: Props) => {
   const { destroy, updateContent } = useDones()
 
@@ -15,14 +19,13 @@ export const DoneEditable = ({ done, ...passthruProps }: Props) => {
   }
 
   const updateDone = (content: string) => {
-    done.content = content
-    updateContent(done)
+    updateContent({ ...done, content })
   }
 
   return (
     <span className="group relative block py-1">
       <DoneInput content={content} {...passthruProps} onDestroy={onDestroy} onChange={updateDone} />
-      <Likes likes={likes} />
+      <Likes likes={[...likes]} />
       <span className="absolute right-0 top-0 opacity-5 focus:opacity-100 group-hover:opacity-100 ">
         <DeleteButton onDestroy={onDestroy} />
       </span>
@@ -33,6 +36,6 @@ export const DoneEditable = ({ done, ...passthruProps }: Props) => {
 type PassthruProps = Pick<InputProps, "isFocused" | "onFocus" | "onFocusNext" | "onFocusPrev">
 
 export type Props = {
-  done: DoneData
+  done: DoneEntry
   index: number
 } & PassthruProps

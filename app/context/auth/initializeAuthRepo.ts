@@ -16,8 +16,11 @@ import { url, wsUrl } from "./getSyncServer"
 export const initializeAuthRepo = async ({ user, device }: Params) => {
   // We'll use the same storage adapter for the auth provider and the repo
   const storage = new IndexedDBStorageAdapter()
-  const auth = new AuthProvider({ user, device, storage, server: url })
 
+  const config: AuthProviderConfig = { device, storage, server: url }
+  if (user) config.user = user
+
+  const auth = new AuthProvider(config)
   auth.on("remoteError", error => {
     throw new Error(error.message)
   })
@@ -43,6 +46,8 @@ export const initializeAuthRepo = async ({ user, device }: Params) => {
 }
 
 type Params = {
-  user?: UserWithSecrets
+  user?: UserWithSecrets | undefined
   device: DeviceWithSecrets
 }
+
+type AuthProviderConfig = ConstructorParameters<typeof AuthProvider>[0]

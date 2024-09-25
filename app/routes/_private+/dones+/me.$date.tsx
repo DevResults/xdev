@@ -1,4 +1,3 @@
-import { LocalDate } from "@js-joda/core"
 import { useAuth } from "hooks/useAuth"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useDones } from "./hooks/useDones"
@@ -12,7 +11,7 @@ export default function MyDones() {
 
   return (
     <div className="h-full">
-      <CalendarWeek start={LocalDate.parse(start)} dones={dones} />
+      <CalendarWeek start={start} dones={dones} />
     </div>
   )
 }

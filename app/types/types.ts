@@ -3,6 +3,7 @@ import type { LocalDate } from "@js-joda/core"
 import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
+import { type DoneEntryEncoded } from "routes/_private+/dones+/schema/DoneEntry"
 import type { Icon } from "./icons"
 
 /** Unix timestamp (nominal type) */
@@ -17,7 +18,7 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: DoneData[]
+  dones: DoneEntryEncoded[]
   contacts: DocumentId[]
 }
 
@@ -37,30 +38,6 @@ export type LocalState = {
   shareId?: ShareId // truncated lf/auth team id
   rootDocumentId?: DocumentId
 }
-
-/** An individual "done" item. */
-export type DoneData = {
-  id: string
-  content: string
-  userId: string
-  date: string
-  likes: string[] // userId is string right now (will be DocumentId eventually)
-
-  // At some point will want to be associate Dones with projects or clients
-  // clientId: string // subdomain? projectId?
-
-  timestamp: Timestamp
-}
-
-/**
- * To add a Done, you need content, date and userId.
- */
-export type PartialDoneData = Omit<
-  // Likes are optional (defaults to empty array)
-  Optional<DoneData, "likes">,
-  // You don't provide url or timestamp, because those are generated
-  "id" | "timestamp"
->
 
 /** Represents a customer of the company  */
 export type Client = {

@@ -57,7 +57,7 @@ export class App {
     return expect(this)(this.page)
   }
 
-  async pressButton(name?: string) {
+  async pressButton(name: string) {
     const button = this.page.getByRole("button", { name })
     const link = this.page.getByRole("link", { name })
     // https://playwright.dev/docs/locators#matching-one-of-the-two-alternative-locators
@@ -66,7 +66,7 @@ export class App {
     await buttonLike.click()
   }
 
-  async navigateTo(name?: string) {
+  async navigateTo(name: string) {
     const nav = this.page.locator("nav")
     await nav.getByRole("link", { name }).click()
   }
@@ -177,7 +177,7 @@ export class App {
 
   async joinAsDevice(userName: string, invitationCode: string) {
     await this.enterFirstName(userName)
-    await this.pressButton()
+    await this.pressButton("Continue")
     await this.pressButton("Authorize this device")
     await this.page.getByLabel("Invitation code").fill(invitationCode)
     await this.pressButton("Join")

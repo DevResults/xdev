@@ -3,14 +3,14 @@ import { useLocalState } from "hooks/useLocalState"
 import { UserNameForm } from "./ui/UserNameForm"
 
 export default function Begin() {
-  const { userName, updateLocalState } = useLocalState()
+  const { userName, update } = useLocalState()
   const navigate = useNavigate()
 
   return (
     <UserNameForm
       userName={userName}
       onSubmit={({ n: userName }) => {
-        updateLocalState({ userName })
+        update({ userName })
         navigate("/auth/setup")
       }}
     />

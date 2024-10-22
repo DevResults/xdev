@@ -1,7 +1,7 @@
 import { Schema } from "@effect/schema"
 import { type LocalDate } from "@js-joda/core"
 import { createId } from "@paralleldrive/cuid2"
-import { useAuth } from "hooks/useAuth"
+import { useTeam } from "hooks/useTeam"
 import { useRootDocument } from "hooks/useRootDocument"
 import { useMemo } from "react"
 import { type UserId } from "schema/User"
@@ -14,7 +14,7 @@ import {
 } from "../schema/DoneEntry"
 
 export const useDones = () => {
-  const { user } = useAuth()
+  const { user } = useTeam()
   const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids

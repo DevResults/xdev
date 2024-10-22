@@ -14,7 +14,7 @@ import { type Contact, type SharedState } from "types/types"
 import { TeamNameForm } from "../ui/TeamNameForm"
 
 export default function CreateTeam() {
-  const { userName, updateLocalState } = useLocalState()
+  const { userName, update } = useLocalState()
   const navigate = useNavigate()
 
   // hooks ↑
@@ -62,7 +62,7 @@ export default function CreateTeam() {
         storeRootDocumentIdOnTeam(team, rootDocumentId)
 
         const shareId = getShareId(team)
-        updateLocalState({ user, device, rootDocumentId, shareId })
+        update({ user, device, rootDocumentId, shareId })
 
         navigate("/")
       }}

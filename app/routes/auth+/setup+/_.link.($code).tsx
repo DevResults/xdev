@@ -8,7 +8,7 @@ import { useLocalState } from "hooks/useLocalState"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function AuthorizeDevice() {
-  const { userName = "", updateLocalState } = useLocalState()
+  const { userName = "", update } = useLocalState()
   const navigate = useNavigate()
 
   // hooks ↑
@@ -28,7 +28,7 @@ export default function AuthorizeDevice() {
         device.userId = user.userId
 
         const rootDocumentId = getRootDocumentIdFromTeam(team)
-        updateLocalState({ user, device, rootDocumentId, shareId })
+        update({ user, device, rootDocumentId, shareId })
 
         navigate("/")
       }}

@@ -130,6 +130,11 @@ export class App {
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
+  async signOut() {
+    await this.navigateTo("Sign out")
+    await this.pressButton("Yes, sign out")
+  }
+
   async getContactRow(userName: string) {
     await this.navigateTo("Team")
     const contactRow = this.page.locator(".Members > div").filter({ hasText: userName })

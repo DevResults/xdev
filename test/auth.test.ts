@@ -127,3 +127,11 @@ test("can join in a second browser instance with a device code invitation", asyn
   deviceCount = await devicesListBrowser1.count()
   test.expect(deviceCount).toBe(2)
 })
+
+test("can sign out", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  await herb.expect.toBeLoggedIn("Herb")
+  await herb.signOut()
+  await herb.expect.toBeLoggedOut()
+})

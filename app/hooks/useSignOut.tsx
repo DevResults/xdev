@@ -7,8 +7,8 @@ export const useSignOut = () => {
     // clear user, device, team from local storage
     localState.reset()
 
-    // delete local data
-    indexedDB.deleteDatabase("xdev")
+    // delete automerge-repo database
+    indexedDB.deleteDatabase("localforage")
     indexedDB.deleteDatabase("automerge")
   }
 }

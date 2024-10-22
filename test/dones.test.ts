@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
+import { pause } from "../app/lib/pause"
 
 const userName = "herb"
 const teamName = "DevResults"
@@ -26,6 +27,26 @@ test("persists a done", async ({ context }) => {
 
   const doneEntryAfterReload = await herb.firstDoneEntry()
   await expect(doneEntryAfterReload).toContainText(doneText)
+})
+
+test("edits a done", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createDone(doneText)
+  const doneEntry = await herb.firstDoneEntry()
+  await expect(doneEntry).toContainText(doneText)
+
+  await doneEntry.click()
+  await doneEntry.press("Control+A")
+  await doneEntry.fill("Completed petabytes of coding and compiling")
+  await doneEntry.press("Enter")
+  // await pause(500) // give storage etc. time to finish
+
+  await herb.reload()
+
+  const doneEntryAfterReload = await herb.firstDoneEntry()
+  await expect(doneEntryAfterReload).toContainText("Completed petabytes of coding and compiling")
 })
 
 test("shows dones in team view", async ({ context }) => {

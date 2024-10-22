@@ -66,7 +66,7 @@ export class App {
     await buttonLike.click()
   }
 
-  async navigateTo(name?: string) {
+  async navigateTo(name: string) {
     const nav = this.page.locator("nav")
     await nav.getByRole("link", { name }).click()
   }

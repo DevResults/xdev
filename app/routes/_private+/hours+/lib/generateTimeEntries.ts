@@ -53,7 +53,7 @@ export function generateTimeEntries({
             date,
             projectId: project.code,
             durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
-            clientId: project.requiresClient ? random.pick(clients).code : undefined,
+            ...(project.requiresClient ? { clientId: random.pick(clients).code } : {}),
             description: random.pick(dummyData),
           })
         }

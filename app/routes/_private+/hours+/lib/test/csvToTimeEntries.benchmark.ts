@@ -26,7 +26,7 @@ describe("csvToTimeEntries", () => {
     projects.push({
       id: index.toString(),
       code: x.code,
-      requiresClient: x.requiresClient,
+      requiresClient: x.requiresClient ?? false,
     })
   }
 

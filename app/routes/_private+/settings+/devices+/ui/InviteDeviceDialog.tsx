@@ -62,6 +62,6 @@ export function InviteDeviceDialog({ onClose, invitationCode, defaultOpen = fals
 
 export type Props = {
   onClose: () => void
-  invitationCode?: string
+  invitationCode: string | undefined
   defaultOpen?: boolean
 }

@@ -16,9 +16,7 @@ export const RouteError: Story = {
     error: {
       status: 404,
       statusText: "Not Found",
-      internal: true,
       data: 'Error: No route matches URL "/asdfasdfasdfasdf"',
-      error: {},
     },
   },
 }

@@ -6,7 +6,7 @@ export default function MyDevices() {
   const { device, devices } = useTeam()
   return (
     <>
-      <Devices ownDevice={device} devices={devices} />
+      <Devices ownDevice={device} devices={devices ?? []} />
       <Outlet />
     </>
   )

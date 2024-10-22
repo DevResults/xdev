@@ -86,8 +86,8 @@ type Schema = z.infer<typeof schema>
 type Props = {
   heading: React.ReactNode
   description?: React.ReactNode
-  invitationCode?: string
+  invitationCode?: string | undefined
   readOnly?: boolean
   onSubmit: SubmitHandler<Schema>
-  error?: string
+  error?: string | undefined
 }

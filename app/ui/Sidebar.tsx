@@ -40,7 +40,7 @@ export function Sidebar({ self, close }: Props) {
   )
 }
 
-const NavLinks = ({ items, close }: { items: NavItem[]; close?: () => void }) => {
+const NavLinks = ({ items, close }: { items: NavItem[]; close: undefined | (() => void) }) => {
   return (
     <nav>
       <ul role="list" className="flex-col gap-y-2">
@@ -71,5 +71,5 @@ const NavLinks = ({ items, close }: { items: NavItem[]; close?: () => void }) =>
 type Props = {
   self: ExtendedContact
 
-  close?: () => void
+  close?: undefined | (() => void)
 }

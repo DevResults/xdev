@@ -60,6 +60,6 @@ const schema = z.object({
 type Schema = z.infer<typeof schema>
 
 type Props = {
-  userName?: string
+  userName: string | undefined
   onSubmit: SubmitHandler<Schema>
 }

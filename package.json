@@ -24,6 +24,7 @@
     "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui",
     "test:pw:log": "pnpm test:pw 2>&1 | node ./scripts/clean-log.js > ./logs/log.txt && code ./logs/log.txt",
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
+    "typecheck": "tsc -p ./app/tsconfig.json --noEmit",
     "unlinklocal": "node ./scripts/link-local.js --unlink"
   },
   "dependencies": {

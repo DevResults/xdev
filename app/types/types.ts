@@ -128,7 +128,7 @@ export type ExtendedContact = Contact & {
   isAdmin: boolean
 
   /** The status of this contact's invitation, if applicable */
-  invitationStatus?: InvitationStatus
+  invitationStatus: InvitationStatus | undefined
 } & (
     | Member // If contact is a member, includes their admin roles, keys, roles & devices
     | Record<string, unknown>

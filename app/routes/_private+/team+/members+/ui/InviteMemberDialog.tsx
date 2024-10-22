@@ -64,6 +64,6 @@ export function InviteMemberDialog({
 export type Props = {
   onClose: () => void
   contact: Contact
-  invitationCode?: string
+  invitationCode: string | undefined
   defaultOpen?: boolean
 }

@@ -1,35 +1,31 @@
-import { type DocumentId } from "@automerge/automerge-repo"
-import { useDocument } from "@automerge/automerge-repo-react-hooks"
-import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
 
-export const DoneEditable = ({ id, ...passthruProps }: Props) => {
-  const { destroy } = useDones()
+/**
+ * Used for displaying the current user's own dones to them so they can edit them. Wraps a
+ * DoneInput and adds the like button and delete button.
+ */
+export const DoneEditable = ({ done, ...passthruProps }: Props) => {
+  const { destroy, updateContent } = useDones()
 
-  const [doneData, changeDoneData] = useDocument<DoneData>(id)
-  if (doneData === undefined) return null
-  const { content, likes = [] } = doneData
+  if (done === undefined) return null
+  const { content, likes = [] } = done
 
   const onDestroy = () => {
-    destroy(id)
+    destroy(done.id)
+  }
+
+  const updateDone = (content: string) => {
+    updateContent({ ...done, content })
   }
 
   return (
     <span className="group relative block py-1">
-      <DoneInput
-        content={content}
-        {...passthruProps}
-        onDestroy={onDestroy}
-        onChange={content => {
-          changeDoneData(d => {
-            d.content = content
-          })
-        }}
-      />
-      <Likes likes={likes} />
+      <DoneInput content={content} {...passthruProps} onDestroy={onDestroy} onChange={updateDone} />
+      <Likes likes={[...likes]} />
       <span className="absolute right-0 top-0 opacity-5 focus:opacity-100 group-hover:opacity-100 ">
         <DeleteButton onDestroy={onDestroy} />
       </span>
@@ -40,6 +36,6 @@ export const DoneEditable = ({ id, ...passthruProps }: Props) => {
 type PassthruProps = Pick<InputProps, "isFocused" | "onFocus" | "onFocusNext" | "onFocusPrev">
 
 export type Props = {
-  id: DocumentId
+  done: DoneEntry
   index: number
 } & PassthruProps

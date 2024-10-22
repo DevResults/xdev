@@ -38,6 +38,7 @@ module.exports = {
     "n/prefer-global/process": OFF, // not helpful for browser code
     "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
+    "@typescript-eslint/no-redeclare": OFF, // already checked by tsc
 
     // MODIFIED RULES
 
@@ -66,6 +67,9 @@ module.exports = {
     "no-throw-literal": "off",
     "@typescript-eslint/no-throw-literal": "off",
     "@typescript-eslint/only-throw-error": "error",
+
+    // @effect/schema has things like `S.Class`
+    "new-cap": ["error", { capIsNewExceptionPattern: "^S\\.." }],
   },
 
   overrides: [],

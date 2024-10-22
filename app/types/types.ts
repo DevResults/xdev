@@ -1,7 +1,9 @@
 import type { DocumentId } from "@automerge/automerge-repo"
+import type { LocalDate } from "@js-joda/core"
 import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
+import { type DoneEntryEncoded } from "routes/_private+/dones+/schema/DoneEntry"
 import type { Icon } from "./icons"
 
 /** Unix timestamp (nominal type) */
@@ -16,7 +18,7 @@ export type ExtendedArray<T> = {
 
 /** SharedState is the type of the root document in our Automerge Repo. */
 export type SharedState = {
-  dones: DocumentId[]
+  dones: DoneEntryEncoded[]
   contacts: DocumentId[]
 }
 
@@ -37,29 +39,50 @@ export type LocalState = {
   rootDocumentId?: DocumentId
 }
 
-/** An individual "done" item. */
-export type DoneData = {
-  id: DocumentId
-  content: string
-  userId: string
-  date: string
-  likes: string[] // userId is string right now (will be DocumentId eventually)
-
-  // At some point will want to be associate Dones with projects or clients
-  // clientId: string // subdomain? projectId?
-
-  timestamp: Timestamp
+/** Represents a customer of the company  */
+export type Client = {
+  id: string
+  /** The display code for the `Client`. Used for imports and references */
+  code: string
+  /** A free-text field for describing the client */
+  description?: string
+  /** Optional: The parent organization for the client. Used to group clients together (e.g. instances for an enterprise customer) */
+  organization?: string
+  /** Internal automerge timestamp */
+  timestamp?: Timestamp
 }
 
-/**
- * To add a Done, you need content, date and userId.
- */
-export type PartialDoneData = Omit<
-  // Likes are optional (defaults to empty array)
-  Optional<DoneData, "likes">,
-  // You don't provide url or timestamp, because those are generated
-  "id" | "timestamp"
->
+/** A "project" for categorizing a TimeEntry */
+export type Project = {
+  id: string
+  /** The display code for the `Project`. Used for imports and references */
+  code: string
+  /** A free-text field for describing the project */
+  description?: string
+  /** If `true`, a {@link Client} code will be required for an associated {@link TimeEntry} */
+  requiresClient?: boolean
+  /** Internal automerge timestamp */
+  timestamp?: Timestamp
+}
+
+/** An individual entry for hours tracking */
+export type TimeEntry = {
+  id: string
+  /** Reference to the {@link Contact} that the entry belongs to */
+  userId: string
+  /** `LocalDate` of when the entry occurred */
+  date: LocalDate
+  /** The duration of the time entry in minutes */
+  durationMins: number
+  /** Reference to the {@link Project} assigned to the entry */
+  projectId: string
+  /** Reference to the {@link Client} assigned to the entry */
+  clientId?: string
+  /** Notes about what happened during the entry */
+  description?: string
+  /** Internal automerge timestamp */
+  timestamp?: Timestamp
+}
 
 /** The "staff directory" record of a user. */
 export type Contact = {

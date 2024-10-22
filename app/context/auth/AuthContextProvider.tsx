@@ -78,6 +78,8 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
       signOutIfNotAMember(team)
     })
     return (
+      // @ts-expect-error: Complains that `#private` is missing from `Repo`.
+      // The error goes away with an upgrade to latest `automerge-repo` but that has its own problems to sort out later
       <RepoContext.Provider value={repo}>
         <AuthContext.Provider value={{ device, user, team, auth }}>{children}</AuthContext.Provider>
       </RepoContext.Provider>

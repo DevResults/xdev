@@ -1,33 +1,34 @@
-import type { DocumentId } from "@automerge/automerge-repo"
-import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
-import { type DoneData } from "types/types"
+import { type UserId } from "schema/User"
+import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
 
-export function DoneDisplay({ className = "", doneId }: Props) {
+/**
+ * Displays a read-only DoneEntry along with the Like button.
+ */
+export function DoneDisplay({ className = "", done }: Props) {
   const { user } = useTeam()
+  const { updateLikes } = useDones()
   const { userId } = user
-  const [doneData, changeDoneData] = useDocument<DoneData>(doneId)
 
-  if (doneData === undefined) return null
+  if (done === undefined) return null
 
-  const { content, likes } = doneData
+  const { content, likes } = done
   const likesCount = likes?.length ?? 0
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(userId)) newLikes.add(userId)
-    changeDoneData(d => {
-      d.likes = [...newLikes]
-    })
+    if (!newLikes.delete(userId as UserId)) newLikes.add(userId as UserId)
+    updateLikes({ ...done, likes: [...newLikes] })
   }
 
   return (
     <li className={cx(className, "done-entry cursor-pointer hover:bg-white")} onClick={toggleLike}>
       <span className="whitespace-pre-line">{content}</span>
       {likesCount ?
-        <Likes likes={likes} />
+        <Likes likes={[...likes]} />
       : null}
     </li>
   )
@@ -35,5 +36,5 @@ export function DoneDisplay({ className = "", doneId }: Props) {
 
 type Props = {
   className?: string
-  doneId: DocumentId
+  done: DoneEntry
 }

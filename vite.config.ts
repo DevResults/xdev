@@ -5,10 +5,11 @@ import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
 import autoImport from "unplugin-auto-import/vite"
 import iconsResolver from "unplugin-icons/resolver"
 import icons from "unplugin-icons/vite"
-import { defineConfig, type Plugin } from "vite"
+import { type Plugin } from "vite"
 import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
+import { defineConfig } from "vitest/config"
 
 const remixOptions: VitePluginConfig = {
   // SPA mode https://remix.run/docs/en/main/future/spa-mode
@@ -68,9 +69,9 @@ export default defineConfig({
   plugins: [
     !isStorybook && remix(remixOptions),
     tsconfigPaths(),
-    wasm(),
+    wasm() as Plugin,
     vitePWA(pwaOptions),
-    autoImport(autoImportOptions),
+    autoImport(autoImportOptions) as Plugin,
     icons({ compiler: "jsx", jsx: "react" }),
   ],
   worker: { format: "es", plugins: () => [wasm() as Plugin] },
@@ -92,5 +93,8 @@ export default defineConfig({
   },
   build: {
     target: "esnext",
+  },
+  test: {
+    include: ["app/**/*.test.ts"],
   },
 })

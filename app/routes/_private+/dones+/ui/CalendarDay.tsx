@@ -2,11 +2,12 @@ import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { useEffect, useState } from "react"
-import { type DoneData } from "types/types"
 import { useDones } from "../hooks/useDones"
+import { type DoneEntry } from "../schema/DoneEntry"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 
+/** Displays a single day of the current user's dones */
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
 
@@ -29,7 +30,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
           // mobile: dark line to right, day & date horizontal
           "flex border-b border-r border-r-black ",
           // desktop: dark line below, day & date vertical
-          "sm:flex-col sm:border-r-0  sm:border-b-black",
+          "sm:flex-col sm:border-r-0 sm:border-b-black",
         ])}
       >
         <span className="block flex-1 p-1 text-xs font-normal uppercase text-neutral-500">
@@ -44,12 +45,12 @@ export const CalendarDay = ({ date, dones }: Props) => {
           {formatDate(date, DAY_OF_MONTH)}
         </span>
       </h2>
-      <ul className="flex flex-col divide-y border-b p-2">
+      <ul className="flex flex-col divide-y border-b p-2 sm:border-b-0">
         {/* existing dones */}
-        {dones.map(({ id }, index) => (
-          <li key={id}>
+        {dones.map((done, index) => (
+          <li key={done.id}>
             <DoneEditable
-              id={id}
+              done={done}
               index={index}
               isFocused={focus === index}
               onFocus={setFocus}
@@ -82,5 +83,5 @@ export const CalendarDay = ({ date, dones }: Props) => {
 
 type Props = {
   date: LocalDate
-  dones: DoneData[]
+  dones: DoneEntry[]
 }

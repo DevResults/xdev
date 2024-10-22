@@ -12,7 +12,7 @@ export const Devices = ({ ownDevice, devices = [] }: Props) => {
       <div className="flex flex-row items-center">
         <h2 className="flex-1">Devices</h2>
         <Button asChild intent="primary">
-          <Link to="/settings/invite">Link another device</Link>
+          <Link to="/settings/devices/invite">Link another device</Link>
         </Button>
       </div>
       <div
@@ -25,7 +25,10 @@ export const Devices = ({ ownDevice, devices = [] }: Props) => {
           const { deviceName, deviceId, created } = device
           const deviceInfo = device.deviceInfo as UAParser.IResult // should Device be generic over deviceInfo?
           return (
-            <div className="col-span-2 grid grid-cols-subgrid items-center border-b p-2">
+            <div
+              key={device.deviceId}
+              className="DeviceInfo col-span-2 grid grid-cols-subgrid items-center border-b p-2"
+            >
               <div className="flex flex-1 flex-row items-center gap-2">
                 <div
                   className={cx(

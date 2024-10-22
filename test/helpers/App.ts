@@ -67,8 +67,8 @@ export class App {
   }
 
   async navigateTo(name?: string) {
-    const sidebar = await this.sidebar()
-    await sidebar.getByRole("link", { name }).click()
+    const nav = this.page.locator("nav")
+    await nav.getByRole("link", { name }).click()
   }
 
   async pressEnter(locator: Locator) {
@@ -80,6 +80,13 @@ export class App {
     await pwExpect(textbox).toBeVisible()
     await textbox.fill(firstName)
     this.userName = firstName
+    return textbox
+  }
+
+  async enterInvitationDeviceCode(invitationDeviceCode: string) {
+    const textbox = this.page.getByRole("textbox")
+    await pwExpect(textbox).toBeVisible()
+    await textbox.fill(invitationDeviceCode)
     return textbox
   }
 
@@ -96,7 +103,11 @@ export class App {
   }
 
   async sidebar() {
-    return this.page.locator(".Sidebar")
+    return this.page.locator("aside")
+  }
+
+  async header() {
+    return this.page.locator("header")
   }
 
   // AUTH
@@ -107,6 +118,15 @@ export class App {
     await this.pressButton("Create")
     await this.enterTeamName(teamName)
     await this.pressButton("Continue")
+    await this.page.getByRole("heading", { name: "Dones" }).isVisible()
+  }
+
+  async linkDevice(userName: string, invitationDeviceCode: string) {
+    await this.enterFirstName(userName)
+    await this.pressButton("Continue")
+    await this.pressButton("Link this device")
+    await this.enterInvitationDeviceCode(invitationDeviceCode)
+    await this.pressButton("Join team")
     await this.page.getByRole("heading", { name: "Dones" }).isVisible()
   }
 
@@ -137,8 +157,10 @@ export class App {
   }
 
   async createDeviceInvitation() {
-    await this.pressButton("Add device")
-    await this.pressButton("Copy")
+    await this.navigateTo("Settings")
+    await this.navigateTo("Devices")
+    await this.pressButton("Link another device")
+    await this.pressButton("Copy code")
     await pause(100)
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
@@ -164,6 +186,12 @@ export class App {
   async contacts() {
     await this.navigateTo("Team")
     return this.page.locator(".Members")
+  }
+
+  async devices() {
+    await this.navigateTo("Settings")
+    await this.navigateTo("Devices")
+    return this.page.locator(".DeviceInfo")
   }
 
   // DONES

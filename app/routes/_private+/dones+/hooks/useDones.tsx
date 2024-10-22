@@ -1,54 +1,65 @@
-import type { DocumentId } from "@automerge/automerge-repo"
-import { useRepo } from "@automerge/automerge-repo-react-hooks"
-import type { LocalDate } from "@js-joda/core"
+import { Schema } from "@effect/schema"
+import { type LocalDate } from "@js-joda/core"
+import { createId } from "@paralleldrive/cuid2"
 import { useTeam } from "hooks/useTeam"
-import { useDb } from "context/db/useDb"
 import { useRootDocument } from "hooks/useRootDocument"
-import type { DoneData, ExtendedArray, PartialDoneData, SharedState, Timestamp } from "types/types"
+import { useMemo } from "react"
+import { type UserId } from "schema/User"
+import type { ExtendedArray, SharedState } from "types/types"
+import {
+  DoneEntry,
+  type CreateDoneEntry,
+  type DoneEntryEncoded,
+  type DoneEntryId,
+} from "../schema/DoneEntry"
 
 export const useDones = () => {
-  const repo = useRepo()
-  const db = useDb()
   const { user } = useTeam()
   const { userId } = user
 
   // `state` is our shared state. `state.dones` is a list of ids
-  const [, changeState] = useRootDocument()
+  const [state, changeState] = useRootDocument()
+
+  const allDones = useMemo(
+    () => (state?.dones ?? []).map(done => Schema.decodeSync(DoneEntry)(done)),
+    [state],
+  )
 
   // READ
-  // these return dexie queries to be used with useLiveQuery
 
   /** Returns all dones we know about  */
-  const all = async () => {
-    return db.dones.toArray()
+  const all = () => {
+    return allDones
+  }
+
+  /** Looks up a done by ID */
+  const find = (id: string) => {
+    return allDones.find(d => d.id === id)
   }
 
   /** Returns all dones for the given date range */
-  const forDateRange = (start: LocalDate | string, end: LocalDate | string) => async () => {
-    const sStart = start.toString()
-    const sEnd = end.toString()
-    return db.dones.where("date").between(sStart, sEnd, true, true).sortBy("timestamp")
+  const forDateRange = (start: LocalDate, end: LocalDate) => {
+    return all()
+      .filter(d => start.compareTo(d.date) < 1 && d.date.compareTo(end) < 1)
+      .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
   }
 
   // WRITE
 
   /** Adds a done for a specified user */
-  const add = ({ content, date, userId, likes = [] }: PartialDoneData) => {
-    const handle = repo.create<DoneData>()
-    const id = handle.documentId
-
-    handle.change(t => {
-      t.id = id
-      t.content = content
-      t.date = date
-      t.userId = userId
-      t.likes = likes
-      t.timestamp = Date.now() as Timestamp
-    })
-
+  const add = ({ content, date, userId, likes = [] }: CreateDoneEntry) => {
     // update state with new done
     changeState((s: SharedState) => {
-      s.dones.push(id)
+      const done: DoneEntry = new DoneEntry({
+        id: createId() as DoneEntryId,
+        content,
+        date,
+        userId,
+        likes,
+        timestamp: new Date(),
+      })
+
+      s.dones.push(Schema.encodeSync(DoneEntry)(done))
     })
   }
 
@@ -56,17 +67,17 @@ export const useDones = () => {
   const addForCurrentUser = (content: string, date: LocalDate) => {
     add({
       content,
-      date: date.toString(),
-      userId,
+      date,
+      userId: userId as UserId,
       likes: [],
     })
   }
 
   /** Removes the done with the given id */
-  const destroy = (id: DocumentId) => {
+  const destroy = (id: string) => {
     changeState((s: SharedState) => {
-      const dones = s.dones as ExtendedArray<DocumentId>
-      const index = dones.indexOf(id)
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
+      const index = dones.findIndex(d => d.id === id)
       dones.deleteAt(index)
     })
   }
@@ -78,9 +89,33 @@ export const useDones = () => {
     })
   }
 
+  // It would be better to have a single `update(done)` method but this is what I could get working quickly
+  const updateContent = (done: DoneEntry) => {
+    changeState((s: SharedState) => {
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
+      const index = dones.findIndex(d => d.id === done.id)
+      s.dones[index] = {
+        ...s.dones[index],
+        content: done.content,
+      }
+    })
+  }
+
+  const updateLikes = (done: DoneEntry) => {
+    changeState((s: SharedState) => {
+      const dones = s.dones as ExtendedArray<DoneEntryEncoded>
+      const index = dones.findIndex(d => d.id === done.id)
+      s.dones[index] = {
+        ...s.dones[index],
+        likes: done.likes,
+      }
+    })
+  }
+
   return {
     // read
     all,
+    find,
     forDateRange,
 
     // write
@@ -88,5 +123,7 @@ export const useDones = () => {
     addForCurrentUser,
     destroy,
     destroyAll,
+    updateContent,
+    updateLikes,
   }
 }

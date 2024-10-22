@@ -5,6 +5,10 @@ import TextareaAutosize from "react-textarea-autosize"
 
 const { enter, escape, up, down, left, right } = Keys
 
+/**
+ * Used to create a new done or edit an existing one. Used by CalendarDay (for creating new dones)
+ * and DoneEditable (for editing existing ones).
+ */
 export const DoneInput = ({
   content,
   index,

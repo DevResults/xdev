@@ -6,6 +6,5 @@ import { useLocalState } from "./useLocalState"
 export function useRootDocument() {
   const { rootDocumentId } = useLocalState()
   assert(rootDocumentId)
-  const [rootDocument, changeRootDocument] = useDocument<SharedState>(rootDocumentId)
-  return [rootDocument, changeRootDocument] as const
+  return useDocument<SharedState>(rootDocumentId)
 }

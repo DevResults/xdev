@@ -11,7 +11,7 @@ import { DoneInput } from "./DoneInput"
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
 
-  const { addForCurrentUser } = useDones()
+  const { add } = useDones()
 
   const [focus, setFocus] = useState<number>(-1)
 
@@ -71,7 +71,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              addForCurrentUser(content, date)
+              add({ content, date })
               setFocus(dones.length + 1)
             }}
           />

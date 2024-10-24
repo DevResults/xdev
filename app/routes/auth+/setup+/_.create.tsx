@@ -53,7 +53,7 @@ export default function CreateTeam() {
 
         // Initialize the root document.
         const rootDocHandle = repo.create<SharedState>({
-          dones: [],
+          dones: {},
           contacts: contactDocumentIds,
         })
         const rootDocumentId = rootDocHandle.documentId

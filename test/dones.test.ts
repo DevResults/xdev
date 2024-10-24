@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
-import { pause } from "../app/lib/pause"
 
 const userName = "herb"
 const teamName = "DevResults"

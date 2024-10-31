@@ -48,6 +48,23 @@ test("edits a done", async ({ context }) => {
   await expect(doneEntryAfterReload).toContainText("Completed petabytes of coding and compiling")
 })
 
+test("deletes a done", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createDone(doneText)
+
+  const doneEntry = await herb.firstDoneEntry()
+  await expect(doneEntry).toContainText(doneText)
+  await doneEntry.click()
+
+  const deleteButton = herb.page.getByTitle("Delete")
+  await deleteButton.click()
+
+  const doneEntryAfterReload = await herb.firstDoneEntry()
+  await expect(doneEntryAfterReload).not.toContainText(doneText)
+})
+
 test("shows dones in team view", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)

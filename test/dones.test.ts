@@ -92,3 +92,30 @@ test(`shows other team members' dones`, async ({ context }) => {
   await expect(herb.page.locator("main")).toContainText(doneText)
 })
 
+test(`syncs edits to other members`, async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createDone(doneText)
+
+  const invitationCode = await herb.invite("Ritika Bhasker")
+
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+
+  await ritika.navigateTo("Dones")
+  await expect(ritika.page.locator("main")).toContainText(doneText)
+
+  // herb edits the done
+
+  await herb.navigateTo("My week")
+  const doneEntry = await herb.firstDoneEntry()
+  await doneEntry.click()
+  await doneEntry.press("Control+A")
+  await doneEntry.fill("Completed petabytes of coding and compiling")
+  await doneEntry.press("Enter")
+
+  await expect(ritika.page.locator("main")).toContainText(
+    "Completed petabytes of coding and compiling",
+  )
+})

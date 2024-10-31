@@ -74,3 +74,22 @@ test("shows dones in team view", async ({ context }) => {
   await herb.pressButton("Dones")
   await expect(herb.page.locator("main")).toContainText(doneText)
 })
+
+test(`shows other team members' dones`, async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createDone(doneText)
+
+  const invitationCode = await herb.invite("Ritika Bhasker")
+
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+
+  await ritika.pressButton("Dones")
+  await expect(ritika.page.locator("main")).toContainText(doneText)
+
+  await herb.navigateTo("My week")
+  await expect(herb.page.locator("main")).toContainText(doneText)
+})
+

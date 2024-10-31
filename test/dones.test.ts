@@ -40,7 +40,6 @@ test("edits a done", async ({ context }) => {
   await doneEntry.press("Control+A")
   await doneEntry.fill("Completed petabytes of coding and compiling")
   await doneEntry.press("Enter")
-  // await pause(500) // give storage etc. time to finish
 
   await herb.reload()
 

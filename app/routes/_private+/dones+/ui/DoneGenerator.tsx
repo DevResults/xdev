@@ -15,7 +15,7 @@ import { randomElement } from "lib/randomElement"
 import { dummyData } from "data/dummyData"
 import { isWeekend } from "lib/isWeekend"
 import { type UserId } from "schema/User"
-import { type CreateDoneEntry } from "../schema/DoneEntry"
+import { type CreateDoneEntry } from "schema/DoneEntry"
 
 export const DoneGenerator = ({
   defaultOpen = false,

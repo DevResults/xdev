@@ -1,5 +1,5 @@
+import { type DoneEntry } from "schema/DoneEntry"
 import { useDones } from "../hooks/useDones"
-import { type DoneEntry } from "../schema/DoneEntry"
 import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"

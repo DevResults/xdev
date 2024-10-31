@@ -6,7 +6,7 @@ import { Avatar } from "ui/Avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
 import { useDones } from "./hooks/useDones"
 import { DoneDisplay } from "./ui/DoneDisplay"
-import { type DoneEntry } from "./schema/DoneEntry"
+import { type DoneEntry } from "schema/DoneEntry"
 
 export default function TeamDones() {
   const { start, end } = useSelectedWeek()

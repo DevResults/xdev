@@ -3,7 +3,7 @@ import type { LocalDate } from "@js-joda/core"
 import type * as Auth from "@localfirst/auth"
 import { type Member } from "@localfirst/auth"
 import type { AuthProvider, ShareId } from "@localfirst/auth-provider-automerge-repo"
-import { type DoneEntryEncoded, type DoneEntryId } from "routes/_private+/dones+/schema/DoneEntry"
+import { type DoneEntryEncoded, type DoneEntryId } from "schema/DoneEntry"
 import type { Icon } from "./icons"
 
 /** Unix timestamp (nominal type) */

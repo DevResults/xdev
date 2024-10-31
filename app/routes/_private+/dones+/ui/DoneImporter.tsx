@@ -12,7 +12,7 @@ import { parse } from "csv-parse/sync"
 import { useState } from "react"
 import { type Contact } from "types/types"
 import { type UserId } from "schema/User"
-import { type CreateDoneEntry } from "../schema/DoneEntry"
+import { type CreateDoneEntry } from "schema/DoneEntry"
 
 export const DoneImporter = ({
   defaultOpen = false,

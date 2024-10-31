@@ -1,8 +1,8 @@
 import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
+import { type DoneEntry } from "schema/DoneEntry"
 import { type UserId } from "schema/User"
 import { useDones } from "../hooks/useDones"
-import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
 
 /**

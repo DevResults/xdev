@@ -4,7 +4,7 @@ import { useRootDocument } from "hooks/useRootDocument"
 import { useMemo } from "react"
 import type { UserId } from "schema/User"
 import type { SharedState } from "types/types"
-import { DoneEntry, type DoneEntryEncoded, type DoneEntryId } from "../schema/DoneEntry"
+import { DoneEntry, type DoneEntryEncoded, type DoneEntryId } from "schema/DoneEntry"
 
 export const useDones = () => {
   const { user } = useTeam()

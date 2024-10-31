@@ -10,7 +10,7 @@ import { Likes } from "./Likes"
  */
 export function DoneDisplay({ className = "", done }: Props) {
   const { user } = useTeam()
-  const { updateLikes } = useDones()
+  const { update } = useDones()
   const { userId } = user
 
   if (done === undefined) return null
@@ -21,11 +21,15 @@ export function DoneDisplay({ className = "", done }: Props) {
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
     if (!newLikes.delete(userId as UserId)) newLikes.add(userId as UserId)
-    updateLikes({ ...done, likes: [...newLikes] })
+    update({ ...done, likes: [...newLikes] })
   }
 
   return (
-    <li className={cx(className, "done-entry cursor-pointer hover:bg-white")} onClick={toggleLike}>
+    <li
+      title="Click to like"
+      className={cx(className, "done-entry cursor-pointer hover:bg-white")}
+      onClick={toggleLike}
+    >
       <span className="whitespace-pre-line">{content}</span>
       {likesCount ?
         <Likes likes={[...likes]} />

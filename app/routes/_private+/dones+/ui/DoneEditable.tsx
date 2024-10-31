@@ -9,7 +9,7 @@ import { Likes } from "./Likes"
  * DoneInput and adds the like button and delete button.
  */
 export const DoneEditable = ({ done, ...passthruProps }: Props) => {
-  const { destroy, updateContent } = useDones()
+  const { destroy, update } = useDones()
 
   if (done === undefined) return null
   const { content, likes = [] } = done
@@ -19,7 +19,7 @@ export const DoneEditable = ({ done, ...passthruProps }: Props) => {
   }
 
   const updateDone = (content: string) => {
-    updateContent({ ...done, content })
+    update({ ...done, content })
   }
 
   return (

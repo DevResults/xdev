@@ -39,6 +39,7 @@ module.exports = {
     "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
     "@typescript-eslint/no-redeclare": OFF, // already checked by tsc
+    "@typescript-eslint/no-dynamic-delete": OFF, // need to be able to do e.g. `delete s.dones[id]`
 
     // MODIFIED RULES
 

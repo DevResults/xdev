@@ -2,7 +2,7 @@ import { LocalDate } from "@js-joda/core"
 import { describe, expect, test } from "vitest"
 import { getSunday } from "../getSunday"
 
-describe("getPreviousSunday", () => {
+describe("getSunday", () => {
   const testCase = (date: string, sunday: string): void => {
     const actual = getSunday(LocalDate.parse(date))
     const expected = LocalDate.parse(sunday)

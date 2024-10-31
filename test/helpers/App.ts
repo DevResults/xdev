@@ -2,11 +2,11 @@ import {
   type BrowserContext,
   type ConsoleMessage,
   type Page,
-  expect as pwExpect,
+  expect,
   type Locator,
 } from "@playwright/test"
 import { pause } from "../../app/lib/pause"
-import { expect } from "./expect"
+import { expect as customExpect } from "./expect"
 
 export const newBrowser = async (context: BrowserContext) => {
   const browser = await context.browser()!.newContext()
@@ -54,7 +54,7 @@ export class App {
   }
 
   get expect() {
-    return expect(this)(this.page)
+    return customExpect(this)(this.page)
   }
 
   async pressButton(name: string) {
@@ -62,7 +62,7 @@ export class App {
     const link = this.page.getByRole("link", { name })
     // https://playwright.dev/docs/locators#matching-one-of-the-two-alternative-locators
     const buttonLike = button.or(link)
-    await pwExpect(buttonLike).toBeVisible()
+    await expect(buttonLike).toBeVisible()
     await buttonLike.click()
   }
 
@@ -77,7 +77,7 @@ export class App {
 
   async enterFirstName(firstName: string) {
     const textbox = this.page.getByRole("textbox")
-    await pwExpect(textbox).toBeVisible()
+    await expect(textbox).toBeVisible()
     await textbox.fill(firstName)
     this.userName = firstName
     return textbox
@@ -85,14 +85,14 @@ export class App {
 
   async enterInvitationDeviceCode(invitationDeviceCode: string) {
     const textbox = this.page.getByRole("textbox")
-    await pwExpect(textbox).toBeVisible()
+    await expect(textbox).toBeVisible()
     await textbox.fill(invitationDeviceCode)
     return textbox
   }
 
   async enterTeamName(teamName: string) {
     const textbox = this.page.getByRole("textbox")
-    await pwExpect(textbox).toBeVisible()
+    await expect(textbox).toBeVisible()
     await textbox.fill(teamName)
     this.teamName = teamName
     return textbox
@@ -138,14 +138,14 @@ export class App {
   async getContactRow(userName: string) {
     await this.navigateTo("Team")
     const contactRow = this.page.locator(".Members > div").filter({ hasText: userName })
-    await pwExpect(contactRow).toBeVisible()
+    await expect(contactRow).toBeVisible()
     return contactRow
   }
 
   async invite(userName: string) {
     const contactRow = await this.getContactRow(userName)
     const inviteButtonLink = contactRow.getByRole("link", { name: "Invite" })
-    await pwExpect(inviteButtonLink).toBeVisible()
+    await expect(inviteButtonLink).toBeVisible()
     await inviteButtonLink.click()
     await this.pressButton("Copy code")
     await this.page.keyboard.press("Escape")
@@ -156,7 +156,7 @@ export class App {
   async revoke(userName: string) {
     const contactRow = await this.getContactRow(userName)
     const revokeButtonLink = contactRow.getByRole("link", { name: "Revoke" })
-    await pwExpect(revokeButtonLink).toBeVisible()
+    await expect(revokeButtonLink).toBeVisible()
     await revokeButtonLink.click()
     await this.pressButton("Yes")
   }

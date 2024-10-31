@@ -27,7 +27,6 @@ describe("TimeEntryView", () => {
     expect(actual.entries.slice(0, 2)).toMatchInlineSnapshot(`
       [
         {
-          "clientId": undefined,
           "date": "2024-07-15",
           "description": "Reviewed contracts for pwc gec and syria art - both discontinuing due to project close",
           "durationMins": 120,
@@ -63,7 +62,6 @@ describe("TimeEntryView", () => {
           "userId": "herb",
         },
         {
-          "clientId": undefined,
           "date": "2024-07-09",
           "description": "Answered reporting status target upload & partner access questions",
           "durationMins": 120,

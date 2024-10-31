@@ -119,3 +119,24 @@ test(`syncs edits to other members`, async ({ context }) => {
     "Completed petabytes of coding and compiling",
   )
 })
+
+test("likes a done", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+
+  await herb.createDone(doneText)
+
+  const invitationCode = await herb.invite("Ritika Bhasker")
+
+  const ritika = await newBrowser(context)
+  await ritika.joinAsMember("ritika", invitationCode)
+
+  await ritika.navigateTo("Dones")
+
+  const done = ritika.page.getByText(doneText)
+  await done.click()
+
+  const likes = ritika.page.getByText("👍🏿")
+  await expect(likes).toBeVisible()
+  await expect(likes).toHaveAttribute("title", "you liked this")
+})

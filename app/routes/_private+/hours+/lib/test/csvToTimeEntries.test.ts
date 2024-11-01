@@ -1,8 +1,6 @@
+import { contacts } from "data/contacts"
+import { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
-import { type TimeEntry } from "types/types"
-import { CLIENTS } from "../../../../../data/clients"
-import { contacts } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
 describe("csvToTimeEntries", () => {
@@ -11,11 +9,7 @@ describe("csvToTimeEntries", () => {
 brent,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
 brent,2024-05-30,2.25,Out,,Out
 `
-    const actual = csvToTimeEntries(csv, {
-      clients: CLIENTS,
-      contacts: contacts,
-      projects: PROJECTS,
-    })
+    const actual = csvToTimeEntries(csv, { clients, contacts, projects })
     expect(actual).toHaveLength(2)
     const entry1 = actual[0] as TimeEntry
     expect(entry1.userId).toEqual("brent")

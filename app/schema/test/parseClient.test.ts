@@ -9,8 +9,8 @@ describe("parseClient", () => {
   const TestClients = new ClientsProvider(clients)
   runTestCases({
     testCases: [
-      { input: "@aba @chemonics", error: "MULTIPLE_CLIENTS" },
-      { input: "#out @aaba 1h", error: "CLIENT_NOT_FOUND" },
+      { input: "@aba @chemonics", error: "MultipleClients" },
+      { input: "#out @aaba 1h", error: "ClientNotFound" },
       { input: "#out 1h", noClient: true },
       { input: "1h #Support: ongoing @aba", id: "001", text: "@aba" },
       { input: "1h #Ongoing @chemonics", id: "012", text: "@chemonics" },
@@ -22,7 +22,7 @@ describe("parseClient", () => {
         E.provideService(Clients, TestClients),
       ),
     validate(testCase, result) {
-      if (result === null) {
+      if (result.client === undefined) {
         expect(testCase.noClient).toBe(true)
       } else {
         expect(testCase.noClient).not.toBe(true)

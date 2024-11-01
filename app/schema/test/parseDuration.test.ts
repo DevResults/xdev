@@ -6,30 +6,30 @@ describe("Duration", () => {
   const testCases: TestCase[] = [
     // INVALID
 
-    { input: "#proposals", error: "NO_DURATION" },
-    { input: "@aba", error: "NO_DURATION" },
+    { input: "#proposals", error: "NoDuration" },
+    { input: "@aba", error: "NoDuration" },
 
-    { input: "#out -:45", error: "NO_DURATION" }, // the minus sign keeps it from seeing this as a duration
-    { input: "#out, 1.25min", error: "NO_DURATION" }, // can't have decimal minutes
-    { input: "#out 1", error: "NO_DURATION" },
-    { input: "#out 1.", error: "NO_DURATION" },
-    { input: "#out 0:00", error: "NO_DURATION" },
-    { input: "#out 0hr", error: "NO_DURATION" },
-    { input: "#out 0min", error: "NO_DURATION" },
-    { input: "#out1:15", error: "NO_DURATION" },
-    { input: "#out 1:15doctor", error: "NO_DURATION" },
-    { input: "#out 1:15(doctor)", error: "NO_DURATION" },
-    { input: "#out 1:15hrs", error: "NO_DURATION" },
-    { input: "1:15#out", error: "NO_DURATION" },
-    { input: "1:15, #out", error: "NO_DURATION" },
-    { input: "#out 1:15:30", error: "NO_DURATION" },
-    { input: "#out2hrs", error: "NO_DURATION" },
+    { input: "#out -:45", error: "NoDuration" }, // the minus sign keeps it from seeing this as a duration
+    { input: "#out, 1.25min", error: "NoDuration" }, // can't have decimal minutes
+    { input: "#out 1", error: "NoDuration" },
+    { input: "#out 1.", error: "NoDuration" },
+    { input: "#out 0:00", error: "NoDuration" },
+    { input: "#out 0hr", error: "NoDuration" },
+    { input: "#out 0min", error: "NoDuration" },
+    { input: "#out1:15", error: "NoDuration" },
+    { input: "#out 1:15doctor", error: "NoDuration" },
+    { input: "#out 1:15(doctor)", error: "NoDuration" },
+    { input: "#out 1:15hrs", error: "NoDuration" },
+    { input: "1:15#out", error: "NoDuration" },
+    { input: "1:15, #out", error: "NoDuration" },
+    { input: "#out 1:15:30", error: "NoDuration" },
+    { input: "#out2hrs", error: "NoDuration" },
 
-    { input: "#out 1hr 30min", error: "MULTIPLE_DURATIONS" }, // the space causes it to see this as two durations
-    { input: "#out 1:30 and 1:31", error: "MULTIPLE_DURATIONS" },
-    { input: "#out 1:01 25min", error: "MULTIPLE_DURATIONS" },
-    { input: "#out 1:30 1:31", error: "MULTIPLE_DURATIONS" },
-    { input: "#out 1h 2h", error: "MULTIPLE_DURATIONS" },
+    { input: "#out 1hr 30min", error: "MultipleDurations" }, // the space causes it to see this as two durations
+    { input: "#out 1:30 and 1:31", error: "MultipleDurations" },
+    { input: "#out 1:01 25min", error: "MultipleDurations" },
+    { input: "#out 1:30 1:31", error: "MultipleDurations" },
+    { input: "#out 1h 2h", error: "MultipleDurations" },
 
     // VALID
 

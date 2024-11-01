@@ -11,14 +11,14 @@ describe("parseProject", () => {
   runTestCases({
     testCases: [
       // INVALID
-      { input: "", error: "NO_PROJECT" }, // empty
-      { input: "Support", error: "NO_PROJECT" }, // no #
-      { input: "#Support", error: "PROJECT_NOT_FOUND" }, // no subcode
-      { input: "Ongoing", error: "NO_PROJECT" }, // no #
-      { input: "#Supppport: Ongoing", error: "PROJECT_NOT_FOUND" }, // typo
-      { input: "#DevOps: Azure migration", error: "PROJECT_NOT_FOUND" }, // multiple words need to be separated by dashes
-      { input: "#API", error: "PROJECT_NOT_FOUND" }, // multiple subcode matches
-      { input: "#Out #Overhead", error: "MULTIPLE_PROJECTS" },
+      { input: "", error: "NoProject" }, // empty
+      { input: "Support", error: "NoProject" }, // no #
+      { input: "#Support", error: "ProjectNotFound" }, // no subcode
+      { input: "Ongoing", error: "NoProject" }, // no #
+      { input: "#Supppport: Ongoing", error: "ProjectNotFound" }, // typo
+      { input: "#DevOps: Azure migration", error: "ProjectNotFound" }, // multiple words need to be separated by dashes
+      { input: "#API", error: "ProjectNotFound" }, // multiple subcode matches
+      { input: "#Out #Overhead", error: "MultipleProjects" },
 
       // VALID
       { input: "#Support: Ongoing", id: "051" }, // one space after colon

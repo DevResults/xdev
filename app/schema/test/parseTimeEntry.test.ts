@@ -15,12 +15,13 @@ describe("parseTimeEntry", () => {
 
   const testCases = [
     // failure
-    { input: "#Support: Ongoing @aba ", error: "NO_DURATION" },
-    { input: "1h 30mn #Support: Ongoing @aba", error: "MULTIPLE_DURATIONS" },
-    { input: "1h", error: "NO_PROJECT" },
-    { input: "1h #API", error: "PROJECT_NOT_FOUND" },
-    { input: "1h #Out #Overhead", error: "MULTIPLE_PROJECTS" },
-    { input: "1h #Support: Ongoing @aba @chemonics", error: "MULTIPLE_CLIENTS" },
+    { input: "#Support: Ongoing @aba ", error: "NoDuration" },
+    { input: "1h 30mn #Support: Ongoing @aba", error: "MultipleDurations" },
+    { input: "1h", error: "NoProject" },
+    { input: "1h #API", error: "ProjectNotFound" },
+    { input: "1h #Out #Overhead", error: "MultipleProjects" },
+    { input: "1h #Support: Ongoing @aba @chemonics", error: "MultipleClients" },
+    { input: "1h #Support: Setup update geography", error: "ProjectRequiresClient" },
 
     // success
     {
@@ -48,12 +49,8 @@ describe("parseTimeEntry", () => {
     testCases,
     decoder: (input: string) =>
       pipe(
-        input, //
-        input => ({
-          userId: "1234" as UserId, // this stuff is provided by the app when an entry is made
-          date: LocalDate.parse(`2021-01-01`),
-          input,
-        }),
+        input,
+        input => ({ userId: "1234" as UserId, date: LocalDate.parse(`2021-01-01`), input }), // this stuff is provided by the app when an entry is made
         parseTimeEntry,
         E.provideService(Projects, TestProjects),
         E.provideService(Clients, TestClients),
@@ -64,7 +61,6 @@ describe("parseTimeEntry", () => {
       expect(actual.duration).toEqual(expected.duration)
       expect(actual.project.id).toEqual(expected.projectId)
       expect(actual.timestamp).toBeInstanceOf(Date)
-
       if (expected.clientId) expect(actual.client!.id).toEqual(expected.clientId)
       else expect(actual.client).toBeUndefined()
     },

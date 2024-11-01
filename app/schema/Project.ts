@@ -15,6 +15,10 @@ export class Project extends S.Class<Project>("Project")({
 }) {
   static decode = S.decodeSync(Project)
   static encode = S.encodeSync(Project)
+
+  get fullCode() {
+    return this.subCode ? `${this.code}: ${this.subCode}` : this.code
+  }
 }
 
 // PROVIDER

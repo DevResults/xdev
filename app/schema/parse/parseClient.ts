@@ -20,7 +20,7 @@ import { Clients } from "../Client"
  *   }
  * }
  * ```
- * If no client code is found, succeeds with `null` (since a client is optional).
+ * If no client code is found, succeeds with { client: undefined, text: undefined } (since a client is optional).
  */
 export const parseClient = (input: string) =>
   Clients.pipe(
@@ -42,7 +42,7 @@ export const parseClient = (input: string) =>
 
       // Input must contain exactly one project code
       if (results.length > 1) return E.fail(new MultipleClientsError({ input }))
-      if (results.length === 0) return E.succeed(null)
+      if (results.length === 0) return E.succeed({ client: undefined, text: undefined })
 
       const { code, text } = results[0]
       const client = clients.getByCode(code)
@@ -54,13 +54,13 @@ export const parseClient = (input: string) =>
     }),
   )
 
-export class MultipleClientsError extends BaseError("MULTIPLE_CLIENTS") {
+export class MultipleClientsError extends BaseError("parseClient/MultipleClients") {
   constructor(readonly context: { input: string }) {
     super("An entry can only include one client code", context)
   }
 }
 
-export class ClientNotFoundError extends BaseError("CLIENT_NOT_FOUND") {
+export class ClientNotFoundError extends BaseError("parseClient/ClientNotFound") {
   constructor(readonly context: { input: string; code: string }) {
     super(`The client code "${context.code}" doesn't match a known client.`, context)
   }

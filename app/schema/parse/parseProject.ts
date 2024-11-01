@@ -52,19 +52,19 @@ export const parseProject = (input: string) =>
     }),
   )
 
-export class MultipleProjectsError extends BaseError("MULTIPLE_PROJECTS") {
+export class MultipleProjectsError extends BaseError("parseProject/MultipleProjects") {
   constructor(context: { input: string }) {
     super(`An entry can only have one project code.`, context)
   }
 }
 
-export class NoProjectError extends BaseError("NO_PROJECT") {
+export class NoProjectError extends BaseError("parseProject/NoProject") {
   constructor(context: { input: string }) {
     super(`An entry must include a project code`, context)
   }
 }
 
-export class ProjectNotFoundError extends BaseError("PROJECT_NOT_FOUND") {
+export class ProjectNotFoundError extends BaseError("parseProject/ProjectNotFound") {
   constructor(public readonly context: { input: string; code: string }) {
     super(`The project code "${context.code}" doesn't match a known project.`, context)
   }

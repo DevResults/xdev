@@ -40,6 +40,7 @@ module.exports = {
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
     "@typescript-eslint/no-redeclare": OFF, // already checked by tsc
     "@typescript-eslint/no-dynamic-delete": OFF, // need to be able to do e.g. `delete s.dones[id]`
+    "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors
 
     // MODIFIED RULES
 
@@ -65,12 +66,9 @@ module.exports = {
     "unicorn/filename-case": [ERROR, { cases: { camelCase: true, pascalCase: true } }],
 
     // use only-throw-error instead of no-throw-literal https://typescript-eslint.io/rules/no-throw-literal/
-    "no-throw-literal": "off",
-    "@typescript-eslint/no-throw-literal": "off",
-    "@typescript-eslint/only-throw-error": "error",
-
-    // @effect/schema has things like `S.Class`
-    "new-cap": ["error", { capIsNewExceptionPattern: "^S\\.." }],
+    "no-throw-literal": OFF,
+    "@typescript-eslint/no-throw-literal": OFF,
+    "@typescript-eslint/only-throw-error": ERROR,
   },
 
   overrides: [],

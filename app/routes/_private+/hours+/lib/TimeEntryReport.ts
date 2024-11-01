@@ -1,5 +1,5 @@
 import { type LocalDate } from "@js-joda/core"
-import { type TimeEntry } from "types/types"
+import { type TimeEntry } from "schema"
 import { TimeEntryView } from "./TimeEntryView"
 import { isCompleteWeek } from "./isCompleteWeek"
 

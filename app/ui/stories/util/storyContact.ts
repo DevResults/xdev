@@ -1,6 +1,6 @@
 import type { DocumentId } from "@automerge/automerge-repo"
 import { createKeyset, redactKeys } from "@localfirst/auth"
-import { CONTACTS } from "data/contacts"
+import { contacts } from "data/contacts"
 import { type ExtendedContact, type InvitationStatus } from "types/types"
 
 export function storyContact(
@@ -17,7 +17,7 @@ export function storyContact(
     invitationStatus?: InvitationStatus
   } = {},
 ): ExtendedContact {
-  const c = CONTACTS.find(c => c.userId === firstName.toLowerCase())!
+  const c = contacts.find(c => c.userId === firstName.toLowerCase())!
   return {
     ...c,
     documentId: `doc-${c.firstName}` as DocumentId,

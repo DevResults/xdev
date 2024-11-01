@@ -1,4 +1,4 @@
-export const dummyData = [
+export const dummyDones = [
   "Added Avatar component and display in header",
   "Added bulk import of Dones",
   "Added logos to site",

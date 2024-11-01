@@ -1,5 +1,5 @@
 import { bench, describe, expect } from "vitest"
-import { CONTACTS } from "../../../../../data/contacts"
+import { contacts } from "../../../../../data/contacts"
 import clientsCsv from "../../../../../data/csv/actual-clients.csv?raw"
 import projectsCsv from "../../../../../data/csv/actual-projects.csv?raw"
 import hoursCsv from "../../../../../data/csv/actual-hours.csv?raw"
@@ -37,7 +37,7 @@ describe("csvToTimeEntries", () => {
     () => {
       const actual = csvToTimeEntries(hoursData, {
         clients,
-        contacts: CONTACTS,
+        contacts: contacts,
         projects,
         omitErrorEntries: true,
       })

@@ -1,7 +1,10 @@
 import { makeRandom } from "@herbcaudill/random"
 import { type LocalDate } from "@js-joda/core"
-import { dummyData } from "data/dummyData"
-import { type Client, type Project, type TimeEntry } from "types/types"
+import { dummyDones } from "data/dummyDones"
+import type { Client } from "schema/Client"
+import type { Project } from "schema/Project"
+import { TimeEntry } from "schema/TimeEntry"
+import type { UserId } from "schema/User"
 import { getWorkDays } from "./getWorkDays"
 
 export function generateTimeEntries({
@@ -14,7 +17,7 @@ export function generateTimeEntries({
 }: Inputs) {
   const random = makeRandom(seed)
 
-  const projectOut = projects.find(d => d.code.toLowerCase() === "out")
+  const out = projects.find(d => d.code.toLowerCase() === "out")!
 
   const timeEntries: TimeEntry[] = []
 
@@ -25,36 +28,37 @@ export function generateTimeEntries({
   let dayIndex = 0
   for (const date of workDays) {
     const currentPercentComplete = Math.floor((dayIndex / workDays.length) * 10) * 10
-    if (currentPercentComplete > percentComplete) {
-      percentComplete = currentPercentComplete
-      // console.log(`${percentComplete}%`)
-    }
+    if (currentPercentComplete > percentComplete) percentComplete = currentPercentComplete
 
     // generate hrs of timeEntries for each user
     for (const userId of userIds) {
       const userDayEntryCount = random.integer(1, 8)
       if (userDayEntryCount === 1) {
         // Single entry, take the day off :)
-        timeEntries.push({
-          id: `${date.toString()}-${userId}-0`,
-          userId,
-          date,
-          projectId: projectOut?.code ?? "out",
-          durationMins: 60 * 8,
-          description: "Out",
-        })
+        const duration = 60 * 8
+        timeEntries.push(
+          new TimeEntry({
+            userId,
+            date,
+            project: out,
+            input: `Out ${duration}mins`,
+            duration,
+            description: "Out",
+          }),
+        )
       } else {
         // create N entries for the day (with identical durations for simplicity)
         for (let index = 0; index < userDayEntryCount; index++) {
           const project = random.pick(projects)
+          const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
           timeEntries.push({
-            id: `${date.toString()}-${userId}-${index}`,
             userId,
             date,
-            projectId: project.code,
-            durationMins: Math.ceil(60 * (8 / userDayEntryCount)),
-            ...(project.requiresClient ? { clientId: random.pick(clients).code } : {}),
-            description: random.pick(dummyData),
+            project,
+            ...maybeClient,
+            duration: Math.ceil(60 * (8 / userDayEntryCount)),
+            input: ""
+            description: random.pick(dummyDones),
           })
         }
       }
@@ -63,12 +67,11 @@ export function generateTimeEntries({
     dayIndex++
   }
 
-  // console.log("Done")
   return timeEntries
 }
 
 type Inputs = {
-  userIds: string[]
+  userIds: UserId[]
   projects: Project[]
   clients: Client[]
   startDate: LocalDate

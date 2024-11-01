@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest"
 import { type TimeEntry } from "types/types"
 import { CLIENTS } from "../../../../../data/clients"
-import { CONTACTS } from "../../../../../data/contacts"
+import { contacts } from "../../../../../data/contacts"
 import { PROJECTS } from "../../../../../data/projects"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
@@ -13,7 +13,7 @@ brent,2024-05-30,2.25,Out,,Out
 `
     const actual = csvToTimeEntries(csv, {
       clients: CLIENTS,
-      contacts: CONTACTS,
+      contacts: contacts,
       projects: PROJECTS,
     })
     expect(actual).toHaveLength(2)

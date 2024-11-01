@@ -12,7 +12,7 @@ import { RadioGroup } from "ui/RadioGroup"
 import { Button } from "@ui/button"
 import { type Contact } from "types/types"
 import { randomElement } from "lib/randomElement"
-import { dummyData } from "data/dummyData"
+import { dummyDones } from "data/dummyDones"
 import { isWeekend } from "lib/isWeekend"
 import { type UserId } from "schema/User"
 import { type CreateDoneEntry } from "schema/DoneEntry"
@@ -64,7 +64,7 @@ export const DoneGenerator = ({
 
       const { userId } = randomElement(contacts)
       const date = getRandomWorkday(weeks)
-      const content = randomElement(dummyData)
+      const content = randomElement(dummyDones)
       const likes: UserId[] = contacts
         .map(u => u.userId as UserId)
         .filter(() => Math.random() < enthusiasm)

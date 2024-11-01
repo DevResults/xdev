@@ -1,17 +1,23 @@
-import { Schema as S } from "@effect/schema"
-import { Context, pipe } from "effect"
-import { createId, Cuid } from "./Cuid"
+import { ParseResult, Schema as S } from "@effect/schema"
+import { Context, Effect as E, pipe } from "effect"
+import { Cuid } from "./Cuid"
+import { withDefault, withDefaultId } from "./withDefault"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
 
 export class Project extends S.Class<Project>("Project")({
-  id: S.optionalWith(ProjectId, { default: () => createId() as ProjectId, exact: true }),
+  id: withDefaultId(ProjectId),
   code: S.String,
   subCode: S.optional(S.String),
   description: S.optional(S.String),
-  requiresClient: S.optionalWith(S.Boolean, { default: () => false, exact: true }),
-}) {}
+  requiresClient: S.Boolean.pipe(withDefault(() => false)),
+}) {
+  static decode = S.decodeSync(Project)
+  static encode = S.encodeSync(Project)
+}
+
+// PROVIDER
 
 /** Give this class a list of projects and you can use it to look projects by ID or by code  */
 export class ProjectsProvider {
@@ -50,3 +56,19 @@ export class ProjectsProvider {
 }
 
 export class Projects extends Context.Tag("Projects")<Projects, ProjectsProvider>() {}
+
+// TRANSFORMATIONS
+
+export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
+  strict: true,
+  decode: (id, _, ast) =>
+    Projects.pipe(
+      E.andThen(projects => {
+        const project = projects.getById(id)
+        return project ?
+            ParseResult.succeed(project)
+          : ParseResult.fail(new ParseResult.Type(ast, id, `Project with ID "${id}" not found`))
+      }),
+    ),
+  encode: p => E.succeed(ProjectId.make(p.id)),
+})

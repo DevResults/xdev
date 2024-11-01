@@ -1,5 +1,5 @@
 import type { UserWithSecrets } from "@localfirst/auth"
-import { CONTACTS } from "data/contacts"
+import { contacts } from "data/contacts"
 import { type Contact } from "types/types"
 
 export const getInitialContacts = (
@@ -9,11 +9,11 @@ export const getInitialContacts = (
   // HACK: For now, we're going to load the list of DevResults users from a hard-coded list. We'll
   // only do this when (a) the username given is in that list (e.g. "herb" or "fred"), and (2) the
   // team name is "DevResults".
-  const currentContact = CONTACTS.find(c => c.userId === user.userName)
+  const currentContact = contacts.find(c => c.userId === user.userName)
   const isDevResults = currentContact && teamName === "DevResults"
 
   if (isDevResults) {
-    return CONTACTS.map(c => {
+    return contacts.map(c => {
       // The current user has a real userId, so we'll use that
       return c.userId === user.userName ?
           {

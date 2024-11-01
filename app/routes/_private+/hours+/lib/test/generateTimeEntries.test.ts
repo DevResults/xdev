@@ -1,16 +1,17 @@
-import { describe, expect, test } from "vitest"
 import { LocalDate } from "@js-joda/core"
-import { CLIENTS } from "../../../../../data/clients"
-import { CONTACTS } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
+import { clients } from "data/clients"
+import { contacts } from "data/contacts"
+import { projects } from "data/projects"
+import type { UserId } from "schema/User"
+import { describe, expect, test } from "vitest"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 describe("generateTimeEntries", () => {
   test("generates 1 week of data for 1 user", () => {
     const entries = generateTimeEntries({
-      clients: CLIENTS,
-      userIds: CONTACTS.slice(0, 1).map(d => d.userId),
-      projects: PROJECTS,
+      clients,
+      userIds: contacts.slice(0, 1).map(d => d.userId as UserId),
+      projects,
       startDate: LocalDate.now(),
       weekCount: 1,
     })
@@ -24,9 +25,9 @@ describe("generateTimeEntries", () => {
 
   test("generates 6 weeks of data for 5 users", () => {
     const entries = generateTimeEntries({
-      clients: CLIENTS,
-      userIds: CONTACTS.slice(0, 5).map(d => d.userId),
-      projects: PROJECTS,
+      clients,
+      userIds: contacts.slice(0, 5).map(d => d.userId),
+      projects,
       startDate: LocalDate.now(),
       weekCount: 6,
     })
@@ -40,9 +41,9 @@ describe("generateTimeEntries", () => {
 
   test("generates 104 weeks of data for 10 users", () => {
     const entries = generateTimeEntries({
-      clients: CLIENTS,
-      userIds: CONTACTS.map(d => d.userId),
-      projects: PROJECTS,
+      clients,
+      userIds: contacts.map(d => d.userId),
+      projects,
       startDate: LocalDate.now(),
       weekCount: 104,
     })

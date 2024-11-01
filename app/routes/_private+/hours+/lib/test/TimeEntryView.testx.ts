@@ -3,14 +3,14 @@ import { getSunday } from "lib/getSunday"
 import { type TimeEntry } from "types/types"
 import { describe, expect, test } from "vitest"
 import { CLIENTS } from "../../../../../data/clients"
-import { CONTACTS } from "../../../../../data/contacts"
+import { contacts } from "../../../../../data/contacts"
 import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 const data6wks = generateTimeEntries({
   clients: CLIENTS,
-  userIds: CONTACTS.slice(0, 5).map(d => d.userId),
+  userIds: contacts.slice(0, 5).map(d => d.userId),
   projects: PROJECTS,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,

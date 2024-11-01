@@ -2,7 +2,7 @@ import type { Contact } from "types/types"
 
 //  These will be replaced with contact information that people can edit
 
-export const CONTACTS: Array<Omit<Contact, "documentId">> = [
+export const contacts: Array<Omit<Contact, "documentId">> = [
   {
     userId: "herb",
     firstName: "Herb",
@@ -64,4 +64,4 @@ export const CONTACTS: Array<Omit<Contact, "documentId">> = [
     avatarUrl:
       "https://github.com/local-first-web/auth/assets/2136620/c7499fc3-89ce-4577-953c-2ff23ea353c4",
   },
-]
+] as Contact[]

@@ -1,13 +1,14 @@
 import { ParseResult, Schema as S } from "@effect/schema"
 import { Context, Effect as E, pipe } from "effect"
-import { createId, Cuid } from "./Cuid"
+import { Cuid } from "./Cuid"
+import { withDefaultId } from "./withDefault"
 
 // branded ID
 export const ClientId = pipe(Cuid, S.brand("ClientId"))
 export type ClientId = typeof ClientId.Type
 
 export class Client extends S.Class<Client>("Client")({
-  id: S.optionalWith(ClientId, { default: () => createId() as ClientId, exact: true }),
+  id: withDefaultId(ClientId),
   code: S.String,
 }) {}
 

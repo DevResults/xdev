@@ -18,7 +18,7 @@ describe("parseTimeEntry", () => {
     { input: "#Support: Ongoing @aba ", error: "NoDuration" },
     { input: "1h 30mn #Support: Ongoing @aba", error: "MultipleDurations" },
     { input: "1h", error: "NoProject" },
-    { input: "1h #API", error: "ProjectNotFound" },
+    { input: "1h #API", error: "AmbiguousCode" },
     { input: "1h #Out #Overhead", error: "MultipleProjects" },
     { input: "1h #Support: Ongoing @aba @chemonics", error: "MultipleClients" },
     { input: "1h #Support: Setup update geography", error: "ProjectRequiresClient" },

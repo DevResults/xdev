@@ -10,7 +10,7 @@ describe("parseClient", () => {
   runTestCases({
     testCases: [
       { input: "@aba @chemonics", error: "MultipleClients" },
-      { input: "#out @aaba 1h", error: "ClientNotFound" },
+      { input: "#out @aaba 1h", error: "CodeNotFound" },
       { input: "#out 1h", noClient: true },
       { input: "1h #Support: ongoing @aba", id: "001", text: "@aba" },
       { input: "1h #Ongoing @chemonics", id: "012", text: "@chemonics" },

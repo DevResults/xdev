@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { contacts } from "data/contacts"
+import { users } from "data/contacts"
 import { DoneImporter } from "../DoneImporter"
 
 const meta: Meta<typeof DoneImporter> = {
@@ -10,5 +10,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const _DoneImporter: Story = {
-  args: { defaultOpen: true, contacts: contacts },
+  args: { defaultOpen: true, contacts: users },
 }

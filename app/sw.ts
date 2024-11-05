@@ -9,7 +9,7 @@ import {
 } from "workbox-precaching"
 import { NavigationRoute, registerRoute } from "workbox-routing"
 import { CacheFirst } from "workbox-strategies"
-import { contacts } from "./data/contacts.js"
+import { users } from "./data/contacts.js"
 
 declare let self: ServiceWorkerGlobalScope
 
@@ -30,7 +30,7 @@ clientsClaim()
 // this will no longer be necessary once contacts are stored in documents with the rest of the local data
 
 const cacheName = "avatar-cache"
-const avatarUrls = contacts.map(user => user.avatarUrl) // e.g. https://www.devresults.com/images/staff/square/herb.jpg
+const avatarUrls = users.map(user => user.avatarUrl) // e.g. https://www.devresults.com/images/staff/square/herb.jpg
 
 // when the service worker is installed, fetch each avatar and cache it
 self.addEventListener("install", event => {

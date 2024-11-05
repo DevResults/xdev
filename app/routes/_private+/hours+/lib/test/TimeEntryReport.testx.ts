@@ -1,14 +1,14 @@
 import { LocalDate } from "@js-joda/core"
 import { describe, expect, test } from "vitest"
 import { CLIENTS } from "../../../../../data/clients"
-import { contacts } from "../../../../../data/contacts"
+import { users } from "../../../../../data/contacts"
 import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryReport } from "../TimeEntryReport"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 const data6wks = generateTimeEntries({
   clients: CLIENTS,
-  userIds: contacts.map(d => d.userId),
+  userIds: users.map(d => d.userId),
   projects: PROJECTS,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,

@@ -26,7 +26,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
   client: S.optional(ClientFromId),
   description: S.optional(S.String),
   input: S.String,
-  timestamp: S.DateFromSelf.pipe(withDefault(() => new Date())),
+  timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
 }) {}
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded

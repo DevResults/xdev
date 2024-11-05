@@ -1,27 +1,31 @@
 import { parse } from "csv-parse/sync"
-import { type Project } from "types/types"
+import { Project } from "schema/Project"
 
-export function csvToProjects(csvData: string) {
-  const parsed = parse(csvData, {
-    columns: ["code", "requiresClient", "description", "rest"],
+type ProjectCsvRow = {
+  fullCode: string
+  requiresClient: string
+  description: string
+}
+
+const csvRows = (csvData: string) => {
+  const options = {
+    columns: ["fullCode", "requiresClient", "description"],
     skip_empty_lines: true,
-    relax_column_count: true, // we provide our own column mismatch errors
+    relax_column_count: true,
     rtrim: true,
     ltrim: true,
-  }) as Array<Omit<Project, "documentId"> & { rest: string }>
+  }
+  return parse(csvData, options) as ProjectCsvRow[]
+}
 
-  return parsed.map((d, i) => {
-    const line = i + 1
-
-    d.requiresClient = d.requiresClient?.toString() === "true"
-
-    // barf if the record is too long
-    if (d.rest) {
-      return new Error(
-        `[Line ${line}] Too many fields... make sure you quote descriptions with commas`,
-      )
-    }
-
-    return d
+export function csvToProjects(csvData: string) {
+  return csvRows(csvData).map(row => {
+    const [code, subCode] = row.fullCode.split(/:\s+/).map(s => s.trim().replaceAll(" ", "-"))
+    return new Project({
+      code,
+      subCode,
+      requiresClient: row.requiresClient?.toString() === "true",
+      description: row.description,
+    })
   })
 }

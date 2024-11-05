@@ -1,25 +1,21 @@
 import { parse } from "csv-parse/sync"
-import { type Client } from "types/types"
+import { Client } from "schema/Client"
 
-export function csvToClients(csvData: string) {
-  const parsed = parse(csvData, {
-    columns: ["code", "description", "rest"],
+type ClientCsvRow = {
+  code: string
+  description: string
+}
+
+const csvRows = (csvData: string) => {
+  const options = {
+    columns: ["code", "description"],
     skip_empty_lines: true,
-    relax_column_count: true, // we provide our own column mismatch errors
+    relax_column_count: true,
     rtrim: true,
     ltrim: true,
-  }) as Array<Omit<Client, "documentId"> & { rest: string }>
+  }
 
-  return parsed.map((d, i) => {
-    const line = i + 1
-
-    // barf if the record is too long
-    if (d.rest) {
-      return new Error(
-        `[Line ${line}] Too many fields... make sure you quote descriptions with commas`,
-      )
-    }
-
-    return d
-  })
+  return parse(csvData, options) as ClientCsvRow[]
 }
+
+export const csvToClients = (csvData: string) => csvRows(csvData).map(row => new Client(row))

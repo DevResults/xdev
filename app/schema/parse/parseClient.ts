@@ -23,36 +23,36 @@ import { Clients } from "../Client"
  * If no client code is found, succeeds with { client: undefined, text: undefined } (since a client is optional).
  */
 export const parseClient = (input: string) =>
-  Clients.pipe(
-    E.andThen(clients => {
-      const clientCodeRegex = buildRegExp(
-        [
-          startWord,
-          capture(
-            ["@", capture(oneOrMore(alphanumeric), { name: "code" })], // code doesn't include the @
-            { name: "text" }, // text includes the @
-          ),
-          endWord,
-        ],
-        { ignoreCase: true, multiline: true, global: true },
-      )
+  E.gen(function* () {
+    const clients = yield* Clients
 
-      const matches = [...input.matchAll(clientCodeRegex)]
-      const results = matches.map(match => match.groups as { text: string; code: string })
+    const clientCodeRegex = buildRegExp(
+      [
+        startWord,
+        capture(
+          ["@", capture(oneOrMore(alphanumeric), { name: "code" })], // code doesn't include the @
+          { name: "text" }, // text includes the @
+        ),
+        endWord,
+      ],
+      { ignoreCase: true, multiline: true, global: true },
+    )
 
-      // Input must contain exactly one project code
-      if (results.length > 1) return E.fail(new MultipleClientsError({ input }))
-      if (results.length === 0) return E.succeed({ client: undefined, text: undefined })
+    const matches = [...input.matchAll(clientCodeRegex)]
+    const results = matches.map(match => match.groups as { text: string; code: string })
 
-      const { code, text } = results[0]
-      const client = clients.getByCode(code)
-      return (
-          client //
-        ) ?
-          E.succeed({ text, client })
-        : E.fail(new ClientNotFoundError({ input, code }))
-    }),
-  )
+    // Input must contain exactly one project code
+    if (results.length > 1) return yield* E.fail(new MultipleClientsError({ input }))
+    if (results.length === 0) return yield* E.succeed({ client: undefined, text: "" })
+
+    const { code, text } = results[0]
+    const client = yield* clients.getByCode(code)
+    return yield* (
+      client //
+    ) ?
+      E.succeed({ text, client })
+    : E.fail(new ClientNotFoundError({ input, code }))
+  })
 
 export class MultipleClientsError extends BaseError("parseClient/MultipleClients") {
   constructor(readonly context: { input: string }) {

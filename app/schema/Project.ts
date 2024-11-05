@@ -1,7 +1,8 @@
 import { ParseResult, Schema as S } from "@effect/schema"
-import { Context, Effect as E, pipe } from "effect"
+import { Context, Effect as E, Either, pipe } from "effect"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
+import { BaseError } from "./BaseError"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
@@ -31,9 +32,12 @@ export class ProjectsProvider {
     this.index = Object.fromEntries(projects.map(project => [project.id, project])) // turn array into map by id
   }
 
-  getById = (id: ProjectId) => this.index[id]
+  getById = (id: ProjectId) => {
+    const project = this.index[id]
+    return project ? E.succeed(project) : E.fail(new IdNotFoundError({ id }))
+  }
 
-  getByCode = (input: string) => {
+  getByCode(input: string) {
     const [code, subCode] = input.split(/:\s*/gi)
     const results = this.projects.filter(p => {
       // match on both code and subCode
@@ -51,11 +55,13 @@ export class ProjectsProvider {
     })
 
     // if we've matched on multiple codes (probably non-unique subCodes that aren't prefixed, like
-    // entering `API` when there's `Feature: API` and `Support: API`), then we  return `undefined`
-    // as if we haven't found a match
-    if (results.length > 1) return undefined
-
-    return results[0]
+    // entering `API` when there's `Feature: API` and `Support: API`), then we don't have a match
+    return (
+      results.length === 0 ? E.fail(new CodeNotFoundError({ input }))
+      : results.length > 1 ?
+        E.fail(new AmbiguousCodeError({ input, matches: results.map(p => p.fullCode) }))
+      : E.succeed(results[0])
+    )
   }
 }
 
@@ -66,13 +72,39 @@ export class Projects extends Context.Tag("Projects")<Projects, ProjectsProvider
 export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
   strict: true,
   decode: (id, _, ast) =>
-    Projects.pipe(
-      E.andThen(projects => {
-        const project = projects.getById(id)
-        return project ?
-            ParseResult.succeed(project)
-          : ParseResult.fail(new ParseResult.Type(ast, id, `Project with ID "${id}" not found`))
-      }),
-    ),
-  encode: p => E.succeed(ProjectId.make(p.id)),
+    E.gen(function* () {
+      const projects = yield* Projects
+      const result = yield* E.either(projects.getById(id))
+
+      if (Either.isLeft(result)) {
+        const error = result.left
+        return yield* ParseResult.fail(new ParseResult.Type(ast, id, error.message))
+      }
+
+      const project = result.right
+      return yield* ParseResult.succeed(project)
+    }),
+
+  encode: p => ParseResult.succeed(ProjectId.make(p.id)),
 })
+
+// ERRORS
+
+export class IdNotFoundError extends BaseError("ProjectsProvider/IdNotFound") {
+  constructor(context: { id: ProjectId }) {
+    super(`The project ID ${context.id} doesn't match a known project`, context)
+  }
+}
+
+export class CodeNotFoundError extends BaseError("ProjectsProvider/CodeNotFound") {
+  constructor(context: { input: string }) {
+    super(`The project code ${context.input} doesn't match a known project`, context)
+  }
+}
+
+export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCodeError") {
+  constructor(context: { input: string; matches: string[] }) {
+    const { input, matches } = context
+    super(`The project code ${input} could match any of these: ${matches.join(",")}`, context)
+  }
+}

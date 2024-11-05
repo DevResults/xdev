@@ -11,16 +11,18 @@ describe("parseProject", () => {
   runTestCases({
     testCases: [
       // INVALID
+
       { input: "", error: "NoProject" }, // empty
       { input: "Support", error: "NoProject" }, // no #
-      { input: "#Support", error: "ProjectNotFound" }, // no subcode
+      { input: "#Support", error: "CodeNotFound" }, // no subcode
       { input: "Ongoing", error: "NoProject" }, // no #
-      { input: "#Supppport: Ongoing", error: "ProjectNotFound" }, // typo
-      { input: "#DevOps: Azure migration", error: "ProjectNotFound" }, // multiple words need to be separated by dashes
-      { input: "#API", error: "ProjectNotFound" }, // multiple subcode matches
+      { input: "#Supppport: Ongoing", error: "CodeNotFound" }, // typo
+      { input: "#DevOps: Azure migration", error: "CodeNotFound" }, // multiple words need to be separated by dashes
+      { input: "#API", error: "AmbiguousCodeError" }, // multiple subcode matches
       { input: "#Out #Overhead", error: "MultipleProjects" },
 
       // VALID
+
       { input: "#Support: Ongoing", id: "051" }, // one space after colon
       { input: "#Support:Ongoing", id: "051" }, // no space
       { input: "#Support:    Ongoing", id: "051" }, // multiple spaces

@@ -2,7 +2,7 @@ import { LocalDate } from "@js-joda/core"
 import { type TimeEntry } from "types/types"
 import { bench, describe } from "vitest"
 import { CLIENTS } from "../../../../../data/clients"
-import { contacts } from "../../../../../data/contacts"
+import { users } from "../../../../../data/contacts"
 import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
@@ -10,7 +10,7 @@ import { generateTimeEntries } from "../generateTimeEntries"
 const generateData = (years: number) =>
   generateTimeEntries({
     clients: CLIENTS,
-    userIds: contacts.map(d => d.userId),
+    userIds: users.map(d => d.userId),
     projects: PROJECTS,
     startDate: LocalDate.now(),
     weekCount: 52 * years,

@@ -87,7 +87,7 @@ describe("TimeEntry", () => {
       duration: 60,
       description: "update geography",
       input: "1h #Support: Ongoing @ABA update geography",
-      timestamp: timeEntry.timestamp,
+      timestamp: timeEntry.timestamp.getTime(), // number (unix timestamp)
     })
   })
 

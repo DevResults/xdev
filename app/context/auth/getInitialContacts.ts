@@ -1,37 +1,29 @@
 import type { UserWithSecrets } from "@localfirst/auth"
-import { users } from "data/contacts"
-import { type Contact } from "types/types"
+import { contacts } from "data/contacts"
+import { Contact, type ContactId } from "schema/Contact"
 
-export const getInitialContacts = (
-  user: UserWithSecrets,
-  teamName: string,
-): Array<Omit<Contact, "documentId">> => {
+export const getInitialContacts = (user: UserWithSecrets, teamName: string): Contact[] => {
   // HACK: For now, we're going to load the list of DevResults users from a hard-coded list. We'll
   // only do this when (a) the username given is in that list (e.g. "herb" or "fred"), and (2) the
   // team name is "DevResults".
-  const currentContact = users.find(c => c.userId === user.userName)
+  const currentContact = contacts.find(c => c.id === user.userName)! // should never be undefined
   const isDevResults = currentContact && teamName === "DevResults"
 
   if (isDevResults) {
-    return users.map(c => {
+    return contacts.map(c => {
       // The current user has a real userId, so we'll use that
-      return c.userId === user.userName ?
+      return new Contact(
+        c.id === user.userName ?
           {
             ...c,
-            userId: user.userId,
+            id: user.userId as ContactId,
           }
           // For everyone else, the userId is temporarily their first name in lower case
-        : c
+        : c,
+      )
     })
   }
 
   // For non-DevResults people trying out the app, they'll be the only person on their team
-  return [
-    {
-      userId: user.userId,
-      avatarUrl: "",
-      firstName: user.userName,
-      lastName: "",
-    },
-  ]
+  return [currentContact]
 }

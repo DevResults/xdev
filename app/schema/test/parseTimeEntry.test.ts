@@ -6,7 +6,7 @@ import { describe, expect } from "vitest"
 import { Clients, ClientsProvider } from "../Client"
 import { Projects, ProjectsProvider } from "../Project"
 import { parseTimeEntry } from "../parse/parseTimeEntry"
-import type { UserId } from "../User"
+import type { ContactId } from "../Contact"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseTimeEntry", () => {
@@ -50,7 +50,7 @@ describe("parseTimeEntry", () => {
     decoder: (input: string) =>
       pipe(
         input,
-        input => ({ userId: "1234" as UserId, date: LocalDate.parse(`2021-01-01`), input }), // this stuff is provided by the app when an entry is made
+        input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2021-01-01`), input }), // this stuff is provided by the app when an entry is made
         parseTimeEntry,
         E.provideService(Projects, TestProjects),
         E.provideService(Clients, TestClients),

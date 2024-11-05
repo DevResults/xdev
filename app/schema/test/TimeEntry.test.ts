@@ -9,7 +9,7 @@ import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { Projects, ProjectsProvider } from "schema/Project"
 import { describe, expect, it } from "vitest"
 import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
-import type { UserId } from "../User"
+import type { ContactId } from "../Contact"
 
 describe("TimeEntry", () => {
   const TestProjects = new ProjectsProvider(projects)
@@ -19,7 +19,7 @@ describe("TimeEntry", () => {
     E.runSync(
       pipe(
         input,
-        input => ({ userId: "1234" as UserId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
+        input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
         parseTimeEntry,
         E.provideService(Projects, TestProjects),
         E.provideService(Clients, TestClients),
@@ -51,7 +51,7 @@ describe("TimeEntry", () => {
 
     expect(timeEntry).toEqual({
       id: expect.any(String),
-      userId: "1234",
+      contactId: "1234",
       date: LocalDate.parse("2024-06-10"), // hydrated LocalDate
       input: "1h #Support: Ongoing @ABA update geography",
       project: {
@@ -80,7 +80,7 @@ describe("TimeEntry", () => {
 
     expect(encoded).toEqual({
       id: timeEntry.id,
-      userId: "1234",
+      contactId: "1234",
       date: "2024-06-10", // string
       project: "051", // projectId
       client: "001", // clientId

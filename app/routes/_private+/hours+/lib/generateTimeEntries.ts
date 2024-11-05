@@ -4,11 +4,11 @@ import { dummyDones } from "data/dummyDones"
 import type { Client } from "schema/Client"
 import type { Project } from "schema/Project"
 import { TimeEntry } from "schema/TimeEntry"
-import type { UserId } from "schema/User"
+import type { ContactId } from "schema/Contact"
 import { getWorkDays } from "./getWorkDays"
 
 export function generateTimeEntries({
-  userIds,
+  contactIds,
   projects,
   clients,
   startDate,
@@ -30,15 +30,15 @@ export function generateTimeEntries({
     const currentPercentComplete = Math.floor((dayIndex / workDays.length) * 10) * 10
     if (currentPercentComplete > percentComplete) percentComplete = currentPercentComplete
 
-    // generate hrs of timeEntries for each user
-    for (const userId of userIds) {
-      const userDayEntryCount = random.integer(1, 8)
-      if (userDayEntryCount === 1) {
+    // generate hrs of timeEntries for each contact
+    for (const contactId of contactIds) {
+      const contactDayEntryCount = random.integer(1, 8)
+      if (contactDayEntryCount === 1) {
         // Single entry, take the day off :)
         const duration = 60 * 8
         timeEntries.push(
           new TimeEntry({
-            userId,
+            contactId,
             date,
             project: out,
             input: `Out ${duration}mins`,
@@ -48,18 +48,20 @@ export function generateTimeEntries({
         )
       } else {
         // create N entries for the day (with identical durations for simplicity)
-        for (let index = 0; index < userDayEntryCount; index++) {
+        for (let index = 0; index < contactDayEntryCount; index++) {
           const project = random.pick(projects)
           const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
-          timeEntries.push({
-            userId,
-            date,
-            project,
-            ...maybeClient,
-            duration: Math.ceil(60 * (8 / userDayEntryCount)),
-            input: ""
-            description: random.pick(dummyDones),
-          })
+          timeEntries.push(
+            new TimeEntry({
+              contactId,
+              date,
+              project,
+              ...maybeClient,
+              duration: Math.ceil(60 * (8 / contactDayEntryCount)),
+              input: "",
+              description: random.pick(dummyDones),
+            }),
+          )
         }
       }
     }
@@ -71,7 +73,7 @@ export function generateTimeEntries({
 }
 
 type Inputs = {
-  userIds: UserId[]
+  contactIds: ContactId[]
   projects: Project[]
   clients: Client[]
   startDate: LocalDate

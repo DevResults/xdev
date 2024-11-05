@@ -43,7 +43,7 @@ export class TimeEntryReport {
       let isCompletedWeek = true
 
       for (const userData of this.userData) {
-        const userWeekView = weekView.byUser(userData.userId)
+        const userWeekView = weekView.byContact(userData.userId)
         const totalMins = Math.round(
           userWeekView.entries.reduce((total, entry) => total + (entry?.durationMins ?? 0), 0),
         )

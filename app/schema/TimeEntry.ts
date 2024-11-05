@@ -4,14 +4,14 @@ import { ClientFromId } from "./Client"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { ProjectFromId } from "./Project"
-import { UserId } from "./User"
+import { ContactId } from "./Contact"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
 
 export class TimeEntryInput extends S.Class<TimeEntryInput>("TimeEntryInput")({
-  userId: UserId,
+  contactId: ContactId,
   date: LocalDateSchema,
   input: S.String,
 }) {}
@@ -19,7 +19,7 @@ export class TimeEntryInput extends S.Class<TimeEntryInput>("TimeEntryInput")({
 /** A time entry that decodes from serialized form (e.g. from storage) */
 export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
   id: withDefaultId(TimeEntryId),
-  userId: UserId,
+  contactId: ContactId,
   date: LocalDateFromString,
   duration: S.Number,
   project: ProjectFromId,

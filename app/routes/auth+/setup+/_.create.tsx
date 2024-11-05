@@ -9,8 +9,10 @@ import { createDevice, type UserInfo } from "context/auth/createDevice"
 import { getInitialContacts } from "context/auth/getInitialContacts"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
+import type { Mutable } from "effect/Types"
 import { useLocalState } from "hooks/useLocalState"
-import { type Contact, type SharedState } from "types/types"
+import type { Contact } from "schema/Contact"
+import { type SharedState } from "types/types"
 import { TeamNameForm } from "../ui/TeamNameForm"
 
 export default function CreateTeam() {
@@ -43,9 +45,9 @@ export default function CreateTeam() {
         // Create contact documents
         const contacts = getInitialContacts(user, teamName)
         const contactDocumentIds = contacts.map(contact => {
-          const contactHandle = repo.create(contact as Contact) // missing documentId but we'll fix that
+          const contactHandle = repo.create(contact) // missing documentId but we'll fix that
           const { documentId } = contactHandle
-          contactHandle.change(s => {
+          contactHandle.change((s: Mutable<Contact>) => {
             s.documentId = documentId
           })
           return documentId

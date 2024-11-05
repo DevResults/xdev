@@ -1,6 +1,6 @@
 import type { Invitation } from "@localfirst/auth"
 import { useTeam } from "hooks/useTeam"
-import { type Contact, type ExtendedContact } from "types/types"
+import { type Contact, type ExtendedContact } from "schema/Contact"
 import { useEffect, useState } from "react"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 

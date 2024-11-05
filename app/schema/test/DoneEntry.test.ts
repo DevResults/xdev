@@ -1,18 +1,18 @@
 import { LocalDate } from "@js-joda/core"
 import { describe, expect, expectTypeOf, it } from "vitest"
 import { DoneEntry, type DoneEntryEncoded } from "../DoneEntry"
-import type { UserId } from "../User"
+import type { ContactId } from "../Contact"
 
 describe("DoneEntry", () => {
   it("decodes DoneEntry", () => {
     const decoded = DoneEntry.decode({
-      userId: "0001",
+      contactId: "0001",
       date: "2024-06-10",
       content: "Coded and compiled terabytes of data",
     })
 
-    // userId was cast as a UserId
-    expectTypeOf(decoded.userId).toMatchTypeOf<UserId>()
+    // contactId was cast as a ContactId
+    expectTypeOf(decoded.contactId).toMatchTypeOf<ContactId>()
 
     // id was populated
     expect(decoded.id).toBeTypeOf("string")
@@ -38,7 +38,7 @@ describe("DoneEntry", () => {
 
   it("encodes DoneEntry", () => {
     const decoded = DoneEntry.decode({
-      userId: "0001",
+      contactId: "0001",
       date: "2024-06-10",
       content: "Coded and compiled terabytes of data",
     })

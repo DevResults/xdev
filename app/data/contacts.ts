@@ -1,9 +1,9 @@
 import type { DocumentId } from "@automerge/automerge-repo"
-import { User, type UserId } from "schema/User"
+import { Contact, type ContactId } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
 
-export const users = [
+export const contacts = [
   {
     userName: "herb",
     firstName: "Herb",
@@ -66,10 +66,10 @@ export const users = [
       "https://github.com/local-first-web/auth/assets/2136620/c7499fc3-89ce-4577-953c-2ff23ea353c4",
   },
 ].map(
-  user =>
-    new User({
-      ...user,
-      id: user.userName as UserId,
+  contact =>
+    new Contact({
+      ...contact,
+      id: contact.userName as ContactId,
       documentId: "" as DocumentId,
     }),
 )

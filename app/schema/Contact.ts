@@ -1,12 +1,14 @@
 import { Schema as S } from "@effect/schema"
-import { Context, pipe } from "effect"
+import type { Base58 } from "@localfirst/crypto"
+import { Context, Effect as E, pipe } from "effect"
+import { BaseError } from "./BaseError"
+import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
 
-// branded ID
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
 
-/** A user's record, including staff directory type information */
+/** A contact's record, including staff directory type information */
 export class Contact extends S.Class<Contact>("Contact")({
   /** For members, this is the lf/auth userId. Otherwise contains their username as a placeholder. */
   id: ContactId,
@@ -17,10 +19,10 @@ export class Contact extends S.Class<Contact>("Contact")({
   avatarUrl: S.String,
 
   /** Reference to the Automerge document containing their staff contact info */
-  documentId: S.String,
+  documentId: BrandedSchema<DocumentId>(),
 
-  /** If invited, we store the id so that when they're admitted we can associate their lf/auth user with their contact document */
-  invitationId: S.optional(S.String),
+  /** If invited, we store the id so that when they're admitted we can associate their lf/auth contact with their contact document */
+  invitationId: S.optional(BrandedSchema<Base58>()),
 }) {
   get fullName() {
     return `${this.firstName} ${this.lastName}`
@@ -37,7 +39,7 @@ export class Contact extends S.Class<Contact>("Contact")({
 
 /** A contact along with information regarding their team membership */
 export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedContact")({
-  /** True if this is the currently logged in user's record */
+  /** True if this is the currently logged in contact's record */
   isSelf: S.Boolean,
 
   /** True if this contact is a member of the team */
@@ -49,7 +51,7 @@ export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedCo
   /** The status of this contact's invitation, if applicable */
   invitationStatus: S.optional(S.Literal("NOT_INVITED", "PENDING", "REVOKED", "EXPIRED")),
 
-  // next:  If contact is a member, include their member info - admin roles, keys, roles & devices
+  // TODO if contact is a member, include their member info - admin roles, keys, roles & devices
 }) {}
 
 // PROVIDER
@@ -64,9 +66,28 @@ export class ContactsProvider {
     this.indexByUserName = Object.fromEntries(contacts.map(contact => [contact.userName, contact])) // turn array into map by id
   }
 
-  getById = (id: ContactId) => this.index[id]
+  getById = (contactId: ContactId) => {
+    const contact = this.index[contactId]
+    return contact ? E.succeed(contact) : E.fail(new ContactIdNotFoundError({ contactId }))
+  }
 
-  getByUserName = (userName: string) => this.indexByUserName[userName]
+  getByUserName = (userName: string) => {
+    const contact = this.indexByUserName[userName]
+    return contact ? E.succeed(contact) : E.fail(new UserNameNotFoundError({ userName }))
+  }
 }
 
 export class Contacts extends Context.Tag("Contacts")<Contacts, ContactsProvider>() {}
+
+// ERRORS
+
+export class ContactIdNotFoundError extends BaseError("ContactsProvider/ContactIdNotFound") {
+  constructor(context: { contactId: ContactId }) {
+    super(`The contact ID ${context.contactId} doesn't match a known contact`, context)
+  }
+}
+export class UserNameNotFoundError extends BaseError("ContactsProvider/UserNameNotFound") {
+  constructor(context: { userName: string }) {
+    super(`The contact name ${context.userName} doesn't match a known contact`, context)
+  }
+}

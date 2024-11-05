@@ -3,7 +3,7 @@ import { type Member } from "@localfirst/auth"
 import { useRootDocument } from "hooks/useRootDocument"
 import { by } from "lib/by"
 import { useState } from "react"
-import { type Contact, type ExtendedContact } from "types/types"
+import { type Contact, ExtendedContact } from "schema/Contact"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
 import { useAuth } from "./useAuth"
 
@@ -15,7 +15,7 @@ export function useTeam() {
   const { user, team } = authState
 
   // Get the list of team members, and our list of linked devices, and keep them updated
-  const [teamMembers, setMembers] = useState<Member[]>(team.members())
+  const [_, setMembers] = useState<Member[]>(team.members())
   const [devices, setDevices] = useState(team.members(user.userId).devices)
   team.on("updated", () => {
     setMembers(team.members())
@@ -31,7 +31,7 @@ export function useTeam() {
     .sort(by("lastName"))
 
   // Build a map of contacts by userId
-  const contactMap = Object.fromEntries(contacts.map(c => [c.userId, c]))
+  const contactMap = Object.fromEntries(contacts.map(c => [c.id, c]))
   const getContact = (userId: string) => contactMap[userId]
 
   // Identify our own extended contact
@@ -49,20 +49,19 @@ export function useTeam() {
   }
 
   function extendContact(contact: Contact): ExtendedContact {
-    const isMember = team.has(contact.userId)
-    const member = isMember ? teamMembers.find(m => m.userId === contact.userId) : undefined
-    const isAdmin = isMember ? team.memberIsAdmin(contact.userId) : false
-    const isSelf = contact.userId === user.userId
-    const fullName = `${contact.firstName} ${contact.lastName}`
+    const isMember = team.has(contact.id)
+    // const member = isMember ? teamMembers.find(m => m.userId === contact.id) : undefined
+    const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false
+    const isSelf = contact.id === user.userId
     const invitationStatus = isMember ? undefined : getInvitationStatus(team, contact.invitationId)
-    return {
+    return new ExtendedContact({
       ...contact,
-      ...(isMember ? member : {}),
+      // TODO
+      // ...(isMember ? member : {}),
       isSelf,
-      fullName,
       isAdmin,
       invitationStatus,
       isMember,
-    }
+    })
   }
 }

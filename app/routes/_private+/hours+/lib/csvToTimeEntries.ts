@@ -5,7 +5,7 @@ import { Effect as E } from "effect"
 import { Clients } from "schema/Client"
 import { Projects } from "schema/Project"
 import { TimeEntry, type TimeEntryEncoded, type TimeEntryId } from "schema/TimeEntry"
-import { Users } from "schema/User"
+import { Contacts } from "schema/Contact"
 
 class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
   userName: S.String,
@@ -41,11 +41,12 @@ export const csvToTimeEntries = (csvData: string) =>
   E.gen(function* () {
     const rows = yield* csvRows(csvData)
     const entries: TimeEntry[] = []
-    const users = yield* Users
+    const contacts = yield* Contacts
     const projects = yield* Projects
     const clients = yield* Clients
     for (const row of rows) {
-      const user = yield* users.getByUserName(row.userName)
+      const contact = yield* contacts.getByUserName(row.userName)
+
       const project = yield* projects.getByCode(row.project)
       const client = row.client.length > 0 ? yield* clients.getByCode(row.client) : undefined
       const duration = row.duration * 60
@@ -55,7 +56,7 @@ export const csvToTimeEntries = (csvData: string) =>
         duration,
         project: project.id,
         client: client?.id,
-        userId: user.id,
+        contactId: contact.id,
         timestamp: Date.now(),
         description: row.description,
         input: "",

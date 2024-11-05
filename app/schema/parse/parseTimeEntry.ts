@@ -9,7 +9,7 @@ import { parseProject } from "./parseProject"
 /**
  * Takes a string input like "1h #out doctor" and parses it into a TimeEntry object.
  */
-export const parseTimeEntry = ({ input, userId, date }: TimeEntryInput) =>
+export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
   E.gen(function* (_) {
     const { duration, text: durationText } = yield* _(parseDuration(input))
     const { project, text: projectText } = yield* _(parseProject(input))
@@ -27,7 +27,7 @@ export const parseTimeEntry = ({ input, userId, date }: TimeEntryInput) =>
         .replace(clientText, ""),
     )
 
-    return new TimeEntry({ userId, date, duration, project, client, description, input })
+    return new TimeEntry({ contactId, date, duration, project, client, description, input })
   })
 
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()

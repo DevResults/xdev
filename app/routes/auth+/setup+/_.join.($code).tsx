@@ -10,10 +10,12 @@ import { createDevice, type UserInfo } from "context/auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { parseInvitationCode } from "context/auth/parseInvitationCode"
+import { type Mutable } from "effect/Types"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
 import { useState } from "react"
-import { type Contact, type SharedState } from "types/types"
+import { type Contact } from "schema/Contact"
+import { type SharedState } from "types/types"
 import { InvitationForm } from "../ui/InvitationForm"
 
 export default function JoinTeam() {
@@ -82,8 +84,8 @@ export default function JoinTeam() {
 
     // Update the contact document with our new user ID
     const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId) // eslint-disable-line unicorn/no-array-callback-reference
-    ourContactDocHandle.change(s => {
-      s.userId = user.userId
+    ourContactDocHandle.change((s: Mutable<Contact>) => {
+      s.id = user.userId
     })
 
     update({ user, device, rootDocumentId, shareId })

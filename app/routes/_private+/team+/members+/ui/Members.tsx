@@ -2,7 +2,7 @@ import { Link } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { by } from "lib/by"
 import { cx } from "lib/cx"
-import { type ExtendedContact } from "types/types"
+import { type ExtendedContact } from "schema/Contact"
 import { Avatar } from "ui/Avatar"
 
 export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {
@@ -26,7 +26,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
           const canChangeAdminStatus = self.isAdmin && !contact.isSelf
           return (
             <div
-              key={contact.userId}
+              key={contact.id}
               className="col-span-4 grid grid-cols-subgrid items-center border-b p-2"
             >
               {/* Admin icon */}
@@ -36,8 +36,8 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
                     <button
                       disabled={!self.isAdmin || contact.isSelf}
                       onClick={() => {
-                        if (contact.isAdmin) onDemote(contact.userId)
-                        else onPromote(contact.userId)
+                        if (contact.isAdmin) onDemote(contact.id)
+                        else onPromote(contact.id)
                       }}
                       title={
                         contact.isAdmin ?
@@ -98,7 +98,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
               <div className="text-center">
                 {!contact.isMember && !contact.isSelf && contact.invitationStatus !== "PENDING" ?
                   <Button asChild intent="primary" size="xs">
-                    <Link to="/team/members/invite" state={{ userId: contact.userId }}>
+                    <Link to="/team/members/invite" state={{ userId: contact.id }}>
                       Invite
                     </Link>
                   </Button>
@@ -109,7 +109,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
                   <Button asChild intent="danger" size="xs">
                     <Link
                       to="/team/members/revoke"
-                      state={{ userId: contact.userId }}
+                      state={{ userId: contact.id }}
                       title="Revoke invitation"
                     >
                       Revoke
@@ -123,7 +123,7 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
                 {contact.isMember && self.isAdmin && !contact.isSelf ?
                   <Link
                     to="/team/members/remove"
-                    state={{ userId: contact.userId }}
+                    state={{ userId: contact.id }}
                     title="Remove member from team"
                     className="opacity-10 hover:text-danger-500 hover:opacity-100"
                     children={<IconTrash className="size-4" />}

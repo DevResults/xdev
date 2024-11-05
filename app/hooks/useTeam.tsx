@@ -3,7 +3,7 @@ import { type Member } from "@localfirst/auth"
 import { useRootDocument } from "hooks/useRootDocument"
 import { by } from "lib/by"
 import { useState } from "react"
-import Contact, { ExtendedContact } from "schema/Contact"
+import { ExtendedContact, type Contact } from "schema/Contact"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
 import { useAuth } from "./useAuth"
 

@@ -1,23 +1,23 @@
 import { clients } from "data/clients"
-import { users } from "data/contacts"
+import { contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { Clients, ClientsProvider } from "schema/Client"
+import { Contacts, ContactsProvider } from "schema/Contact"
 import { Projects, ProjectsProvider } from "schema/Project"
-import { Users, UsersProvider } from "schema/User"
 import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
 describe("csvToTimeEntries", () => {
   const TestProjects = new ProjectsProvider(projects)
   const TestClients = new ClientsProvider(clients)
-  const TestUsers = new UsersProvider(users)
+  const TestContacts = new ContactsProvider(contacts)
 
   const decode = (csv: string) =>
     pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(Users, TestUsers),
+      E.provideService(Contacts, TestContacts),
       E.provideService(Projects, TestProjects),
       E.provideService(Clients, TestClients),
       E.runSync,
@@ -35,7 +35,7 @@ brent,2024-05-30,1,Support: Ongoing,aba,
 
     const [entry1, entry2, entry3] = actual
 
-    expect(entry1.userId).toEqual("brent")
+    expect(entry1.contactId).toEqual("brent")
     expect(entry1.date.toString()).toEqual("2024-05-30")
     expect(entry1.duration).toEqual(90)
     expect(entry1.project.id).toEqual("047")

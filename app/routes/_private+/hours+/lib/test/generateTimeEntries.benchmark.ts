@@ -1,15 +1,15 @@
 import { LocalDate } from "@js-joda/core"
 import { bench } from "vitest"
-import { CLIENTS } from "../../../../../data/clients"
-import { users } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
 import { generateTimeEntries } from "../generateTimeEntries"
+import { contacts } from "data/contacts"
+import { clients } from "data/clients"
+import { projects } from "data/projects"
 
 const doWork = (years: number) => {
   generateTimeEntries({
-    clients: CLIENTS,
-    userIds: users.map(d => d.userId),
-    projects: PROJECTS,
+    clients,
+    contactIds: contacts.map(d => d.id),
+    projects,
     startDate: LocalDate.now(),
     weekCount: 52 * years,
   })

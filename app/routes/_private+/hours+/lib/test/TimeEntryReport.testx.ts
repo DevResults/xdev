@@ -1,15 +1,15 @@
 import { LocalDate } from "@js-joda/core"
+import { clients } from "data/clients"
+import { contacts } from "data/contacts"
+import { projects } from "data/projects"
 import { describe, expect, test } from "vitest"
-import { CLIENTS } from "../../../../../data/clients"
-import { users } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryReport } from "../TimeEntryReport"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 const data6wks = generateTimeEntries({
-  clients: CLIENTS,
-  userIds: users.map(d => d.userId),
-  projects: PROJECTS,
+  clients,
+  contactIds: contacts.map(d => d.id),
+  projects,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,
   seed: "TimeEntryReport.test",
@@ -21,15 +21,15 @@ describe.skip("TimeEntryReport", () => {
 
     expect(report.weeks).toHaveLength(6)
     expect(report.completeWeeks).toEqual(6)
-    expect(report.userData).toHaveLength(10)
+    expect(report.contactData).toHaveLength(10)
 
-    const herbData = report.userData.find(d => d.userId === "herb")
+    const herbData = report.contactData.find(d => d.contactId === "herb")
     expect(herbData).toMatchInlineSnapshot(`
       {
         "averageMins": 2402,
         "completedWeeks": 6,
         "totalMins": 14412,
-        "userId": "herb",
+        "contactId": "herb",
         "weeks": {
           "2024-07-07": 2403,
           "2024-07-14": 2400,
@@ -48,10 +48,10 @@ describe.skip("TimeEntryReport", () => {
 
     expect(actual).toMatchInlineSnapshot(`
       {
-        "completedUserWeeks": 10,
+        "completedContactWeeks": 10,
         "isCompleted": true,
         "totalMins": 24024,
-        "userMins": {
+        "contactMins": {
           "aasit": 2400,
           "brent": 2406,
           "colleen": 2403,

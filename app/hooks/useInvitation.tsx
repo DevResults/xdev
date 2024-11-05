@@ -3,7 +3,7 @@ import type { Invitation } from "@localfirst/auth"
 import { type Mutable } from "effect/Types"
 import { useTeam } from "hooks/useTeam"
 import { useEffect, useState } from "react"
-import { type Contact, ExtendedContact } from "schema/Contact"
+import { type Contact, type ExtendedContact } from "schema/Contact"
 
 export function useInvitation(contact?: ExtendedContact) {
   const [invitation, setInvitation] = useState<Invitation>()

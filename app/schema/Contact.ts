@@ -10,7 +10,7 @@ export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
 
 /** A contact's record, including staff directory type information */
-export default class Contact extends S.Class<Contact>("Contact")({
+export class Contact extends S.Class<Contact>("Contact")({
   /** For members, this is the lf/auth userId. Otherwise contains their username as a placeholder. */
   id: ContactId,
 

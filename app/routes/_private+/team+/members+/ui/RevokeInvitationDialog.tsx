@@ -1,4 +1,4 @@
-import { type Contact } from "types/types"
+import { type Contact } from "schema/Contact"
 import { type Invitation } from "@localfirst/auth"
 import { ConfirmDialog } from "ui/ConfirmDialog"
 

@@ -7,7 +7,7 @@ import { randomKey } from "@localfirst/crypto"
 import { useTeam } from "hooks/useTeam"
 import { MINUTE } from "lib/constants"
 import { useEffect, useState } from "react"
-import { type ExtendedContact } from "types/types"
+import { type ExtendedContact } from "schema/Contact"
 
 export function useDeviceInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()

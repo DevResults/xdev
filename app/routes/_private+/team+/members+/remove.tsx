@@ -13,7 +13,7 @@ export default function RemoveMember() {
   const contact = getContact(userId)
   function remove() {
     if (contact) {
-      team.remove(contact.userId)
+      team.remove(contact.id)
       changeRootDocument(s => {
         s.contacts = s.contacts.filter(d => d !== contact.documentId)
       })

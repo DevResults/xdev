@@ -1,3 +1,4 @@
+import type { DeviceWithSecrets, Team, UserWithSecrets } from "@localfirst/auth"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
 import { type Repo } from "./Repo"
 

@@ -9,7 +9,7 @@ import {
 } from "@ui/dialog"
 import { useEffect, useState } from "react"
 import QRCode from "react-qr-code"
-import { type Contact } from "types/types"
+import { type Contact } from "schema/Contact"
 import { CopyCode } from "ui/CopyCode"
 
 export function InviteMemberDialog({

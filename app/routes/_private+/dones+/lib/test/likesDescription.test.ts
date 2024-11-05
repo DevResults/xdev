@@ -1,3 +1,4 @@
+import { type ContactId } from "schema/Contact"
 import { describe, expect, test } from "vitest"
 import { likesDescription } from "../likesDescription"
 
@@ -22,6 +23,6 @@ describe("likesDescription", () => {
 
   // curry the current user to make tests simpler
   function likes(...likers: string[]) {
-    return likesDescription(likers, "joe")
+    return likesDescription(likers, "joe" as ContactId)
   }
 })

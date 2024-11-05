@@ -1,4 +1,4 @@
-import { type Contact } from "types/types"
+import { type Contact } from "schema/Contact"
 import { ConfirmDialog } from "ui/ConfirmDialog"
 
 export function RemoveMemberDialog({

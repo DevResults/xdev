@@ -1,5 +1,5 @@
 import type { DocumentId } from "@automerge/automerge-repo"
-import Contact, { type ContactId } from "schema/Contact"
+import { type ContactId, Contact } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
 

@@ -17,8 +17,8 @@ export default function TeamDones() {
   const { contacts } = useTeam()
 
   const byUser = dones.reduce<Record<string, DoneEntry[]>>((userDones, doneData) => {
-    if (userDones[doneData.userId]) userDones[doneData.userId].push(doneData)
-    else userDones[doneData.userId] = [doneData]
+    if (userDones[doneData.contactId]) userDones[doneData.contactId].push(doneData)
+    else userDones[doneData.contactId] = [doneData]
     return userDones
   }, {})
 
@@ -39,7 +39,7 @@ export default function TeamDones() {
 
       <div className="flex grow flex-col gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-5">
         {contacts.map(contact => (
-          <Card key={contact.userId}>
+          <Card key={contact.id}>
             <CardHeader>
               {/* user's avatar & photo */}
               <CardTitle className="flex flex-row items-center ">
@@ -50,7 +50,7 @@ export default function TeamDones() {
             <CardContent>
               {/* user's dones */}
               <ul className="flex flex-col divide-y font-normal text-neutral-700 ">
-                {byUser[contact.userId]?.map(done => (
+                {byUser[contact.id]?.map(done => (
                   <DoneDisplay key={done.id} done={done} className="py-1" />
                 ))}
               </ul>

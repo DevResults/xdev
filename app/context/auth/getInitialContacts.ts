@@ -1,6 +1,6 @@
 import type { UserWithSecrets } from "@localfirst/auth"
 import { contacts } from "data/contacts"
-import { Contact, type ContactId } from "schema/Contact"
+import Contact, { type ContactId } from "schema/Contact"
 
 export const getInitialContacts = (user: UserWithSecrets, teamName: string): Contact[] => {
   // HACK: For now, we're going to load the list of DevResults users from a hard-coded list. We'll

@@ -11,7 +11,7 @@ import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
 import type { Mutable } from "effect/Types"
 import { useLocalState } from "hooks/useLocalState"
-import type { Contact } from "schema/Contact"
+import type Contact from "schema/Contact"
 import { type SharedState } from "types/types"
 import { TeamNameForm } from "../ui/TeamNameForm"
 

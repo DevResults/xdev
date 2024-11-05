@@ -1,3 +1,4 @@
+import { type DocumentId } from "@automerge/automerge-repo"
 import { Schema as S } from "@effect/schema"
 import type { Base58 } from "@localfirst/crypto"
 import { Context, Effect as E, pipe } from "effect"
@@ -9,7 +10,7 @@ export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
 
 /** A contact's record, including staff directory type information */
-export class Contact extends S.Class<Contact>("Contact")({
+export default class Contact extends S.Class<Contact>("Contact")({
   /** For members, this is the lf/auth userId. Otherwise contains their username as a placeholder. */
   id: ContactId,
 

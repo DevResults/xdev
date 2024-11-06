@@ -1,5 +1,5 @@
+import { useDones } from "hooks/useDones"
 import { type DoneEntry } from "schema/DoneEntry"
-import { useDones } from "../hooks/useDones"
 import { DeleteButton } from "./DeleteButton"
 import { DoneInput, type Props as InputProps } from "./DoneInput"
 import { Likes } from "./Likes"
@@ -9,6 +9,7 @@ import { Likes } from "./Likes"
  * DoneInput and adds the like button and delete button.
  */
 export const DoneEditable = ({ done, ...passthruProps }: Props) => {
+  // TODO: this doesn't belong here
   const { destroy, update } = useDones()
 
   if (done === undefined) return null

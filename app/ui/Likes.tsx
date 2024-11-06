@@ -1,6 +1,6 @@
 import { useTeam } from "hooks/useTeam"
 import { type ContactId } from "schema/Contact"
-import { likesDescription } from "../lib/likesDescription"
+import { likesDescription } from "lib/likesDescription"
 
 export function Likes({ likes }: Props) {
   const { user } = useTeam()

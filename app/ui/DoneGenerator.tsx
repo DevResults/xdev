@@ -1,5 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { useState } from "react"
+import { Button } from "@ui/button"
 import {
   Dialog,
   DialogBody,
@@ -8,13 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { RadioGroup } from "ui/RadioGroup"
-import { Button } from "@ui/button"
-import { randomElement } from "lib/randomElement"
 import { dummyDones } from "data/dummyDones"
 import { isWeekend } from "lib/isWeekend"
+import { randomElement } from "lib/randomElement"
+import { useState } from "react"
+import { type Contact, type ContactId } from "schema/Contact"
 import { type CreateDoneEntry } from "schema/DoneEntry"
-import { Contact, ContactId } from "schema/Contact"
+import { RadioGroup } from "ui/RadioGroup"
 
 export const DoneGenerator = ({
   defaultOpen = false,
@@ -64,10 +64,8 @@ export const DoneGenerator = ({
       const { id } = randomElement(contacts)
       const date = getRandomWorkday(weeks)
       const content = randomElement(dummyDones)
-      const likes: ContactId[] = contacts
-        .map(u => u.id )
-        .filter(() => Math.random() < enthusiasm)
-      add({ content, date, contactId: id as ContactId, likes })
+      const likes: ContactId[] = contacts.map(u => u.id).filter(() => Math.random() < enthusiasm)
+      add({ content, date, contactId: id, likes })
     }
 
     console.log("Done")

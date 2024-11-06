@@ -3,7 +3,7 @@ import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { useEffect, useState } from "react"
 import { type DoneEntry } from "schema/DoneEntry"
-import { useDones } from "../hooks/useDones"
+import { useDones } from "hooks/useDones"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 
@@ -11,6 +11,7 @@ import { DoneInput } from "./DoneInput"
 export const CalendarDay = ({ date, dones }: Props) => {
   const isToday = date.equals(LocalDate.now())
 
+  // TODO this doesn't belong here - violates separation of presentation from logic/storage/etc.
   const { add } = useDones()
 
   const [focus, setFocus] = useState<number>(-1)

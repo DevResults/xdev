@@ -1,14 +1,15 @@
+import { useDones } from "hooks/useDones"
 import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
+import { type ContactId } from "schema/Contact"
 import { type DoneEntry } from "schema/DoneEntry"
-import { useDones } from "../hooks/useDones"
 import { Likes } from "./Likes"
-import { ContactId } from "schema/Contact"
 
 /**
  * Displays a read-only DoneEntry along with the Like button.
  */
 export function DoneDisplay({ className = "", done }: Props) {
+  // TODO: these don't belong here
   const { user } = useTeam()
   const { update } = useDones()
   const { userId } = user

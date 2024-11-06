@@ -10,7 +10,7 @@ import {
 } from "@ui/dialog"
 import { parse } from "csv-parse/sync"
 import { useState } from "react"
-import { Contact, ContactId } from "schema/Contact"
+import { type Contact, type ContactId } from "schema/Contact"
 import { type CreateDoneEntry } from "schema/DoneEntry"
 
 export const DoneImporter = ({
@@ -89,7 +89,9 @@ export const DoneImporter = ({
           if (typeof contactId === "string") {
             likes[i] = contactId as ContactId
           } else {
-            return new Error(`[Line ${line}] Invalid likes contact: ${contact}. ${contactId?.message}}`)
+            return new Error(
+              `[Line ${line}] Invalid likes contact: ${contact}. ${contactId?.message}}`,
+            )
           }
         }
       }

@@ -52,14 +52,11 @@ export function useTeam() {
 
   function extendContact(contact: Contact): ExtendedContact {
     const isMember = team.has(contact.id)
-    // const member = isMember ? teamMembers.find(m => m.userId === contact.id) : undefined
     const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false
     const isSelf = contact.id === user.userId
     const invitationStatus = isMember ? undefined : getInvitationStatus(team, contact.invitationId)
     return new ExtendedContact({
       ...contact,
-      // TODO
-      // ...(isMember ? member : {}),
       isSelf,
       isAdmin,
       invitationStatus,

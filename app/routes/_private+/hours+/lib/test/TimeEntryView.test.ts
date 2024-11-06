@@ -24,11 +24,6 @@ const data6wks = generateTimeEntries({
   seed: "TimeEntryView.test",
 })
 
-const stripPropertiesThatChange = (d: TimeEntry) => {
-  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
-  return rest
-}
-
 describe("TimeEntryView", () => {
   test("byWeek", () => {
     const view = new TimeEntryView(data6wks)
@@ -37,8 +32,7 @@ describe("TimeEntryView", () => {
 
     expect(actual.entries.length).toMatchInlineSnapshot(`104`)
 
-    expect(actual.entries.slice(0, 2).map(d => stripPropertiesThatChange(d)))
-      .toMatchInlineSnapshot(`
+    expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
           "contactId": "herb",
@@ -77,8 +71,7 @@ describe("TimeEntryView", () => {
     const actual = view.byContact("herb")
     expect(actual.entries.length).toMatchInlineSnapshot(`116`)
 
-    expect(actual.entries.slice(0, 2).map(d => stripPropertiesThatChange(d)))
-      .toMatchInlineSnapshot(`
+    expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
         [
           {
             "contactId": "herb",
@@ -146,7 +139,7 @@ describe("TimeEntryView", () => {
     const view = new TimeEntryView(sampleData)
     const actual = view.byYear(2023)
 
-    expect(actual.entries.map(d => stripPropertiesThatChange(d))).toMatchInlineSnapshot(`
+    expect(actual.entries.map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
           "client": undefined,
@@ -220,3 +213,8 @@ describe("TimeEntryView", () => {
     expect(leslieWeek2.length).toMatchInlineSnapshot(`16`)
   })
 })
+
+const strip = (d: TimeEntry) => {
+  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
+  return rest
+}

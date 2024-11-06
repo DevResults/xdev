@@ -15,7 +15,7 @@ const data6wks = generateTimeEntries({
   seed: "TimeEntryReport.test",
 })
 
-describe.skip("TimeEntryReport", () => {
+describe("TimeEntryReport", () => {
   test("builds a correct report", () => {
     const report = new TimeEntryReport(data6wks)
 
@@ -28,15 +28,15 @@ describe.skip("TimeEntryReport", () => {
       {
         "averageMins": 2402,
         "completedWeeks": 6,
-        "totalMins": 14412,
         "contactId": "herb",
+        "totalMins": 14412,
         "weeks": {
-          "2024-07-07": 2403,
+          "2024-07-07": 2406,
           "2024-07-14": 2400,
-          "2024-07-21": 2400,
+          "2024-07-21": 2403,
           "2024-07-28": 2403,
-          "2024-08-04": 2403,
-          "2024-08-11": 2403,
+          "2024-08-04": 2400,
+          "2024-08-11": 2400,
         },
       }
     `)
@@ -49,20 +49,20 @@ describe.skip("TimeEntryReport", () => {
     expect(actual).toMatchInlineSnapshot(`
       {
         "completedContactWeeks": 10,
-        "isCompleted": true,
-        "totalMins": 24024,
         "contactMins": {
           "aasit": 2400,
-          "brent": 2406,
+          "brent": 2400,
           "colleen": 2403,
           "fred": 2400,
           "herb": 2400,
           "leslie": 2403,
-          "nathan": 2400,
-          "reid": 2403,
-          "ritika": 2403,
-          "shane": 2406,
+          "nathan": 2406,
+          "reid": 2400,
+          "ritika": 2406,
+          "shane": 2400,
         },
+        "isCompleted": true,
+        "totalMins": 24018,
       }
     `)
   })

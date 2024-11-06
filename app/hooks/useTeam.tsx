@@ -27,8 +27,10 @@ export function useTeam() {
   const { contacts: contactIds = [] } = rootDoc ?? {}
   const contactDocs = useDocuments<Contact>(contactIds)
   const contacts = Object.values(contactDocs)
+    .filter(c => c.lastName !== undefined)
     .map(c => extendContact(c))
     .sort(by("lastName"))
+  console.log(JSON.stringify({ contactDocs }))
 
   // Build a map of contacts by userId
   const contactMap = Object.fromEntries(contacts.map(c => [c.id, c]))
@@ -49,6 +51,7 @@ export function useTeam() {
   }
 
   function extendContact(contact: Contact): ExtendedContact {
+    console.log("*** EXTEND CONTACT")
     const isMember = team.has(contact.id)
     // const member = isMember ? teamMembers.find(m => m.userId === contact.id) : undefined
     const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false

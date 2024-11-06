@@ -1,10 +1,12 @@
 import { clients } from "data/clients"
 import { contacts } from "data/contacts"
+import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { Clients, ClientsProvider } from "schema/Client"
 import { Contacts, ContactsProvider } from "schema/Contact"
 import { Projects, ProjectsProvider } from "schema/Project"
+import type { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
@@ -25,25 +27,111 @@ describe("csvToTimeEntries", () => {
 
   test("parses properly formed csv data", () => {
     const csv = `
-brent,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
+herb,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
 brent,2024-05-30,2.25,Out,,Out
 brent,2024-05-30,1,Support: Ongoing,aba,
 `
 
-    const actual = decode(csv)
-    expect(actual).toHaveLength(3)
+    const [errors, entries] = decode(csv)
 
-    const [entry1, entry2, entry3] = actual
+    expect(errors).toHaveLength(0)
 
-    expect(entry1.contactId).toEqual("brent")
-    expect(entry1.date.toString()).toEqual("2024-05-30")
-    expect(entry1.duration).toEqual(90)
-    expect(entry1.project.id).toEqual("047")
-    expect(entry1.client).toEqual(undefined)
-    expect(entry1.description).toEqual("Work on xdev hours tracking")
+    expect(entries.map(e => strip(e))).toMatchInlineSnapshot(`
+      [
+        {
+          "client": undefined,
+          "contactId": "herb",
+          "date": "2024-05-30",
+          "description": "Work on xdev hours tracking",
+          "duration": 90,
+          "input": "",
+          "project": Project {
+            "code": "Overhead",
+            "description": "General meetings, company process stuff, finance stuff, HR, onboarding, learning…",
+            "id": "047",
+            "requiresClient": false,
+            "subCode": undefined,
+          },
+        },
+        {
+          "client": undefined,
+          "contactId": "brent",
+          "date": "2024-05-30",
+          "description": "Out",
+          "duration": 135,
+          "input": "",
+          "project": Project {
+            "code": "Out",
+            "description": undefined,
+            "id": "046",
+            "requiresClient": false,
+            "subCode": undefined,
+          },
+        },
+        {
+          "client": Client {
+            "code": "aba",
+            "id": "001",
+          },
+          "contactId": "brent",
+          "date": "2024-05-30",
+          "description": "",
+          "duration": 60,
+          "input": "",
+          "project": Project {
+            "code": "Support",
+            "description": "Includes engineering support to individual clients (but not bug fixing)",
+            "id": "051",
+            "requiresClient": false,
+            "subCode": "Ongoing",
+          },
+        },
+      ]
+    `)
+  })
 
-    expect(entry2.duration).toEqual(135)
+  test("parses actual hours dataset", () => {
+    const csv = actualHoursCsv.split("\n").slice(0, 5000).join("\n")
+    const [errors, entries] = decode(csv)
 
-    expect(entry3.client!.id).toEqual("001")
+    expect(errors).toHaveLength(198)
+    expect(entries).toHaveLength(4802)
+    const firstError = errors[0]
+    expect(firstError.message).toMatchInlineSnapshot(
+      `
+      "Couldn't parse CSV to TimeEntry in row {
+        "userName": "Leslie",
+        "date": "2022-04-15",
+        "project": "Business: Outreach",
+        "client": "crr",
+        "description": "Meeting + followup with JP at CRR/DEI",
+        "duration": 2
+      }
+      ClientProvider/CodeNotFound: The client code "crr" doesn't match a known client"
+    `,
+    )
+
+    expect(strip(entries[0])).toMatchInlineSnapshot(`
+      {
+        "client": undefined,
+        "contactId": "herb",
+        "date": "2021-12-27",
+        "description": "",
+        "duration": 480,
+        "input": "",
+        "project": Project {
+          "code": "Out",
+          "description": undefined,
+          "id": "046",
+          "requiresClient": false,
+          "subCode": undefined,
+        },
+      }
+    `)
   })
 })
+
+const strip = (d: TimeEntry) => {
+  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
+  return rest
+}

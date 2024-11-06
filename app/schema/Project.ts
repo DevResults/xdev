@@ -38,7 +38,7 @@ export class ProjectsProvider {
   }
 
   getByCode(input: string) {
-    const [code, subCode] = input.split(/:\s*/gi)
+    const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
     const results = this.projects.filter(p => {
       // match on both code and subCode
       if (
@@ -92,19 +92,19 @@ export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
 
 export class IdNotFoundError extends BaseError("ProjectsProvider/IdNotFound") {
   constructor(context: { id: ProjectId }) {
-    super(`The project ID ${context.id} doesn't match a known project`, context)
+    super(`The project ID "${context.id}" doesn't match a known project`, context)
   }
 }
 
 export class CodeNotFoundError extends BaseError("ProjectsProvider/CodeNotFound") {
   constructor(context: { input: string }) {
-    super(`The project code ${context.input} doesn't match a known project`, context)
+    super(`The project code "${context.input}" doesn't match a known project`, context)
   }
 }
 
 export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCodeError") {
   constructor(context: { input: string; matches: string[] }) {
     const { input, matches } = context
-    super(`The project code ${input} could match any of these: ${matches.join(",")}`, context)
+    super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)
   }
 }

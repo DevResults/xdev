@@ -1,9 +1,9 @@
 import { LocalDate } from "@js-joda/core"
+import { clients } from "data/clients"
+import { contacts } from "data/contacts"
+import { projects } from "data/projects"
 import { bench } from "vitest"
 import { generateTimeEntries } from "../generateTimeEntries"
-import { contacts } from "data/contacts"
-import { clients } from "data/clients"
-import { projects } from "data/projects"
 
 const doWork = (years: number) => {
   generateTimeEntries({
@@ -18,4 +18,4 @@ const doWork = (years: number) => {
 bench("1 year", async () => doWork(1))
 bench("5 years", async () => doWork(5))
 bench("10 years", async () => doWork(10))
-bench("20 years", async () => doWork(20))
+// bench("20 years", async () => doWork(20))

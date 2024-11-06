@@ -61,7 +61,7 @@ module.exports = {
 
     // default is to always require extensions in imports. We don't want them for .js imports,
     // but we do for everything else
-    "import/extensions": [ERROR, NEVER, { ".json": ALWAYS, ".css": ALWAYS }],
+    "import/extensions": [ERROR, NEVER, { json: ALWAYS, css: ALWAYS, csv: ALWAYS }],
 
     // default is kebabCase
     "unicorn/filename-case": [ERROR, { cases: { camelCase: true, pascalCase: true } }],

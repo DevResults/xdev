@@ -64,12 +64,12 @@ export const ClientFromId = S.transformOrFail(ClientId, Client, {
 
 export class IdNotFoundError extends BaseError("ClientProvider/IdNotFound") {
   constructor(context: { id: ClientId }) {
-    super(`The client ID ${context.id} doesn't match a known client`, context)
+    super(`The client ID "${context.id}" doesn't match a known client`, context)
   }
 }
 
 export class CodeNotFoundError extends BaseError("ClientProvider/CodeNotFound") {
   constructor(context: { input: string }) {
-    super(`The client code ${context.input} doesn't match a known client`, context)
+    super(`The client code "${context.input}" doesn't match a known client`, context)
   }
 }

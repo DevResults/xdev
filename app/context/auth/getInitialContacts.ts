@@ -11,16 +11,14 @@ export const getInitialContacts = (user: UserWithSecrets, teamName: string): Con
 
   if (isDevResults) {
     return contacts.map(c => {
-      // The current user has a real userId, so we'll use that
-      return new Contact(
-        c.id === user.userName ?
-          {
-            ...c,
-            id: user.userId as ContactId,
-          }
-          // For everyone else, the userId is temporarily their first name in lower case
-        : c,
-      )
+      return new Contact({
+        ...c,
+        id: (c.id === user.userName ?
+          // The current user has a real userId, so we'll use that
+          user.userId
+          // otherwise, we'll use the username as a placeholder
+        : c.userName) as ContactId,
+      })
     })
   }
 

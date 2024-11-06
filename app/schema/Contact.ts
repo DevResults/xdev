@@ -64,7 +64,9 @@ export class ContactsProvider {
 
   constructor(private readonly contacts: Contact[]) {
     this.index = Object.fromEntries(contacts.map(contact => [contact.id, contact])) // turn array into map by id
-    this.indexByUserName = Object.fromEntries(contacts.map(contact => [contact.userName, contact])) // turn array into map by id
+    this.indexByUserName = Object.fromEntries(
+      contacts.map(contact => [contact.userName.toLowerCase(), contact]),
+    ) // turn array into map by id
   }
 
   getById = (contactId: ContactId) => {
@@ -73,7 +75,7 @@ export class ContactsProvider {
   }
 
   getByUserName = (userName: string) => {
-    const contact = this.indexByUserName[userName]
+    const contact = this.indexByUserName[userName.toLowerCase()]
     return contact ? E.succeed(contact) : E.fail(new UserNameNotFoundError({ userName }))
   }
 }
@@ -84,11 +86,11 @@ export class Contacts extends Context.Tag("Contacts")<Contacts, ContactsProvider
 
 export class ContactIdNotFoundError extends BaseError("ContactsProvider/ContactIdNotFound") {
   constructor(context: { contactId: ContactId }) {
-    super(`The contact ID ${context.contactId} doesn't match a known contact`, context)
+    super(`The contact ID "${context.contactId}" doesn't match a known contact`, context)
   }
 }
 export class UserNameNotFoundError extends BaseError("ContactsProvider/UserNameNotFound") {
   constructor(context: { userName: string }) {
-    super(`The contact name ${context.userName} doesn't match a known contact`, context)
+    super(`The contact name "${context.userName}" doesn't match a known contact`, context)
   }
 }

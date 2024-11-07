@@ -161,6 +161,14 @@ export class App {
     await this.pressButton("Yes")
   }
 
+  async deleteContact(userName: string) {
+    const contactRow = await this.getContactRow(userName)
+    const deleteButtonLink = contactRow.getByTitle("Remove member from team")
+    await expect(deleteButtonLink).toBeVisible()
+    // await deleteButtonLink.click()
+    // await this.pressButton("Yes")
+  }
+
   async createDeviceInvitation() {
     await this.navigateTo("Settings")
     await this.navigateTo("Devices")

@@ -75,6 +75,29 @@ test("uses an invitation to join as member", async ({ context }) => {
   await ritika.expect.toBeLoggedIn("Ritika Bhasker")
 })
 
+test("can remove member", async ({ context }) => {
+  const noise = await newBrowser(context)
+  await noise.createTeam("noise", `Noise team`)
+
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+
+  const invitationCode = await herb.invite("Shane Kunkle")
+  const shane = await newBrowser(context)
+  await shane.joinAsMember("shane", invitationCode)
+  await shane.expect.toBeLoggedIn("Shane Kunkle")
+
+  // TODO seems like the smart thing to do is to create a new member - but i don't see a UI way to do that
+  // const invitationCode = await herb.invite("Foo Bar")
+  // const foobar = await newBrowser(context)
+  // await foobar.joinAsMember("foobar", invitationCode)
+  // await foobar.expect.toBeLoggedIn("Foo Bar")
+  await herb.deleteContact("shane")
+  // TODO test that shane isn't here anymore
+  // herb.expect.not.toseecon
+  // Q - will this persit shane being deleted in the xdev app? Seems like this should be a sandboxed change?
+})
+
 test("sees new members when they join", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")

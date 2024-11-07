@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
+import { PageLayout } from "ui/layouts/PageLayout"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { AppLayout } from "../layouts/AppLayout"
 import { storyContact } from "./util/storyContact"
@@ -22,13 +23,19 @@ export const Empty: Story = { args: { children: null } }
 export const WithTopNav: Story = {
   args: {
     children: (
-      <SecondaryNav
-        heading="Test"
-        items={[
-          { to: `/one`, label: "One" },
-          { to: `/two`, label: "Two" },
-        ]}
-      />
+      <PageLayout
+        nav={
+          <SecondaryNav
+            heading="Test"
+            items={[
+              { to: `/one`, label: "One" },
+              { to: `/two`, label: "Two" },
+            ]}
+          />
+        }
+      >
+        Content goes here
+      </PageLayout>
     ),
   },
 }

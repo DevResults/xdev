@@ -3,7 +3,7 @@ import { test as _test, assert, expect } from "vitest"
 
 export const runTestCases = <
   TestCase extends BaseTestCase,
-  ExpectedSchema extends Record<string, any> | null,
+  ExpectedSchema extends Record<string, any> | undefined,
 >({
   testCases,
   decoder,

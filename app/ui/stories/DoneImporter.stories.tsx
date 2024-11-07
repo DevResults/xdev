@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { contacts } from "data/contacts"
-import { DoneImporter } from "../DoneImporter"
+import { DoneImporter } from "ui/DoneImporter"
 
 const meta: Meta<typeof DoneImporter> = {
   title: "Dones/Dialogs/DoneImporter",

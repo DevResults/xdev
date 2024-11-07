@@ -1,6 +1,6 @@
 import { useNavigate } from "@remix-run/react"
 import { useLocalState } from "hooks/useLocalState"
-import { SetupOptions } from "../ui/SetupOptions"
+import { SetupOptions } from "ui/SetupOptions"
 
 export default function AuthChoices() {
   const { userName } = useLocalState()

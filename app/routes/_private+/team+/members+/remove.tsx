@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { useTeam } from "hooks/useTeam"
 import { useRootDocument } from "hooks/useRootDocument"
-import { RemoveMemberDialog } from "./ui/RemoveMemberDialog"
+import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
 
 export default function RemoveMember() {
   const { userId } = useLocation().state as { userId: string }

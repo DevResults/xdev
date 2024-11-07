@@ -51,8 +51,6 @@ export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedCo
 
   /** The status of this contact's invitation, if applicable */
   invitationStatus: S.optional(S.Literal("NOT_INVITED", "PENDING", "REVOKED", "EXPIRED")),
-
-  // TODO if contact is a member, include their member info - admin roles, keys, roles & devices
 }) {}
 
 // PROVIDER

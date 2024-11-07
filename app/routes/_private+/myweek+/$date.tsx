@@ -5,7 +5,7 @@ import { MyWeek } from "ui/MyWeek"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { WeekNav } from "ui/WeekNav"
 
-export default function MyWeek() {
+export default function _MyWeek() {
   const { self } = useTeam()
   const { start, end } = useSelectedWeek()
   const {

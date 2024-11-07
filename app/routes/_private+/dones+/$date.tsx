@@ -1,7 +1,7 @@
 import { useDones } from "hooks/useDones"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
-import { TeamDones } from "./ui/TeamDones"
+import { TeamDones } from "ui/TeamDones"
 
 export default function Dones() {
   const { start, end } = useSelectedWeek()

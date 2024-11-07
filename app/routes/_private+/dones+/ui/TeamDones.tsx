@@ -21,7 +21,6 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
         <div className="flex flex-row items-center gap-2">
           <h2 className="flex-1"></h2>
           <div className="absolute right-0 top-0 flex gap-2 p-3">
-            {/* TODO hide these buttons after launch */}
             <Button asChild intent="neutral" size="xs">
               <Link to="import">Import</Link>
             </Button>

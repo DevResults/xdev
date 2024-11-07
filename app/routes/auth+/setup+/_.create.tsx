@@ -13,7 +13,7 @@ import type { Mutable } from "effect/Types"
 import { useLocalState } from "hooks/useLocalState"
 import { type Contact } from "schema/Contact"
 import { type SharedState } from "types/types"
-import { TeamNameForm } from "../ui/TeamNameForm"
+import { TeamNameForm } from "ui/TeamNameForm"
 
 export default function CreateTeam() {
   const { userName, update } = useLocalState()

@@ -5,7 +5,7 @@ import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTea
 import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
 import { parseInvitationCode } from "context/auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
-import { InvitationForm } from "../ui/InvitationForm"
+import { InvitationForm } from "ui/InvitationForm"
 
 export default function AuthorizeDevice() {
   const { userName = "", update } = useLocalState()

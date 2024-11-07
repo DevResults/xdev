@@ -16,7 +16,7 @@ import { withTimeout } from "lib/withTimeout"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { type SharedState } from "types/types"
-import { InvitationForm } from "../ui/InvitationForm"
+import { InvitationForm } from "ui/InvitationForm"
 
 export default function JoinTeam() {
   const { userName = "", update } = useLocalState()

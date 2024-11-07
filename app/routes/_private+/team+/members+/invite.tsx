@@ -1,7 +1,7 @@
 import { useMemberInvitationGenerator } from "hooks/useMemberInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
-import { InviteMemberDialog } from "./ui/InviteMemberDialog"
+import { InviteMemberDialog } from "ui/InviteMemberDialog"
 
 export default function InviteMember() {
   // the userId of the contact we're inviting is passed in the location state

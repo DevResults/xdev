@@ -8,12 +8,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { isWeekend } from "lib/isWeekend"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { type DoneEntryInput } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
-import { generateDones } from "../lib/generateDones.ts"
+import { generateDones } from "../lib/generateDones"
 
 export const DoneGenerator = ({
   defaultOpen = false,
@@ -49,7 +48,14 @@ export const DoneGenerator = ({
 
   const onConfirm = () => {
     if (discard) destroyAll()
-    const dones = generateDones({ weeks, productivity, enthusiasm, contacts })
+    const dones = generateDones({
+      today: LocalDate.now(),
+      weeks,
+      productivity,
+      enthusiasm,
+      contacts,
+    })
+    for (const done of dones) add(done)
     setIsOpen(false)
     onClose()
   }
@@ -114,7 +120,7 @@ export const DoneGenerator = ({
 }
 
 type Props = {
-  contacts: Array<Pick<Contact, "id" | "firstName">>
+  contacts: Contact[]
   defaultOpen: boolean
   destroyAll(): void
   add(done: DoneEntryInput): void

@@ -7,14 +7,12 @@ import { DoneEntry } from "schema/DoneEntry"
 
 export const generateDones = ({ today, weeks, productivity, enthusiasm, contacts }: params) => {
   const N = weeks * 7 * productivity * contacts.length
-  console.log(`Generating ${N} dones...`)
   const result: DoneEntry[] = []
   let percentComplete = 0
   for (let i = 0; i < N; i++) {
     const currentPercentComplete = Math.floor((i / N) * 10) * 10
     if (currentPercentComplete > percentComplete) {
       percentComplete = currentPercentComplete
-      console.log(`${percentComplete}%`)
     }
 
     const { id } = randomElement(contacts)

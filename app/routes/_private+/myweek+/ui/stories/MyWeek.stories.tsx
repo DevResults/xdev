@@ -1,12 +1,13 @@
 import { LocalDate } from "@js-joda/core"
 import type { Meta, StoryObj } from "@storybook/react"
+import { contacts } from "data/contacts"
 import { getSunday } from "lib/getSunday"
-import type { DoneEntryId } from "schema/DoneEntry"
+import { generateDones } from "routes/_private+/dones+/lib/generateDones"
+import { DoneEntry } from "schema/DoneEntry"
 import { storyContact } from "ui/stories/util/storyContact"
 import { MyWeek } from "../MyWeek"
 
 const herb = storyContact("herb")
-const ritika = storyContact("ritika")
 
 const meta = {
   title: "MyWeek/MyWeek",
@@ -31,29 +32,30 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Empty: Story = {
+export const NoDones: Story = {
   args: { dones: [] },
 }
 
-export const WithDones: Story = {
+export const OneDone: Story = {
   args: {
     dones: [
-      {
-        id: "1" as DoneEntryId,
+      new DoneEntry({
         contactId: herb.id,
         date: LocalDate.parse("2024-11-07"),
-        content: "Wrote a story",
-        likes: [],
-        timestamp: new Date(),
-      },
-      {
-        id: "2" as DoneEntryId,
-        contactId: herb.id,
-        date: LocalDate.parse("2024-11-07"),
-        content: "Wrote another story",
-        likes: [ritika.id],
-        timestamp: new Date(),
-      },
+        content: "Completed terabytes of coding and compiling",
+      }),
     ],
+  },
+}
+
+export const ManyDones: Story = {
+  args: {
+    dones: generateDones({
+      today: LocalDate.parse("2024-11-09"),
+      weeks: 1,
+      productivity: 3,
+      enthusiasm: 0.1,
+      contacts,
+    }).filter(d => d.contactId === herb.id),
   },
 }

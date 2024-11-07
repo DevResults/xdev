@@ -3,6 +3,7 @@ import { storyContact } from "ui/stories/util/storyContact"
 import { RemoveMemberDialog } from "../RemoveMemberDialog"
 
 const meta: Meta<typeof RemoveMemberDialog> = {
+  title: "Settings/Members/Dialogs/RemoveMemberDialog",
   component: RemoveMemberDialog,
 }
 

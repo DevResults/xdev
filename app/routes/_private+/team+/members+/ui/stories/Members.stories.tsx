@@ -4,6 +4,7 @@ import { storyContact } from "ui/stories/util/storyContact"
 import { Members } from "../Members"
 
 const meta: Meta<typeof Members> = {
+  title: "Settings/Members",
   component: Members,
   parameters: {
     layout: "padded",

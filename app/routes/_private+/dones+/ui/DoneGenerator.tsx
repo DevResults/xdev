@@ -13,7 +13,7 @@ import { isWeekend } from "lib/isWeekend"
 import { randomElement } from "lib/randomElement"
 import { useState } from "react"
 import { type Contact, type ContactId } from "schema/Contact"
-import { type CreateDoneEntry } from "schema/DoneEntry"
+import { type DoneEntryInput } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
 
 export const DoneGenerator = ({
@@ -148,6 +148,6 @@ type Props = {
   contacts: Array<Pick<Contact, "id" | "firstName">>
   defaultOpen: boolean
   destroyAll(): void
-  add(done: CreateDoneEntry): void
+  add(done: DoneEntryInput): void
   onClose?(): void
 }

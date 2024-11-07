@@ -3,6 +3,7 @@ import { Button } from "../shadcn/button"
 import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
+  title: "Components/Button",
   component: Button,
   decorators: [CenteredDecorator],
 } satisfies Meta<typeof Button>

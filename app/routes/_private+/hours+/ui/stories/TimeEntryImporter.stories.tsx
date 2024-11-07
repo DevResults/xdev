@@ -5,6 +5,7 @@ import { projects } from "data/projects"
 import { TimeEntryImporter } from "../TimeEntryImporter"
 
 const meta: Meta<typeof TimeEntryImporter> = {
+  title: "Hours/Dialogs/TimeEntryImporter",
   component: TimeEntryImporter,
 }
 

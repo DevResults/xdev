@@ -3,6 +3,7 @@ import { contacts } from "data/contacts"
 import { DoneImporter } from "../DoneImporter"
 
 const meta: Meta<typeof DoneImporter> = {
+  title: "Dones/Dialogs/DoneImporter",
   component: DoneImporter,
 }
 

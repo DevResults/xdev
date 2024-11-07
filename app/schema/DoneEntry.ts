@@ -1,9 +1,10 @@
 import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
 import { pipe } from "effect"
+import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
 import { LocalDateFromString } from "schema/LocalDate"
-import { ContactId } from "schema/Contact"
+import type { Optional } from "types/types"
 
 // branded ID
 export const DoneEntryId = pipe(Cuid, S.brand("DoneEntryId"))
@@ -22,4 +23,4 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
 }
 export type DoneEntryEncoded = typeof DoneEntry.Encoded
 
-export type CreateDoneEntry = Omit<DoneEntry, "id" | "timestamp">
+export type DoneEntryInput = Optional<Omit<DoneEntry, "id" | "timestamp">, "likes">

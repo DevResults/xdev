@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { userEvent, within } from "@storybook/test"
 import { pause } from "lib/pause"
+import { CenteredDecorator } from "ui/stories/util/CenteredDecorator"
 import { InvitationForm } from "../InvitationForm"
-import { CenteredDecorator } from "../../../../ui/stories/util/CenteredDecorator"
 
 const meta: Meta<typeof InvitationForm> = {
+  title: "Auth/InvitationForm",
   component: InvitationForm,
   args: {
     heading: "Join a team",

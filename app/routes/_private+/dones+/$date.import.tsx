@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom"
 import { useTeam } from "hooks/useTeam"
 import { useDones } from "hooks/useDones"
-import { DoneImporter } from "ui/DoneImporter"
+import { DoneImporter } from "./ui/DoneImporter"
 
 export default function ImportDones() {
   const { contacts } = useTeam()

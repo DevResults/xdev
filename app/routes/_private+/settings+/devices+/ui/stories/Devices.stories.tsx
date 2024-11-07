@@ -13,6 +13,7 @@ const herbPhone = createDevice(herb, iPhone)
 const allTheDevices = Object.values(userAgentStrings).map(ua => createDevice(herb, ua))
 
 const meta: Meta<typeof Devices> = {
+  title: "Settings/Devices",
   component: Devices,
   parameters: {
     layout: "padded",

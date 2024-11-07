@@ -9,6 +9,18 @@ const preview: Preview = {
     controls: {
       exclude: ["children", "className", "asChild", "onSubmit"],
     },
+    options: {
+      storySort: {
+        order: [
+          "Layouts",
+          "Components",
+          "Auth", //
+          ["UserNameForm", "SetupOptions", "InvitationForm", "TeamNameForm", "Signout"],
+          "Settings",
+          "Dones",
+        ],
+      },
+    },
   },
 }
 

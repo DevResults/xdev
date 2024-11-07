@@ -4,6 +4,7 @@ import { storyContact } from "./util/storyContact"
 import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
+  title: "Components/Avatar",
   component: Avatar,
   decorators: [CenteredDecorator],
 } satisfies Meta<typeof Avatar>

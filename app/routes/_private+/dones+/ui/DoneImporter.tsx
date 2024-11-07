@@ -11,7 +11,7 @@ import {
 import { parse } from "csv-parse/sync"
 import { useState } from "react"
 import { type Contact, type ContactId } from "schema/Contact"
-import { type CreateDoneEntry } from "schema/DoneEntry"
+import { type DoneEntryInput } from "schema/DoneEntry"
 
 export const DoneImporter = ({
   defaultOpen = false,
@@ -22,7 +22,7 @@ export const DoneImporter = ({
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [dones, setDones] = useState<CreateDoneEntry[]>([])
+  const [dones, setDones] = useState<DoneEntryInput[]>([])
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
@@ -30,7 +30,7 @@ export const DoneImporter = ({
     try {
       const donesAndErrors = csvToDones(csv)
       setErrors(donesAndErrors.filter(d => d instanceof Error))
-      setDones(donesAndErrors.filter(d => !(d instanceof Error)) as CreateDoneEntry[])
+      setDones(donesAndErrors.filter(d => !(d instanceof Error)) as DoneEntryInput[])
     } catch {
       setErrors([])
       setDones([])
@@ -188,6 +188,6 @@ type ParsedEntry = {
 type Props = {
   defaultOpen: boolean
   contacts: Array<Pick<Contact, "id" | "firstName">>
-  add(done: CreateDoneEntry): void
+  add(done: DoneEntryInput): void
   onClose?(): void
 }

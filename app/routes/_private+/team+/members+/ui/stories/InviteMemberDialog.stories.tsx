@@ -3,6 +3,7 @@ import { storyContact } from "ui/stories/util/storyContact"
 import { InviteMemberDialog } from "../InviteMemberDialog"
 
 const meta: Meta<typeof InviteMemberDialog> = {
+  title: "Settings/Members/Dialogs/InviteMemberDialog",
   component: InviteMemberDialog,
 }
 

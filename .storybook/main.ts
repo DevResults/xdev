@@ -2,17 +2,7 @@ import type { StorybookConfig } from "@storybook/react-vite"
 import fs from "fs"
 import path from "path"
 
-const stories = getUiDirs()
-  .flat()
-  .flatMap(dir => {
-    return [
-      {
-        titlePrefix: getTitlePrefix(dir),
-        directory: `${dir}/stories`,
-      },
-    ]
-  })
-  .sort((a, b) => a.titlePrefix.localeCompare(b.titlePrefix))
+const stories = getUiDirs().flatMap(dir => [{ directory: `${dir}/stories` }])
 
 export default {
   stories,
@@ -28,9 +18,7 @@ export default {
     options: {},
   },
 
-  docs: {
-    autodocs: "tag",
-  },
+  docs: {},
 } satisfies StorybookConfig
 
 function fullPath(dir: fs.Dirent) {

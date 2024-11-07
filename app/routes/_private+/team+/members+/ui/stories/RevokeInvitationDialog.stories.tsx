@@ -4,6 +4,7 @@ import { storyContact } from "ui/stories/util/storyContact"
 import { RevokeInvitationDialog } from "../RevokeInvitationDialog"
 
 const meta: Meta<typeof RevokeInvitationDialog> = {
+  title: "Settings/Members/Dialogs/RevokeInvitationDialog",
   component: RevokeInvitationDialog,
 }
 

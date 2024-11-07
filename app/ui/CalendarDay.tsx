@@ -2,17 +2,21 @@ import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { useEffect, useState } from "react"
-import { type DoneEntry } from "schema/DoneEntry"
-import { useDones } from "hooks/useDones"
+import type { Contact } from "schema/Contact"
+import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
 import { DoneEditable } from "./DoneEditable"
 import { DoneInput } from "./DoneInput"
 
 /** Displays a single day of the current user's dones */
-export const CalendarDay = ({ date, dones }: Props) => {
+export const CalendarDay = ({
+  date,
+  dones,
+  onAddDone,
+  onUpdateDone,
+  onDestroyDone,
+  self,
+}: Props) => {
   const isToday = date.equals(LocalDate.now())
-
-  // TODO this doesn't belong here - violates separation of presentation from logic/storage/etc.
-  const { add } = useDones()
 
   const [focus, setFocus] = useState<number>(-1)
 
@@ -53,10 +57,13 @@ export const CalendarDay = ({ date, dones }: Props) => {
             <DoneEditable
               done={done}
               index={index}
+              onUpdate={content => onUpdateDone({ ...done, content })}
+              onDestroy={() => onDestroyDone(done.id)}
               isFocused={focus === index}
               onFocus={setFocus}
               onFocusNext={focusNext}
               onFocusPrev={focusPrev}
+              self={self}
             />
           </li>
         ))}
@@ -72,7 +79,7 @@ export const CalendarDay = ({ date, dones }: Props) => {
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              add({ content, date })
+              onAddDone({ content, date, contactId: self.id })
               setFocus(dones.length + 1)
             }}
           />
@@ -85,4 +92,8 @@ export const CalendarDay = ({ date, dones }: Props) => {
 type Props = {
   date: LocalDate
   dones: DoneEntry[]
+  onAddDone: (input: DoneEntryInput) => void
+  onUpdateDone: (done: { id: DoneEntryId } & Pick<DoneEntry, "content" | "likes">) => void
+  onDestroyDone: (doneEntryId: DoneEntryId) => void
+  self: Contact
 }

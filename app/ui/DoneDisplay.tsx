@@ -1,19 +1,12 @@
-import { useDones } from "hooks/useDones"
-import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
-import { type ContactId } from "schema/Contact"
+import { type Contact, type ContactId } from "schema/Contact"
 import { type DoneEntry } from "schema/DoneEntry"
 import { Likes } from "./Likes"
 
 /**
  * Displays a read-only DoneEntry along with the Like button.
  */
-export function DoneDisplay({ className = "", done }: Props) {
-  // TODO: these don't belong here
-  const { user } = useTeam()
-  const { update } = useDones()
-  const { userId } = user
-
+export function DoneDisplay({ className = "", done, updateLikes, self }: Props) {
   if (done === undefined) return null
 
   const { content, likes } = done
@@ -21,8 +14,8 @@ export function DoneDisplay({ className = "", done }: Props) {
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(userId as ContactId)) newLikes.add(userId as ContactId)
-    update({ ...done, likes: [...newLikes] })
+    if (!newLikes.delete(self.id)) newLikes.add(self.id)
+    updateLikes([...newLikes])
   }
 
   return (
@@ -33,7 +26,7 @@ export function DoneDisplay({ className = "", done }: Props) {
     >
       <span className="whitespace-pre-line">{content}</span>
       {likesCount ?
-        <Likes likes={[...likes]} />
+        <Likes likes={[...likes]} self={self} />
       : null}
     </li>
   )
@@ -42,4 +35,6 @@ export function DoneDisplay({ className = "", done }: Props) {
 type Props = {
   className?: string
   done: DoneEntry
+  updateLikes: (likes: ContactId[]) => void
+  self: Contact
 }

@@ -4,6 +4,7 @@ import { CenteredDecorator } from "ui/stories/util/CenteredDecorator"
 import { TeamNameForm } from "../TeamNameForm"
 
 const meta: Meta<typeof TeamNameForm> = {
+  title: "Auth/TeamNameForm",
   component: TeamNameForm,
   args: { onSubmit() {} },
   decorators: [CenteredDecorator],

@@ -3,6 +3,7 @@ import { CenteredDecorator } from "ui/stories/util/CenteredDecorator"
 import { Signout } from "../Signout"
 
 const meta: Meta<typeof Signout> = {
+  title: "Auth/Signout",
   component: Signout,
   decorators: [CenteredDecorator],
 }

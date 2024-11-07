@@ -5,12 +5,9 @@ import { AppLayout } from "../layouts/AppLayout"
 import { storyContact } from "./util/storyContact"
 
 const meta = {
-  parameters: {
-    layout: "fullscreen",
-  },
-  args: {
-    self: storyContact("herb"),
-  },
+  title: "Layouts/AppLayout",
+  parameters: { layout: "fullscreen" },
+  args: { self: storyContact("herb") },
 
   component: AppLayout,
 } satisfies Meta<typeof AppLayout>

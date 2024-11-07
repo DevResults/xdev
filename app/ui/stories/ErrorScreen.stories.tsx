@@ -3,6 +3,7 @@ import { ErrorScreen } from "../ErrorScreen"
 import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
+  title: "Components/ErrorScreen",
   component: ErrorScreen,
   decorators: [CenteredDecorator],
 } satisfies Meta<typeof ErrorScreen>

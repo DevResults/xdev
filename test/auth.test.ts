@@ -135,3 +135,14 @@ test("can sign out", async ({ context }) => {
   await herb.signOut()
   await herb.expect.toBeLoggedOut()
 })
+
+test("user can create two DevResults teams", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+  await herb.expect.toBeLoggedIn("Herb")
+  await herb.signOut()
+  await herb.expect.toBeLoggedOut()
+  await herb.pressButton("Sign in again")
+  await herb.createTeam("herb", "DevResults")
+  await herb.expect.toBeLoggedIn("Herb")
+})

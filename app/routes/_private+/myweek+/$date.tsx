@@ -1,7 +1,7 @@
 import { useTeam } from "hooks/useTeam"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useDones } from "hooks/useDones"
-import { CalendarWeek } from "ui/CalendarWeek"
+import { MyWeek } from "ui/MyWeek"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { WeekNav } from "ui/WeekNav"
 
@@ -19,7 +19,7 @@ export default function MyWeek() {
   return (
     <PageLayout removePadding={true} nav={<WeekNav />}>
       <div className="h-full">
-        <CalendarWeek {...{ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }} />
+        <MyWeek {...{ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }} />
       </div>
     </PageLayout>
   )

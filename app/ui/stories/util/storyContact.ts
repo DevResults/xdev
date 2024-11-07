@@ -19,13 +19,6 @@ export function storyContact(
     isSelf: self,
     isAdmin: admin,
     isMember: member || admin,
-    // ...(member || admin ?
-    //   {
-    //     keys: redactKeys(createKeyset({ type: "MEMBER", name: "foo" })),
-    //     roles: [],
-    //     devices: [],
-    //   }
-    // : {}),
     invitationStatus,
   })
 }

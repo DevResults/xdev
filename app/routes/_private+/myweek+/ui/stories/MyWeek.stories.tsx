@@ -2,16 +2,16 @@ import { LocalDate } from "@js-joda/core"
 import type { Meta, StoryObj } from "@storybook/react"
 import { getSunday } from "lib/getSunday"
 import type { DoneEntryId } from "schema/DoneEntry"
-import { CalendarWeek } from "ui/CalendarWeek"
-import { storyContact } from "./util/storyContact"
+import { storyContact } from "ui/stories/util/storyContact"
+import { MyWeek } from "../MyWeek"
 
 const herb = storyContact("herb")
 const ritika = storyContact("ritika")
 
 const meta = {
-  title: "MyWeek/CalendarWeek",
+  title: "MyWeek/MyWeek",
   parameters: { layout: "fullscreen" },
-  component: CalendarWeek,
+  component: MyWeek,
   args: {
     self: herb,
     start: getSunday(LocalDate.parse("2024-11-07")),
@@ -26,7 +26,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof CalendarWeek>
+} satisfies Meta<typeof MyWeek>
 
 export default meta
 type Story = StoryObj<typeof meta>

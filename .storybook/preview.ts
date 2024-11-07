@@ -16,8 +16,10 @@ const preview: Preview = {
           "Components",
           "Auth", //
           ["UserNameForm", "SetupOptions", "InvitationForm", "TeamNameForm", "Signout"],
-          "Settings",
+          "MyWeek",
           "Dones",
+          "Hours",
+          "Settings",
         ],
       },
     },

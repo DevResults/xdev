@@ -3,16 +3,9 @@ import { cx } from "lib/cx"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
-import { CalendarDay } from "./CalendarDay"
+import { MyDay } from "./MyDay"
 
-export const CalendarWeek = ({
-  start,
-  dones,
-  onAddDone,
-  onUpdateDone,
-  onDestroyDone,
-  self,
-}: Props) => (
+export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }: Props) => (
   <div
     className={cx(
       // mobile
@@ -26,7 +19,7 @@ export const CalendarWeek = ({
     {getDaysOfWeek(start).map(date => {
       const donesOfDay = dones.filter(d => d.date.equals(date))
       return (
-        <CalendarDay
+        <MyDay
           key={date.toString()}
           dones={donesOfDay}
           {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }}

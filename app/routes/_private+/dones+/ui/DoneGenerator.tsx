@@ -8,13 +8,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@ui/dialog"
-import { dummyDones } from "data/dummyDones"
 import { isWeekend } from "lib/isWeekend"
-import { randomElement } from "lib/randomElement"
 import { useState } from "react"
-import { type Contact, type ContactId } from "schema/Contact"
+import { type Contact } from "schema/Contact"
 import { type DoneEntryInput } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
+import { generateDones } from "../lib/generateDones.ts"
 
 export const DoneGenerator = ({
   defaultOpen = false,
@@ -48,31 +47,9 @@ export const DoneGenerator = ({
   ]
   const [discard, setDiscard] = useState(true)
 
-  const generateDones = () => {
-    if (discard) destroyAll()
-    const N = weeks * 7 * productivity * contacts.length
-    console.log(`Generating ${N} dones...`)
-
-    let percentComplete = 0
-    for (let i = 0; i < N; i++) {
-      const currentPercentComplete = Math.floor((i / N) * 10) * 10
-      if (currentPercentComplete > percentComplete) {
-        percentComplete = currentPercentComplete
-        console.log(`${percentComplete}%`)
-      }
-
-      const { id } = randomElement(contacts)
-      const date = getRandomWorkday(weeks)
-      const content = randomElement(dummyDones)
-      const likes: ContactId[] = contacts.map(u => u.id).filter(() => Math.random() < enthusiasm)
-      add({ content, date, contactId: id, likes })
-    }
-
-    console.log("Done")
-  }
-
   const onConfirm = () => {
-    generateDones()
+    if (discard) destroyAll()
+    const dones = generateDones({ weeks, productivity, enthusiasm, contacts })
     setIsOpen(false)
     onClose()
   }
@@ -134,14 +111,6 @@ export const DoneGenerator = ({
       </DialogContent>
     </Dialog>
   )
-}
-
-/** choose a random workday in the last n weeks */
-const getRandomWorkday = (weeks: number): LocalDate => {
-  const now = LocalDate.now()
-  const days = weeks * 7
-  const date = now.minusDays(Math.floor(Math.random() * days))
-  return isWeekend(date) ? getRandomWorkday(weeks) : date
 }
 
 type Props = {

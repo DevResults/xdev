@@ -11,20 +11,6 @@ import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
 describe("csvToTimeEntries", () => {
-  const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
-  const TestContacts = new ContactsProvider(contacts)
-
-  const decode = (csv: string) =>
-    pipe(
-      csv,
-      csvToTimeEntries,
-      E.provideService(Contacts, TestContacts),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
-      E.runSync,
-    )
-
   test("parses properly formed csv data", () => {
     const csv = `
 herb,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
@@ -32,7 +18,7 @@ brent,2024-05-30,2.25,Out,,Out
 brent,2024-05-30,1,Support: Ongoing,aba,
 `
 
-    const [errors, entries] = decode(csv)
+    const [errors, entries] = testCsvToTimeEntries(csv)
 
     expect(errors).toHaveLength(0)
 
@@ -92,7 +78,7 @@ brent,2024-05-30,1,Support: Ongoing,aba,
 
   test("parses actual hours dataset", () => {
     const csv = actualHoursCsv.split("\n").slice(0, 5000).join("\n")
-    const [errors, entries] = decode(csv)
+    const [errors, entries] = testCsvToTimeEntries(csv)
 
     expect(errors).toHaveLength(198)
     expect(entries).toHaveLength(4802)
@@ -134,4 +120,22 @@ brent,2024-05-30,1,Support: Ongoing,aba,
 const strip = (d: TimeEntry) => {
   const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
   return rest
+}
+
+export const testCsvToTimeEntries = (csvData: string) => {
+  const TestProjects = new ProjectsProvider(projects)
+  const TestClients = new ClientsProvider(clients)
+  const TestContacts = new ContactsProvider(contacts)
+
+  const decode = (csv: string) =>
+    pipe(
+      csv,
+      csvToTimeEntries,
+      E.provideService(Contacts, TestContacts),
+      E.provideService(Projects, TestProjects),
+      E.provideService(Clients, TestClients),
+      E.runSync,
+    )
+
+  return decode(csvData)
 }

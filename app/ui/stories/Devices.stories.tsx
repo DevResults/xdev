@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { createDevice } from "context/auth/createDevice"
+import { createDevice } from "context/createDevice"
 import { Devices } from "../Devices"
 import { userAgentStrings } from "./userAgentStrings"
 

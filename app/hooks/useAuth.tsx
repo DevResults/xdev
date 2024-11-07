@@ -1,4 +1,4 @@
-import { AuthContext } from "context/auth/AuthContextProvider"
+import { AuthContext } from "context/AuthContextProvider"
 import { useContext } from "react"
 
 /**

@@ -1,5 +1,5 @@
 import { Outlet } from "@remix-run/react"
-import { AuthContextProvider } from "context/auth/AuthContextProvider"
+import { AuthContextProvider } from "context/AuthContextProvider"
 import { useTeam } from "hooks/useTeam"
 import { AppLayout } from "ui/layouts/AppLayout"
 

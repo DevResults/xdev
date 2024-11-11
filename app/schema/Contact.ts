@@ -38,21 +38,6 @@ export class Contact extends S.Class<Contact>("Contact")({
   }
 }
 
-/** A contact along with information regarding their team membership */
-export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedContact")({
-  /** True if this is the currently logged in contact's record */
-  isSelf: S.Boolean,
-
-  /** True if this contact is a member of the team */
-  isMember: S.Boolean,
-
-  /** True if this contact is an admin of the team */
-  isAdmin: S.Boolean,
-
-  /** The status of this contact's invitation, if applicable */
-  invitationStatus: S.optional(S.Literal("NOT_INVITED", "PENDING", "REVOKED", "EXPIRED")),
-}) {}
-
 // PROVIDER
 
 /** Give this class a list of contacts and you can use it to look up contactIds  */

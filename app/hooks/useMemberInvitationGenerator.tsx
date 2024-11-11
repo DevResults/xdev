@@ -3,13 +3,14 @@
 
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import type { UnixTimestamp } from "@localfirst/auth"
-import { randomKey } from "@localfirst/crypto"
-import { HOUR } from "lib/constants"
-import { useTeam } from "hooks/useTeam"
-import { type ExtendedContact, type Contact } from "schema/Contact"
-import { useEffect, useState } from "react"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
+import { randomKey } from "@localfirst/crypto"
 import type { Mutable } from "effect/Types"
+import { useTeam } from "hooks/useTeam"
+import { HOUR } from "lib/constants"
+import { useEffect, useState } from "react"
+import { type Contact } from "schema/Contact"
+import { type ExtendedContact } from "schema/ExtendedContact"
 
 export function useMemberInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()

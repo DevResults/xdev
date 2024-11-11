@@ -3,7 +3,8 @@ import { type Member } from "@localfirst/auth"
 import { useRootDocument } from "hooks/useRootDocument"
 import { by } from "lib/by"
 import { useState } from "react"
-import { ExtendedContact, type Contact } from "schema/Contact"
+import { type Contact } from "schema/Contact"
+import { ExtendedContact } from "schema/ExtendedContact"
 import { getInvitationStatus } from "../lib/getInvitationStatus"
 import { useAuth } from "./useAuth"
 
@@ -11,7 +12,6 @@ import { useAuth } from "./useAuth"
  * Takes our auth state and builds a bunch of useful derived state about the user and team.
  */
 export const useTeam = () => {
-  console.log("useTeam")
   const authState = useAuth()
   const { user, team } = authState
 

@@ -1,3 +1,4 @@
+import type { DocumentId } from "@automerge/automerge-repo"
 import type { UserWithSecrets } from "@localfirst/auth"
 import { contacts } from "data/contacts"
 import { ContactId, Contact } from "schema/Contact"

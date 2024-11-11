@@ -14,7 +14,7 @@ export default function _MyWeek() {
     update: onUpdateDone,
     destroy: onDestroyDone,
   } = useDones()
-  const dones = forDateRange(start, end).filter(d => d.contactId === self.id)
+  const dones = forDateRange(start, end).filter(d => d.contactId === self?.id)
 
   return (
     <PageLayout removePadding={true} nav={<WeekNav />}>

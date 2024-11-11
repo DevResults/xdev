@@ -6,7 +6,7 @@ import { useContext } from "react"
  * You should probably be using `useTeam` instead.
  */
 export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) throw new Error("useAuth must be used within an AuthContextProvider")
-  return context
+  const authState = useContext(AuthContext)
+  if (!authState) throw new Error("useAuth must be used within an AuthContextProvider")
+  return authState
 }

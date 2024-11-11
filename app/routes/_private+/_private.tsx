@@ -14,6 +14,7 @@ export default function Private() {
 }
 
 function Layout({ children }: { children: React.ReactNode }) {
+  console.log("rendering private layout")
   const { self } = useTeam()
   return <AppLayout self={self}>{children}</AppLayout>
 }

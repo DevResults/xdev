@@ -4,8 +4,8 @@ import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-index
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import type { DeviceWithSecrets, UserWithSecrets } from "@localfirst/auth"
 import { AuthProvider } from "@localfirst/auth-provider-automerge-repo"
-import { Repo } from "./Repo"
 import { url } from "./getSyncServer"
+import { Repo } from "./Repo"
 
 export async function createRepoWithAuth(user: UserWithSecrets, device: DeviceWithSecrets) {
   const storage = new IndexedDBStorageAdapter()

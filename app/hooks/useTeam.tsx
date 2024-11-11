@@ -10,7 +10,8 @@ import { useAuth } from "./useAuth"
 /**
  * Takes our auth state and builds a bunch of useful derived state about the user and team.
  */
-export function useTeam() {
+export const useTeam = () => {
+  console.log("useTeam")
   const authState = useAuth()
   const { user, team } = authState
 
@@ -28,7 +29,6 @@ export function useTeam() {
   const contactDocs = useDocuments<Contact>(contactIds)
 
   const contacts = Object.values(contactDocs)
-    .filter(c => c.lastName !== undefined)
     .map(c => extendContact(c))
     .sort(by("lastName"))
 
@@ -38,6 +38,14 @@ export function useTeam() {
 
   // Identify our own extended contact
   const self = getContact(user.userId)
+
+  console.log({
+    user: user.userName,
+    contactIds: contactIds.length,
+    contactDocs: Object.keys(contactDocs).length,
+    contacts: contacts.length,
+    self: self?.fullName,
+  })
 
   return {
     // state

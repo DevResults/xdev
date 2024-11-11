@@ -1,3 +1,4 @@
+import type { Repo } from "@automerge/automerge-repo"
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import type * as Auth from "@localfirst/auth"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
@@ -9,7 +10,6 @@ import { assert } from "lib/assert"
 import { createContext, useEffect, useState } from "react"
 import { type AuthState } from "types/types"
 import { Loading } from "ui/Loading"
-import { type Repo } from "./Repo"
 
 /**
  * This provider wraps all private routes of the app. We can be in two possible scenarios when we load:
@@ -78,8 +78,6 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
       signOutIfNotAMember(team)
     })
     return (
-      // @ts-expect-error: Complains that `#private` is missing from `Repo`.
-      // The error goes away with an upgrade to latest `automerge-repo` but that has its own problems to sort out later
       <RepoContext.Provider value={repo}>
         <AuthContext.Provider value={{ device, user, team, auth }}>{children}</AuthContext.Provider>
       </RepoContext.Provider>

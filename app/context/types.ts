@@ -1,6 +1,6 @@
+import type { Repo } from "@automerge/automerge-repo"
 import type { DeviceWithSecrets, Team, UserWithSecrets } from "@localfirst/auth"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
-import { type Repo } from "./Repo"
 
 /** If we're coming back from the auth flow, this is the information we'll have in the transition state */
 export type AuthSetupInfo = JoinTeamInfo | LinkDeviceInfo | CreateTeamInfo

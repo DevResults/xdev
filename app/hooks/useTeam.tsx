@@ -39,14 +39,6 @@ export const useTeam = () => {
   // Identify our own extended contact
   const self = getContact(user.userId)
 
-  console.log({
-    user: user.userName,
-    contactIds: contactIds.length,
-    contactDocs: Object.keys(contactDocs).length,
-    contacts: contacts.length,
-    self: self?.fullName,
-  })
-
   return {
     // state
     ...authState,

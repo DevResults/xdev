@@ -41,6 +41,7 @@ module.exports = {
     "@typescript-eslint/no-redeclare": OFF, // already checked by tsc
     "@typescript-eslint/no-dynamic-delete": OFF, // need to be able to do e.g. `delete s.dones[id]`
     "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors
+    "unicorn/no-array-callback-reference": OFF, // too many false positives (e.g. repo.find(id))
     "ban-types": OFF, // deprecated
 
     // MODIFIED RULES

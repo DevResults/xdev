@@ -43,6 +43,7 @@ module.exports = {
     "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors
     "unicorn/no-array-callback-reference": OFF, // too many false positives (e.g. repo.find(id))
     "ban-types": OFF, // deprecated
+    "@typescript-eslint/consistent-type-assertions": OFF, // sometimes you need to use `as T`
 
     // MODIFIED RULES
 

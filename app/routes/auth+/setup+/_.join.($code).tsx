@@ -4,7 +4,6 @@
 // unexplained false positives - eslint thinks `Auth.createUser()` returns `any`
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-import type { AnyDocumentId, Repo } from "@automerge/automerge-repo"
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import * as Auth from "@localfirst/auth"
 import { createUser } from "@localfirst/auth"
@@ -21,6 +20,7 @@ import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { type SharedState } from "types/types"
 import { InvitationForm } from "ui/InvitationForm"
+import { load } from "./lib/load"
 
 export default function JoinTeam() {
   const { userName = "", update } = useLocalState()
@@ -111,21 +111,4 @@ export default function JoinTeam() {
         error={error}
         onSubmit={async ({ invitationCode }) => joinWithCode(invitationCode)}
       />
-}
-
-export async function load<T>(repo: Repo, ids: AnyDocumentId[]): Promise<T[]>
-export async function load<T>(repo: Repo, id: AnyDocumentId): Promise<T>
-/** Awaitable utility for getting documents from an Automerge Repo instance. */
-export async function load<T>(repo: Repo, arg: AnyDocumentId | AnyDocumentId[]): Promise<T | T[]> {
-  if (Array.isArray(arg)) {
-    const ids = arg
-    return Promise.all(ids.map(async id => load(repo, id))) as Promise<T[]>
-  }
-
-  const id = arg
-  const handle = repo.find<T>(id)
-  await handle.whenReady()
-  const doc = await handle.doc()
-  if (!doc) throw new Error(`Didn't find the document ${id.toString()}`)
-  return doc
 }

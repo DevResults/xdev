@@ -6,7 +6,7 @@ import { parseProject } from "../parse/parseProject"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseProject", () => {
-  const TestProjects = new ProjectsProvider(projects)
+  const testProjects = new ProjectsProvider(projects)
 
   runTestCases({
     testCases: [
@@ -41,7 +41,7 @@ describe("parseProject", () => {
       pipe(
         input, //
         parseProject,
-        E.provideService(Projects, TestProjects),
+        E.provideService(Projects, testProjects),
       ),
 
     validate(expected, actual) {

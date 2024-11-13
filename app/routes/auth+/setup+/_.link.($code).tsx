@@ -1,9 +1,9 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import { useNavigate } from "@remix-run/react"
-import { createDevice } from "context/createDevice"
-import { getRootDocumentIdFromTeam } from "context/getRootDocumentIdFromTeam"
-import { initializeAuthRepo } from "context/initializeAuthRepo"
-import { parseInvitationCode } from "context/parseInvitationCode"
+import { createDevice } from "context/Auth/createDevice"
+import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
+import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
+import { parseInvitationCode } from "context/Auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { InvitationForm } from "ui/InvitationForm"
 

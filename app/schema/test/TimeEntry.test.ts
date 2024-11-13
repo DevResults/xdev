@@ -16,34 +16,31 @@ describe("TimeEntry", () => {
   const TestClients = new ClientsProvider(clients)
 
   const parse = (input: string) =>
-    E.runSync(
-      pipe(
-        input,
-        input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
-        parseTimeEntry,
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      input,
+      input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
+      parseTimeEntry,
+      E.provideService(Projects, TestProjects),
+      E.provideService(Clients, TestClients),
+      E.runSync,
     )
 
   const encode = (decoded: TimeEntry) =>
-    E.runSync(
-      pipe(
-        decoded,
-        S.encode(TimeEntry),
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      decoded,
+      S.encode(TimeEntry),
+      E.provideService(Projects, TestProjects),
+      E.provideService(Clients, TestClients),
+      E.runSync,
     )
 
   const decode = (encoded: TimeEntryEncoded) =>
-    E.runSync(
-      pipe(
-        encoded,
-        S.decode(TimeEntry),
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      encoded,
+      S.decode(TimeEntry),
+      E.provideService(Projects, TestProjects),
+      E.provideService(Clients, TestClients),
+      E.runSync,
     )
 
   it("parses a TimeEntry", () => {

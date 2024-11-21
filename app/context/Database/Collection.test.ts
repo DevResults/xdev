@@ -1,35 +1,48 @@
 import { LocalDate } from "@js-joda/core"
-import type { ContactId } from "schema/Contact"
-import { DoneEntryCollection, DoneEntry } from "schema/DoneEntry"
+import { Contact } from "schema/Contact"
+import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
 import { describe, expect, it } from "vitest"
 
 describe("Collection", () => {
+  const alice = new Contact({
+    userName: "alice",
+    firstName: "Alice",
+    lastName: "McAllister",
+    avatarUrl: "",
+  })
+  const bob = new Contact({
+    userName: "bob",
+    firstName: "Bob",
+    lastName: "Bobola",
+    avatarUrl: "",
+  })
+
   const setup = () => {
-    const makeDone = (contactId: string, content: string, date: string) =>
+    const makeDone = ({ id }: Contact, content: string, date: string) =>
       new DoneEntry({
-        contactId: contactId as ContactId,
+        contactId: id,
         content,
         date: LocalDate.parse(date),
       })
 
     const dones: DoneEntry[] = [
       // week of 2024-11-03
-      makeDone("Alice", "abc", "2024-11-04"),
-      makeDone("Alice", "def", "2024-11-04"),
-      makeDone("Alice", "qrs", "2024-11-05"),
-      makeDone("Alice", "xyz", "2024-11-06"),
-      makeDone("Bob", "ddd", "2024-11-04"),
-      makeDone("Bob", "eee", "2024-11-04"),
-      makeDone("Bob", "cba", "2024-11-05"),
-      makeDone("Bob", "fed", "2024-11-06"),
+      makeDone(alice, "abc", "2024-11-04"),
+      makeDone(alice, "def", "2024-11-04"),
+      makeDone(alice, "qrs", "2024-11-05"),
+      makeDone(alice, "xyz", "2024-11-06"),
+      makeDone(bob, "ddd", "2024-11-04"),
+      makeDone(bob, "eee", "2024-11-04"),
+      makeDone(bob, "cba", "2024-11-05"),
+      makeDone(bob, "fed", "2024-11-06"),
 
       // week of 2024-11-10
-      makeDone("Alice", "aaa", "2024-11-12"),
-      makeDone("Alice", "bbb", "2024-11-13"),
-      makeDone("Alice", "ccc", "2024-11-13"),
-      makeDone("Bob", "srq", "2024-11-12"),
-      makeDone("Bob", "zyx", "2024-11-13"),
-      makeDone("Bob", "fff", "2024-11-13"),
+      makeDone(alice, "aaa", "2024-11-12"),
+      makeDone(alice, "bbb", "2024-11-13"),
+      makeDone(alice, "ccc", "2024-11-13"),
+      makeDone(bob, "srq", "2024-11-12"),
+      makeDone(bob, "zyx", "2024-11-13"),
+      makeDone(bob, "fff", "2024-11-13"),
     ]
 
     const collection = new DoneEntryCollection(dones, () => {})
@@ -58,7 +71,7 @@ describe("Collection", () => {
 
     it("finds an item by a non-unique indexed property", () => {
       const { collection } = setup()
-      const items = collection.findBy("contactId", "Alice")
+      const items = collection.findBy("contactId", alice.id)
       expect(items).toHaveLength(7)
     })
 
@@ -66,6 +79,74 @@ describe("Collection", () => {
       const { collection } = setup()
       const items = collection.findBy("week", "2024-11-03")
       expect(items).toHaveLength(8)
+    })
+  })
+
+  describe("add", () => {
+    it("adds an item to the collection", () => {
+      const { collection } = setup()
+      collection.add(
+        new DoneEntry({
+          contactId: alice.id,
+          content: "new",
+          date: LocalDate.parse("2024-11-04"),
+        }),
+      )
+      expect(collection.all()).toHaveLength(15)
+      expect(collection.findBy("contactId", alice.id)).toHaveLength(8)
+      expect(collection.findBy("week", "2024-11-03")).toHaveLength(9)
+    })
+  })
+
+  describe("update", () => {
+    it("updates a string value", () => {
+      const { collection } = setup()
+      const dones = collection.all()
+      const item = dones[0]
+      collection.update({ ...item, content: "updated" })
+
+      const updated = collection.find(item.id)
+      expect(updated.content).toBe("updated")
+    })
+
+    it("updates a date value", () => {
+      const { collection } = setup()
+      const dones = collection.all()
+      const item = dones[0]
+      collection.update({ ...item, date: LocalDate.parse("2024-11-05") })
+
+      const updated = collection.find(item.id)
+      expect(updated.date.toString()).toBe("2024-11-05")
+    })
+
+    it("updates an array value", () => {
+      const { collection } = setup()
+      const dones = collection.all()
+      const item = dones[0]
+      collection.update({ ...item, likes: [bob.id] })
+
+      const updated = collection.find(item.id)
+      expect(updated.likes).toEqual([bob.id])
+    })
+  })
+
+  describe("destroy", () => {
+    it("removes an item from the collection", () => {
+      const { collection } = setup()
+      const dones = collection.all()
+      const item = dones[0]
+      collection.destroy(item.id)
+
+      expect(collection.all()).toHaveLength(13)
+      expect(() => collection.find(item.id)).toThrowError(`not found`)
+    })
+  })
+
+  describe("destroyAll", () => {
+    it("removes all items from the collection", () => {
+      const { collection } = setup()
+      collection.destroyAll()
+      expect(collection.all()).toHaveLength(0)
     })
   })
 })

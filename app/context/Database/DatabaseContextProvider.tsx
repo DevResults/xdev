@@ -10,10 +10,12 @@ import { Database } from "./Database"
 
 export function DatabaseContextProvider({ children }: { children: React.ReactNode }) {
   const { user, team } = useAuth()
-  const [rootDoc, change] = useRootDocument()
 
-  const { extendedContacts, projects, clients, doneEntries, timeEntries } = rootDoc
-  const contacts = extendedContacts({ user, team })
+  const [rootDoc, change] = useRootDocument()
+  if (!rootDoc) return null
+
+  const { projects, clients, doneEntries, timeEntries } = rootDoc
+  const contacts = rootDoc.extendedContacts({ user, team })
 
   const collections = {
     contacts: new ContactCollection(contacts, change),

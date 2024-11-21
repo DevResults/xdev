@@ -5,9 +5,9 @@ import { useLocalState } from "./useLocalState"
 
 export function useRootDocument() {
   const { rootDocumentId } = useLocalState()
-  assert(rootDocumentId)
-  const [encoded, changeFn] = useDocument<RootEncoded>(rootDocumentId)
-  assert(encoded)
-  const decoded = Root.decode(encoded)
+  assert(rootDocumentId, "No rootDocumentId found in local state")
+  const [rootDocument, changeFn] = useDocument<RootEncoded>(rootDocumentId)
+
+  const decoded = rootDocument ? Root.decode(rootDocument) : null
   return [decoded, changeFn] as const
 }

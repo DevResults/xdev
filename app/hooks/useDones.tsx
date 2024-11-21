@@ -1,31 +1,20 @@
 import { type LocalDate } from "@js-joda/core"
-import type { Mutable } from "effect/Types"
+import type { DeepMutable, Mutable } from "effect/Types"
 import { useRootDocument } from "hooks/useRootDocument"
-import { useMemo } from "react"
+import type { RootEncoded } from "schema/Root"
 import {
   DoneEntry,
   type DoneEntryEncoded,
   type DoneEntryId,
   type DoneEntryInput,
 } from "schema/DoneEntry"
-import type { SharedState } from "types/types"
 
 export const useDones = () => {
   // `state` is our shared state. `state.dones` is a map of DoneEntryEncoded objects by id.
   const [state, changeState] = useRootDocument()
 
-  const decodedDones = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.entries(state?.dones ?? {}).map(([id, done]) => [
-          id, //
-          DoneEntry.decode(done),
-        ]),
-      ),
-    [state],
-  )
-
-  const allDones = Object.values(decodedDones)
+  const { doneEntries } = state
+  const allDones = Object.values(doneEntries)
 
   return {
     // read
@@ -34,7 +23,7 @@ export const useDones = () => {
     all: () => allDones,
 
     /** Looks up a done by id. */
-    find: (id: DoneEntryId) => decodedDones[id],
+    find: (id: DoneEntryId) => doneEntries[id],
 
     /** Returns all the dones for the given date range. */
     forDateRange: (start: LocalDate, end: LocalDate) =>
@@ -46,15 +35,15 @@ export const useDones = () => {
 
     /** */
     add(input: DoneEntryInput) {
-      changeState((s: SharedState) => {
+      changeState(s => {
         const done = new DoneEntry(input)
-        s.dones[done.id] = DoneEntry.encode(done)
+        s.doneEntries[done.id] = DoneEntry.encode(done) as DeepMutable<DoneEntryEncoded>
       })
     },
 
     update(done: { id: DoneEntryId } & Partial<DoneEntry>) {
-      changeState(({ dones }) => {
-        const d = dones[done.id] as Mutable<DoneEntryEncoded>
+      changeState(({ doneEntries }) => {
+        const d = doneEntries[done.id] as Mutable<DoneEntryEncoded>
         if (d) {
           if (done.content) d.content = done.content
           if (done.likes) d.likes = done.likes
@@ -64,15 +53,15 @@ export const useDones = () => {
 
     /** */
     destroy(id: DoneEntryId) {
-      changeState((s: SharedState) => {
-        delete s.dones[id]
+      changeState(s => {
+        delete s.doneEntries[id]
       })
     },
 
     /** */
     destroyAll() {
-      changeState((s: SharedState) => {
-        s.dones = {}
+      changeState((s: Mutable<RootEncoded>) => {
+        s.doneEntries = {}
       })
     },
   }

@@ -1,22 +1,28 @@
-import type { StringKeyOf } from "./DatabaseContextProvider"
+import type { StringKeyOf } from "./types"
 
 /** Indexes an array of objects where there may be multiple items per key. */
 export class NonUniqueIndex<Item extends { id: string }> {
   private index = {} as Record<string, Item[]>
-  private readonly keyFn: (item: Item) => string
+  private readonly getKey: (item: Item) => string
 
   constructor(
+    /** The array or object containing the items to index */
+    items: Record<string, Item> | Item[],
     /** The name of the field to index on, e.g. 'id' or 'userName' OR a function that gets a key from an item */
     key: StringKeyOf<Item> | ((item: Item) => string),
-    /** The array of items to index */
-    items: Item[],
   ) {
-    this.keyFn =
+    // Coerce items to an array
+    const itemArray = Array.isArray(items) ? items : Object.values(items)
+
+    // Create key accessor function
+    this.getKey =
       typeof key === "string" ?
         (item: Item) => item[key] as string //
       : key
-    this.index = items.reduce<Record<string, Item[]>>((acc, item) => {
-      const key = this.keyFn(item)
+
+    // Build index
+    this.index = itemArray.reduce<Record<string, Item[]>>((acc, item) => {
+      const key = this.getKey(item)
       const existingItems = acc[key] || []
       return { ...acc, [key]: [...existingItems, item] }
     }, {})
@@ -27,6 +33,11 @@ export class NonUniqueIndex<Item extends { id: string }> {
     return Object.values(this.index).flat()
   }
 
+  /** Returns all keys in the index */
+  keys() {
+    return Object.keys(this.index)
+  }
+
   /** Finds items by key. If none found, returns an empty array. */
   find(key: string) {
     return this.index[key] ?? []
@@ -34,7 +45,7 @@ export class NonUniqueIndex<Item extends { id: string }> {
 
   /** Adds a new item. */
   add(itemToAdd: Item) {
-    const key = this.keyFn(itemToAdd)
+    const key = this.getKey(itemToAdd)
     const existingItems = this.find(key)
     this.index = {
       ...this.index,
@@ -44,10 +55,10 @@ export class NonUniqueIndex<Item extends { id: string }> {
 
   /** Updates an existing item. */
   update(itemToUpdate: Item) {
-    const key = this.keyFn(itemToUpdate)
+    const key = this.getKey(itemToUpdate)
     const existingItems = this.find(key)
     const existingItem = existingItems.find(i => i.id === itemToUpdate.id)
-    if (existingItem === undefined) throw new Error(`The given item does not exist in the index`)
+    if (existingItem === undefined) throw new Error(`The given item is not found in the index`)
     this.index = {
       ...this.index,
       [key]: existingItems.map(item => (item.id === itemToUpdate.id ? itemToUpdate : item)),
@@ -56,10 +67,10 @@ export class NonUniqueIndex<Item extends { id: string }> {
 
   /** Removes an item from the index */
   destroy(itemToDestroy: Item) {
-    const key = this.keyFn(itemToDestroy)
+    const key = this.getKey(itemToDestroy)
     const existingItems = this.find(key)
     const existingItem = existingItems.find(item => item.id === itemToDestroy.id)
-    if (existingItem === undefined) throw new Error(`The given item does not exist in the index`)
+    if (existingItem === undefined) throw new Error(`The given item is not found in the index`)
     this.index = {
       ...this.index,
       [key]: existingItems.filter(item => item.id !== itemToDestroy.id),

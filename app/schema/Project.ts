@@ -3,6 +3,7 @@ import { Context, Effect as E, Either, pipe } from "effect"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
 import { BaseError } from "./BaseError"
+import { Collection } from "context/Database/Collection"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
@@ -110,4 +111,10 @@ export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCod
     const { input, matches } = context
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)
   }
+}
+
+export class ProjectCollection extends Collection<Project> {
+  override readonly indexes = {
+    code: { unique: true },
+  } as const
 }

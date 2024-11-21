@@ -1,9 +1,9 @@
 import { ParseResult, Schema as S } from "@effect/schema"
+import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, Either, pipe } from "effect"
+import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefaultId } from "./withDefault"
-import { BaseError } from "./BaseError"
-import { Collection } from "context/Database/Collection"
 
 // branded ID
 export const ClientId = pipe(Cuid, S.brand("ClientId"))

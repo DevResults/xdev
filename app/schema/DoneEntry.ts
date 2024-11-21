@@ -1,6 +1,8 @@
 import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
+import { Collection } from "context/Database/Collection"
 import { pipe } from "effect"
+import { getSunday } from "lib/getSunday"
 import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
 import { LocalDateFromString } from "schema/LocalDate"
@@ -24,3 +26,10 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
 export type DoneEntryEncoded = typeof DoneEntry.Encoded
 
 export type DoneEntryInput = Optional<Omit<DoneEntry, "id" | "timestamp">, "likes">
+
+export class DoneEntryCollection extends Collection<DoneEntry> {
+  override readonly indexes = {
+    week: { unique: false, accessor: (d: DoneEntry) => getSunday(d.date).toString() },
+    userName: { unique: false },
+  } as const
+}

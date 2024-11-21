@@ -1,21 +1,20 @@
 // unexplained false positives - eslint thinks `randomKey()` returns `any`
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-import { useDocument } from "@automerge/automerge-repo-react-hooks"
 import type { UnixTimestamp } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { randomKey } from "@localfirst/crypto"
-import type { Mutable } from "effect/Types"
 import { useTeam } from "hooks/useTeam"
 import { HOUR } from "lib/constants"
 import { useEffect, useState } from "react"
-import { type Contact, type ExtendedContact } from "schema/Contact"
+import { type ExtendedContact } from "schema/Contact"
+import { useDatabase } from "./useDatabase"
 
 export function useMemberInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()
 
   const { team, self } = useTeam()
-  const [_, changeContactDoc] = useDocument<Contact>(contact?.documentId)
+  const { contacts } = useDatabase()
 
   useEffect(() => {
     // Generate a new invitation if we're an admin, the contact has loaded, and we haven't just now generated one
@@ -28,9 +27,7 @@ export function useMemberInvitationGenerator(contact?: ExtendedContact) {
       const { id } = team.inviteMember({ seed, expiration, maxUses })
 
       // Record the invitation on the contact's document
-      changeContactDoc((s: Mutable<Contact>) => {
-        s.invitationId = id
-      })
+      contacts.update({ ...contact, invitationId: id })
 
       // The "invitation code" that we give the member is the shareId + the invitation seed
       const shareId = getShareId(team)

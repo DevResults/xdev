@@ -1,37 +1,32 @@
-import { useLocation, useNavigate } from "react-router-dom"
+import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { useRootDocument } from "hooks/useRootDocument"
-import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
+import { useLocation, useNavigate } from "react-router-dom"
 import type { ContactId } from "schema/Contact"
+import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
 
 export default function RemoveMember() {
   const { userId } = useLocation().state as { userId: ContactId }
-  const [_, changeRootDocument] = useRootDocument() // TODO this stuff should go through collections now
+  const { contacts } = useDatabase()
 
-  const { contacts, self, team } = useTeam()
+  const { self, team } = useTeam()
   const navigate = useNavigate()
-
-  const contact = contacts[userId]
-  function remove() {
-    if (contact) {
-      team.remove(contact.id)
-      changeRootDocument(s => {
-        delete s.contacts[contact.id]
-      })
-    }
-  }
 
   // ----- ↑ hooks
 
   // Only admins can remove members
   if (!self?.isAdmin) return null
 
+  const contact = contacts.find(userId)
+
   return (
     <RemoveMemberDialog
       defaultOpen={true}
       onClose={() => navigate("..")}
       contact={contact}
-      remove={remove}
+      remove={() => {
+        team.remove(contact.id)
+        contacts.destroy(contact.id)
+      }}
     />
   )
 }

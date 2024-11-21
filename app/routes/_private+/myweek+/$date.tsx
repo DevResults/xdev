@@ -1,25 +1,28 @@
-import { useTeam } from "hooks/useTeam"
+import { useDatabase } from "hooks/useDatabase"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
-import { useDones } from "hooks/useDones"
-import { MyWeek } from "ui/MyWeek"
+import { useTeam } from "hooks/useTeam"
+import { DoneEntry } from "schema/DoneEntry"
 import { PageLayout } from "ui/layouts/PageLayout"
+import { MyWeek } from "ui/MyWeek"
 import { WeekNav } from "ui/WeekNav"
 
 export default function _MyWeek() {
+  const { doneEntries } = useDatabase()
+  const { start } = useSelectedWeek()
   const { self } = useTeam()
-  const { start, end } = useSelectedWeek()
-  const {
-    forDateRange, //
-    add: onAddDone,
-    update: onUpdateDone,
-    destroy: onDestroyDone,
-  } = useDones()
-  const dones = forDateRange(start, end).filter(d => d.contactId === self?.id)
+  const dones = doneEntries.findBy("week", start)
 
   return (
     <PageLayout removePadding={true} nav={<WeekNav />}>
       <div className="h-full">
-        <MyWeek {...{ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }} />
+        <MyWeek
+          start={start}
+          dones={dones}
+          self={self}
+          onAddDone={done => doneEntries.add(new DoneEntry(done))}
+          onUpdateDone={done => doneEntries.update(done)}
+          onDestroyDone={id => doneEntries.destroy(id)}
+        />
       </div>
     </PageLayout>
   )

@@ -1,17 +1,18 @@
-import { useNavigate } from "react-router-dom"
+import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { useDones } from "hooks/useDones"
+import { useNavigate } from "react-router-dom"
+import { DoneEntry } from "schema/DoneEntry"
 import { DoneImporter } from "ui/DoneImporter"
 
 export default function ImportDones() {
   const { contacts } = useTeam()
-  const { add } = useDones()
+  const { doneEntries } = useDatabase()
   const navigate = useNavigate()
   return (
     <DoneImporter
       defaultOpen={true}
       contacts={Object.values(contacts)}
-      add={add}
+      add={done => doneEntries.add(new DoneEntry(done))}
       onClose={() => navigate("..")}
     />
   )

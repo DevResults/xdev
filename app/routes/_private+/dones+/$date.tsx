@@ -1,6 +1,6 @@
 import { Link, Outlet } from "@remix-run/react"
 import { Button } from "@ui/button"
-import { useDones } from "hooks/useDones"
+import { useDatabase } from "hooks/useDatabase"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
 import { PageLayout } from "ui/layouts/PageLayout"
@@ -8,9 +8,11 @@ import { TeamDones } from "ui/TeamDones"
 import { WeekNav } from "ui/WeekNav"
 
 export default function Dones() {
-  const { start, end } = useSelectedWeek()
-  const { forDateRange, update } = useDones()
+  const { doneEntries } = useDatabase()
+  const { start } = useSelectedWeek()
   const { self, contacts } = useTeam()
+
+  const dones = doneEntries.findBy("week", start)
 
   return (
     <PageLayout removePadding={true} nav={<WeekNav />}>
@@ -27,10 +29,10 @@ export default function Dones() {
           </div>
         </div>
         <TeamDones
-          dones={forDateRange(start, end)}
+          dones={dones}
           contacts={Object.values(contacts)}
           self={self}
-          updateLikes={(id, likes) => update({ id, likes })}
+          updateLikes={(id, likes) => doneEntries.update({ id, likes })}
         />
         <Outlet />
       </div>

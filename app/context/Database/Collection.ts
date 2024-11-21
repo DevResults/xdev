@@ -79,11 +79,11 @@ export abstract class Collection<
    * - If the index is non-unique, returns an array zero or more of items.
    * @example: `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
    */
-  findBy<I extends UniqueIndexName<this>>(indexName: I, value: string): Item
-  findBy<I extends NonUniqueIndexName<this>>(indexName: I, value: string): Item[]
-  findBy<I extends AnyIndexName<this>>(indexName: I, value: string): Item | Item[] {
+  findBy<I extends UniqueIndexName<this>>(indexName: I, value: any): Item
+  findBy<I extends NonUniqueIndexName<this>>(indexName: I, value: any): Item[]
+  findBy<I extends AnyIndexName<this>>(indexName: I, value: any): Item | Item[] {
     const index = this.getIndex(indexName)
-    return index.find(value)
+    return index.find(String(value))
   }
 
   /** Adds an item to the collection */

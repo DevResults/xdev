@@ -1,6 +1,6 @@
 import { LocalDate } from "@js-joda/core"
 import type { ContactId } from "schema/Contact"
-import { DoneEntriesCollection, DoneEntry } from "schema/DoneEntry"
+import { DoneEntryCollection, DoneEntry } from "schema/DoneEntry"
 import { describe, expect, it } from "vitest"
 
 describe("Collection", () => {
@@ -32,7 +32,7 @@ describe("Collection", () => {
       makeDone("Bob", "fff", "2024-11-13"),
     ]
 
-    const collection = new DoneEntriesCollection(dones, () => {})
+    const collection = new DoneEntryCollection(dones, () => {})
     return { dones, collection }
   }
 

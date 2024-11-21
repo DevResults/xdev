@@ -1,19 +1,18 @@
 import type { ChangeFn } from "@automerge/automerge"
 import type { Team, User } from "@localfirst/auth"
-import { type Client, ClientCollection } from "schema/Client"
-import { type Contact, ContactCollection } from "schema/Contact"
-import { type DoneEntry, DoneEntriesCollection } from "schema/DoneEntry"
-import { type Project, ProjectCollection } from "schema/Project"
+import { ClientCollection } from "schema/Client"
+import { ContactCollection } from "schema/Contact"
+import { DoneEntryCollection } from "schema/DoneEntry"
+import { ProjectCollection } from "schema/Project"
 import type { Root, RootEncoded } from "schema/Root"
-import { type TimeEntry, TimeEntryCollection } from "schema/TimeEntry"
-import type { Collection } from "./Collection"
+import { TimeEntryCollection } from "schema/TimeEntry"
 
 export class Database {
-  contacts: Collection<"contacts", Contact>
-  projects: Collection<"projects", Project>
-  clients: Collection<"clients", Client>
-  doneEntries: Collection<"doneEntries", DoneEntry>
-  timeEntries: Collection<"timeEntries", TimeEntry>
+  contacts: ContactCollection
+  projects: ProjectCollection
+  clients: ClientCollection
+  doneEntries: DoneEntryCollection
+  timeEntries: TimeEntryCollection
 
   constructor({ user, team, rootDoc, change }: Props) {
     const { projects, clients, doneEntries, timeEntries } = rootDoc
@@ -22,7 +21,7 @@ export class Database {
     this.contacts = new ContactCollection(contacts, change)
     this.projects = new ProjectCollection(projects, change)
     this.clients = new ClientCollection(clients, change)
-    this.doneEntries = new DoneEntriesCollection(doneEntries, change)
+    this.doneEntries = new DoneEntryCollection(doneEntries, change)
     this.timeEntries = new TimeEntryCollection(timeEntries, change)
   }
 }

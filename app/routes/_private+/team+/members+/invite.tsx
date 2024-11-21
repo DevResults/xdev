@@ -2,7 +2,7 @@ import { useDatabase } from "hooks/useDatabase"
 import { useMemberInvitationGenerator } from "hooks/useMemberInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
-import { type ContactId } from "schema/Contact"
+import { type ContactId, type ExtendedContact } from "schema/Contact"
 import { InviteMemberDialog } from "ui/InviteMemberDialog"
 
 export default function InviteMember() {
@@ -13,7 +13,7 @@ export default function InviteMember() {
   const navigate = useNavigate()
 
   // look up the contact information for the user we're inviting
-  const contact = contacts.extended.find(userId)
+  const contact = contacts.find(userId) as ExtendedContact
 
   // generate an invitation code for the contact
   const invitationCode = useMemberInvitationGenerator(contact)

@@ -70,6 +70,5 @@ export const contacts = [
     new Contact({
       ...contact,
       id: contact.userName as ContactId,
-      documentId: "" as DocumentId,
     }),
 )

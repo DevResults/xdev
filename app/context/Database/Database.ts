@@ -1,14 +1,14 @@
 import type { ChangeFn } from "@automerge/automerge"
 import type { Team, User } from "@localfirst/auth"
 import { ClientCollection } from "schema/Client"
-import { ContactCollection } from "schema/Contact"
+import { ContactCollection, type ExtendedContact } from "schema/Contact"
 import { DoneEntryCollection } from "schema/DoneEntry"
 import { ProjectCollection } from "schema/Project"
 import type { Root, RootEncoded } from "schema/Root"
 import { TimeEntryCollection } from "schema/TimeEntry"
 
 export class Database {
-  contacts: ContactCollection
+  contacts: ContactCollection<ExtendedContact>
   projects: ProjectCollection
   clients: ClientCollection
   doneEntries: DoneEntryCollection

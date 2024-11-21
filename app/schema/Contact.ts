@@ -1,4 +1,4 @@
-import { type ChangeFn } from "@automerge/automerge-repo"
+import type { ChangeFn } from "@automerge/automerge"
 import { Schema as S } from "@effect/schema"
 import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
@@ -55,7 +55,9 @@ export type EncodedContact = typeof Contact.Encoded
 
 // COLLECTION
 
-export class ContactCollection extends Collection<"contacts", Contact> {
+export class ContactCollection<T extends Contact | ExtendedContact = Contact | ExtendedContact> //
+  extends Collection<"contacts", T>
+{
   override readonly name = "contacts" as const
 
   override readonly indexes = {
@@ -64,33 +66,12 @@ export class ContactCollection extends Collection<"contacts", Contact> {
 
   override readonly encode = Contact.encode
 
-  extended: ExtendedContactCollection
-
   constructor(
-    /** the initial items to populate the collection with  */
-    items: Contact[] | Record<string, Contact>,
-
-    /** the automerge-repo change function returned by useDoc<Root> */
-    change: (fn: ChangeFn<RootEncoded>) => void,
-
-    { team, user }: { team: Team; user: User },
+    contacts: T[] | Record<ContactId, T>,
+    change: (fn: ChangeFn<RootEncoded>) => void = NO_OP,
   ) {
-    super(items, change)
-
-    const extendedContacts = this.all().map(c => Contact.extendContact(c, { team, user }))
-
-    this.extended = new ExtendedContactCollection(extendedContacts, change)
+    super(contacts, change)
   }
-}
-
-export class ExtendedContactCollection extends Collection<"contacts", ExtendedContact> {
-  override readonly name = "contacts" as const
-
-  override readonly indexes = {
-    userName: { unique: true },
-  } as const
-
-  override readonly encode = ExtendedContact.encode
 }
 
 export class ProvidedContacts extends Context.Tag("ProvidedContacts")<

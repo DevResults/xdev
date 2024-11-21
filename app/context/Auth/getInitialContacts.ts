@@ -32,7 +32,6 @@ export const getInitialContacts = (user: UserWithSecrets, teamName: string): Con
       avatarUrl: "",
       firstName: user.userName,
       lastName: "",
-      documentId: "" as DocumentId,
       userName: user.userName,
     }),
   ]

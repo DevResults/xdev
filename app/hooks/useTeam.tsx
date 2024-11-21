@@ -20,7 +20,7 @@ export const useTeam = () => {
   })
 
   const [rootDoc] = useRootDocument()
-  const contacts = rootDoc.extendedContacts({ user, team })
+  const contacts = rootDoc!.extendedContacts({ user, team })
 
   // Identify our own extended contact
   const self = contacts[user.userId as ContactId]

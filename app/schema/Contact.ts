@@ -1,4 +1,4 @@
-import { type DocumentId } from "@automerge/automerge-repo"
+import { type ChangeFn } from "@automerge/automerge-repo"
 import { Schema as S } from "@effect/schema"
 import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
@@ -7,6 +7,7 @@ import { Context, Effect as E, pipe } from "effect"
 import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
+import type { RootEncoded } from "./Root"
 import { withDefaultId } from "./withDefault"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
@@ -39,11 +40,20 @@ export class Contact extends S.Class<Contact>("Contact")({
 
   static encode = S.encodeSync(Contact)
   static decode = S.decodeSync(Contact)
+
+  static extendContact = (c: Contact, { team, user }: { team: Team; user: User }) =>
+    pipe(
+      c,
+      extendContact,
+      E.provideService(ProvidedTeam, team),
+      E.provideService(ProvidedUser, user),
+      E.runSync,
+    )
 }
 
 export type EncodedContact = typeof Contact.Encoded
 
-// PROVIDER
+// COLLECTION
 
 export class ContactCollection extends Collection<"contacts", Contact> {
   override readonly name = "contacts" as const
@@ -53,6 +63,34 @@ export class ContactCollection extends Collection<"contacts", Contact> {
   } as const
 
   override readonly encode = Contact.encode
+
+  extended: ExtendedContactCollection
+
+  constructor(
+    /** the initial items to populate the collection with  */
+    items: Contact[] | Record<string, Contact>,
+
+    /** the automerge-repo change function returned by useDoc<Root> */
+    change: (fn: ChangeFn<RootEncoded>) => void,
+
+    { team, user }: { team: Team; user: User },
+  ) {
+    super(items, change)
+
+    const extendedContacts = this.all().map(c => Contact.extendContact(c, { team, user }))
+
+    this.extended = new ExtendedContactCollection(extendedContacts, change)
+  }
+}
+
+export class ExtendedContactCollection extends Collection<"contacts", ExtendedContact> {
+  override readonly name = "contacts" as const
+
+  override readonly indexes = {
+    userName: { unique: true },
+  } as const
+
+  override readonly encode = ExtendedContact.encode
 }
 
 export class ProvidedContacts extends Context.Tag("ProvidedContacts")<
@@ -100,3 +138,5 @@ export const extendContact = (contact: Contact) =>
 
 export class ProvidedTeam extends Context.Tag("ProvidedTeam")<ProvidedTeam, Team>() {}
 export class ProvidedUser extends Context.Tag("ProvidedUser")<ProvidedUser, User>() {}
+
+const NO_OP = () => {}

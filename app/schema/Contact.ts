@@ -7,6 +7,7 @@ import { Context, Effect as E, pipe } from "effect"
 import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
+import { withDefaultId } from "./withDefault"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
@@ -14,15 +15,12 @@ export type ContactId = typeof ContactId.Type
 /** A contact's record, including staff directory type information */
 export class Contact extends S.Class<Contact>("Contact")({
   /** For members, this is the lf/auth userId. Otherwise contains their username as a placeholder. */
-  id: ContactId,
+  id: withDefaultId(ContactId),
 
   userName: S.String,
   firstName: S.String,
   lastName: S.String,
   avatarUrl: S.String,
-
-  /** Reference to the Automerge document containing their staff contact info */
-  documentId: BrandedSchema<DocumentId>(),
 
   /** If invited, we store the id so that when they're admitted we can associate their lf/auth contact with their contact document */
   invitationId: S.optional(BrandedSchema<Base58>()),

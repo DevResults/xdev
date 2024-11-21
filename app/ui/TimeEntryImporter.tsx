@@ -9,9 +9,9 @@ import {
 } from "@ui/dialog"
 import { Effect as E, pipe } from "effect"
 import { useState } from "react"
-import { Clients, ClientsProvider, type Client } from "schema/Client"
-import { Contacts, ContactsProvider, type Contact } from "schema/Contact"
-import { Projects, ProjectsProvider, type Project } from "schema/Project"
+import { ProvidedClients, ClientsProvider, type Client } from "schema/Client"
+import { ProvidedContacts, ContactsProvider, type Contact } from "schema/Contact"
+import { ProvidedProjects, ProjectsProvider, type Project } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { csvToTimeEntries } from "../lib/csvToTimeEntries"
 
@@ -36,9 +36,9 @@ export const TimeEntryImporter = ({
     return pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(Clients, clientProvider),
-      E.provideService(Projects, projectProvider),
-      E.provideService(Contacts, contactProvider),
+      E.provideService(ProvidedClients, clientProvider),
+      E.provideService(ProvidedProjects, projectProvider),
+      E.provideService(ProvidedContacts, contactProvider),
       E.runSync,
     )
   }

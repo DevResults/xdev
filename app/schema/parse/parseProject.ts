@@ -10,11 +10,11 @@ import {
   zeroOrMore,
 } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { Projects } from "../Project"
+import { ProvidedProjects } from "../Project"
 
 export const parseProject = (input: string) =>
   E.gen(function* () {
-    const projects = yield* Projects
+    const projects = yield* ProvidedProjects
     const projectCodeRegex = buildRegExp(
       [
         startWord,

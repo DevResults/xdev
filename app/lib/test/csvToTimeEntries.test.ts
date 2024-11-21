@@ -3,9 +3,9 @@ import { contacts } from "data/contacts"
 import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { Clients, ClientsProvider } from "schema/Client"
-import { Contacts, ContactsProvider } from "schema/Contact"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { ProvidedClients, ClientsProvider } from "schema/Client"
+import { ProvidedContacts, ContactsProvider } from "schema/Contact"
+import { ProvidedProjects, ProjectsProvider } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
@@ -131,9 +131,9 @@ export const testCsvToTimeEntries = (csvData: string) => {
     pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(Contacts, TestContacts),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
+      E.provideService(ProvidedContacts, TestContacts),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
       E.runSync,
     )
 

@@ -2,7 +2,7 @@ import { Effect as E } from "effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
 import { buildRegExp, capture, oneOrMore } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { Clients } from "../Client"
+import { ProvidedClients } from "../Client"
 
 /**
  * Given a string of text, finds a client code (marked by the `@` character), and looks up the
@@ -24,7 +24,7 @@ import { Clients } from "../Client"
  */
 export const parseClient = (input: string) =>
   E.gen(function* () {
-    const clients = yield* Clients
+    const clients = yield* ProvidedClients
 
     const clientCodeRegex = buildRegExp(
       [

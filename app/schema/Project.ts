@@ -65,7 +65,10 @@ export class ProjectsProvider {
   }
 }
 
-export class Projects extends Context.Tag("Projects")<Projects, ProjectsProvider>() {}
+export class ProvidedProjects extends Context.Tag("Projects")<
+  ProvidedProjects,
+  ProjectsProvider
+>() {}
 
 // TRANSFORMATIONS
 
@@ -73,7 +76,7 @@ export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
   strict: true,
   decode: (id, _, ast) =>
     E.gen(function* () {
-      const projects = yield* Projects
+      const projects = yield* ProvidedProjects
       const result = yield* E.either(projects.getById(id))
 
       if (Either.isLeft(result)) {

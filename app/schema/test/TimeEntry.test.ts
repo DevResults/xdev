@@ -4,9 +4,9 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { Clients, ClientsProvider } from "schema/Client"
+import { ProvidedClients, ClientsProvider } from "schema/Client"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { ProvidedProjects, ProjectsProvider } from "schema/Project"
 import { describe, expect, it } from "vitest"
 import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 import type { ContactId } from "../Contact"
@@ -20,8 +20,8 @@ describe("TimeEntry", () => {
       input,
       input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
       parseTimeEntry,
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
       E.runSync,
     )
 
@@ -29,8 +29,8 @@ describe("TimeEntry", () => {
     pipe(
       decoded,
       S.encode(TimeEntry),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
       E.runSync,
     )
 
@@ -38,8 +38,8 @@ describe("TimeEntry", () => {
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
       E.runSync,
     )
 

@@ -4,8 +4,8 @@ import { contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { getSunday } from "lib/getSunday"
-import { Clients, ClientsProvider } from "schema/Client"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { ProvidedClients, ClientsProvider } from "schema/Client"
+import { ProvidedProjects, ProjectsProvider } from "schema/Project"
 import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { describe, expect, test } from "vitest"
@@ -131,8 +131,8 @@ describe("TimeEntryView", () => {
       pipe(
         d as TimeEntryInput,
         parseTimeEntry,
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
+        E.provideService(ProvidedProjects, TestProjects),
+        E.provideService(ProvidedClients, TestClients),
         E.runSync,
       ),
     )

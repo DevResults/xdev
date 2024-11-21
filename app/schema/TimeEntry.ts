@@ -1,10 +1,12 @@
 import { Schema as S } from "@effect/schema"
+import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
-import { type Client, ClientFromId, Clients, ClientsProvider } from "./Client"
+import { getSunday } from "lib/getSunday"
+import { type Client, ClientFromId, ProvidedClients, ClientsProvider } from "./Client"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectFromId, Projects, ProjectsProvider } from "./Project"
+import { type Project, ProjectFromId, ProvidedProjects, ProjectsProvider } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -35,8 +37,8 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(Projects, new ProjectsProvider(projects)),
-      E.provideService(Clients, new ClientsProvider(clients)),
+      E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
+      E.provideService(ProvidedClients, new ClientsProvider(clients)),
       E.runSync,
     )
 
@@ -47,10 +49,19 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
     pipe(
       decoded, //
       S.encode(TimeEntry),
-      E.provideService(Projects, new ProjectsProvider(projects)),
-      E.provideService(Clients, new ClientsProvider(clients)),
+      E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
+      E.provideService(ProvidedClients, new ClientsProvider(clients)),
       E.runSync,
     )
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded
+
+export class TimeEntryCollection extends Collection<TimeEntry> {
+  override readonly indexes = {
+    week: { unique: false, accessor: (d: TimeEntry) => getSunday(d.date).toString() },
+    userName: { unique: false },
+    project: { unique: false, accessor: (d: TimeEntry) => d.project.id as string },
+    client: { unique: false, accessor: (d: TimeEntry) => d.client?.id as string },
+  } as const
+}

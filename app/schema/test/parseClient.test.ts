@@ -1,7 +1,7 @@
 import { clients } from "data/clients"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { Clients, ClientsProvider } from "../Client"
+import { ProvidedClients, ClientsProvider } from "../Client"
 import { parseClient } from "../parse/parseClient"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
@@ -19,7 +19,7 @@ describe("parseClient", () => {
       pipe(
         input, //
         parseClient,
-        E.provideService(Clients, TestClients),
+        E.provideService(ProvidedClients, TestClients),
       ),
     validate(testCase, result) {
       if (result.client === undefined) {

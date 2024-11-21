@@ -1,10 +1,12 @@
 import { type DocumentId } from "@automerge/automerge-repo"
 import { Schema as S } from "@effect/schema"
 import type { Base58 } from "@localfirst/crypto"
+import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, pipe } from "effect"
 import { BaseError } from "./BaseError"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
+import type { ExtendedContact } from "./ExtendedContact"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
@@ -40,6 +42,31 @@ export class Contact extends S.Class<Contact>("Contact")({
 
 // PROVIDER
 
+export class ContactCollection extends Collection<ExtendedContact> {
+  override readonly indexes = {
+    userName: { unique: true },
+  } as const
+
+  override add(contact: ExtendedContact) {
+    super.add(contact)
+    const encoded = S.encodeSync(Contact)(contact)
+    this.change(doc => {
+      doc.contacts[encoded.id] = encoded
+    })
+    return contact
+  }
+
+  override update(contact: { id: ContactId } & Partial<ExtendedContact>) {
+    const udpatedContact = super.update(contact)
+    const encoded = S.encodeSync(Contact)(udpatedContact)
+    this.change(doc => {
+      doc.contacts[encoded.id] = encoded
+    })
+    return udpatedContact
+  }
+}
+
+// TODO: this should just be the collection
 /** Give this class a list of contacts and you can use it to look up contactIds  */
 export class ContactsProvider {
   private readonly index: Record<ContactId, Contact> = {}
@@ -63,7 +90,10 @@ export class ContactsProvider {
   }
 }
 
-export class Contacts extends Context.Tag("Contacts")<Contacts, ContactsProvider>() {}
+export class ProvidedContacts extends Context.Tag("ProvidedContacts")<
+  ProvidedContacts,
+  ContactsProvider
+>() {}
 
 // ERRORS
 

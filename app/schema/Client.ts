@@ -3,6 +3,7 @@ import { Context, Effect as E, Either, pipe } from "effect"
 import { Cuid } from "./Cuid"
 import { withDefaultId } from "./withDefault"
 import { BaseError } from "./BaseError"
+import { Collection } from "context/Database/Collection"
 
 // branded ID
 export const ClientId = pipe(Cuid, S.brand("ClientId"))
@@ -37,7 +38,10 @@ export class ClientsProvider {
   }
 }
 
-export class Clients extends Context.Tag("Clients")<Clients, ClientsProvider>() {}
+export class ProvidedClients extends Context.Tag("ProvidedClients")<
+  ProvidedClients,
+  ClientsProvider
+>() {}
 
 // TRANSFORMATIONS
 
@@ -45,7 +49,7 @@ export const ClientFromId = S.transformOrFail(ClientId, Client, {
   strict: true,
   decode: (id, _, ast) =>
     E.gen(function* () {
-      const clients = yield* Clients
+      const clients = yield* ProvidedClients
       const result = yield* E.either(clients.getById(id))
 
       if (Either.isLeft(result)) {
@@ -72,4 +76,10 @@ export class CodeNotFoundError extends BaseError("ClientProvider/CodeNotFound") 
   constructor(context: { input: string }) {
     super(`The client code "${context.input}" doesn't match a known client`, context)
   }
+}
+
+export class ClientCollection extends Collection<Client> {
+  override readonly indexes = {
+    code: { unique: true },
+  } as const
 }

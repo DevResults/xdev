@@ -8,6 +8,11 @@ export default function ImportDones() {
   const { add } = useDones()
   const navigate = useNavigate()
   return (
-    <DoneImporter defaultOpen={true} contacts={contacts} add={add} onClose={() => navigate("..")} />
+    <DoneImporter
+      defaultOpen={true}
+      contacts={Object.values(contacts)}
+      add={add}
+      onClose={() => navigate("..")}
+    />
   )
 }

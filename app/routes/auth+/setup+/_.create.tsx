@@ -10,7 +10,7 @@ import { getInitialContacts } from "context/Auth/getInitialContacts"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/Auth/storeRootDocumentIdOnTeam"
 import { useLocalState } from "hooks/useLocalState"
-import { type AppDataEncoded } from "schema/Root"
+import { type RootEncoded } from "schema/Root"
 import { TeamNameForm } from "ui/TeamNameForm"
 
 export default function CreateTeam() {
@@ -42,7 +42,7 @@ export default function CreateTeam() {
 
         // Initialize the root document
         const contacts = getInitialContacts(user, teamName)
-        const rootDoc: AppDataEncoded = {
+        const rootDoc: RootEncoded = {
           contacts: Object.fromEntries(contacts.map(contact => [contact.id, contact])),
           projects: {},
           clients: {},

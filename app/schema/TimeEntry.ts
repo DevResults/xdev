@@ -42,26 +42,30 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       E.runSync,
     )
 
-  static encode = (
-    decoded: TimeEntry,
-    { projects, clients }: { projects: Project[]; clients: Client[] },
-  ) =>
+  static encode = (decoded: TimeEntry) =>
     pipe(
       decoded, //
       S.encode(TimeEntry),
-      E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
-      E.provideService(ProvidedClients, new ClientsProvider(clients)),
+
+      // not sure why these are necessary - we only need these to decode
+      E.provideService(ProvidedProjects, new ProjectsProvider([])),
+      E.provideService(ProvidedClients, new ClientsProvider([])),
+
       E.runSync,
     )
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded
 
-export class TimeEntryCollection extends Collection<TimeEntry> {
+export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
+  override readonly name = "timeEntries" as const
+
   override readonly indexes = {
     week: { unique: false, accessor: (d: TimeEntry) => getSunday(d.date).toString() },
     userName: { unique: false },
     project: { unique: false, accessor: (d: TimeEntry) => d.project.id as string },
     client: { unique: false, accessor: (d: TimeEntry) => d.client?.id as string },
   } as const
+
+  override readonly encode = TimeEntry.encode
 }

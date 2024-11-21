@@ -1,11 +1,7 @@
-import { useDocuments } from "@automerge/automerge-repo-react-hooks"
 import { type Member } from "@localfirst/auth"
 import { useRootDocument } from "hooks/useRootDocument"
-import { by } from "lib/by"
 import { useState } from "react"
-import { type Contact } from "schema/Contact"
-import { ExtendedContact } from "schema/ExtendedContact"
-import { getInvitationStatus } from "../lib/getInvitationStatus"
+import { type ContactId } from "schema/Contact"
 import { useAuth } from "./useAuth"
 
 /**
@@ -23,21 +19,11 @@ export const useTeam = () => {
     setDevices(team.members(user.userId).devices)
   })
 
-  // Get the contact documents for the team, and join with membership information
   const [rootDoc] = useRootDocument()
-  const { contacts: contactIds = [] } = rootDoc ?? {}
-  const contactDocs = useDocuments<Contact>(contactIds)
-
-  const contacts = Object.values(contactDocs)
-    .map(c => extendContact(c))
-    .sort(by("lastName"))
-
-  // Build a map of contacts by userId
-  const contactMap = Object.fromEntries(contacts.map(c => [c.id, c]))
-  const getContact = (userId: string) => contactMap[userId]
+  const contacts = rootDoc.extendedContacts({ user, team })
 
   // Identify our own extended contact
-  const self = getContact(user.userId)
+  const self = contacts[user.userId as ContactId]
 
   return {
     // state
@@ -45,22 +31,5 @@ export const useTeam = () => {
     self,
     devices,
     contacts,
-
-    // functions
-    getContact,
-  }
-
-  function extendContact(contact: Contact): ExtendedContact {
-    const isMember = team.has(contact.id)
-    const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false
-    const isSelf = contact.id === user.userId
-    const invitationStatus = isMember ? undefined : getInvitationStatus(team, contact.invitationId)
-    return new ExtendedContact({
-      ...contact,
-      isSelf,
-      isAdmin,
-      invitationStatus,
-      isMember,
-    })
   }
 }

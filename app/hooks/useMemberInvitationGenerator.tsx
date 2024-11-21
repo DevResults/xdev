@@ -9,8 +9,7 @@ import type { Mutable } from "effect/Types"
 import { useTeam } from "hooks/useTeam"
 import { HOUR } from "lib/constants"
 import { useEffect, useState } from "react"
-import { type Contact } from "schema/Contact"
-import { type ExtendedContact } from "schema/ExtendedContact"
+import { type Contact, type ExtendedContact } from "schema/Contact"
 
 export function useMemberInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()

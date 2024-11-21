@@ -7,7 +7,7 @@ export default function TeamMembers() {
   return (
     <>
       <Members
-        contacts={contacts}
+        contacts={Object.values(contacts)}
         self={self}
         onPromote={() => {}}
         onDemote={() => {}}

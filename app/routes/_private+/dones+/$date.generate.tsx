@@ -10,7 +10,7 @@ export default function generateDones() {
   return (
     <DoneGenerator
       defaultOpen={true}
-      contacts={contacts}
+      contacts={Object.values(contacts)}
       add={add}
       destroyAll={destroyAll}
       onClose={() => navigate("..")}

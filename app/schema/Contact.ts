@@ -1,12 +1,12 @@
 import { type DocumentId } from "@automerge/automerge-repo"
 import { Schema as S } from "@effect/schema"
+import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
 import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, pipe } from "effect"
-import { BaseError } from "./BaseError"
+import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
-import type { ExtendedContact } from "./ExtendedContact"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
@@ -38,72 +38,67 @@ export class Contact extends S.Class<Contact>("Contact")({
   get initials() {
     return `${this.firstName[0]}${this.lastName[0]}`.toUpperCase()
   }
+
+  static encode = S.encodeSync(Contact)
+  static decode = S.decodeSync(Contact)
 }
+
+export type EncodedContact = typeof Contact.Encoded
 
 // PROVIDER
 
-export class ContactCollection extends Collection<ExtendedContact> {
+export class ContactCollection extends Collection<"contacts", Contact> {
+  override readonly name = "contacts" as const
+
   override readonly indexes = {
     userName: { unique: true },
   } as const
 
-  override add(contact: ExtendedContact) {
-    super.add(contact)
-    const encoded = S.encodeSync(Contact)(contact)
-    this.change(doc => {
-      doc.contacts[encoded.id] = encoded
-    })
-    return contact
-  }
-
-  override update(contact: { id: ContactId } & Partial<ExtendedContact>) {
-    const udpatedContact = super.update(contact)
-    const encoded = S.encodeSync(Contact)(udpatedContact)
-    this.change(doc => {
-      doc.contacts[encoded.id] = encoded
-    })
-    return udpatedContact
-  }
-}
-
-// TODO: this should just be the collection
-/** Give this class a list of contacts and you can use it to look up contactIds  */
-export class ContactsProvider {
-  private readonly index: Record<ContactId, Contact> = {}
-  private readonly indexByUserName: Record<string, Contact> = {}
-
-  constructor(private readonly contacts: Contact[]) {
-    this.index = Object.fromEntries(contacts.map(contact => [contact.id, contact])) // turn array into map by id
-    this.indexByUserName = Object.fromEntries(
-      contacts.map(contact => [contact.userName.toLowerCase(), contact]),
-    ) // turn array into map by id
-  }
-
-  getById = (contactId: ContactId) => {
-    const contact = this.index[contactId]
-    return contact ? E.succeed(contact) : E.fail(new ContactIdNotFoundError({ contactId }))
-  }
-
-  getByUserName = (userName: string) => {
-    const contact = this.indexByUserName[userName.toLowerCase()]
-    return contact ? E.succeed(contact) : E.fail(new UserNameNotFoundError({ userName }))
-  }
+  override readonly encode = Contact.encode
 }
 
 export class ProvidedContacts extends Context.Tag("ProvidedContacts")<
   ProvidedContacts,
-  ContactsProvider
+  ContactCollection
 >() {}
 
-// ERRORS
+/** A contact along with information regarding their team membership */
+export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedContact")({
+  /** True if this is the currently logged in contact's record */
+  isSelf: S.Boolean,
 
-export class ContactIdNotFoundError extends BaseError("ContactsProvider/ContactIdNotFound") {
-  constructor(context: { contactId: ContactId }) {
-    super(`The contact ID "${context.contactId}" doesn't match a known contact`, context)
-  }
+  /** True if this contact is a member of the team */
+  isMember: S.Boolean,
+
+  /** True if this contact is an admin of the team */
+  isAdmin: S.Boolean,
+
+  /** The status of this contact's invitation, if applicable */
+  invitationStatus: S.optional(S.Literal("NOT_INVITED", "PENDING", "REVOKED", "EXPIRED")),
+}) {
+  static encode = Contact.encode
+  /** takes an encoded contact and returns a decoded + extended contact */
+  static decode = (c: EncodedContact, { team, user }: { team: Team; user: User }) =>
+    pipe(
+      c,
+      Contact.decode,
+      extendContact,
+      E.provideService(ProvidedTeam, team),
+      E.provideService(ProvidedUser, user),
+      E.runSync,
+    )
 }
-export class UserNameNotFoundError extends BaseError("ContactsProvider/UserNameNotFound") {
-  constructor(context: { userName: string }) {
-    super(`The contact name "${context.userName}" doesn't match a known contact`, context)
-  }
-}
+
+export const extendContact = (contact: Contact) =>
+  E.gen(function* (_) {
+    const team = yield* ProvidedTeam
+    const user = yield* ProvidedUser
+    const isMember = team.has(contact.id)
+    const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false
+    const isSelf = contact.id === user.userId
+    const invitationStatus = isMember ? undefined : getInvitationStatus(team, contact.invitationId)
+    return new ExtendedContact({ ...contact, isSelf, isMember, isAdmin, invitationStatus })
+  })
+
+export class ProvidedTeam extends Context.Tag("ProvidedTeam")<ProvidedTeam, Team>() {}
+export class ProvidedUser extends Context.Tag("ProvidedUser")<ProvidedUser, User>() {}

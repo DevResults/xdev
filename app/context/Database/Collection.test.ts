@@ -1,63 +1,38 @@
 import { LocalDate } from "@js-joda/core"
-import { createId } from "@paralleldrive/cuid2"
-import { getSunday } from "lib/getSunday"
+import type { ContactId } from "schema/Contact"
+import { DoneEntriesCollection, DoneEntry } from "schema/DoneEntry"
 import { describe, expect, it } from "vitest"
-import {
-  Collection,
-  type AnyIndexName,
-  type NonUniqueIndexName,
-  type UniqueIndexName,
-} from "./Collection"
 
 describe("Collection", () => {
-  type DoneId = string & { readonly DoneId: unique symbol }
-  class Done {
-    id: DoneId
-    date: LocalDate
-    constructor(
-      public userName: string,
-      public content: string,
-      date: string,
-    ) {
-      this.id = createId() as DoneId
-      this.date = LocalDate.parse(date)
-    }
-  }
-
-  class DoneCollection extends Collection<Done> {
-    override readonly indexes = {
-      userName: {
-        unique: false,
-      },
-      week: {
-        unique: false,
-        accessor: ({ date }: Done) => getSunday(date).toString(),
-      },
-    } as const
-  }
-
   const setup = () => {
-    const dones: Done[] = [
+    const makeDone = (contactId: string, content: string, date: string) =>
+      new DoneEntry({
+        contactId: contactId as ContactId,
+        content,
+        date: LocalDate.parse(date),
+      })
+
+    const dones: DoneEntry[] = [
       // week of 2024-11-03
-      new Done("Alice", "abc", "2024-11-04"),
-      new Done("Alice", "def", "2024-11-04"),
-      new Done("Alice", "qrs", "2024-11-05"),
-      new Done("Alice", "xyz", "2024-11-06"),
-      new Done("Bob", "ddd", "2024-11-04"),
-      new Done("Bob", "eee", "2024-11-04"),
-      new Done("Bob", "cba", "2024-11-05"),
-      new Done("Bob", "fed", "2024-11-06"),
+      makeDone("Alice", "abc", "2024-11-04"),
+      makeDone("Alice", "def", "2024-11-04"),
+      makeDone("Alice", "qrs", "2024-11-05"),
+      makeDone("Alice", "xyz", "2024-11-06"),
+      makeDone("Bob", "ddd", "2024-11-04"),
+      makeDone("Bob", "eee", "2024-11-04"),
+      makeDone("Bob", "cba", "2024-11-05"),
+      makeDone("Bob", "fed", "2024-11-06"),
 
       // week of 2024-11-10
-      new Done("Alice", "aaa", "2024-11-12"),
-      new Done("Alice", "bbb", "2024-11-13"),
-      new Done("Alice", "ccc", "2024-11-13"),
-      new Done("Bob", "srq", "2024-11-12"),
-      new Done("Bob", "zyx", "2024-11-13"),
-      new Done("Bob", "fff", "2024-11-13"),
+      makeDone("Alice", "aaa", "2024-11-12"),
+      makeDone("Alice", "bbb", "2024-11-13"),
+      makeDone("Alice", "ccc", "2024-11-13"),
+      makeDone("Bob", "srq", "2024-11-12"),
+      makeDone("Bob", "zyx", "2024-11-13"),
+      makeDone("Bob", "fff", "2024-11-13"),
     ]
 
-    const collection = new DoneCollection(dones)
+    const collection = new DoneEntriesCollection(dones, () => {})
     return { dones, collection }
   }
 
@@ -83,7 +58,7 @@ describe("Collection", () => {
 
     it("finds an item by a non-unique indexed property", () => {
       const { collection } = setup()
-      const items = collection.findBy("userName", "Alice")
+      const items = collection.findBy("contactId", "Alice")
       expect(items).toHaveLength(7)
     })
 
@@ -91,51 +66,6 @@ describe("Collection", () => {
       const { collection } = setup()
       const items = collection.findBy("week", "2024-11-03")
       expect(items).toHaveLength(8)
-    })
-  })
-
-  describe("types", () => {
-    it("UniqueIndexName and NonUniqueIndexName types", () => {
-      type Something = {
-        id: string
-        email: string
-        status: string
-        category: string
-      }
-
-      class SomeCollection extends Collection<Something> {
-        override readonly indexes = {
-          email: {
-            unique: true,
-            accessor: (item: Something) => item.email,
-          },
-          status: { unique: false },
-          category: { unique: false },
-        } as const
-      }
-
-      type UniqueName = UniqueIndexName<SomeCollection>
-      type NonUniqueName = NonUniqueIndexName<SomeCollection>
-      type AnyName = AnyIndexName<SomeCollection>
-
-      // @ts-expect-error ❌ not a valid index name
-      const _anyErr: AnyName = "pizza"
-
-      // @ts-expect-error ❌ not a unique index name
-      const _uniqueErr: UniqueName = "status"
-
-      // @ts-expect-error ❌ not a non-unique index name
-      const _nonUniqueErr: NonUniqueName = "email"
-
-      // ✅
-      const _any1: AnyName = "email"
-      const _any2: AnyName = "status"
-      const _any3: AnyName = "category"
-
-      const _unique: UniqueName = "email"
-
-      const _nonUnique1: NonUniqueName = "status"
-      const _nonUnique2: NonUniqueName = "category"
     })
   })
 })

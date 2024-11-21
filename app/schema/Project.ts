@@ -1,9 +1,9 @@
 import { ParseResult, Schema as S } from "@effect/schema"
+import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, Either, pipe } from "effect"
+import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
-import { BaseError } from "./BaseError"
-import { Collection } from "context/Database/Collection"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
@@ -113,8 +113,12 @@ export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCod
   }
 }
 
-export class ProjectCollection extends Collection<Project> {
+export class ProjectCollection extends Collection<"projects", Project> {
+  override readonly name = "projects" as const
+
   override readonly indexes = {
     code: { unique: true },
   } as const
+
+  override readonly encode = Project.encode
 }

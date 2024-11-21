@@ -13,7 +13,10 @@ export class Client extends S.Class<Client>("Client")({
   id: withDefaultId(ClientId),
   code: S.String,
   description: S.optional(S.String),
-}) {}
+}) {
+  static decode = S.decodeSync(Client)
+  static encode = S.encodeSync(Client)
+}
 
 export type ClientEncoded = typeof Client.Encoded
 
@@ -78,8 +81,12 @@ export class CodeNotFoundError extends BaseError("ClientProvider/CodeNotFound") 
   }
 }
 
-export class ClientCollection extends Collection<Client> {
+export class ClientCollection extends Collection<"clients", Client> {
+  override readonly name = "clients" as const
+
   override readonly indexes = {
     code: { unique: true },
   } as const
+
+  override readonly encode = Client.encode
 }

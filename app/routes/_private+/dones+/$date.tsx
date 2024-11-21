@@ -28,7 +28,7 @@ export default function Dones() {
         </div>
         <TeamDones
           dones={forDateRange(start, end)}
-          contacts={contacts}
+          contacts={Object.values(contacts)}
           self={self}
           updateLikes={(id, likes) => update({ id, likes })}
         />

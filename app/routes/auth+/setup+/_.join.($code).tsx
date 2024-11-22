@@ -51,11 +51,10 @@ export default function JoinTeam() {
 
     auth.on("remoteError", error => {
       setError(error.message)
-      // throw new Error(error.message)
     })
+
     auth.on("localError", error => {
       setError(error.message)
-      // throw new Error(error.message)
     })
 
     const { team } = await withTimeout(eventPromise(auth, "joined"), {
@@ -71,27 +70,28 @@ export default function JoinTeam() {
     // to derive it again.
     const invitationId = Auth.invitation.deriveId(invitationSeed)
 
-    // Now we need the contact document that's linked to our invitation. We can't use `useTeam`
+    // Now we need our contact record, which is linked to our invitation. We can't use `useTeam`
     // here because it relies on auth context already existing. But we do have the repo, and we can
     // get the root document ID from the team, and get the list of contacts from there.
     const rootDocumentId = getRootDocumentIdFromTeam(team)
     const rootDoc = await load<Root>(repo, rootDocumentId)
     const rootDocHandle = repo.find<Root>(rootDocumentId)
 
+    // Find the contact that has our invitation ID - that's us
     const ourContact = Object.values(rootDoc.contacts).find(c => c.invitationId === invitationId)
     if (!ourContact)
       throw new Error(`Didn't find a contact containing our invitation ID ${invitationId}`)
 
-    // Update the contact with our new user ID
-
+    // Create a contact with our new id, and delete the old contact
     const oldId = ourContact.id
     const newId = user.userId as ContactId
-    rootDocHandle.update(s => {
-      s.contacts[newId] = new Contact({ ...ourContact, id: newId })
+    const updatedContact = new Contact({ ...ourContact, id: newId })
+    rootDocHandle.change(s => {
+      s.contacts[newId] = updatedContact
       delete s.contacts[oldId]
-      return s
     })
 
+    // Save our user info etc. to local storage
     update({ user, device, rootDocumentId, shareId })
 
     navigate("/")

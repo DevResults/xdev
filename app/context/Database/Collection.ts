@@ -1,8 +1,9 @@
 import type { ChangeFn } from "@automerge/automerge"
 import type { Mutable } from "effect/Types"
+import { NO_OP } from "lib/constants"
 import type { Root, RootEncoded } from "schema/Root"
 import { NonUniqueIndex } from "./NonUniqueIndex"
-import type { IdOf, StringKeyOf } from "./types"
+import type { Accessor, IdOf, StringKeyOf } from "./types"
 import { UniqueIndex } from "./UniqueIndex"
 
 type ItemOf<K extends keyof RootEncoded> = {
@@ -13,7 +14,36 @@ type EncodedItemOf<K extends keyof RootEncoded> = {
   id: string
 } & RootEncoded[K][keyof RootEncoded[K]]
 
-/** A collection of items, indexed by id and optionally by other fields. */
+/**
+ * A collection of items, indexed by id and optionally by other fields.
+ *
+ * Implementations of this class must specify
+ * - a name that corresponds to a property on the root document, for example "contacts" or
+ *   "doneEntries"
+ * - how the collection should be indexed
+ * - how items should be encoded for persistence
+ *
+ * (A unique index will automatically be created on the `id` field.)
+ *
+ *  * @example
+ * ```ts
+ * export class ContactCollection<T extends Contact | ExtendedContact = Contact | ExtendedContact> //
+ *   extends Collection<"contacts", T>
+ * {
+ *   override readonly name = "contacts" as const
+ *
+ *   override readonly indexes = {
+ *     userName: { unique: true },
+ *   } as const
+ *
+ *   override readonly encode = Contact.encode
+ * }
+ *```
+ *
+ * NOTE: The `as const` assertion for the index spec is very important; without it you'll get type
+ * errors when calling `findBy` with an index name.
+ *
+ */
 export abstract class Collection<
   Name extends keyof Root & keyof RootEncoded = keyof Root & keyof RootEncoded,
   Item extends ItemOf<Name> = ItemOf<Name>,
@@ -27,47 +57,46 @@ export abstract class Collection<
   nonUniqueIndexes: Record<string, NonUniqueIndex<Item>> = {}
 
   /**
-   * Implementations of this class must specify how it should be indexed.
-   * A unique index will automatically be created on the `id` field.
-   *
-   * @example
-   * ```ts
-   * class ContactsCollection extends Collection<Contact> {
-   *  readonly indexes = [
-   *   { field: "userName" },
-   *   { name: "email", accessor: item => `${item.userName}@devresults.com` },
-   *   { name: "yearHired", accessor: item => item.hireDate.getFullYear().toString(), nonUnique: true },
-   * ] as const
-   *```
-   *
-   * NOTE: The `as const` assertion is very important; without it you'll get type errors when
-   * calling `findBy` with an index name.
+   * Name of the collection. Must match a property on the root document, for example "contacts" or
+   * "doneEntries". Must be provided by the subclass.
+   */
+
+  // MUST OVERRIDE
+
+  abstract readonly name: Name
+  /**
+   * Indexes to create on the collection. Must be provided by the subclass.
    */
   abstract readonly indexes: IndexSpecs<Item>
 
   /**
-   * Implementations of this class must specify a name that corresponds to a property on the root
-   * document, for example "contacts" or "doneEntries".
+   * A function for encoding this collection's items for persistence. Must be provided by the
+   * subclass.
    */
-  abstract readonly name: Name
-
   abstract readonly encode: (item: Item) => ItemEncoded
 
   constructor(
-    /** the initial items to populate the collection with  */
+    /** The initial items to populate the collection with  */
     items: Item[] | Record<string, Item>,
 
-    /** the automerge-repo change function returned by useDoc<Root> */
+    /** The automerge-repo change function returned by useDoc<Root>. (This can be omitted for purely
+     * in-memory usage, for example in testing.) */
     private readonly change: (fn: ChangeFn<RootEncoded>) => void = NO_OP,
   ) {
     // Build the primary index, on `id`
     this.index = new UniqueIndex(items, "id")
   }
 
+  /**
+   * Returns all items in the collection.
+   */
   all() {
     return this.index.all()
   }
 
+  /**
+   * Finds an item by its ID.
+   */
   find(id: string) {
     return this.index.find(id)
   }
@@ -151,12 +180,15 @@ export abstract class Collection<
     ]
   }
 
+  /**
+   * Returns an index by name, creating it if it doesn't exist.
+   */
   private getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
     const indexSpec = this.indexes[name]
     const key = indexSpec.accessor ?? (name as string as StringKeyOf<Item>)
     const indexes = indexSpec.unique ? this.uniqueIndexes : this.nonUniqueIndexes
-    // create the index on demand
     if (!(name in indexes)) {
+      // create the index on demand
       const index =
         indexSpec.unique ?
           new UniqueIndex(this.all(), key) //
@@ -168,8 +200,10 @@ export abstract class Collection<
   }
 }
 
-export type Accessor<Item> = (item: Item) => string
-
+/**
+ * This helper gives us type safety when using indexes: for example `contactCollection.findBy("pizza", "asdf") will
+ * be thrown as a type error since "pizza" is not a valid index name.
+ */
 export type IndexSpecs<Item> = {
   [K in string]: {
     unique: boolean
@@ -186,5 +220,3 @@ export type IndexName<C extends Collection<any, any>, IsUnique extends boolean> 
 export type AnyIndexName<C extends Collection<any, any>> = IndexName<C, boolean>
 export type UniqueIndexName<C extends Collection<any, any>> = IndexName<C, true>
 export type NonUniqueIndexName<C extends Collection<any, any>> = IndexName<C, false>
-
-const NO_OP = () => {}

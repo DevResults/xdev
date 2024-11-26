@@ -5,3 +5,8 @@ export type StringKeyOf<Item> = {
 
 /** Extracts the type of the id field from an item type */
 export type IdOf<Item> = Item extends { id: string } ? Item["id"] : never
+
+/**
+ * A function that takes an item and returns a string value. Used to create indexes on collections.
+ */
+export type Accessor<Item> = (item: Item) => string

@@ -1,4 +1,3 @@
-import type { ChangeFn } from "@automerge/automerge"
 import { Schema as S } from "@effect/schema"
 import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
@@ -7,7 +6,6 @@ import { Context, Effect as E, pipe } from "effect"
 import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
-import type { RootEncoded } from "./Root"
 import { withDefaultId } from "./withDefault"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
@@ -65,13 +63,6 @@ export class ContactCollection<T extends Contact | ExtendedContact = Contact | E
   } as const
 
   override readonly encode = Contact.encode
-
-  constructor(
-    contacts: T[] | Record<ContactId, T>,
-    change: (fn: ChangeFn<RootEncoded>) => void = NO_OP,
-  ) {
-    super(contacts, change)
-  }
 }
 
 export class ProvidedContacts extends Context.Tag("ProvidedContacts")<
@@ -119,5 +110,3 @@ export const extendContact = (contact: Contact) =>
 
 export class ProvidedTeam extends Context.Tag("ProvidedTeam")<ProvidedTeam, Team>() {}
 export class ProvidedUser extends Context.Tag("ProvidedUser")<ProvidedUser, User>() {}
-
-const NO_OP = () => {}

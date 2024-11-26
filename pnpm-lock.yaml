@@ -18,22 +18,22 @@ importers:
         version: 2.1.10
       '@automerge/automerge-repo':
         specifier: ^1.1.12
-        version: 1.1.12(@types/node@20.11.27)(typescript@5.5.4)
+        version: 1.1.12(@types/node@20.11.27)(typescript@5.6.3)
       '@automerge/automerge-repo-network-broadcastchannel':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+        version: 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       '@automerge/automerge-repo-network-websocket':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+        version: 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       '@automerge/automerge-repo-react-hooks':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@20.11.27)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)
+        version: 1.1.2(@types/node@20.11.27)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)
       '@automerge/automerge-repo-storage-indexeddb':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+        version: 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       '@automerge/automerge-repo-storage-nodefs':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+        version: 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       '@effect/schema':
         specifier: ^0.69.1
         version: 0.69.1(effect@3.5.7)
@@ -69,10 +69,10 @@ importers:
         version: 6.0.0-alpha.6
       '@localfirst/auth-provider-automerge-repo':
         specifier: 6.0.0-alpha.6
-        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.5.4)
+        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.6.3)
       '@localfirst/auth-syncserver':
         specifier: 6.0.0-alpha.6
-        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.5.4)
+        version: 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.6.3)
       '@localfirst/crypto':
         specifier: 6.0.0-alpha.6
         version: 6.0.0-alpha.6
@@ -96,19 +96,19 @@ importers:
         version: 1.0.2(@types/react@18.2.66)(react@18.2.0)
       '@remix-run/node':
         specifier: ^2.8.1
-        version: 2.8.1(typescript@5.5.4)
+        version: 2.8.1(typescript@5.6.3)
       '@remix-run/react':
         specifier: ^2.8.1
-        version: 2.8.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)
+        version: 2.8.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)
       '@storybook/manager-api':
         specifier: ^8.0.8
         version: 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@svgr/core':
         specifier: ^8.1.0
-        version: 8.1.0(typescript@5.5.4)
+        version: 8.1.0(typescript@5.6.3)
       '@svgr/plugin-jsx':
         specifier: ^8.1.0
-        version: 8.1.0(@svgr/core@8.1.0(typescript@5.5.4))
+        version: 8.1.0(@svgr/core@8.1.0(typescript@5.6.3))
       '@uidotdev/usehooks':
         specifier: ^2.4.1
         version: 2.4.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -153,19 +153,22 @@ importers:
         version: 8.5.3(@types/react@18.2.66)(react@18.2.0)
       remix-flat-routes:
         specifier: ^0.6.4
-        version: 0.6.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))
+        version: 0.6.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))
       tailwind-merge:
         specifier: ^2.2.1
         version: 2.2.1
       tailwindcss-animate:
         specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4)))
+        version: 1.0.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3)))
+      ts-regex-builder:
+        specifier: ^1.8.2
+        version: 1.8.2
       ua-parser-js:
         specifier: ^1.0.37
         version: 1.0.37
       unplugin-icons:
         specifier: ^0.18.5
-        version: 0.18.5(@svgr/core@8.1.0(typescript@5.5.4))
+        version: 0.18.5(@svgr/core@8.1.0(typescript@5.6.3))
       usehooks-ts:
         specifier: ^3.1.0
         version: 3.1.0(react@18.2.0)
@@ -193,7 +196,7 @@ importers:
         version: 0.2.3(esbuild@0.20.1)
       '@remix-run/dev':
         specifier: ^2.8.1
-        version: 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+        version: 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       '@storybook/addon-essentials':
         specifier: ^8.0.8
         version: 8.0.8(@types/react@18.2.66)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -208,16 +211,16 @@ importers:
         version: 8.0.8(@types/react@18.2.66)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@storybook/react':
         specifier: ^8.0.8
-        version: 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)
+        version: 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)
       '@storybook/react-vite':
         specifier: ^8.0.8
-        version: 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.22.4)(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+        version: 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.22.4)(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       '@storybook/test':
         specifier: ^8.0.8
         version: 8.0.8(vitest@1.5.0(@types/node@20.11.27)(terser@5.33.0))
       '@tailwindcss/forms':
         specifier: ^0.5.7
-        version: 0.5.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4)))
+        version: 0.5.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3)))
       '@types/debug':
         specifier: ^4.1.12
         version: 4.1.12
@@ -262,10 +265,10 @@ importers:
         version: 4.6.2(eslint@8.57.0)
       eslint-plugin-storybook:
         specifier: ^0.8.0
-        version: 0.8.0(eslint@8.57.0)(typescript@5.5.4)
+        version: 0.8.0(eslint@8.57.0)(typescript@5.6.3)
       eslint-plugin-unused-imports:
         specifier: ^3.2.0
-        version: 3.2.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)
+        version: 3.2.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)
       npm-run-all:
         specifier: ^4.1.5
         version: 4.1.5
@@ -286,13 +289,13 @@ importers:
         version: 3.0.0(@storybook/blocks@8.0.8(@types/react@18.2.66)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(@storybook/channels@8.0.8)(@storybook/components@8.0.8(@types/react@18.2.66)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(@storybook/core-events@8.0.8)(@storybook/manager-api@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(@storybook/preview-api@8.0.8)(@storybook/theming@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react-router-dom@6.22.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
       tailwindcss:
         specifier: ^3.4.3
-        version: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))
+        version: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))
       ts-node:
         specifier: ^10.9.2
-        version: 10.9.2(@types/node@20.11.27)(typescript@5.5.4)
+        version: 10.9.2(@types/node@20.11.27)(typescript@5.6.3)
       typescript:
-        specifier: ^5.5.4
-        version: 5.5.4
+        specifier: ^5.6.3
+        version: 5.6.3
       unplugin-auto-import:
         specifier: ^0.17.5
         version: 0.17.5(rollup@4.22.4)
@@ -307,7 +310,7 @@ importers:
         version: 3.3.0(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       vite-tsconfig-paths:
         specifier: ^4.3.2
-        version: 4.3.2(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+        version: 4.3.2(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       vitest:
         specifier: ^1.5.0
         version: 1.5.0(@types/node@20.11.27)(terser@5.33.0)
@@ -7222,6 +7225,10 @@ packages:
       '@swc/wasm':
         optional: true
 
+  ts-regex-builder@1.8.2:
+    resolution: {integrity: sha512-Y8HovHFheDKm/jgLIWSO8o81xA/I9O5AGc3/vNG1sVSskatOifr3SQzAsatBXGLjL3nYhQif1MpwQRS5GF8ADg==}
+    engines: {node: '>= 18.0.0'}
+
   tsconfck@3.0.3:
     resolution: {integrity: sha512-4t0noZX9t6GcPTfBAbIbbIU4pfpCwh0ueq3S4O/5qXI1VwK1outmxhe9dOiEWqMz3MW2LKgDTpqWV+37IWuVbA==}
     engines: {node: ^18 || >=20}
@@ -7307,8 +7314,8 @@ packages:
     resolution: {integrity: sha512-/OxDN6OtAk5KBpGb28T+HZc2M+ADtvRxXrKKbUwtsLgdoxgX13hyy7ek6bFRl5+aBs2yZzB0c4CnQfAtVypW/g==}
     engines: {node: '>= 0.4'}
 
-  typescript@5.5.4:
-    resolution: {integrity: sha512-Mtq29sKDAEYP7aljRgtPOpTvOfbwRWlS6dPRzwjdE+C0R4brX/GUyhHSecbHMFLNBLcJIPt9nl9yG5TZ1weH+Q==}
+  typescript@5.6.3:
+    resolution: {integrity: sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -7911,9 +7918,9 @@ snapshots:
       jsonpointer: 5.0.1
       leven: 3.1.0
 
-  '@automerge/automerge-repo-network-broadcastchannel@1.1.2(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo-network-broadcastchannel@1.1.2(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
     transitivePeerDependencies:
       - '@swc/core'
       - '@swc/wasm'
@@ -7921,9 +7928,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@automerge/automerge-repo-network-websocket@1.1.2(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo-network-websocket@1.1.2(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       cbor-x: 1.5.8
       debug: 4.3.4
       eventemitter3: 5.0.1
@@ -7938,10 +7945,10 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@automerge/automerge-repo-react-hooks@1.1.2(@types/node@20.11.27)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)':
+  '@automerge/automerge-repo-react-hooks@1.1.2(@types/node@20.11.27)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)':
     dependencies:
       '@automerge/automerge': 2.1.10
-      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       eventemitter3: 5.0.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
@@ -7953,9 +7960,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@automerge/automerge-repo-storage-indexeddb@1.1.2(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo-storage-indexeddb@1.1.2(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
     transitivePeerDependencies:
       - '@swc/core'
       - '@swc/wasm'
@@ -7963,9 +7970,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@automerge/automerge-repo-storage-nodefs@1.1.2(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo-storage-nodefs@1.1.2(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       rimraf: 5.0.5
     transitivePeerDependencies:
       - '@swc/core'
@@ -7974,7 +7981,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@automerge/automerge-repo@1.1.12(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo@1.1.12(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
       '@automerge/automerge': 2.2.2
       bs58check: 3.0.1
@@ -7983,7 +7990,7 @@ snapshots:
       eventemitter3: 5.0.1
       fast-sha256: 1.3.0
       tiny-typed-emitter: 2.1.0
-      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.5.4)
+      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.6.3)
       uuid: 9.0.1
       xstate: 5.13.0
     transitivePeerDependencies:
@@ -7993,7 +8000,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@automerge/automerge-repo@1.1.2(@types/node@20.11.27)(typescript@5.5.4)':
+  '@automerge/automerge-repo@1.1.2(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
       '@automerge/automerge': 2.1.10
       bs58check: 3.0.1
@@ -8002,7 +8009,7 @@ snapshots:
       eventemitter3: 5.0.1
       fast-sha256: 1.3.0
       tiny-typed-emitter: 2.1.0
-      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.5.4)
+      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.6.3)
       uuid: 9.0.1
       xstate: 4.38.3
     transitivePeerDependencies:
@@ -9823,15 +9830,15 @@ snapshots:
     dependencies:
       '@sinclair/typebox': 0.27.8
 
-  '@joshwooding/vite-plugin-react-docgen-typescript@0.3.0(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
+  '@joshwooding/vite-plugin-react-docgen-typescript@0.3.0(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
     dependencies:
       glob: 7.2.3
       glob-promise: 4.2.2(glob@7.2.3)
       magic-string: 0.27.0
-      react-docgen-typescript: 2.2.2(typescript@5.5.4)
+      react-docgen-typescript: 2.2.2(typescript@5.6.3)
       vite: 5.1.4(@types/node@20.11.27)(terser@5.33.0)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   '@jridgewell/gen-mapping@0.3.5':
     dependencies:
@@ -9873,9 +9880,9 @@ snapshots:
 
   '@jspm/core@2.0.1': {}
 
-  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.5.4)':
+  '@localfirst/auth-provider-automerge-repo@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.6.3)
       '@herbcaudill/eventemitter42': 0.3.1
       '@localfirst/auth': 6.0.0-alpha.6
       '@localfirst/crypto': 6.0.0-alpha.6
@@ -9888,13 +9895,13 @@ snapshots:
       - supports-color
       - typescript
 
-  '@localfirst/auth-syncserver@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.5.4)':
+  '@localfirst/auth-syncserver@6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.6.3)':
     dependencies:
-      '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.5.4)
-      '@automerge/automerge-repo-network-websocket': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
-      '@automerge/automerge-repo-storage-nodefs': 1.1.2(@types/node@20.11.27)(typescript@5.5.4)
+      '@automerge/automerge-repo': 1.1.12(@types/node@20.11.27)(typescript@5.6.3)
+      '@automerge/automerge-repo-network-websocket': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
+      '@automerge/automerge-repo-storage-nodefs': 1.1.2(@types/node@20.11.27)(typescript@5.6.3)
       '@localfirst/auth': 6.0.0-alpha.6
-      '@localfirst/auth-provider-automerge-repo': 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.5.4)
+      '@localfirst/auth-provider-automerge-repo': 6.0.0-alpha.6(@types/node@20.11.27)(typescript@5.6.3)
       '@localfirst/shared': 6.0.0-alpha.6
       body-parser: 1.20.2
       chalk: 5.3.0
@@ -10282,7 +10289,7 @@ snapshots:
     dependencies:
       react: 18.2.0
 
-  '@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
+  '@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
     dependencies:
       '@babel/core': 7.24.0
       '@babel/generator': 7.23.6
@@ -10294,9 +10301,9 @@ snapshots:
       '@babel/types': 7.24.0
       '@mdx-js/mdx': 2.3.0
       '@npmcli/package-json': 4.0.1
-      '@remix-run/node': 2.8.1(typescript@5.5.4)
+      '@remix-run/node': 2.8.1(typescript@5.6.3)
       '@remix-run/router': 1.15.3-pre.0
-      '@remix-run/server-runtime': 2.8.1(typescript@5.5.4)
+      '@remix-run/server-runtime': 2.8.1(typescript@5.6.3)
       '@types/mdx': 2.0.11
       '@vanilla-extract/integration': 6.5.0(@types/node@20.11.27)(terser@5.33.0)
       arg: 5.0.2
@@ -10325,7 +10332,7 @@ snapshots:
       pidtree: 0.6.0
       postcss: 8.4.35
       postcss-discard-duplicates: 5.1.0(postcss@8.4.35)
-      postcss-load-config: 4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))
+      postcss-load-config: 4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))
       postcss-modules: 6.0.0(postcss@8.4.35)
       prettier: 2.8.8
       pretty-ms: 7.0.1
@@ -10338,7 +10345,7 @@ snapshots:
       tsconfig-paths: 4.2.0
       ws: 7.5.9
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
       vite: 5.1.4(@types/node@20.11.27)(terser@5.33.0)
     transitivePeerDependencies:
       - '@types/node'
@@ -10354,9 +10361,9 @@ snapshots:
       - ts-node
       - utf-8-validate
 
-  '@remix-run/node@2.8.1(typescript@5.5.4)':
+  '@remix-run/node@2.8.1(typescript@5.6.3)':
     dependencies:
-      '@remix-run/server-runtime': 2.8.1(typescript@5.5.4)
+      '@remix-run/server-runtime': 2.8.1(typescript@5.6.3)
       '@remix-run/web-fetch': 4.4.2
       '@remix-run/web-file': 3.1.0
       '@remix-run/web-stream': 1.1.0
@@ -10365,24 +10372,24 @@ snapshots:
       source-map-support: 0.5.21
       stream-slice: 0.1.2
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
-  '@remix-run/react@2.8.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)':
+  '@remix-run/react@2.8.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)':
     dependencies:
       '@remix-run/router': 1.15.3
-      '@remix-run/server-runtime': 2.8.1(typescript@5.5.4)
+      '@remix-run/server-runtime': 2.8.1(typescript@5.6.3)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
       react-router: 6.22.3(react@18.2.0)
       react-router-dom: 6.22.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   '@remix-run/router@1.15.3': {}
 
   '@remix-run/router@1.15.3-pre.0': {}
 
-  '@remix-run/server-runtime@2.8.1(typescript@5.5.4)':
+  '@remix-run/server-runtime@2.8.1(typescript@5.6.3)':
     dependencies:
       '@remix-run/router': 1.15.3
       '@types/cookie': 0.6.0
@@ -10391,11 +10398,11 @@ snapshots:
       set-cookie-parser: 2.6.0
       source-map: 0.7.4
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
-  '@remix-run/v1-route-convention@0.1.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))':
+  '@remix-run/v1-route-convention@0.1.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))':
     dependencies:
-      '@remix-run/dev': 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+      '@remix-run/dev': 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       minimatch: 7.4.6
 
   '@remix-run/web-blob@3.1.0':
@@ -10732,7 +10739,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@storybook/builder-vite@8.0.8(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
+  '@storybook/builder-vite@8.0.8(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
     dependencies:
       '@storybook/channels': 8.0.8
       '@storybook/client-logger': 8.0.8
@@ -10753,7 +10760,7 @@ snapshots:
       ts-dedent: 2.2.0
       vite: 5.1.4(@types/node@20.11.27)(terser@5.33.0)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -11054,13 +11061,13 @@ snapshots:
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
 
-  '@storybook/react-vite@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.22.4)(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
+  '@storybook/react-vite@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.22.4)(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))':
     dependencies:
-      '@joshwooding/vite-plugin-react-docgen-typescript': 0.3.0(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+      '@joshwooding/vite-plugin-react-docgen-typescript': 0.3.0(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       '@rollup/pluginutils': 5.1.0(rollup@4.22.4)
-      '@storybook/builder-vite': 8.0.8(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+      '@storybook/builder-vite': 8.0.8(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
       '@storybook/node-logger': 8.0.8
-      '@storybook/react': 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)
+      '@storybook/react': 8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)
       find-up: 5.0.0
       magic-string: 0.30.8
       react: 18.2.0
@@ -11077,7 +11084,7 @@ snapshots:
       - typescript
       - vite-plugin-glimmerx
 
-  '@storybook/react@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.5.4)':
+  '@storybook/react@8.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.6.3)':
     dependencies:
       '@storybook/client-logger': 8.0.8
       '@storybook/docs-tools': 8.0.8
@@ -11103,7 +11110,7 @@ snapshots:
       type-fest: 2.19.0
       util-deprecate: 1.0.2
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -11215,12 +11222,12 @@ snapshots:
       '@svgr/babel-plugin-transform-react-native-svg': 8.1.0(@babel/core@7.24.0)
       '@svgr/babel-plugin-transform-svg-component': 8.0.0(@babel/core@7.24.0)
 
-  '@svgr/core@8.1.0(typescript@5.5.4)':
+  '@svgr/core@8.1.0(typescript@5.6.3)':
     dependencies:
       '@babel/core': 7.24.0
       '@svgr/babel-preset': 8.1.0(@babel/core@7.24.0)
       camelcase: 6.3.0
-      cosmiconfig: 8.3.6(typescript@5.5.4)
+      cosmiconfig: 8.3.6(typescript@5.6.3)
       snake-case: 3.0.4
     transitivePeerDependencies:
       - supports-color
@@ -11231,11 +11238,11 @@ snapshots:
       '@babel/types': 7.24.0
       entities: 4.5.0
 
-  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(typescript@5.5.4))':
+  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(typescript@5.6.3))':
     dependencies:
       '@babel/core': 7.24.0
       '@svgr/babel-preset': 8.1.0(@babel/core@7.24.0)
-      '@svgr/core': 8.1.0(typescript@5.5.4)
+      '@svgr/core': 8.1.0(typescript@5.6.3)
       '@svgr/hast-util-to-babel-ast': 8.0.0
       svg-parser: 2.0.4
     transitivePeerDependencies:
@@ -11245,10 +11252,10 @@ snapshots:
     dependencies:
       tslib: 2.6.2
 
-  '@tailwindcss/forms@0.5.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4)))':
+  '@tailwindcss/forms@0.5.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3)))':
     dependencies:
       mini-svg-data-uri: 1.4.4
-      tailwindcss: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))
+      tailwindcss: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))
 
   '@tanstack/react-virtual@3.5.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
@@ -11501,13 +11508,13 @@ snapshots:
 
   '@types/uuid@9.0.8': {}
 
-  '@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4)':
+  '@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3)':
     dependencies:
       '@eslint-community/regexpp': 4.10.0
-      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       '@typescript-eslint/scope-manager': 7.8.0
-      '@typescript-eslint/type-utils': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
-      '@typescript-eslint/utils': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/type-utils': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
+      '@typescript-eslint/utils': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       '@typescript-eslint/visitor-keys': 7.8.0
       debug: 4.3.4
       eslint: 8.57.0
@@ -11515,22 +11522,22 @@ snapshots:
       ignore: 5.3.1
       natural-compare: 1.4.0
       semver: 7.6.0
-      ts-api-utils: 1.3.0(typescript@5.5.4)
+      ts-api-utils: 1.3.0(typescript@5.6.3)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4)':
+  '@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 7.8.0
       '@typescript-eslint/types': 7.8.0
-      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.5.4)
+      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.6.3)
       '@typescript-eslint/visitor-keys': 7.8.0
       debug: 4.3.4
       eslint: 8.57.0
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - supports-color
 
@@ -11544,15 +11551,15 @@ snapshots:
       '@typescript-eslint/types': 7.8.0
       '@typescript-eslint/visitor-keys': 7.8.0
 
-  '@typescript-eslint/type-utils@7.8.0(eslint@8.57.0)(typescript@5.5.4)':
+  '@typescript-eslint/type-utils@7.8.0(eslint@8.57.0)(typescript@5.6.3)':
     dependencies:
-      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.5.4)
-      '@typescript-eslint/utils': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.6.3)
+      '@typescript-eslint/utils': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       debug: 4.3.4
       eslint: 8.57.0
-      ts-api-utils: 1.3.0(typescript@5.5.4)
+      ts-api-utils: 1.3.0(typescript@5.6.3)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - supports-color
 
@@ -11560,7 +11567,7 @@ snapshots:
 
   '@typescript-eslint/types@7.8.0': {}
 
-  '@typescript-eslint/typescript-estree@5.62.0(typescript@5.5.4)':
+  '@typescript-eslint/typescript-estree@5.62.0(typescript@5.6.3)':
     dependencies:
       '@typescript-eslint/types': 5.62.0
       '@typescript-eslint/visitor-keys': 5.62.0
@@ -11568,13 +11575,13 @@ snapshots:
       globby: 11.1.0
       is-glob: 4.0.3
       semver: 7.6.0
-      tsutils: 3.21.0(typescript@5.5.4)
+      tsutils: 3.21.0(typescript@5.6.3)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/typescript-estree@7.8.0(typescript@5.5.4)':
+  '@typescript-eslint/typescript-estree@7.8.0(typescript@5.6.3)':
     dependencies:
       '@typescript-eslint/types': 7.8.0
       '@typescript-eslint/visitor-keys': 7.8.0
@@ -11583,20 +11590,20 @@ snapshots:
       is-glob: 4.0.3
       minimatch: 9.0.4
       semver: 7.6.0
-      ts-api-utils: 1.3.0(typescript@5.5.4)
+      ts-api-utils: 1.3.0(typescript@5.6.3)
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@5.62.0(eslint@8.57.0)(typescript@5.5.4)':
+  '@typescript-eslint/utils@5.62.0(eslint@8.57.0)(typescript@5.6.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.4.0(eslint@8.57.0)
       '@types/json-schema': 7.0.15
       '@types/semver': 7.5.8
       '@typescript-eslint/scope-manager': 5.62.0
       '@typescript-eslint/types': 5.62.0
-      '@typescript-eslint/typescript-estree': 5.62.0(typescript@5.5.4)
+      '@typescript-eslint/typescript-estree': 5.62.0(typescript@5.6.3)
       eslint: 8.57.0
       eslint-scope: 5.1.1
       semver: 7.6.0
@@ -11604,14 +11611,14 @@ snapshots:
       - supports-color
       - typescript
 
-  '@typescript-eslint/utils@7.8.0(eslint@8.57.0)(typescript@5.5.4)':
+  '@typescript-eslint/utils@7.8.0(eslint@8.57.0)(typescript@5.6.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.4.0(eslint@8.57.0)
       '@types/json-schema': 7.0.15
       '@types/semver': 7.5.8
       '@typescript-eslint/scope-manager': 7.8.0
       '@typescript-eslint/types': 7.8.0
-      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.5.4)
+      '@typescript-eslint/typescript-estree': 7.8.0(typescript@5.6.3)
       eslint: 8.57.0
       semver: 7.6.0
     transitivePeerDependencies:
@@ -12468,14 +12475,14 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cosmiconfig@8.3.6(typescript@5.5.4):
+  cosmiconfig@8.3.6(typescript@5.6.3):
     dependencies:
       import-fresh: 3.3.0
       js-yaml: 4.1.0
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   create-require@1.1.1: {}
 
@@ -12974,12 +12981,12 @@ snapshots:
       eslint-plugin-react: 7.34.1(eslint@8.57.0)
       eslint-plugin-react-hooks: 4.6.2(eslint@8.57.0)
 
-  eslint-config-xo-typescript@4.0.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4))(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4):
+  eslint-config-xo-typescript@4.0.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3))(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4)
-      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3)
+      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       eslint: 8.57.0
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   eslint-config-xo@0.44.0(eslint@8.57.0):
     dependencies:
@@ -13010,12 +13017,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)):
+  eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)):
     dependencies:
       array.prototype.find: 2.2.2
       debug: 3.2.7
       enhanced-resolve: 0.9.1
-      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
+      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       find-root: 1.1.0
       hasown: 2.0.2
       interpret: 1.4.0
@@ -13028,14 +13035,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-module-utils@2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
+  eslint-module-utils@2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
-      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       eslint: 8.57.0
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
+      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
     transitivePeerDependencies:
       - supports-color
 
@@ -13064,7 +13071,7 @@ snapshots:
       eslint: 8.57.0
       ignore: 5.3.1
 
-  eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
+  eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0):
     dependencies:
       array-includes: 3.1.7
       array.prototype.findlastindex: 1.2.4
@@ -13074,7 +13081,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 8.57.0
       eslint-import-resolver-node: 0.3.9
-      eslint-module-utils: 2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
+      eslint-module-utils: 2.8.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       hasown: 2.0.2
       is-core-module: 2.13.1
       is-glob: 4.0.3
@@ -13085,7 +13092,7 @@ snapshots:
       semver: 6.3.1
       tsconfig-paths: 3.15.0
     optionalDependencies:
-      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
     transitivePeerDependencies:
       - eslint-import-resolver-typescript
       - eslint-import-resolver-webpack
@@ -13149,10 +13156,10 @@ snapshots:
       semver: 6.3.1
       string.prototype.matchall: 4.0.11
 
-  eslint-plugin-storybook@0.8.0(eslint@8.57.0)(typescript@5.5.4):
+  eslint-plugin-storybook@0.8.0(eslint@8.57.0)(typescript@5.6.3):
     dependencies:
       '@storybook/csf': 0.0.1
-      '@typescript-eslint/utils': 5.62.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/utils': 5.62.0(eslint@8.57.0)(typescript@5.6.3)
       eslint: 8.57.0
       requireindex: 1.2.0
       ts-dedent: 2.2.0
@@ -13182,12 +13189,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-unused-imports@3.2.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0):
+  eslint-plugin-unused-imports@3.2.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0):
     dependencies:
       eslint: 8.57.0
       eslint-rule-composer: 0.3.0
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3)
 
   eslint-rule-composer@0.3.0: {}
 
@@ -15248,13 +15255,13 @@ snapshots:
       camelcase-css: 2.0.1
       postcss: 8.4.35
 
-  postcss-load-config@4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4)):
+  postcss-load-config@4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3)):
     dependencies:
       lilconfig: 3.1.1
       yaml: 2.4.1
     optionalDependencies:
       postcss: 8.4.35
-      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.5.4)
+      ts-node: 10.9.2(@types/node@20.11.27)(typescript@5.6.3)
 
   postcss-modules-extract-imports@3.0.0(postcss@8.4.35):
     dependencies:
@@ -15428,9 +15435,9 @@ snapshots:
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
 
-  react-docgen-typescript@2.2.2(typescript@5.5.4):
+  react-docgen-typescript@2.2.2(typescript@5.6.3):
     dependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   react-docgen@7.0.3:
     dependencies:
@@ -15704,10 +15711,10 @@ snapshots:
       mdast-util-to-hast: 12.3.0
       unified: 10.1.2
 
-  remix-flat-routes@0.6.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))):
+  remix-flat-routes@0.6.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))):
     dependencies:
-      '@remix-run/dev': 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
-      '@remix-run/v1-route-convention': 0.1.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))
+      '@remix-run/dev': 2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0))
+      '@remix-run/v1-route-convention': 0.1.4(@remix-run/dev@2.8.1(@types/node@20.11.27)(terser@5.33.0)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)))
       fs-extra: 11.2.0
       minimatch: 5.1.6
 
@@ -16213,11 +16220,11 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.24.0
 
-  tailwindcss-animate@1.0.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))):
+  tailwindcss-animate@1.0.7(tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))):
     dependencies:
-      tailwindcss: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))
+      tailwindcss: 3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))
 
-  tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4)):
+  tailwindcss@3.4.3(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3)):
     dependencies:
       '@alloc/quick-lru': 5.2.0
       arg: 5.0.2
@@ -16236,7 +16243,7 @@ snapshots:
       postcss: 8.4.35
       postcss-import: 15.1.0(postcss@8.4.35)
       postcss-js: 4.0.1(postcss@8.4.35)
-      postcss-load-config: 4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4))
+      postcss-load-config: 4.0.2(postcss@8.4.35)(ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3))
       postcss-nested: 6.0.1(postcss@8.4.35)
       postcss-selector-parser: 6.0.16
       resolve: 1.22.8
@@ -16367,15 +16374,15 @@ snapshots:
 
   trough@2.2.0: {}
 
-  ts-api-utils@1.3.0(typescript@5.5.4):
+  ts-api-utils@1.3.0(typescript@5.6.3):
     dependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   ts-dedent@2.2.0: {}
 
   ts-interface-checker@0.1.13: {}
 
-  ts-node@10.9.2(@types/node@20.11.27)(typescript@5.5.4):
+  ts-node@10.9.2(@types/node@20.11.27)(typescript@5.6.3):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.9
@@ -16389,13 +16396,15 @@ snapshots:
       create-require: 1.1.1
       diff: 4.0.2
       make-error: 1.3.6
-      typescript: 5.5.4
+      typescript: 5.6.3
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
 
-  tsconfck@3.0.3(typescript@5.5.4):
+  ts-regex-builder@1.8.2: {}
+
+  tsconfck@3.0.3(typescript@5.6.3):
     optionalDependencies:
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   tsconfig-paths@3.15.0:
     dependencies:
@@ -16414,10 +16423,10 @@ snapshots:
 
   tslib@2.6.2: {}
 
-  tsutils@3.21.0(typescript@5.5.4):
+  tsutils@3.21.0(typescript@5.6.3):
     dependencies:
       tslib: 1.14.1
-      typescript: 5.5.4
+      typescript: 5.6.3
 
   type-check@0.4.0:
     dependencies:
@@ -16483,7 +16492,7 @@ snapshots:
       is-typed-array: 1.1.13
       possible-typed-array-names: 1.0.0
 
-  typescript@5.5.4: {}
+  typescript@5.6.3: {}
 
   ua-parser-js@1.0.37: {}
 
@@ -16624,7 +16633,7 @@ snapshots:
     transitivePeerDependencies:
       - rollup
 
-  unplugin-icons@0.18.5(@svgr/core@8.1.0(typescript@5.5.4)):
+  unplugin-icons@0.18.5(@svgr/core@8.1.0(typescript@5.6.3)):
     dependencies:
       '@antfu/install-pkg': 0.3.1
       '@antfu/utils': 0.7.7
@@ -16634,7 +16643,7 @@ snapshots:
       local-pkg: 0.5.0
       unplugin: 1.10.0
     optionalDependencies:
-      '@svgr/core': 8.1.0(typescript@5.5.4)
+      '@svgr/core': 8.1.0(typescript@5.6.3)
     transitivePeerDependencies:
       - supports-color
 
@@ -16808,11 +16817,11 @@ snapshots:
     dependencies:
       vite: 5.1.4(@types/node@20.11.27)(terser@5.33.0)
 
-  vite-tsconfig-paths@4.3.2(typescript@5.5.4)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)):
+  vite-tsconfig-paths@4.3.2(typescript@5.6.3)(vite@5.1.4(@types/node@20.11.27)(terser@5.33.0)):
     dependencies:
       debug: 4.3.4
       globrex: 0.1.2
-      tsconfck: 3.0.3(typescript@5.5.4)
+      tsconfck: 3.0.3(typescript@5.6.3)
     optionalDependencies:
       vite: 5.1.4(@types/node@20.11.27)(terser@5.33.0)
     transitivePeerDependencies:
@@ -17131,20 +17140,20 @@ snapshots:
   xo@0.58.0(@types/eslint@9.6.1)(webpack@5.91.0(esbuild@0.20.1)):
     dependencies:
       '@eslint/eslintrc': 3.0.2
-      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4)
-      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.5.4)
+      '@typescript-eslint/eslint-plugin': 7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3)
+      '@typescript-eslint/parser': 7.8.0(eslint@8.57.0)(typescript@5.6.3)
       arrify: 3.0.0
-      cosmiconfig: 8.3.6(typescript@5.5.4)
+      cosmiconfig: 8.3.6(typescript@5.6.3)
       define-lazy-prop: 3.0.0
       eslint: 8.57.0
       eslint-config-prettier: 9.1.0(eslint@8.57.0)
       eslint-config-xo: 0.44.0(eslint@8.57.0)
-      eslint-config-xo-typescript: 4.0.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4))(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0)(typescript@5.5.4)
+      eslint-config-xo-typescript: 4.0.0(@typescript-eslint/eslint-plugin@7.8.0(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3))(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0)(typescript@5.6.3)
       eslint-formatter-pretty: 6.0.1
-      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
+      eslint-import-resolver-webpack: 0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1))
       eslint-plugin-ava: 14.0.0(eslint@8.57.0)
       eslint-plugin-eslint-comments: 3.2.0(eslint@8.57.0)
-      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.5.4))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
+      eslint-plugin-import: 2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint-import-resolver-webpack@0.13.8(eslint-plugin-import@2.29.1(@typescript-eslint/parser@7.8.0(eslint@8.57.0)(typescript@5.6.3))(eslint@8.57.0))(webpack@5.91.0(esbuild@0.20.1)))(eslint@8.57.0)
       eslint-plugin-n: 16.6.2(eslint@8.57.0)
       eslint-plugin-no-use-extend-native: 0.5.0
       eslint-plugin-prettier: 5.1.3(@types/eslint@9.6.1)(eslint-config-prettier@9.1.0(eslint@8.57.0))(eslint@8.57.0)(prettier@3.2.5)
@@ -17165,7 +17174,7 @@ snapshots:
       semver: 7.6.0
       slash: 5.1.0
       to-absolute-glob: 3.0.0
-      typescript: 5.5.4
+      typescript: 5.6.3
     optionalDependencies:
       webpack: 5.91.0(esbuild@0.20.1)
     transitivePeerDependencies:

@@ -1,7 +1,9 @@
-export function likesDescription(likes: string[], userId: string) {
+import { type ContactId } from "schema/Contact"
+
+export function likesDescription(likes: string[], contactId: ContactId) {
   const numLikes = likes.length
   const sortedLikes = [...likes].sort()
-  const index = sortedLikes.indexOf(userId)
+  const index = sortedLikes.indexOf(contactId)
   if (index >= 0) {
     sortedLikes.splice(index, 1)
     sortedLikes.push("you")

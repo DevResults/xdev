@@ -1,5 +1,5 @@
 import { useTeam } from "hooks/useTeam"
-import { type UserId } from "schema/User"
+import { type ContactId } from "schema/Contact"
 import { likesDescription } from "../lib/likesDescription"
 
 export function Likes({ likes }: Props) {
@@ -12,7 +12,7 @@ export function Likes({ likes }: Props) {
   return (
     <span
       className="block font-sans text-xs text-neutral-500"
-      title={likesDescription(likes, userId)}
+      title={likesDescription(likes, userId as ContactId)}
     >
       👍🏿<span className="pl-1">{numLikes}</span>
     </span>
@@ -20,5 +20,5 @@ export function Likes({ likes }: Props) {
 }
 
 type Props = {
-  likes: UserId[]
+  likes: ContactId[]
 }

@@ -1,7 +1,7 @@
 import { type LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
-import { type DoneEntry } from "../schema/DoneEntry"
+import { type DoneEntry } from "schema/DoneEntry"
 import { CalendarDay } from "./CalendarDay"
 
 export const CalendarWeek = ({ start, dones }: Props) => (

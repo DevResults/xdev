@@ -2,9 +2,10 @@ import { type LocalDate } from "@js-joda/core"
 import { useTeam } from "hooks/useTeam"
 import { useRootDocument } from "hooks/useRootDocument"
 import { useMemo } from "react"
-import type { UserId } from "schema/User"
+import type { ContactId } from "schema/Contact"
 import type { SharedState } from "types/types"
-import { DoneEntry, type DoneEntryEncoded, type DoneEntryId } from "../schema/DoneEntry"
+import { DoneEntry, type DoneEntryEncoded, type DoneEntryId } from "schema/DoneEntry"
+import type { Mutable } from "effect/Types"
 
 export const useDones = () => {
   const { user } = useTeam()
@@ -43,14 +44,14 @@ export const useDones = () => {
     // write
 
     /** */
-    add(input: { content: string; date: LocalDate; userId?: UserId }) {
+    add(input: { content: string; date: LocalDate; contactId?: ContactId }) {
       const {
         content, //
         date,
-        userId = user.userId as UserId,
+        contactId = user.userId as ContactId,
       } = input
       changeState((s: SharedState) => {
-        const done = new DoneEntry({ content, date, userId })
+        const done = new DoneEntry({ content, date, contactId })
         s.dones[done.id] = DoneEntry.encode(done)
       })
     },
@@ -71,6 +72,8 @@ export const useDones = () => {
 
     update(done: { id: DoneEntryId } & Pick<DoneEntry, "content" | "likes">) {
       changeState(({ dones }) => {
+        // TODO: we probably need to modify the type of the change function at the Automerge level so that it
+        // makes any readonly fields mutable
         const d = dones[done.id] as Mutable<DoneEntryEncoded>
         if (d) {
           if (done.content) d.content = done.content
@@ -79,9 +82,4 @@ export const useDones = () => {
       })
     },
   }
-}
-
-// change readonly properties to mutable
-type Mutable<T> = {
-  -readonly [P in keyof T]: T[P]
 }

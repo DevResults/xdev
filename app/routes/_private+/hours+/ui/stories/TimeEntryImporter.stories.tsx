@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react"
-import { CLIENTS } from "data/clients"
-import { CONTACTS } from "data/contacts"
-import { PROJECTS } from "data/projects"
-import { TimeEntryImporter } from "../TimeEntryImporter"
+// import type { Meta, StoryObj } from "@storybook/react"
+// import { clients } from "data/clients"
+// import { contacts } from "data/contacts"
+// import { projects } from "data/projects"
+// import { TimeEntryImporter } from "../TimeEntryImporter"
 
-const meta: Meta<typeof TimeEntryImporter> = {
-  component: TimeEntryImporter,
-}
+// const meta: Meta<typeof TimeEntryImporter> = {
+//   component: TimeEntryImporter,
+// }
 
-export default meta
-type Story = StoryObj<typeof meta>
+// export default meta
+// type Story = StoryObj<typeof meta>
 
-export const _TimeEntryImporter: Story = {
-  args: { defaultOpen: true, clients: CLIENTS, contacts: CONTACTS, projects: PROJECTS },
-}
+// export const _TimeEntryImporter: Story = {
+//   args: { defaultOpen: true, clients, contacts, projects },
+// }

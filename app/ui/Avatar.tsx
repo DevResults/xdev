@@ -1,4 +1,4 @@
-import { type ExtendedContact } from "types/types"
+import { type ExtendedContact } from "schema/Contact"
 import { Avatar as _Avatar, AvatarImage, AvatarFallback, type AvatarSize } from "@ui/avatar"
 
 export function Avatar({ className = "", size = "md", contact }: Props) {

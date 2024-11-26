@@ -6,9 +6,10 @@ import type { UnixTimestamp } from "@localfirst/auth"
 import { randomKey } from "@localfirst/crypto"
 import { HOUR } from "lib/constants"
 import { useTeam } from "hooks/useTeam"
-import { type Contact, type ExtendedContact } from "types/types"
+import { type ExtendedContact, type Contact } from "schema/Contact"
 import { useEffect, useState } from "react"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
+import type { Mutable } from "effect/Types"
 
 export function useMemberInvitationGenerator(contact?: ExtendedContact) {
   const [invitationCode, setInvitationCode] = useState<string>()
@@ -27,7 +28,7 @@ export function useMemberInvitationGenerator(contact?: ExtendedContact) {
       const { id } = team.inviteMember({ seed, expiration, maxUses })
 
       // Record the invitation on the contact's document
-      changeContactDoc(s => {
+      changeContactDoc((s: Mutable<Contact>) => {
         s.invitationId = id
       })
 

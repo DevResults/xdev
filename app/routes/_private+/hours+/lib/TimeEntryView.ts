@@ -1,6 +1,6 @@
 import { type LocalDate } from "@js-joda/core"
 import { getSunday } from "lib/getSunday"
-import { type TimeEntry } from "types/types"
+import type { TimeEntry } from "schema/TimeEntry"
 
 /** A fluent-interface view over an array of {@link TimeEntry} records that provides helpful filtering.
  * @example
@@ -14,10 +14,10 @@ export class TimeEntryView {
   constructor(public readonly entries: TimeEntry[] = []) {}
 
   /** Returns a new `TimeEntryView` containing the current entries for the given user
-   * @param userId The ID of the user whose entries should be returned
+   * @param contactId The ID of the user whose entries should be returned
    */
-  byUser(userId: string) {
-    return new TimeEntryView(this.entries.filter(d => d.userId === userId))
+  byContact(contactId: string) {
+    return new TimeEntryView(this.entries.filter(d => d.contactId === contactId))
   }
 
   /** Returns a new `TimeEntryView` containing the current entries within the given week
@@ -52,8 +52,8 @@ export class TimeEntryView {
   }
 
   /** Returns a list of distinct userIds within the current entries */
-  getUsers() {
-    return [...new Set(this.entries.map(d => d.userId))]
+  getContacts() {
+    return [...new Set(this.entries.map(d => d.contactId))]
   }
 }
 

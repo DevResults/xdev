@@ -1,9 +1,9 @@
 import { useTeam } from "hooks/useTeam"
 import { cx } from "lib/cx"
-import { type UserId } from "schema/User"
+import { type DoneEntry } from "schema/DoneEntry"
 import { useDones } from "../hooks/useDones"
-import { type DoneEntry } from "../schema/DoneEntry"
 import { Likes } from "./Likes"
+import { ContactId } from "schema/Contact"
 
 /**
  * Displays a read-only DoneEntry along with the Like button.
@@ -20,7 +20,7 @@ export function DoneDisplay({ className = "", done }: Props) {
 
   function toggleLike() {
     const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(userId as UserId)) newLikes.add(userId as UserId)
+    if (!newLikes.delete(userId as ContactId)) newLikes.add(userId as ContactId)
     update({ ...done, likes: [...newLikes] })
   }
 

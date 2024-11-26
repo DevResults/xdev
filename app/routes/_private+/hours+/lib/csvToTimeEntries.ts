@@ -1,128 +1,96 @@
-import { LocalDate } from "@js-joda/core"
+import { Schema as S } from "@effect/schema"
+import { createId } from "@paralleldrive/cuid2"
 import { parse } from "csv-parse/sync"
-import { type Client, type Contact, type Project, type TimeEntry } from "types/types"
+import { Effect as E } from "effect"
+import { BaseError } from "schema/BaseError"
+import { Clients } from "schema/Client"
+import { Contacts } from "schema/Contact"
+import { Projects } from "schema/Project"
+import { TimeEntry, type TimeEntryEncoded, type TimeEntryId } from "schema/TimeEntry"
 
-const UNKNOWN = "UNKNOWN"
+class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
+  userName: S.String,
+  date: S.String,
+  duration: S.NumberFromString,
+  project: S.String,
+  client: S.String,
+  description: S.String,
+}) {}
 
-type Params = {
-  clients: Array<Pick<Client, "id" | "code">>
-  contacts: Array<Pick<Contact, "userId" | "firstName">>
-  projects: Array<Pick<Project, "id" | "code" | "requiresClient">>
-  /** If `true`, return an Error for any rows that don't match a known user. If `false`, the `userId` will be set to `UNKNOWN` when a no match is found  */
-  failOnUnknownContacts?: boolean
-  /** If `true`, filter out any rows that result in an Error */
-  omitErrorEntries?: boolean
-}
-
-export function csvToTimeEntries(csvData: string, options: Params) {
-  const { clients, contacts, projects, failOnUnknownContacts, omitErrorEntries } = options
-  const userLookup = {
-    _map: new Map<string, string>(contacts.map(c => [c.firstName.toLowerCase(), c.userId])),
-    getId(name: string) {
-      if (this._map.has(name.toLowerCase())) {
-        return this._map.get(name.toLowerCase())
-      }
-
-      return new Error(`Expected one of ${[...this._map.keys()].join(", ")}`)
-    },
-  }
-
-  const projectLookup = {
-    _map: new Map<string, Pick<Project, "id" | "code" | "requiresClient">>(
-      projects.map(c => [c.code.toLowerCase(), c]),
-    ),
-    getId(name: string) {
-      if (this._map.has(name.toLowerCase())) {
-        return this._map.get(name.toLowerCase())
-      }
-
-      return new Error(`Unknown project code "${name}"`)
-    },
-  }
-
-  const clientLookup = {
-    _map: new Map<string, string>(clients.map(c => [c.code.toLowerCase(), c.id])),
-    getId(name: string) {
-      if (this._map.has(name.toLowerCase())) {
-        return this._map.get(name.toLowerCase())
-      }
-
-      return new Error(`Unknown client code "${name}"`)
-    },
-  }
-
-  const parsed = parse(csvData, {
-    columns: ["userId", "date", "durationMins", "projectId", "clientId", "description", "rest"],
+const csvRows = (csvData: string) => {
+  const options = {
+    columns: ["userName", "date", "duration", "project", "client", "description"],
     skip_empty_lines: true,
-    relax_column_count: true, // we provide our own column mismatch errors
+    relax_column_count: true,
     rtrim: true,
     ltrim: true,
-  }) as Array<Omit<TimeEntry, "documentId"> & { rest: string }>
+  }
 
-  return parsed
-    .map((d, i) => {
-      const line = i + 1
-      // check userId
-      const userId = userLookup.getId(d.userId)
-      if (typeof userId === "string") {
-        d.userId = userId
-      } else if (failOnUnknownContacts) {
-        return new Error(`[Line ${line}] Invalid user: ${d.userId}. ${userId?.message}}`)
-      } else {
-        d.userId = UNKNOWN
-      }
+  const parsedRows = parse(csvData, options) as Array<{
+    userName: string
+    date: string
+    duration: string
+    project: string
+    client: string
+    description: string
+  }>
 
-      // check date
-      try {
-        d.date = LocalDate.parse(d.date as unknown as string)
-      } catch {
-        return new Error(`[Line ${line}] Invalid date: ${d.date as unknown as string}`)
-      }
+  return E.all(parsedRows.map(row => S.decode(TimeEntryCsvRow)(row)))
+}
 
-      // check duration
-      if (!d.durationMins) return new Error(`[Line ${line}] Empty duration`)
-      // convert decimal hours into minutes (e.g. 1.5h -> 90m)
-      const hours = Math.floor(d.durationMins) * 60
-      const mins = (d.durationMins % 1) * 60
-      d.durationMins = mins + hours
+export const csvRowToTimeEntry = (row: TimeEntryCsvRow) =>
+  E.gen(function* () {
+    const contacts = yield* Contacts
+    const projects = yield* Projects
+    const clients = yield* Clients
 
-      // check client if one was provided
-      if (d.clientId) {
-        const clientId = clientLookup.getId(d.clientId)
-        if (typeof clientId === "string") {
-          d.clientId = clientId
-        } else {
-          return new Error(`[Line ${line}] ${clientId?.message}`)
-        }
-      }
+    const contact = yield* contacts.getByUserName(row.userName)
+    const project = yield* projects.getByCode(row.project)
+    const client = row.client.length > 0 ? yield* clients.getByCode(row.client) : undefined
+    const duration = row.duration * 60
+    const encoded: TimeEntryEncoded = {
+      id: createId() as TimeEntryId,
+      date: row.date,
+      duration,
+      project: project.id,
+      client: client?.id,
+      contactId: contact.id,
+      timestamp: Date.now(),
+      description: row.description,
+      input: "",
+    }
+    return yield* S.decode(TimeEntry)(encoded)
+  })
 
-      // check project
-      const project = projectLookup.getId(d.projectId)
-      if (project instanceof Error) {
-        return new Error(`[Line ${line}] ${project?.message}`)
-      }
+export const csvToTimeEntries = (csvData: string) =>
+  E.gen(function* () {
+    const rows = yield* csvRows(csvData)
 
-      d.projectId = project!.id
-      if (project!.requiresClient && !d.clientId) {
-        return new Error(
-          `[Line ${line}] Project "${project!.code}" requires a client but none was provided`,
-        )
-      }
+    return yield* E.partition(rows, (row: TimeEntryCsvRow) =>
+      E.gen(function* () {
+        const entry = yield* E.either(csvRowToTimeEntry(row))
+        return yield* E.mapBoth(entry, {
+          onFailure: error => new CsvParseError({ row }, error),
+          onSuccess: entry => entry,
+        })
+      }),
+    )
+  })
 
-      // barf if the record is too long
-      if (d.rest) {
-        return new Error(
-          `[Line ${line}] Too many fields... make sure you quote descriptions with commas`,
-        )
-      }
-
-      return d
-    })
-    .filter(d => {
-      if (d instanceof Error) {
-        return !omitErrorEntries
-      }
-
-      return !failOnUnknownContacts || d.userId !== UNKNOWN
-    })
+/** Wraps the underlying error, adding the row that caused the error to context */
+export class CsvParseError extends BaseError("csvRowToTimeEntry/TimeEntryCsvParseError") {
+  constructor(
+    context: { row: TimeEntryCsvRow },
+    public readonly cause: Error,
+  ) {
+    const causeContext = "context" in cause ? (cause.context as Record<string, unknown>) : {}
+    const mergedContext = {
+      ...causeContext,
+      ...context,
+    }
+    super(
+      `Couldn't parse CSV to TimeEntry in row ${JSON.stringify(context.row, null, 2)}\n${cause.name}: ${cause.message}`,
+      mergedContext,
+    )
+  }
 }

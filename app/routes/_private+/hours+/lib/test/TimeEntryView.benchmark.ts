@@ -1,17 +1,17 @@
 import { LocalDate } from "@js-joda/core"
-import { type TimeEntry } from "types/types"
+import { clients } from "data/clients"
+import { contacts } from "data/contacts"
+import { projects } from "data/projects"
+import type { TimeEntry } from "schema/TimeEntry"
 import { bench, describe } from "vitest"
-import { CLIENTS } from "../../../../../data/clients"
-import { CONTACTS } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 const generateData = (years: number) =>
   generateTimeEntries({
-    clients: CLIENTS,
-    userIds: CONTACTS.map(d => d.userId),
-    projects: PROJECTS,
+    clients,
+    contactIds: contacts.slice(0, 5).map(d => d.id),
+    projects,
     startDate: LocalDate.now(),
     weekCount: 52 * years,
     seed: "TimeEntryView.benchmark",
@@ -53,11 +53,11 @@ describe("fluent queries", () => {
     const sundays = view.getSundays()
 
     const week1 = view.byWeek(sundays[0])
-    const _herbWeek1 = week1.byUser("herb").entries
-    const _leslieWeek1 = week1.byUser("leslie").entries
+    const _herbWeek1 = week1.byContact("herb").entries
+    const _leslieWeek1 = week1.byContact("leslie").entries
     const week2 = view.byWeek(sundays[1])
-    const _herbWeek2 = week2.byUser("herb").entries
-    const _leslieWeek2 = week2.byUser("leslie").entries
+    const _herbWeek2 = week2.byContact("herb").entries
+    const _leslieWeek2 = week2.byContact("leslie").entries
   }
 
   bench("1 year", async () => doWork(data1year))

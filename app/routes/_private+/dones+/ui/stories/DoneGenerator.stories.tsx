@@ -1,9 +1,9 @@
 import type { Meta } from "@storybook/react"
-import { CONTACTS } from "data/contacts"
+import { contacts } from "data/contacts"
 import { DoneGenerator } from "../DoneGenerator"
 
 const meta: Meta<typeof DoneGenerator> = { component: DoneGenerator }
 
 export default meta
 
-export const _DoneGenerator = { args: { defaultOpen: true, contacts: CONTACTS } }
+export const _DoneGenerator = { args: { defaultOpen: true, contacts } }

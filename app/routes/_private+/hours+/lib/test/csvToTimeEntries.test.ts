@@ -1,30 +1,137 @@
+import { clients } from "data/clients"
+import { contacts } from "data/contacts"
+import actualHoursCsv from "data/csv/actual-hours.csv?raw"
+import { projects } from "data/projects"
+import { Effect as E, pipe } from "effect"
+import { Clients, ClientsProvider } from "schema/Client"
+import { Contacts, ContactsProvider } from "schema/Contact"
+import { Projects, ProjectsProvider } from "schema/Project"
+import type { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
-import { type TimeEntry } from "types/types"
-import { CLIENTS } from "../../../../../data/clients"
-import { CONTACTS } from "../../../../../data/contacts"
-import { PROJECTS } from "../../../../../data/projects"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
 describe("csvToTimeEntries", () => {
+  const TestProjects = new ProjectsProvider(projects)
+  const TestClients = new ClientsProvider(clients)
+  const TestContacts = new ContactsProvider(contacts)
+
+  const decode = (csv: string) =>
+    pipe(
+      csv,
+      csvToTimeEntries,
+      E.provideService(Contacts, TestContacts),
+      E.provideService(Projects, TestProjects),
+      E.provideService(Clients, TestClients),
+      E.runSync,
+    )
+
   test("parses properly formed csv data", () => {
     const csv = `
-brent,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
+herb,2024-05-30,1.50,Overhead,,Work on xdev hours tracking
 brent,2024-05-30,2.25,Out,,Out
+brent,2024-05-30,1,Support: Ongoing,aba,
 `
-    const actual = csvToTimeEntries(csv, {
-      clients: CLIENTS,
-      contacts: CONTACTS,
-      projects: PROJECTS,
-    })
-    expect(actual).toHaveLength(2)
-    const entry1 = actual[0] as TimeEntry
-    expect(entry1.userId).toEqual("brent")
-    expect(entry1.date.toString()).toEqual("2024-05-30")
-    expect(entry1.durationMins).toEqual(90)
-    expect(entry1.projectId).toEqual("0003")
-    expect(entry1.clientId).toEqual("")
-    expect(entry1.description).toEqual("Work on xdev hours tracking")
-    const entry2 = actual[1] as TimeEntry
-    expect(entry2.durationMins).toEqual(135)
+
+    const [errors, entries] = decode(csv)
+
+    expect(errors).toHaveLength(0)
+
+    expect(entries.map(e => strip(e))).toMatchInlineSnapshot(`
+      [
+        {
+          "client": undefined,
+          "contactId": "herb",
+          "date": "2024-05-30",
+          "description": "Work on xdev hours tracking",
+          "duration": 90,
+          "input": "",
+          "project": Project {
+            "code": "Overhead",
+            "description": "General meetings, company process stuff, finance stuff, HR, onboarding, learning…",
+            "id": "047",
+            "requiresClient": false,
+            "subCode": undefined,
+          },
+        },
+        {
+          "client": undefined,
+          "contactId": "brent",
+          "date": "2024-05-30",
+          "description": "Out",
+          "duration": 135,
+          "input": "",
+          "project": Project {
+            "code": "Out",
+            "description": undefined,
+            "id": "046",
+            "requiresClient": false,
+            "subCode": undefined,
+          },
+        },
+        {
+          "client": Client {
+            "code": "aba",
+            "id": "001",
+          },
+          "contactId": "brent",
+          "date": "2024-05-30",
+          "description": "",
+          "duration": 60,
+          "input": "",
+          "project": Project {
+            "code": "Support",
+            "description": "Includes engineering support to individual clients (but not bug fixing)",
+            "id": "051",
+            "requiresClient": false,
+            "subCode": "Ongoing",
+          },
+        },
+      ]
+    `)
+  })
+
+  test("parses actual hours dataset", () => {
+    const csv = actualHoursCsv.split("\n").slice(0, 5000).join("\n")
+    const [errors, entries] = decode(csv)
+
+    expect(errors).toHaveLength(198)
+    expect(entries).toHaveLength(4802)
+    const firstError = errors[0]
+    expect(firstError.message).toMatchInlineSnapshot(
+      `
+      "Couldn't parse CSV to TimeEntry in row {
+        "userName": "Leslie",
+        "date": "2022-04-15",
+        "project": "Business: Outreach",
+        "client": "crr",
+        "description": "Meeting + followup with JP at CRR/DEI",
+        "duration": 2
+      }
+      ClientProvider/CodeNotFound: The client code "crr" doesn't match a known client"
+    `,
+    )
+
+    expect(strip(entries[0])).toMatchInlineSnapshot(`
+      {
+        "client": undefined,
+        "contactId": "herb",
+        "date": "2021-12-27",
+        "description": "",
+        "duration": 480,
+        "input": "",
+        "project": Project {
+          "code": "Out",
+          "description": undefined,
+          "id": "046",
+          "requiresClient": false,
+          "subCode": undefined,
+        },
+      }
+    `)
   })
 })
+
+const strip = (d: TimeEntry) => {
+  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
+  return rest
+}

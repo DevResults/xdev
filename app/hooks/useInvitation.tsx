@@ -1,8 +1,9 @@
-import type { Invitation } from "@localfirst/auth"
-import { useTeam } from "hooks/useTeam"
-import { type Contact, type ExtendedContact } from "types/types"
-import { useEffect, useState } from "react"
 import { useDocument } from "@automerge/automerge-repo-react-hooks"
+import type { Invitation } from "@localfirst/auth"
+import { type Mutable } from "effect/Types"
+import { useTeam } from "hooks/useTeam"
+import { useEffect, useState } from "react"
+import { type Contact, type ExtendedContact } from "schema/Contact"
 
 export function useInvitation(contact?: ExtendedContact) {
   const [invitation, setInvitation] = useState<Invitation>()
@@ -21,7 +22,7 @@ export function useInvitation(contact?: ExtendedContact) {
       team.revokeInvitation(invitation?.id)
 
       // Record the revocation on the contact's document
-      changeContactDoc(s => {
+      changeContactDoc((s: Mutable<Contact>) => {
         delete s.invitationId
       })
     }

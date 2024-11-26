@@ -1,67 +1,75 @@
-import type { Contact } from "types/types"
+import type { DocumentId } from "@automerge/automerge-repo"
+import { type ContactId, Contact } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
 
-export const CONTACTS: Array<Omit<Contact, "documentId">> = [
+export const contacts = [
   {
-    userId: "herb",
+    userName: "herb",
     firstName: "Herb",
     lastName: "Caudill",
     avatarUrl: "https://www.devresults.com/images/staff/square/herb.jpg",
   },
   {
-    userId: "shane",
+    userName: "shane",
     firstName: "Shane",
     lastName: "Kunkle",
     avatarUrl: "https://www.devresults.com/images/staff/square/shane.jpg",
   },
   {
-    userId: "brent",
+    userName: "brent",
     firstName: "Brent",
     lastName: "Keller",
     avatarUrl: "https://www.devresults.com/images/staff/square/brent.jpg",
   },
   {
-    userId: "leslie",
+    userName: "leslie",
     firstName: "Leslie",
     lastName: "Sage",
     avatarUrl: "https://www.devresults.com/images/staff/square/leslie.jpg",
   },
   {
-    userId: "ritika",
+    userName: "ritika",
     firstName: "Ritika",
     lastName: "Bhasker",
     avatarUrl: "https://www.devresults.com/images/staff/square/ritika.jpg",
   },
   {
-    userId: "aasit",
+    userName: "aasit",
     firstName: "Aasit",
     lastName: "Nanavati",
     avatarUrl: "https://www.devresults.com/images/staff/square/aasit.jpg",
   },
   {
-    userId: "reid",
+    userName: "reid",
     firstName: "Reid",
     lastName: "Porter",
     avatarUrl: "https://www.devresults.com/images/staff/square/reid.jpg",
   },
   {
-    userId: "nathan",
+    userName: "nathan",
     firstName: "Nathan",
     lastName: "Gerhart",
     avatarUrl: "https://www.devresults.com/images/staff/square/nathan.jpg",
   },
   {
-    userId: "fred",
+    userName: "fred",
     firstName: "Fred",
     lastName: "Pinto",
     avatarUrl: "https://www.devresults.com/images/staff/square/fred.jpg",
   },
   {
-    userId: "colleen",
+    userName: "colleen",
     firstName: "Colleen",
     lastName: "Williams",
     avatarUrl:
       "https://github.com/local-first-web/auth/assets/2136620/c7499fc3-89ce-4577-953c-2ff23ea353c4",
   },
-]
+].map(
+  contact =>
+    new Contact({
+      ...contact,
+      id: contact.userName as ContactId,
+      documentId: "" as DocumentId,
+    }),
+)

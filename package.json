@@ -20,6 +20,8 @@
     "start": "npx sirv-cli build/client/ --single --port 3000",
     "storybook": "storybook dev -p 6006",
     "test": "vitest",
+    "test:run": "vitest --run",
+    "test:all": "run-s typecheck lint test:run test:pw",
     "test:pw": "cross-env DEBUG=localfirst* pnpm playwright test --project=chromium",
     "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui",
     "test:pw:log": "pnpm test:pw 2>&1 | node ./scripts/clean-log.js > ./logs/log.txt && code ./logs/log.txt",

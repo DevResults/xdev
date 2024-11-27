@@ -36,6 +36,11 @@ export class ProjectCollection extends Collection<"projects", Project> {
 
   override readonly encode = Project.encode
 
+  /**
+   * We have particular requirements for looking up projects by code, so we can't just use an index.
+   * - You can look up a project by its full code, e.g. `Feature: API` or `Out`
+   * - You can look up a project by its subcode, e.g. `Training` or `Project X` as long as there is only one project with that subcode
+   */
   findByCode = (input: string) => {
     const _this: ProjectCollection = this
     return E.gen(function* () {

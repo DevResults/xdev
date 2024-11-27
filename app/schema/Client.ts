@@ -41,13 +41,8 @@ export const ClientFromId = S.transformOrFail(ClientId, Client, {
   decode: (id, _, ast) =>
     E.gen(function* () {
       const clients = yield* ProvidedClients
-      try {
-        const c = yield* clients.find(id)
-        return yield* ParseResult.succeed(c as Client)
-      } catch {
-        return yield* ParseResult.fail(new ParseResult.Type(ast, id, "Client not found"))
-      }
-    }),
+      return yield* clients.find(id)
+    }).pipe(E.mapError(error => new ParseResult.Type(ast, id, error.message))),
 
   encode: p => ParseResult.succeed(ClientId.make(p.id)),
 })

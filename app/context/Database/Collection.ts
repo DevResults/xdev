@@ -3,6 +3,7 @@ import { Effect as E } from "effect"
 import type { Mutable } from "effect/Types"
 import { NO_OP } from "lib/constants"
 import type { Root, RootEncoded } from "schema/Root"
+import type { KeyNotFoundError } from "./Errors"
 import { NonUniqueIndex } from "./NonUniqueIndex"
 import type { Accessor, CollectionItem, EncodedItemOf, IdOf, ItemOf, StringKeyOf } from "./types"
 import { UniqueIndex } from "./UniqueIndex"
@@ -96,16 +97,21 @@ export abstract class Collection<
   /**
    * Finds an item or items using an index.
    * - If the index is unique, returns a single item, and throws if none is found.
-   * @example: `contactCollection.findBy("userName", "alice")` // returns one contact
    * - If the index is non-unique, returns an array zero or more of items.
-   * @example: `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
+   *
+   * @example `contactCollection.findBy("userName", "alice")` // returns one contact
+   * @example `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
    */
-  findBy<IndexName extends UniqueIndexName<this>>(indexName: IndexName, value: any)
-  findBy<IndexName extends NonUniqueIndexName<this>>(indexName: IndexName, value: any)
+  findBy<IndexName extends UniqueIndexName<this>>(
+    indexName: IndexName,
+    value: any,
+  ): E.Effect<never, KeyNotFoundError> | E.Effect<Item>
+  findBy<IndexName extends NonUniqueIndexName<this>>(
+    indexName: IndexName,
+    value: any,
+  ): E.Effect<Item[]>
   findBy<IndexName extends AnyIndexName<this>>(indexName: IndexName, value: any) {
-    const index = this.getIndex(indexName) as IndexName extends UniqueIndexName<this> ?
-      UniqueIndex<Item>
-    : NonUniqueIndex<Item>
+    const index = this.getIndex(indexName)
     return index.find(String(value))
   }
 

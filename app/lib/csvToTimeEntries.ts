@@ -45,7 +45,7 @@ export const csvRowToTimeEntry = (row: TimeEntryCsvRow) =>
     const clients = yield* ProvidedClients
 
     const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
-    const project = yield* projects.getByCode(row.project)
+    const project = yield* projects.findByCode(row.project)
 
     const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
     const duration = row.duration * 60

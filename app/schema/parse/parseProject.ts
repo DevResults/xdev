@@ -43,7 +43,7 @@ export const parseProject = (input: string) =>
     if (results.length === 0) return yield* E.fail(new NoProjectError({ input }))
 
     const { code, text } = results[0]
-    const project = yield* projects.getByCode(code)
+    const project = yield* projects.findByCode(code)
     return { project, text }
   })
 

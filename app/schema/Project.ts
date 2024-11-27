@@ -19,67 +19,61 @@ export class Project extends S.Class<Project>("Project")({
   static encode = S.encodeSync(Project)
 
   get fullCode() {
-    return this.subCode ? `${this.code}: ${this.subCode}` : this.code
+    return makeFullCode(this.code, this.subCode)
   }
 }
 
 // COLLECTION
+
 export class ProjectCollection extends Collection<"projects", Project> {
   override readonly name = "projects" as const
 
   override readonly indexes = {
-    code: { unique: true },
+    fullCode: { unique: true },
+    code: { unique: false },
+    subCode: { unique: false },
   } as const
 
   override readonly encode = Project.encode
-}
 
-// PROVIDER
+  findByCode = (input: string) => {
+    const _this: ProjectCollection = this
+    return E.gen(function* () {
+      const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
 
-/** Give this class a list of projects and you can use it to look projects by ID or by code  */
-export class ProjectsProvider {
-  private readonly index: Record<ProjectId, Project> = {}
+      // see if the code matches a unique fullCode, e.g. `Feature: API` or `Out`
+      const fullCode = makeFullCode(code, subCode)
+      const fullCodeMatches = yield* E.either(_this.findBy("fullCode", fullCode))
+      if (Either.isRight(fullCodeMatches)) return fullCodeMatches.right
 
-  constructor(private readonly projects: Project[]) {
-    this.index = Object.fromEntries(projects.map(project => [project.id, project])) // turn array into map by id
-  }
+      if (!subCode) {
+        // see if the code matches a unique subcode, e.g. `Training` or `Project X`
+        const subCodeMatches = yield* _this.findBy("subCode", code)
 
-  getById = (id: ProjectId) => {
-    const project = this.index[id]
-    return project ? E.succeed(project) : E.fail(new IdNotFoundError({ id }))
-  }
+        if (subCodeMatches.length === 0) {
+          return yield* E.fail(new CodeNotFoundError({ input }))
+        }
 
-  getByCode(input: string) {
-    const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
-    const results = this.projects.filter(p => {
-      // match on both code and subCode
-      if (
-        p.code.toLowerCase() === code.toLowerCase() &&
-        p.subCode?.toLowerCase() === subCode?.toLowerCase()
-      )
-        return true
+        // If there are multiple subCode matches, we can't determine which one the user meant
+        if (subCodeMatches.length > 1) {
+          const matches = subCodeMatches.map(p => p.fullCode)
+          return yield* E.fail(new AmbiguousCodeError({ input, matches }))
+        }
 
-      // match on subCode only
-      if (p.subCode?.toLowerCase() === code.toLowerCase()) return true
+        return yield* E.succeed(subCodeMatches[0])
+      }
 
-      // no match
-      return false
+      return yield* E.fail(new CodeNotFoundError({ input }))
     })
-
-    // if we've matched on multiple codes (probably non-unique subCodes that aren't prefixed, like
-    // entering `API` when there's `Feature: API` and `Support: API`), then we don't have a match
-    return (
-      results.length === 0 ? E.fail(new CodeNotFoundError({ input }))
-      : results.length > 1 ?
-        E.fail(new AmbiguousCodeError({ input, matches: results.map(p => p.fullCode) }))
-      : E.succeed(results[0])
-    )
   }
 }
 
-export class ProvidedProjects extends Context.Tag("Projects")<
+export const makeFullCode = (code: string, subCode?: string) =>
+  subCode ? `${code}: ${subCode}` : code
+
+export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
   ProvidedProjects,
-  ProjectsProvider
+  ProjectCollection
 >() {}
 
 // TRANSFORMATIONS
@@ -89,35 +83,27 @@ export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
   decode: (id, _, ast) =>
     E.gen(function* () {
       const projects = yield* ProvidedProjects
-      const result = yield* E.either(projects.getById(id))
-
-      if (Either.isLeft(result)) {
-        const error = result.left
-        return yield* ParseResult.fail(new ParseResult.Type(ast, id, error.message))
-      }
-
-      const project = result.right
-      return yield* ParseResult.succeed(project)
-    }),
+      return yield* projects.find(id)
+    }).pipe(E.mapError(error => new ParseResult.Type(ast, id, error.message))),
 
   encode: p => ParseResult.succeed(ProjectId.make(p.id)),
 })
 
 // ERRORS
 
-export class IdNotFoundError extends BaseError("ProjectsProvider/IdNotFound") {
+export class IdNotFoundError extends BaseError("ProjectCollection/IdNotFound") {
   constructor(context: { id: ProjectId }) {
     super(`The project ID "${context.id}" doesn't match a known project`, context)
   }
 }
 
-export class CodeNotFoundError extends BaseError("ProjectsProvider/CodeNotFound") {
+export class CodeNotFoundError extends BaseError("ProjectCollection/CodeNotFound") {
   constructor(context: { input: string }) {
     super(`The project code "${context.input}" doesn't match a known project`, context)
   }
 }
 
-export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCodeError") {
+export class AmbiguousCodeError extends BaseError("ProjectCollection/AmbiguousCodeError") {
   constructor(context: { input: string; matches: string[] }) {
     const { input, matches } = context
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)

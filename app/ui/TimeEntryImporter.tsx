@@ -12,7 +12,7 @@ import { $ } from "lib/Effect"
 import { useState } from "react"
 import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
-import { ProjectsProvider, ProvidedProjects, type Project } from "schema/Project"
+import { ProjectCollection, ProvidedProjects, type Project } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { csvToTimeEntries } from "../lib/csvToTimeEntries"
 
@@ -31,7 +31,7 @@ export const TimeEntryImporter = ({
 
   const clientProvider = new ClientCollection(clients)
   const contactProvider = new ContactCollection(contacts)
-  const projectProvider = new ProjectsProvider(projects)
+  const projectProvider = new ProjectCollection(projects)
 
   const decodeCsv = (csv: string) => {
     return pipe(

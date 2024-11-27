@@ -6,14 +6,14 @@ import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { ClientCollection, ProvidedClients } from "schema/Client"
-import { ProjectsProvider, ProvidedProjects } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { describe, expect, test } from "vitest"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
 
-const TestProjects = new ProjectsProvider(projects)
+const TestProjects = new ProjectCollection(projects)
 const TestClients = new ClientCollection(clients)
 
 const data6wks = generateTimeEntries({

@@ -7,13 +7,13 @@ import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/Client"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { ProjectsProvider, ProvidedProjects } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import { describe, expect, it } from "vitest"
 import type { ContactId } from "../Contact"
 import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 
 describe("TimeEntry", () => {
-  const TestProjects = new ProjectsProvider(projects)
+  const TestProjects = new ProjectCollection(projects)
   const TestClients = new ClientCollection(clients)
 
   const parse = (input: string) =>

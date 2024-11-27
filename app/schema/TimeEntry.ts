@@ -7,7 +7,7 @@ import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectFromId, ProjectsProvider, ProvidedProjects } from "./Project"
+import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -38,7 +38,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
+      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
       $,
     )
@@ -49,7 +49,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       S.encode(TimeEntry),
 
       // but these are necessary - not sure why, since we only need these to decode
-      E.provideService(ProvidedProjects, new ProjectsProvider([])),
+      E.provideService(ProvidedProjects, new ProjectCollection([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
       $,

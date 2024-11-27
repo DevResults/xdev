@@ -6,7 +6,7 @@ import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/Client"
 import { ContactCollection, ProvidedContacts } from "schema/Contact"
-import { ProjectsProvider, ProvidedProjects } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
@@ -124,7 +124,7 @@ const strip = (d: TimeEntry) => {
 }
 
 export const testCsvToTimeEntries = (csvData: string) => {
-  const TestProjects = new ProjectsProvider(projects)
+  const TestProjects = new ProjectCollection(projects)
   const TestClients = new ClientCollection(clients)
   const TestContacts = new ContactCollection(contacts)
 

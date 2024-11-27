@@ -1,10 +1,9 @@
 import { LocalDate } from "@js-joda/core"
 import { Effect as E, Either } from "effect"
+import { $ } from "lib/Effect"
 import { Contact } from "schema/Contact"
 import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
 import { describe, expect, it } from "vitest"
-
-const $ = E.runSync
 
 describe("Collection", () => {
   const alice = new Contact({

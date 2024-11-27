@@ -3,9 +3,10 @@ import { clients } from "data/clients"
 import { contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
-import { ProvidedClients, ClientCollection } from "schema/Client"
-import { ProvidedProjects, ProjectsProvider } from "schema/Project"
+import { ClientCollection, ProvidedClients } from "schema/Client"
+import { ProjectsProvider, ProvidedProjects } from "schema/Project"
 import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { describe, expect, test } from "vitest"
@@ -133,7 +134,7 @@ describe("TimeEntryView", () => {
         parseTimeEntry,
         E.provideService(ProvidedProjects, TestProjects),
         E.provideService(ProvidedClients, TestClients),
-        E.runSync,
+        $,
       ),
     )
     const view = new TimeEntryView(sampleData)

@@ -1,6 +1,7 @@
 import { Schema as S } from "@effect/schema"
 import type * as Auth from "@localfirst/auth"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/Client"
 import { ProjectsProvider, ProvidedProjects } from "schema/Project"
 import { Client, ClientId } from "./Client"
@@ -37,7 +38,7 @@ export class Root extends S.Class<Root>("Root")({
       S.decode(Root),
       E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
-      E.runSync,
+      $,
     )
   }
 
@@ -50,7 +51,7 @@ export class Root extends S.Class<Root>("Root")({
     }).pipe(
       E.provideService(ProvidedUser, user), //
       E.provideService(ProvidedTeam, team),
-      E.runSync,
+      $,
     )
   }
 }

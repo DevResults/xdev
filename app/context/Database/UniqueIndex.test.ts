@@ -1,8 +1,7 @@
 import { Effect as E, Either } from "effect"
+import { $ } from "lib/Effect"
 import { describe, expect, it } from "vitest"
 import { UniqueIndex } from "./UniqueIndex"
-
-const $ = E.runSync
 
 describe("UniqueIndex", () => {
   type Item = { id: string; name: string }
@@ -45,6 +44,13 @@ describe("UniqueIndex", () => {
     it("finds an item by key", () => {
       const { index } = setup()
       const result = $(index.find("1"))
+      expect(result).toEqual({ id: "1", name: "Alice" })
+    })
+
+    it("is case insensitive", () => {
+      const { items } = setup()
+      const index = new UniqueIndex(items, "name")
+      const result = $(index.find("alice"))
       expect(result).toEqual({ id: "1", name: "Alice" })
     })
 

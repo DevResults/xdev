@@ -4,12 +4,13 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { ProvidedClients, ClientCollection } from "schema/Client"
+import { $ } from "lib/Effect"
+import { ClientCollection, ProvidedClients } from "schema/Client"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { ProvidedProjects, ProjectsProvider } from "schema/Project"
+import { ProjectsProvider, ProvidedProjects } from "schema/Project"
 import { describe, expect, it } from "vitest"
-import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 import type { ContactId } from "../Contact"
+import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 
 describe("TimeEntry", () => {
   const TestProjects = new ProjectsProvider(projects)
@@ -22,7 +23,7 @@ describe("TimeEntry", () => {
       parseTimeEntry,
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      E.runSync,
+      $,
     )
 
   const encode = (decoded: TimeEntry) =>
@@ -31,7 +32,7 @@ describe("TimeEntry", () => {
       S.encode(TimeEntry),
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      E.runSync,
+      $,
     )
 
   const decode = (encoded: TimeEntryEncoded) =>
@@ -40,7 +41,7 @@ describe("TimeEntry", () => {
       S.decode(TimeEntry),
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      E.runSync,
+      $,
     )
 
   it("parses a TimeEntry", () => {

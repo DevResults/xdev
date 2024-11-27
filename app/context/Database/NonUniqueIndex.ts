@@ -1,6 +1,6 @@
+import { Effect as E } from "effect"
 import { KeyNotFoundError } from "./Errors"
 import type { Accessor, CollectionItem, StringKeyOf } from "./types"
-import { Effect as E } from "effect"
 
 /** Indexes an array of objects where there may be multiple items per key. */
 export class NonUniqueIndex<Item extends CollectionItem> {

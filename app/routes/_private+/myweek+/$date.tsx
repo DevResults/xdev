@@ -5,12 +5,13 @@ import { DoneEntry } from "schema/DoneEntry"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { MyWeek } from "ui/MyWeek"
 import { WeekNav } from "ui/WeekNav"
+import { $ } from "lib/Effect"
 
 export default function _MyWeek() {
   const { doneEntries } = useDatabase()
   const { start } = useSelectedWeek()
   const { self } = useTeam()
-  const dones = doneEntries.findBy("week", start)
+  const dones = $(doneEntries.findBy("week", start))
 
   return (
     <PageLayout removePadding={true} nav={<WeekNav />}>

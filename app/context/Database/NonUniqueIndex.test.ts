@@ -1,11 +1,10 @@
-import { Effect as E, Either } from "effect"
 import { LocalDate } from "@js-joda/core"
 import { createId } from "@paralleldrive/cuid2"
+import { Effect as E, Either } from "effect"
+import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { assert, describe, expect, it } from "vitest"
 import { NonUniqueIndex } from "./NonUniqueIndex"
-
-const $ = E.runSync
 
 describe("NonUniqueIndex", () => {
   class Done {
@@ -104,7 +103,7 @@ describe("NonUniqueIndex", () => {
     it("updates an item in the index", () => {
       const { index } = setup()
       const firstDone = () => $(index.all())[0]
-      const result = $(index.update({ ...firstDone(), content: "zzz" }))
+      $(index.update({ ...firstDone(), content: "zzz" }))
       expect(firstDone().content).toBe("zzz")
     })
 

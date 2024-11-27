@@ -2,6 +2,7 @@ import type { ChangeFn } from "@automerge/automerge"
 import { Effect as E } from "effect"
 import type { Mutable } from "effect/Types"
 import { NO_OP } from "lib/constants"
+import { $ } from "lib/Effect"
 import type { Root, RootEncoded } from "schema/Root"
 import type { KeyNotFoundError } from "./Errors"
 import { NonUniqueIndex } from "./NonUniqueIndex"
@@ -203,7 +204,7 @@ export abstract class Collection<
     const key = accessor ?? (name as string as StringKeyOf<Item>)
     const indexes = unique ? this.uniqueIndexes : this.nonUniqueIndexes
     if (!(name in indexes)) {
-      const items = E.runSync(this.all())
+      const items = $(this.all())
       // create the index on demand
       const index = unique ? new UniqueIndex(items, key) : new NonUniqueIndex(items, key)
       indexes[name] = index

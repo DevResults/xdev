@@ -3,6 +3,7 @@ import { contacts } from "data/contacts"
 import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/Client"
 import { ContactCollection, ProvidedContacts } from "schema/Contact"
 import { ProjectsProvider, ProvidedProjects } from "schema/Project"
@@ -134,7 +135,7 @@ export const testCsvToTimeEntries = (csvData: string) => {
       E.provideService(ProvidedContacts, TestContacts),
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      E.runSync,
+      $,
     )
 
   return decode(csvData)

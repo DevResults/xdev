@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@ui/dialog"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { useState } from "react"
 import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
@@ -39,7 +40,7 @@ export const TimeEntryImporter = ({
       E.provideService(ProvidedClients, clientProvider),
       E.provideService(ProvidedProjects, projectProvider),
       E.provideService(ProvidedContacts, contactProvider),
-      E.runSync,
+      $,
     )
   }
 

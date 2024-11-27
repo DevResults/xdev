@@ -3,6 +3,7 @@ import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
 import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
@@ -45,7 +46,7 @@ export class Contact extends S.Class<Contact>("Contact")({
       extendContact,
       E.provideService(ProvidedTeam, team),
       E.provideService(ProvidedUser, user),
-      E.runSync,
+      $,
     )
 }
 
@@ -93,7 +94,7 @@ export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedCo
       extendContact,
       E.provideService(ProvidedTeam, team),
       E.provideService(ProvidedUser, user),
-      E.runSync,
+      $,
     )
 }
 

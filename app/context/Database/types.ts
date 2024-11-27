@@ -2,8 +2,8 @@ import type { Root, RootEncoded } from "schema/Root"
 
 /** A CollectionItem is an object with an id */
 export type CollectionItem = {
-  id: string
   [key: string]: any
+  id: string
 }
 
 export type ItemOf<K extends keyof Root> = CollectionItem & Root[K][keyof Root[K]]

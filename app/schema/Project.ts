@@ -91,12 +91,6 @@ export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
 
 // ERRORS
 
-export class IdNotFoundError extends BaseError("ProjectCollection/IdNotFound") {
-  constructor(context: { id: ProjectId }) {
-    super(`The project ID "${context.id}" doesn't match a known project`, context)
-  }
-}
-
 export class CodeNotFoundError extends BaseError("ProjectCollection/CodeNotFound") {
   constructor(context: { input: string }) {
     super(`The project code "${context.input}" doesn't match a known project`, context)

@@ -94,7 +94,7 @@ brent,2024-05-30,1,Support: Ongoing,aba,
         "description": "Meeting + followup with JP at CRR/DEI",
         "duration": 2
       }
-      ClientProvider/CodeNotFound: The client code "crr" doesn't match a known client"
+      KeyNotFound: An item with \`code\` equal to "crr" wasn't found"
     `,
     )
 

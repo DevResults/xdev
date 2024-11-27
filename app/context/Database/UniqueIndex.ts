@@ -1,11 +1,12 @@
 import { Effect as E } from "effect"
 import { KeyExistsError, KeyNotFoundError } from "./Errors"
 import type { Accessor, CollectionItem } from "./types"
+import { normalizeKey } from "./normalizeKey"
 
 /** Indexes an array of objects where there is only one item per key. */
 export class UniqueIndex<Item extends CollectionItem> {
   private index = {} as Record<string, Item>
-  private readonly get: Accessor<Item>
+  private readonly getKey: Accessor<Item>
   private readonly name: string
 
   constructor(
@@ -18,16 +19,17 @@ export class UniqueIndex<Item extends CollectionItem> {
     const itemArray = Array.isArray(items) ? items : Object.values(items)
 
     // Create key accessor function
-    this.get =
-      typeof keyOrAccessor === "string" ?
-        (item: Item) => item[keyOrAccessor] as string
-      : keyOrAccessor
+    this.getKey = (item: Item) => {
+      const key =
+        typeof keyOrAccessor === "string" ? (item[keyOrAccessor] as string) : keyOrAccessor(item)
+      return normalizeKey(key)
+    }
 
     this.name = typeof keyOrAccessor === "string" ? keyOrAccessor : keyOrAccessor.name
 
     // Build index
     this.index = itemArray.reduce<Record<string, Item>>((acc, item) => {
-      const key = this.get(item)
+      const key = this.getKey(item)
       if (acc[key]) throw new Error(`Duplicate key '${key}' found while building index`)
       return { ...acc, [key]: item }
     }, {})
@@ -45,13 +47,14 @@ export class UniqueIndex<Item extends CollectionItem> {
 
   /** Finds an item by key */
   find(key: string) {
-    if (!(key in this.index)) return E.fail(new KeyNotFoundError({ field: this.name, value: key }))
-    return E.succeed(this.index[key])
+    if (!(normalizeKey(key) in this.index))
+      return E.fail(new KeyNotFoundError({ field: this.name, value: key }))
+    return E.succeed(this.index[normalizeKey(key)])
   }
 
   /** Adds a new item. Throws an error if an item with the same key already exists. */
   add(itemToAdd: Item) {
-    const key = this.get(itemToAdd)
+    const key = this.getKey(itemToAdd)
     if (key in this.index) return E.fail(new KeyExistsError({ field: this.name, value: key }))
     this.index = {
       ...this.index,
@@ -64,7 +67,7 @@ export class UniqueIndex<Item extends CollectionItem> {
   update(itemToUpdate: Item) {
     const _this = this
     return E.gen(function* () {
-      const key = _this.get(itemToUpdate)
+      const key = _this.getKey(itemToUpdate)
       if (!(key in _this.index))
         return yield* E.fail(new KeyNotFoundError({ field: _this.name, value: key }))
       _this.index = {
@@ -78,7 +81,7 @@ export class UniqueIndex<Item extends CollectionItem> {
   destroy(itemToDestroy: Item) {
     const _this = this
     return E.gen(function* () {
-      const key = _this.get(itemToDestroy)
+      const key = _this.getKey(itemToDestroy)
       const { [key]: existingItem, ...rest } = _this.index
       if (!existingItem)
         return yield* E.fail(new KeyNotFoundError({ field: _this.name, value: key }))

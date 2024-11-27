@@ -54,7 +54,7 @@ describe("NonUniqueIndex", () => {
   describe("keys", () => {
     it("returns all keys in the index", () => {
       const { index } = setup()
-      expect($(index.keys())).toEqual(["Alice", "Bob"])
+      expect($(index.keys())).toEqual(["alice", "bob"])
     })
   })
 
@@ -113,7 +113,7 @@ describe("NonUniqueIndex", () => {
 
       const result = index.update(done).pipe(E.either, E.runSync)
       assert(Either.isLeft(result))
-      expect(result.left.message).toBe('An item with `userName` equal to "Charlie" wasn\'t found')
+      expect(result.left.message).toBe('An item with `userName` equal to "charlie" wasn\'t found')
     })
   })
 
@@ -132,7 +132,7 @@ describe("NonUniqueIndex", () => {
 
       const result = index.destroy(done).pipe(E.either, E.runSync)
       assert(Either.isLeft(result))
-      expect(result.left.message).toBe('An item with `userName` equal to "Charlie" wasn\'t found')
+      expect(result.left.message).toBe('An item with `userName` equal to "charlie" wasn\'t found')
     })
   })
 

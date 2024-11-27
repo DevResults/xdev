@@ -28,7 +28,7 @@ describe("UniqueIndex", () => {
         { id: "3", name: "Alice" },
       ]
       expect(() => new UniqueIndex(items, "name")).toThrowError(
-        `Duplicate key 'Alice' found while building index`,
+        `Duplicate key 'alice' found while building index`,
       )
     })
   })
@@ -44,6 +44,13 @@ describe("UniqueIndex", () => {
     it("finds an item by key", () => {
       const { index } = setup()
       const result = $(index.find("1"))
+      expect(result).toEqual({ id: "1", name: "Alice" })
+    })
+
+    it("is case insensitive", () => {
+      const { items } = setup()
+      const index = new UniqueIndex(items, "name")
+      const result = $(index.find("alice"))
       expect(result).toEqual({ id: "1", name: "Alice" })
     })
 

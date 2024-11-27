@@ -1,6 +1,7 @@
 import { Schema as S } from "@effect/schema"
 import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
 import { ContactId } from "./Contact"
@@ -39,7 +40,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       S.decode(TimeEntry),
       E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
-      E.runSync,
+      $,
     )
 
   static encode = (decoded: TimeEntry) =>
@@ -51,7 +52,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       E.provideService(ProvidedProjects, new ProjectsProvider([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
-      E.runSync,
+      $,
     )
 }
 

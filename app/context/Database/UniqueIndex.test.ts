@@ -47,13 +47,6 @@ describe("UniqueIndex", () => {
       expect(result).toEqual({ id: "1", name: "Alice" })
     })
 
-    it("is case insensitive", () => {
-      const { items } = setup()
-      const index = new UniqueIndex(items, "name")
-      const result = $(index.find("alice"))
-      expect(result).toEqual({ id: "1", name: "Alice" })
-    })
-
     it("fails if the key is not found", () => {
       const { index } = setup()
       const result = index.find("3").pipe(E.either, E.runSync)

@@ -118,33 +118,36 @@ export abstract class Collection<
 
   /** Adds an item to the collection */
   add(item: Item) {
-    // add the item to all indexes
-    for (const index of this.allIndexes) index.add(item)
+    const _this = this
+    return E.gen(function* () {
+      // add the item to all indexes
+      for (const index of _this.allIndexes) yield* index.add(item)
 
-    // update automerge-repo
-    this.change((root: Mutable<RootEncoded>) => {
-      const rootElement = root[this.name]
-      rootElement[item.id] = this.encode(item)
+      // update automerge-repo
+      _this.change((root: Mutable<RootEncoded>) => {
+        const rootElement = root[_this.name]
+        rootElement[item.id] = _this.encode(item)
+      })
+      return item
     })
-    return item
   }
 
   /** Updates an item given an object containing its ID and one or more updated properties */
   update(item: { id: IdOf<Item> } & Partial<Item>) {
-    const collection = this
+    const _this = this
     return E.gen(function* () {
-      const prevValue = yield* collection.find(item.id)
+      const prevValue = yield* _this.find(item.id)
       const newValue: Item = { ...prevValue, ...item }
 
       // update the item in all indexes
-      for (const index of collection.allIndexes) {
+      for (const index of _this.allIndexes) {
         yield* index.update(newValue)
       }
 
       // update automerge-repo
-      collection.change(root => {
-        const rootElement = root[collection.name]
-        rootElement[newValue.id] = collection.encode(newValue)
+      _this.change(root => {
+        const rootElement = root[_this.name]
+        rootElement[newValue.id] = _this.encode(newValue)
       })
 
       return newValue
@@ -153,18 +156,18 @@ export abstract class Collection<
 
   /** Removes an item from a collection, given its ID */
   destroy(id: IdOf<Item>) {
-    const collection = this
+    const _this = this
     return E.gen(function* () {
-      const item = yield* collection.find(id)
+      const item = yield* _this.find(id)
 
       // remove the item from all indexes
-      for (const index of collection.allIndexes) {
+      for (const index of _this.allIndexes) {
         yield* index.destroy(item)
       }
 
       // update automerge-repo
-      collection.change(root => {
-        const rootElement = root[collection.name]
+      _this.change(root => {
+        const rootElement = root[_this.name]
         delete rootElement[id]
       })
     })
@@ -172,16 +175,16 @@ export abstract class Collection<
 
   /** Removes all items from the collection */
   destroyAll() {
-    const collection = this
+    const _this = this
     return E.gen(function* () {
       // remove all items from all indexes
-      for (const index of collection.allIndexes) {
+      for (const index of _this.allIndexes) {
         yield* index.destroyAll()
       }
 
       // update automerge-repo
-      collection.change(root => {
-        root[collection.name] = {}
+      _this.change(root => {
+        root[_this.name] = {}
       })
     })
   }

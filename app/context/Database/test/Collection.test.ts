@@ -89,13 +89,13 @@ describe("Collection", () => {
   describe("add", () => {
     it("adds an item to the collection", () => {
       const { collection } = setup()
-      collection.add(
-        new DoneEntry({
-          contactId: alice.id,
-          content: "new",
-          date: LocalDate.parse("2024-11-04"),
-        }),
-      )
+      const newDone = new DoneEntry({
+        contactId: alice.id,
+        content: "new",
+        date: LocalDate.parse("2024-11-04"),
+      })
+      const result = $(collection.add(newDone))
+      expect(result).toBe(newDone)
       expect($(collection.all())).toHaveLength(15)
       expect($(collection.findBy("contactId", alice.id))).toHaveLength(8)
       expect($(collection.findBy("week", "2024-11-03"))).toHaveLength(9)

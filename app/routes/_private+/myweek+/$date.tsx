@@ -20,9 +20,9 @@ export default function _MyWeek() {
           start={start}
           dones={dones}
           self={self}
-          onAddDone={done => doneEntries.add(new DoneEntry(done))}
-          onUpdateDone={done => doneEntries.update(done)}
-          onDestroyDone={id => doneEntries.destroy(id)}
+          onAddDone={done => $(doneEntries.add(new DoneEntry(done)))}
+          onUpdateDone={done => $(doneEntries.update(done))}
+          onDestroyDone={id => $(doneEntries.destroy(id))}
         />
       </div>
     </PageLayout>

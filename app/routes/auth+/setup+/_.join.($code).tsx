@@ -79,6 +79,7 @@ export default function JoinTeam() {
 
     // Find the contact that has our invitation ID - that's us
     const ourContact = Object.values(rootDoc.contacts).find(c => c.invitationId === invitationId)
+
     if (!ourContact)
       throw new Error(`Didn't find a contact containing our invitation ID ${invitationId}`)
 

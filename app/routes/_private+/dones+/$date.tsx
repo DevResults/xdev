@@ -33,7 +33,7 @@ export default function Dones() {
           dones={dones}
           contacts={Object.values(contacts)}
           self={self}
-          updateLikes={(id, likes) => doneEntries.update({ id, likes })}
+          updateLikes={(id, likes) => $(doneEntries.update({ id, likes }))}
         />
         <Outlet />
       </div>

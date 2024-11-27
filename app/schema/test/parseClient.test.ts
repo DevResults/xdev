@@ -1,12 +1,12 @@
 import { clients } from "data/clients"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { ProvidedClients, ClientsProvider } from "../Client"
+import { ProvidedClients, ClientCollection } from "../Client"
 import { parseClient } from "../parse/parseClient"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseClient", () => {
-  const TestClients = new ClientsProvider(clients)
+  const TestClients = new ClientCollection(clients)
   runTestCases({
     testCases: [
       { input: "@aba @chemonics", error: "MultipleClients" },

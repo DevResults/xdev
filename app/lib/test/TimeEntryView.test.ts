@@ -4,7 +4,7 @@ import { contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { getSunday } from "lib/getSunday"
-import { ProvidedClients, ClientsProvider } from "schema/Client"
+import { ProvidedClients, ClientCollection } from "schema/Client"
 import { ProvidedProjects, ProjectsProvider } from "schema/Project"
 import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
@@ -13,7 +13,7 @@ import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
 
 const TestProjects = new ProjectsProvider(projects)
-const TestClients = new ClientsProvider(clients)
+const TestClients = new ClientCollection(clients)
 
 const data6wks = generateTimeEntries({
   clients,

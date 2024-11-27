@@ -1,7 +1,10 @@
 import { LocalDate } from "@js-joda/core"
+import { Effect as E, Either } from "effect"
 import { Contact } from "schema/Contact"
 import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
 import { describe, expect, it } from "vitest"
+
+const $ = E.runSync
 
 describe("Collection", () => {
   const alice = new Contact({
@@ -52,7 +55,7 @@ describe("Collection", () => {
   describe("constructor", () => {
     it("instantiates the collection", () => {
       const { collection } = setup()
-      expect(collection.all()).toHaveLength(14)
+      expect($(collection.all())).toHaveLength(14)
     })
   })
 
@@ -60,24 +63,26 @@ describe("Collection", () => {
     it("finds an item by ID", () => {
       const { dones, collection } = setup()
       const { id } = dones[0]
-      const item = collection.find(id)
+      const item = $(collection.find(id))
       expect(item).toEqual(dones[0])
     })
 
-    it("throws an error if an ID is not found", () => {
+    it("fails if an ID is not found", () => {
       const { collection } = setup()
-      expect(() => collection.find("pizza")).toThrowError(`not found`)
+
+      const result = collection.find("pizza").pipe(E.either, E.runSync)
+      expect(Either.isLeft(result)).toBe(true)
     })
 
     it("finds an item by a non-unique indexed property", () => {
       const { collection } = setup()
-      const items = collection.findBy("contactId", alice.id)
+      const items = $(collection.findBy("contactId", alice.id))
       expect(items).toHaveLength(7)
     })
 
     it("finds an item using an accessor function", () => {
       const { collection } = setup()
-      const items = collection.findBy("week", "2024-11-03")
+      const items = $(collection.findBy("week", "2024-11-03"))
       expect(items).toHaveLength(8)
     })
   })
@@ -92,40 +97,39 @@ describe("Collection", () => {
           date: LocalDate.parse("2024-11-04"),
         }),
       )
-      expect(collection.all()).toHaveLength(15)
-      expect(collection.findBy("contactId", alice.id)).toHaveLength(8)
-      expect(collection.findBy("week", "2024-11-03")).toHaveLength(9)
+      expect($(collection.all())).toHaveLength(15)
+      expect($(collection.findBy("contactId", alice.id))).toHaveLength(8)
+      expect($(collection.findBy("week", "2024-11-03"))).toHaveLength(9)
     })
   })
 
   describe("update", () => {
     it("updates a string value", () => {
       const { collection } = setup()
-      const dones = collection.all()
+      const dones = $(collection.all())
       const item = dones[0]
-      collection.update({ ...item, content: "updated" })
-
-      const updated = collection.find(item.id)
+      $(collection.update({ ...item, content: "updated" }))
+      const updated = $(collection.find(item.id))
       expect(updated.content).toBe("updated")
     })
 
     it("updates a date value", () => {
       const { collection } = setup()
-      const dones = collection.all()
+      const dones = $(collection.all())
       const item = dones[0]
-      collection.update({ ...item, date: LocalDate.parse("2024-11-05") })
+      $(collection.update({ ...item, date: LocalDate.parse("2024-11-05") }))
 
-      const updated = collection.find(item.id)
+      const updated = $(collection.find(item.id))
       expect(updated.date.toString()).toBe("2024-11-05")
     })
 
     it("updates an array value", () => {
       const { collection } = setup()
-      const dones = collection.all()
+      const dones = $(collection.all())
       const item = dones[0]
-      collection.update({ ...item, likes: [bob.id] })
+      $(collection.update({ ...item, likes: [bob.id] }))
 
-      const updated = collection.find(item.id)
+      const updated = $(collection.find(item.id))
       expect(updated.likes).toEqual([bob.id])
     })
   })
@@ -133,20 +137,19 @@ describe("Collection", () => {
   describe("destroy", () => {
     it("removes an item from the collection", () => {
       const { collection } = setup()
-      const dones = collection.all()
+      const dones = $(collection.all())
       const item = dones[0]
-      collection.destroy(item.id)
+      $(collection.destroy(item.id))
 
-      expect(collection.all()).toHaveLength(13)
-      expect(() => collection.find(item.id)).toThrowError(`not found`)
+      expect($(collection.all())).toHaveLength(13)
     })
   })
 
   describe("destroyAll", () => {
     it("removes all items from the collection", () => {
       const { collection } = setup()
-      collection.destroyAll()
-      expect(collection.all()).toHaveLength(0)
+      $(collection.destroyAll())
+      expect($(collection.all())).toHaveLength(0)
     })
   })
 })

@@ -1,18 +1,11 @@
 import type { ChangeFn } from "@automerge/automerge"
+import { Effect as E } from "effect"
 import type { Mutable } from "effect/Types"
 import { NO_OP } from "lib/constants"
 import type { Root, RootEncoded } from "schema/Root"
 import { NonUniqueIndex } from "./NonUniqueIndex"
-import type { Accessor, IdOf, StringKeyOf } from "./types"
+import type { Accessor, CollectionItem, EncodedItemOf, IdOf, ItemOf, StringKeyOf } from "./types"
 import { UniqueIndex } from "./UniqueIndex"
-
-type ItemOf<K extends keyof RootEncoded> = {
-  id: string
-} & Root[K][keyof Root[K]]
-
-type EncodedItemOf<K extends keyof RootEncoded> = {
-  id: string
-} & RootEncoded[K][keyof RootEncoded[K]]
 
 /**
  * A collection of items, indexed by id and optionally by other fields.
@@ -47,7 +40,6 @@ type EncodedItemOf<K extends keyof RootEncoded> = {
 export abstract class Collection<
   Name extends keyof Root & keyof RootEncoded = keyof Root & keyof RootEncoded,
   Item extends ItemOf<Name> = ItemOf<Name>,
-  ItemEncoded extends EncodedItemOf<Name> = EncodedItemOf<Name>,
 > {
   // The primary index, on `id`
   index: UniqueIndex<Item>
@@ -73,7 +65,7 @@ export abstract class Collection<
    * A function for encoding this collection's items for persistence. Must be provided by the
    * subclass.
    */
-  abstract readonly encode: (item: Item) => ItemEncoded
+  abstract readonly encode: (item: Item) => EncodedItemOf<Name>
 
   constructor(
     /** The initial items to populate the collection with  */
@@ -108,10 +100,12 @@ export abstract class Collection<
    * - If the index is non-unique, returns an array zero or more of items.
    * @example: `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
    */
-  findBy<I extends UniqueIndexName<this>>(indexName: I, value: any): Item
-  findBy<I extends NonUniqueIndexName<this>>(indexName: I, value: any): Item[]
-  findBy<I extends AnyIndexName<this>>(indexName: I, value: any): Item | Item[] {
-    const index = this.getIndex(indexName)
+  findBy<IndexName extends UniqueIndexName<this>>(indexName: IndexName, value: any)
+  findBy<IndexName extends NonUniqueIndexName<this>>(indexName: IndexName, value: any)
+  findBy<IndexName extends AnyIndexName<this>>(indexName: IndexName, value: any) {
+    const index = this.getIndex(indexName) as IndexName extends UniqueIndexName<this> ?
+      UniqueIndex<Item>
+    : NonUniqueIndex<Item>
     return index.find(String(value))
   }
 
@@ -130,43 +124,58 @@ export abstract class Collection<
 
   /** Updates an item given an object containing its ID and one or more updated properties */
   update(item: { id: IdOf<Item> } & Partial<Item>) {
-    const prevValue = this.find(item.id)
-    const newValue: Item = { ...prevValue, ...item }
+    const collection = this
+    return E.gen(function* () {
+      const prevValue = yield* collection.find(item.id)
+      const newValue: Item = { ...prevValue, ...item }
 
-    // update the item in all indexes
-    for (const index of this.allIndexes) index.update(newValue)
+      // update the item in all indexes
+      for (const index of collection.allIndexes) {
+        yield* index.update(newValue)
+      }
 
-    // update automerge-repo
-    this.change(root => {
-      const rootElement = root[this.name]
-      rootElement[newValue.id] = this.encode(newValue)
+      // update automerge-repo
+      collection.change(root => {
+        const rootElement = root[collection.name]
+        rootElement[newValue.id] = collection.encode(newValue)
+      })
+
+      return newValue
     })
-
-    return newValue
   }
 
   /** Removes an item from a collection, given its ID */
   destroy(id: IdOf<Item>) {
-    const item = this.find(id)
+    const collection = this
+    return E.gen(function* () {
+      const item = yield* collection.find(id)
 
-    // remove the item from all indexes
-    for (const index of this.allIndexes) index.destroy(item)
+      // remove the item from all indexes
+      for (const index of collection.allIndexes) {
+        yield* index.destroy(item)
+      }
 
-    // update automerge-repo
-    this.change(root => {
-      const rootElement = root[this.name]
-      delete rootElement[id]
+      // update automerge-repo
+      collection.change(root => {
+        const rootElement = root[collection.name]
+        delete rootElement[id]
+      })
     })
   }
 
   /** Removes all items from the collection */
   destroyAll() {
-    // remove all items from all indexes
-    for (const index of this.allIndexes) index.destroyAll()
+    const collection = this
+    return E.gen(function* () {
+      // remove all items from all indexes
+      for (const index of collection.allIndexes) {
+        yield* index.destroyAll()
+      }
 
-    // update automerge-repo
-    this.change(root => {
-      root[this.name] = {}
+      // update automerge-repo
+      collection.change(root => {
+        root[collection.name] = {}
+      })
     })
   }
 
@@ -184,15 +193,13 @@ export abstract class Collection<
    * Returns an index by name, creating it if it doesn't exist.
    */
   private getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
-    const indexSpec = this.indexes[name]
-    const key = indexSpec.accessor ?? (name as string as StringKeyOf<Item>)
-    const indexes = indexSpec.unique ? this.uniqueIndexes : this.nonUniqueIndexes
+    const { unique, accessor } = this.indexes[name]
+    const key = accessor ?? (name as string as StringKeyOf<Item>)
+    const indexes = unique ? this.uniqueIndexes : this.nonUniqueIndexes
     if (!(name in indexes)) {
+      const items = E.runSync(this.all())
       // create the index on demand
-      const index =
-        indexSpec.unique ?
-          new UniqueIndex(this.all(), key) //
-        : new NonUniqueIndex(this.all(), key)
+      const index = unique ? new UniqueIndex(items, key) : new NonUniqueIndex(items, key)
       indexes[name] = index
     }
 
@@ -204,7 +211,7 @@ export abstract class Collection<
  * This helper gives us type safety when using indexes: for example `contactCollection.findBy("pizza", "asdf") will
  * be thrown as a type error since "pizza" is not a valid index name.
  */
-export type IndexSpecs<Item> = {
+export type IndexSpecs<Item extends CollectionItem> = {
   [K in string]: {
     unique: boolean
     accessor?: Accessor<Item>
@@ -217,6 +224,6 @@ export type IndexName<C extends Collection<any, any>, IsUnique extends boolean> 
   : never
 }[keyof C["indexes"]]
 
-export type AnyIndexName<C extends Collection<any, any>> = IndexName<C, boolean>
+export type AnyIndexName<C extends Collection<any, any>> = IndexName<C, true | false>
 export type UniqueIndexName<C extends Collection<any, any>> = IndexName<C, true>
 export type NonUniqueIndexName<C extends Collection<any, any>> = IndexName<C, false>

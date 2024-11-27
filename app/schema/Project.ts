@@ -23,6 +23,17 @@ export class Project extends S.Class<Project>("Project")({
   }
 }
 
+// COLLECTION
+export class ProjectCollection extends Collection<"projects", Project> {
+  override readonly name = "projects" as const
+
+  override readonly indexes = {
+    code: { unique: true },
+  } as const
+
+  override readonly encode = Project.encode
+}
+
 // PROVIDER
 
 /** Give this class a list of projects and you can use it to look projects by ID or by code  */
@@ -111,14 +122,4 @@ export class AmbiguousCodeError extends BaseError("ProjectsProvider/AmbiguousCod
     const { input, matches } = context
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)
   }
-}
-
-export class ProjectCollection extends Collection<"projects", Project> {
-  override readonly name = "projects" as const
-
-  override readonly indexes = {
-    code: { unique: true },
-  } as const
-
-  override readonly encode = Project.encode
 }

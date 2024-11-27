@@ -2,11 +2,11 @@ import { Schema as S } from "@effect/schema"
 import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
 import { getSunday } from "lib/getSunday"
-import { type Client, ClientFromId, ProvidedClients, ClientsProvider } from "./Client"
+import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectFromId, ProvidedProjects, ProjectsProvider } from "./Project"
+import { type Project, ProjectFromId, ProjectsProvider, ProvidedProjects } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -38,18 +38,18 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       encoded,
       S.decode(TimeEntry),
       E.provideService(ProvidedProjects, new ProjectsProvider(projects)),
-      E.provideService(ProvidedClients, new ClientsProvider(clients)),
+      E.provideService(ProvidedClients, new ClientCollection(clients)),
       E.runSync,
     )
 
   static encode = (decoded: TimeEntry) =>
     pipe(
-      decoded, //
+      decoded,
       S.encode(TimeEntry),
 
-      // not sure why these are necessary - we only need these to decode
+      // but these are necessary - not sure why, since we only need these to decode
       E.provideService(ProvidedProjects, new ProjectsProvider([])),
-      E.provideService(ProvidedClients, new ClientsProvider([])),
+      E.provideService(ProvidedClients, new ClientCollection([])),
 
       E.runSync,
     )

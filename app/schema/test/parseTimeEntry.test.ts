@@ -3,7 +3,7 @@ import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { ProvidedClients, ClientsProvider } from "../Client"
+import { ProvidedClients, ClientCollection } from "../Client"
 import { ProvidedProjects, ProjectsProvider } from "../Project"
 import { parseTimeEntry } from "../parse/parseTimeEntry"
 import type { ContactId } from "../Contact"
@@ -11,7 +11,7 @@ import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseTimeEntry", () => {
   const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestClients = new ClientCollection(clients)
 
   const testCases = [
     // failure

@@ -3,7 +3,7 @@ import { contacts } from "data/contacts"
 import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { ClientsProvider, ProvidedClients } from "schema/Client"
+import { ClientCollection, ProvidedClients } from "schema/Client"
 import { ContactCollection, ProvidedContacts } from "schema/Contact"
 import { ProjectsProvider, ProvidedProjects } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
@@ -124,7 +124,7 @@ const strip = (d: TimeEntry) => {
 
 export const testCsvToTimeEntries = (csvData: string) => {
   const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestClients = new ClientCollection(clients)
   const TestContacts = new ContactCollection(contacts)
 
   const decode = (csv: string) =>

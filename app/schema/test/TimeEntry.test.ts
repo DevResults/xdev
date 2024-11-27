@@ -4,7 +4,7 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { ProvidedClients, ClientsProvider } from "schema/Client"
+import { ProvidedClients, ClientCollection } from "schema/Client"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { ProvidedProjects, ProjectsProvider } from "schema/Project"
 import { describe, expect, it } from "vitest"
@@ -13,7 +13,7 @@ import type { ContactId } from "../Contact"
 
 describe("TimeEntry", () => {
   const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestClients = new ClientCollection(clients)
 
   const parse = (input: string) =>
     pipe(

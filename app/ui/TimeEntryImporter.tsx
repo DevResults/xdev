@@ -9,7 +9,7 @@ import {
 } from "@ui/dialog"
 import { Effect as E, pipe } from "effect"
 import { useState } from "react"
-import { ClientsProvider, ProvidedClients, type Client } from "schema/Client"
+import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
 import { ProjectsProvider, ProvidedProjects, type Project } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
@@ -28,7 +28,7 @@ export const TimeEntryImporter = ({
   const [errors, setErrors] = useState<Error[]>([])
   const [timeEntries, setTimeEntries] = useState<TimeEntry[]>([])
 
-  const clientProvider = new ClientsProvider(clients)
+  const clientProvider = new ClientCollection(clients)
   const contactProvider = new ContactCollection(contacts)
   const projectProvider = new ProjectsProvider(projects)
 

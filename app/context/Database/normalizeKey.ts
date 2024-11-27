@@ -1,1 +1,1 @@
-export const normalizeKey = (key: string) => key.toLowerCase()
+export const normalizeKey = (key: string | undefined) => key?.toLowerCase() ?? ""

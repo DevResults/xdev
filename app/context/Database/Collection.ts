@@ -5,9 +5,8 @@ import { NO_OP } from "lib/constants"
 import { $ } from "lib/Effect"
 import type { Root, RootEncoded } from "schema/Root"
 import type { KeyNotFoundError } from "./Errors"
-import { NonUniqueIndex } from "./NonUniqueIndex"
+import { NonUniqueIndex, UniqueIndex } from "./Indexes"
 import type { Accessor, CollectionItem, EncodedItemOf, IdOf, ItemOf, StringKeyOf } from "./types"
-import { UniqueIndex } from "./UniqueIndex"
 
 /**
  * A collection of items, indexed by id and optionally by other fields.
@@ -208,7 +207,10 @@ export abstract class Collection<
     // create the index on demand
     if (!(name in indexes)) {
       const items = $(this.all())
-      const index = unique ? new UniqueIndex(items, key) : new NonUniqueIndex(items, key)
+      const index =
+        unique ?
+          new UniqueIndex(items, key, name) //
+        : new NonUniqueIndex(items, key, name)
       indexes[name] = index
     }
 

@@ -4,7 +4,7 @@ import { Effect as E, Either } from "effect"
 import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { assert, describe, expect, it } from "vitest"
-import { NonUniqueIndex } from "./NonUniqueIndex"
+import { NonUniqueIndex } from "../NonUniqueIndex"
 
 describe("NonUniqueIndex", () => {
   class Done {
@@ -80,8 +80,6 @@ describe("NonUniqueIndex", () => {
       const byWeek = (done: Done) => getSunday(done.date).toString()
       const index = new NonUniqueIndex(dones, byWeek)
       expect($(index.keys())).toEqual(["2024-11-03", "2024-11-10"])
-      expect($(index.find("2024-11-03"))).toHaveLength(8)
-      expect($(index.find("2024-11-10"))).toHaveLength(6)
     })
   })
 

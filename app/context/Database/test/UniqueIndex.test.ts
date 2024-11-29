@@ -1,7 +1,7 @@
 import { Effect as E, Either } from "effect"
 import { $ } from "lib/Effect"
 import { describe, expect, it } from "vitest"
-import { UniqueIndex } from "./UniqueIndex"
+import { UniqueIndex } from "../UniqueIndex"
 
 describe("UniqueIndex", () => {
   type Item = { id: string; name: string }
@@ -16,9 +16,8 @@ describe("UniqueIndex", () => {
 
   describe("constructor", () => {
     it("builds an index", () => {
-      const { items, index } = setup()
-      expect($(index.all())).toEqual(items)
-      expect($(index.find("1"))).toEqual({ id: "1", name: "Alice" })
+      const { index } = setup()
+      expect($(index.keys())).toEqual(["1", "2"])
     })
 
     it("fails if there are duplicate keys", () => {

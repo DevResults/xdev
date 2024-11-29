@@ -1,6 +1,4 @@
 import { LocalDate } from "@js-joda/core"
-import { cx } from "lib/cx"
-import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { useEffect, useState } from "react"
 import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
@@ -22,28 +20,7 @@ export const MyDay = ({ date, dones, onAddDone, onUpdateDone, onDestroyDone, sel
 
   return (
     <>
-      <h2
-        className={cx([
-          "items-center p-2 text-center tracking-tight",
-          // mobile: dark line to right, day & date horizontal
-          "flex border-b border-r border-r-black ",
-          // desktop: dark line below, day & date vertical
-          "sm:flex-col sm:border-r-0 sm:border-b-black",
-        ])}
-      >
-        <span className="block flex-1 p-1 text-xs font-normal uppercase text-neutral-500">
-          {formatDate(date, DAY_OF_WEEK)}
-        </span>
-        <span
-          className={cx([
-            "flex aspect-square w-10 items-center justify-center rounded-full font-serif text-xl font-bold text-neutral-900",
-            { "bg-primary-500 text-white": isToday },
-          ])}
-        >
-          {formatDate(date, DAY_OF_MONTH)}
-        </span>
-      </h2>
-      <ul className="flex flex-col divide-y border-b p-2 sm:border-b-0">
+      <ul className="flex flex-col divide-y  p-2 ">
         {/* existing dones */}
         {dones.map((done, index) => (
           <li key={done.id}>

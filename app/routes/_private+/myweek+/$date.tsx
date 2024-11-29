@@ -14,7 +14,7 @@ export default function _MyWeek() {
   const dones = $(doneEntries.findBy("week", start))
 
   return (
-    <PageLayout removePadding={true} nav={<WeekNav />}>
+    <PageLayout removePadding={false} nav={<WeekNav />}>
       <div className="h-full">
         <MyWeek
           start={start}

@@ -50,7 +50,9 @@ export const WeekNav = () => {
           children={<IconCaretRightFilled className="size-4" />}
         />
       </Button>
-      <span className="mx-2 font-serif text-xl tracking-tight">{formatDateRange(start, end)}</span>
+      <span className="mx-2 whitespace-nowrap font-serif text-xl tracking-tight">
+        {formatDateRange(start, end)}
+      </span>
     </div>
   )
 }

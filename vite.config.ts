@@ -79,12 +79,11 @@ export default defineConfig({
     entries: ["**/routes/**/*.tsx"],
     esbuildOptions: {
       // Node.js global to browser globalThis
-      define: { global: "globalThis", },
+      define: { global: "globalThis" },
       // Enable esbuild polyfill plugins
-      plugins: [ nodeGlobalsPolyfillPlugin({ buffer: true, }),
-      ],
+      plugins: [nodeGlobalsPolyfillPlugin({ buffer: true })],
     },
   },
-  build: { target: "esnext", },
-  test: { include: ["app/**/*.test.ts"], },
+  build: { target: "esnext" },
+  test: { include: ["app/**/*.test.ts"] },
 })

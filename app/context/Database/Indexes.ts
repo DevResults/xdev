@@ -119,6 +119,9 @@ export abstract class BaseIndex<Item extends CollectionItem> {
   abstract find(key: string): E.Effect<Item, KeyNotFoundError> | E.Effect<Item[]>
 }
 
+// These are implemented as separate classes because it's the only way I can get TypeScript to
+// identify the correct return type for `find` (`Item` vs `Item[]`)
+
 export class UniqueIndex<Item extends CollectionItem> extends BaseIndex<Item> {
   readonly unique = true as const
 

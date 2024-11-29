@@ -26,7 +26,6 @@ export const useTeam = () => {
   const self = contacts[user.userId as ContactId]
 
   return {
-    // state
     ...authState,
     self,
     devices,

@@ -15,12 +15,11 @@ import { UniqueIndex } from "./UniqueIndex"
  * Implementations of this class must specify
  * - a name that corresponds to a property on the root document, for example "contacts" or
  *   "doneEntries"
- * - how the collection should be indexed
- * - how items should be encoded for persistence
+ * - how the collection should be indexed (in addition to the unique index automatically created on
+ *   the `id` field)
+ * - an encoding function for persistence
  *
- * (A unique index will automatically be created on the `id` field.)
- *
- *  * @example
+ * @example
  * ```ts
  * export class ContactCollection<T extends Contact | ExtendedContact = Contact | ExtendedContact> //
  *   extends Collection<"contacts", T>
@@ -29,14 +28,14 @@ import { UniqueIndex } from "./UniqueIndex"
  *
  *   override readonly indexes = {
  *     userName: { unique: true },
- *   } as const
+ *   } as const // <- important!
  *
  *   override readonly encode = Contact.encode
  * }
  *```
  *
- * NOTE: The `as const` assertion for the index spec is very important; without it you'll get type
- * errors when calling `findBy` with an index name.
+ * NOTE: The `as const` assertion for the index spec is required; without it you'll get type errors
+ * when calling `findBy` with an index name.
  *
  */
 export abstract class Collection<
@@ -50,14 +49,14 @@ export abstract class Collection<
   uniqueIndexes: Record<string, UniqueIndex<Item>> = {}
   nonUniqueIndexes: Record<string, NonUniqueIndex<Item>> = {}
 
+  // MUST OVERRIDE
+
   /**
    * Name of the collection. Must match a property on the root document, for example "contacts" or
    * "doneEntries". Must be provided by the subclass.
    */
-
-  // MUST OVERRIDE
-
   abstract readonly name: Name
+
   /**
    * Indexes to create on the collection. Must be provided by the subclass.
    */
@@ -73,32 +72,30 @@ export abstract class Collection<
     /** The initial items to populate the collection with  */
     items: Item[] | Record<string, Item>,
 
-    /** The automerge-repo change function returned by useDoc<Root>. (This can be omitted for purely
-     * in-memory usage, for example in testing.) */
+    /**
+     * The automerge-repo change function returned by useDoc<Root>.
+     * (This can be omitted for purely in-memory usage, for example in testing.)
+     */
     private readonly change: (fn: ChangeFn<RootEncoded>) => void = NO_OP,
   ) {
-    // Build the primary index, on `id`
-    this.index = new UniqueIndex(items, "id")
+    // Build the primary index
+    this.index = new UniqueIndex(items, "id" as StringKeyOf<Item>)
   }
 
-  /**
-   * Returns all items in the collection.
-   */
+  /** Returns all items in the collection. */
   all() {
     return this.index.all()
   }
 
-  /**
-   * Finds an item by its ID.
-   */
+  /** Finds an item by its ID. */
   find(id: string) {
     return this.index.find(id)
   }
 
   /**
    * Finds an item or items using an index.
-   * - If the index is unique, returns a single item, and throws if none is found.
-   * - If the index is non-unique, returns an array zero or more of items.
+   * - If the index is unique (first overload), returns a single item, and throws if none is found.
+   * - If the index is non-unique (second overload), returns an array zero or more of items.
    *
    * @example `contactCollection.findBy("userName", "alice")` // returns one contact
    * @example `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
@@ -107,10 +104,12 @@ export abstract class Collection<
     indexName: IndexName,
     value: any,
   ): E.Effect<never, KeyNotFoundError> | E.Effect<Item>
+
   findBy<IndexName extends NonUniqueIndexName<this>>(
     indexName: IndexName,
     value: any,
   ): E.Effect<Item[]>
+
   findBy<IndexName extends AnyIndexName<this>>(indexName: IndexName, value: any) {
     const index = this.getIndex(indexName)
     return index.find(String(value))
@@ -132,7 +131,7 @@ export abstract class Collection<
     })
   }
 
-  /** Updates an item given an object containing its ID and one or more updated properties */
+  /** Updates an item given an object containing its ID and one or more updated properties. */
   update(item: { id: IdOf<Item> } & Partial<Item>) {
     const _this = this
     return E.gen(function* () {
@@ -154,7 +153,7 @@ export abstract class Collection<
     })
   }
 
-  /** Removes an item from a collection, given its ID */
+  /** Removes an item from a collection, given its ID. */
   destroy(id: IdOf<Item>) {
     const _this = this
     return E.gen(function* () {
@@ -173,7 +172,7 @@ export abstract class Collection<
     })
   }
 
-  /** Removes all items from the collection */
+  /** Removes all items from the collection. */
   destroyAll() {
     const _this = this
     return E.gen(function* () {
@@ -191,6 +190,7 @@ export abstract class Collection<
 
   // PRIVATE
 
+  /** Returns an array containing all indexes in the collection */
   private get allIndexes() {
     return [
       this.index,
@@ -199,16 +199,15 @@ export abstract class Collection<
     ]
   }
 
-  /**
-   * Returns an index by name, creating it if it doesn't exist.
-   */
+  /** Returns an index by name, creating it if it doesn't exist. */
   private getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
     const { unique, accessor } = this.indexes[name]
     const key = accessor ?? (name as string as StringKeyOf<Item>)
     const indexes = unique ? this.uniqueIndexes : this.nonUniqueIndexes
+
+    // create the index on demand
     if (!(name in indexes)) {
       const items = $(this.all())
-      // create the index on demand
       const index = unique ? new UniqueIndex(items, key) : new NonUniqueIndex(items, key)
       indexes[name] = index
     }
@@ -218,16 +217,31 @@ export abstract class Collection<
 }
 
 /**
- * This helper gives us type safety when using indexes: for example `contactCollection.findBy("pizza", "asdf") will
- * be thrown as a type error since "pizza" is not a valid index name.
+ * Indexes are specified as a map of index names to specs. If no accessor is provided, the index
+ * name is the field to index.
+ *
+ * @example
+ * ```ts
+ *   override readonly indexes = {
+ *    email: { unique: true }, // email addresses must be unique
+ *    department: { unique: false }, // multiple contacts can work for the same department
+ *    yearHired: { unique: false, accessor: contact => contact.dateHired.getFullYear() },
+ *  } as const // <- important!
+ * ```
  */
 export type IndexSpecs<Item extends CollectionItem> = {
+  /** K must match a field in Item unless an accessor is provided */
   [K in string]: {
+    /** A unique index matches a key to a single value. A non-unique index matches a key to multiple values. */
     unique: boolean
     accessor?: Accessor<Item>
   }
 }
 
+/**
+ * These helpers give us type safety when using indexes: for example * `contactCollection.findBy("pizza", "asdf")`
+ * will throw a type error since "pizza" is not a valide index name.
+ */
 export type IndexName<C extends Collection<any, any>, IsUnique extends boolean> = {
   [K in keyof C["indexes"]]: C["indexes"][K] extends { unique: IsUnique } ?
     K & string //

@@ -17,6 +17,7 @@ export function Sidebar({ self, close }: Props) {
   const userNavigation: NavItem[] = [
     { name: "Settings", to: "/settings", icon: IconAdjustments },
     { name: "Team", to: "/team", icon: IconUsersGroup },
+    { name: "Dev tools", to: "/devtools", icon: IconTools },
     { name: "Sign out", to: "/auth/signout", icon: IconLogout2 },
   ]
 

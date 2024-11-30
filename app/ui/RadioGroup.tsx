@@ -43,7 +43,7 @@ export function RadioGroup<T extends string | number | boolean>({
                   // last item
                   { "rounded-l-md": i === 0 },
                   // selected
-                  { "z-10 border-neutral-400 bg-neutral-100 font-medium text-black": checked },
+                  { "z-10 border-primary-500 bg-primary-100 font-medium text-black": checked },
                   // unselected
                   { "border-neutral-300": !checked },
                   // unselected (hover)

@@ -13,7 +13,7 @@ export class ItemNotFoundError<Item extends CollectionItem> extends BaseError("I
   }
 }
 
-export class KeyExistsError extends BaseError("DuplicateKey") {
+export class KeyExistsError extends BaseError("KeyExists") {
   constructor(context: { field: string; value: string }) {
     super(`An item with \`${context.field}\` equal to "${context.value}" already exists`, context)
   }

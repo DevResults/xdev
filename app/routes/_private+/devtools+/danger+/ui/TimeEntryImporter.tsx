@@ -14,7 +14,7 @@ import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
 import { ProjectCollection, ProvidedProjects, type Project } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
-import { csvToTimeEntries } from "../lib/csvToTimeEntries"
+import { csvToTimeEntries } from "../../../../../lib/csvToTimeEntries"
 
 export const TimeEntryImporter = ({
   defaultOpen = false,

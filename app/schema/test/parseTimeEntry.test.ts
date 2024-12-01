@@ -7,7 +7,7 @@ import { ProvidedClients, ClientCollection } from "../Client"
 import { ProvidedProjects, ProjectCollection } from "../Project"
 import { parseTimeEntry } from "../parse/parseTimeEntry"
 import type { ContactId } from "../Contact"
-import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
+import { runTestCases, type BaseTestCase } from "../../lib/runTestCases"
 
 describe("parseTimeEntry", () => {
   const TestProjects = new ProjectCollection(projects)

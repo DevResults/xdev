@@ -1,25 +1,30 @@
 import { Button } from "@ui/button"
+import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { useState } from "react"
-import { type Contact } from "schema/Contact"
-import { type DoneEntryInput } from "schema/DoneEntry"
-import { csvToDones } from "../lib/csvToDones"
+import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
+import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
+import { csvToDoneEntries } from "lib/csvToDoneEntries"
 
-export const DoneImporter = ({ contacts = [], add = () => {}, onClose = () => {} }: Props) => {
+export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [dones, setDones] = useState<DoneEntryInput[]>([])
+  const [dones, setDones] = useState<DoneEntry[]>([])
+
+  const decode = (csv: string) =>
+    pipe(
+      csv, //
+      csvToDoneEntries,
+      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
+      $,
+    )
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
     setImportData(csv)
-    try {
-      const donesAndErrors = csvToDones(csv, contacts)
-      setErrors(donesAndErrors.filter(d => d instanceof Error))
-      setDones(donesAndErrors.filter(d => !(d instanceof Error)) as DoneEntryInput[])
-    } catch {
-      setErrors([])
-      setDones([])
-    }
+    const [errors, dones] = decode(csv)
+    setErrors(errors)
+    setDones(dones)
   }
 
   const onImport = () => {
@@ -80,7 +85,6 @@ export const DoneImporter = ({ contacts = [], add = () => {}, onClose = () => {}
 
 type Props = {
   defaultOpen: boolean
-  contacts: Array<Pick<Contact, "id" | "firstName">>
+  contacts: Contact[]
   add(done: DoneEntryInput): void
-  onClose?(): void
 }

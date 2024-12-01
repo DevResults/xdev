@@ -58,9 +58,3 @@ export class NoProjectError extends BaseError("parseProject/NoProject") {
     super(`An entry must include a project code`, context)
   }
 }
-
-export class ProjectNotFoundError extends BaseError("parseProject/ProjectNotFound") {
-  constructor(public readonly context: { input: string; code: string }) {
-    super(`The project code "${context.code}" doesn't match a known project.`, context)
-  }
-}

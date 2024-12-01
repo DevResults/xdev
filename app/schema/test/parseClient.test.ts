@@ -3,7 +3,7 @@ import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
 import { ProvidedClients, ClientCollection } from "../Client"
 import { parseClient } from "../parse/parseClient"
-import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
+import { runTestCases, type BaseTestCase } from "../../lib/runTestCases"
 
 describe("parseClient", () => {
   const TestClients = new ClientCollection(clients)

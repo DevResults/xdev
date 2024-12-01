@@ -42,6 +42,8 @@ export class ProjectCollection extends Collection<"projects", Project> {
    * - You can look up a project by its subcode, e.g. `Training` or `Project X` as long as there is only one project with that subcode
    */
   findByCode = (input: string) => {
+    if (input.length === 0) return E.fail(new ProjectCodeNotFoundError({ input }))
+
     const _this: ProjectCollection = this
     return E.gen(function* () {
       const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
@@ -56,19 +58,19 @@ export class ProjectCollection extends Collection<"projects", Project> {
         const subCodeMatches = yield* _this.findBy("subCode", code)
 
         if (subCodeMatches.length === 0) {
-          return yield* E.fail(new CodeNotFoundError({ input }))
+          return yield* E.fail(new ProjectCodeNotFoundError({ input }))
         }
 
         // If there are multiple subCode matches, we can't determine which one the user meant
         if (subCodeMatches.length > 1) {
           const matches = subCodeMatches.map(p => p.fullCode)
-          return yield* E.fail(new AmbiguousCodeError({ input, matches }))
+          return yield* E.fail(new AmbiguousProjectCodeError({ input, matches }))
         }
 
         return yield* E.succeed(subCodeMatches[0])
       }
 
-      return yield* E.fail(new CodeNotFoundError({ input }))
+      return yield* E.fail(new ProjectCodeNotFoundError({ input }))
     })
   }
 }
@@ -96,13 +98,13 @@ export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
 
 // ERRORS
 
-export class CodeNotFoundError extends BaseError("ProjectCollection/CodeNotFound") {
+export class ProjectCodeNotFoundError extends BaseError("ProjectCollection/CodeNotFound") {
   constructor(context: { input: string }) {
     super(`The project code "${context.input}" doesn't match a known project`, context)
   }
 }
 
-export class AmbiguousCodeError extends BaseError("ProjectCollection/AmbiguousCodeError") {
+export class AmbiguousProjectCodeError extends BaseError("ProjectCollection/AmbiguousCodeError") {
   constructor(context: { input: string; matches: string[] }) {
     const { input, matches } = context
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)

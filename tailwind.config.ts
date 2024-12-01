@@ -8,18 +8,6 @@ const sans = "IBM Plex Sans"
 const condensed = "IBM Plex Sans Condensed"
 const serif = "IBM Plex Serif"
 
-type ColorDefinition = {
-  [key: string | number]: string | ColorDefinition
-}
-
-const withDefaults = (colors: ColorDefinition) =>
-  Object.fromEntries(
-    Object.entries(colors).map(([key, value]) => [
-      key,
-      typeof value === "string" || !(500 in value) ? value : { ...value, DEFAULT: value[500] },
-    ]),
-  )
-
 const { blue, zinc, green, orange, red } = tailwindColors
 
 const config: Config = {
@@ -34,7 +22,6 @@ const config: Config = {
         serif: [serif, emoji, "serif"],
       },
       colors: withDefaults({
-        ...tailwindColors,
         primary: blue,
         neutral: zinc,
         success: green,
@@ -98,3 +85,26 @@ const config: Config = {
 }
 
 export default config
+
+function omitDeprecated(colors: ColorDefinition) {
+  const deprecated = new Set(["lightBlue", "warmGray", "trueGray", "coolGray", "blueGray"])
+
+  return Object.fromEntries(
+    Object.keys(colors)
+      .filter(key => !deprecated.has(key))
+      .map(key => [key, colors[key]]),
+  )
+}
+
+function withDefaults(colors: ColorDefinition) {
+  return Object.fromEntries(
+    Object.entries(colors).map(([key, value]) => [
+      key,
+      typeof value === "string" || !(500 in value) ? value : { ...value, DEFAULT: value[500] },
+    ]),
+  )
+}
+
+type ColorDefinition = {
+  [key: string | number]: string | ColorDefinition
+}

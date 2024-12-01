@@ -4,7 +4,7 @@ import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { type DoneEntryInput } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
-import { generateDones } from "../lib/generateDones"
+import { generateDones } from "../../../../../lib/generateDones"
 
 export const DoneGenerator = ({ destroyAll = () => {}, add = () => {}, contacts }: Props) => {
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]

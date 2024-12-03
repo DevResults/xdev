@@ -5,15 +5,16 @@ import { useState } from "react"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
 import { csvToDoneEntries } from "lib/csvToDoneEntries"
+import { NO_OP } from "lib/constants"
 
-export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
+export const DoneEntryImporter = ({ add = NO_OP, contacts = [] }: Props) => {
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [dones, setDones] = useState<DoneEntry[]>([])
+  const [doneEntries, setDones] = useState<DoneEntry[]>([])
 
   const decode = (csv: string) =>
     pipe(
-      csv, //
+      csv,
       csvToDoneEntries,
       E.provideService(ProvidedContacts, new ContactCollection(contacts)),
       $,
@@ -28,7 +29,7 @@ export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
   }
 
   const onImport = () => {
-    for (const d of dones) add(d)
+    for (const d of doneEntries) add(d)
   }
 
   return (
@@ -44,6 +45,7 @@ export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
             placeholder={[
               "Enter comma-delimited entries, one per line in this format: ",
               "contactId,date,content ",
+              "",
               "Example: ",
               "brent,2023-01-27,Added feature X",
             ].join("\n")}
@@ -62,10 +64,10 @@ export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
                 ))}
               </ul>
             </div>
-          : dones.length > 0 ?
+          : doneEntries.length > 0 ?
             <div className="flex flex-row gap-1 text-sm">
               <IconCircleCheckFilled className="text-lg text-success" />
-              <p>{dones.length} dones will be imported.</p>
+              <p>{doneEntries.length} dones will be imported.</p>
             </div>
           : null}
         </div>
@@ -74,7 +76,7 @@ export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
         <Button
           onClick={onImport}
           intent="danger"
-          disabled={dones.length === 0 || errors.length > 0}
+          disabled={doneEntries.length === 0 || errors.length > 0}
         >
           Replace ALL dones with imported data
         </Button>
@@ -86,5 +88,5 @@ export const DoneImporter = ({ contacts = [], add = () => {} }: Props) => {
 type Props = {
   defaultOpen: boolean
   contacts: Contact[]
-  add(done: DoneEntryInput): void
+  add(d: DoneEntryInput): void
 }

@@ -1,13 +1,13 @@
 import type { Meta } from "@storybook/react"
 import { contacts } from "data/contacts"
-import { DoneGenerator } from "../DoneGenerator"
+import { DoneEntryGenerator } from "../DoneEntryGenerator"
 
-const meta: Meta<typeof DoneGenerator> = {
+const meta: Meta<typeof DoneEntryGenerator> = {
   title: "DevTools/DoneGenerator",
   args: {
     contacts,
   },
-  component: DoneGenerator,
+  component: DoneEntryGenerator,
 }
 
 export default meta

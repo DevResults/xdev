@@ -3,12 +3,12 @@ import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
 import { $ } from "lib/Effect"
 import { DoneEntry } from "schema/DoneEntry"
-import { DoneGenerator } from "./ui/DoneGenerator"
-import { DoneImporter } from "./ui/DoneImporter"
+import { DoneEntryGenerator } from "./ui/DoneEntryGenerator"
+import { DoneEntryImporter } from "./ui/DoneEntryImporter"
+import { TimeEntryImporter } from "./ui/TimeEntryImporter"
 
 export default function DangerZone() {
-  const { contacts } = useTeam()
-  const { doneEntries } = useDatabase()
+  const { timeEntries, doneEntries, clients, projects, contacts } = useDatabase()
 
   return (
     <div>
@@ -26,7 +26,7 @@ export default function DangerZone() {
               heading: "Generate dones data",
               content: (
                 <div className="w-[30em]">
-                  <DoneGenerator
+                  <DoneEntryGenerator
                     contacts={Object.values(contacts)}
                     add={done => $(doneEntries.add(new DoneEntry(done)))}
                     destroyAll={() => $(doneEntries.destroyAll())}
@@ -37,7 +37,7 @@ export default function DangerZone() {
             {
               heading: "Import dones data",
               content: (
-                <DoneImporter
+                <DoneEntryImporter
                   defaultOpen={true}
                   contacts={Object.values(contacts)}
                   add={done => $(doneEntries.add(new DoneEntry(done)))}
@@ -45,7 +45,20 @@ export default function DangerZone() {
               ),
             },
             { heading: "Generate hours data", content: <div>TODO</div> },
-            { heading: "Import hours data", content: <div>TODO</div> },
+            {
+              heading: "Import hours data",
+              content: (
+                <div>
+                  <TimeEntryImporter
+                    defaultOpen={true}
+                    add={timeEntry => $(timeEntries.add(timeEntry))}
+                    contacts={$(contacts.all())}
+                    clients={$(clients.all())}
+                    projects={$(projects.all())}
+                  />
+                </div>
+              ),
+            },
           ].map(({ heading, content }) => (
             <div className="flex flex-row py-2">
               <h3 className="w-[14em] flex-none">{heading}</h3>

@@ -1,135 +1,99 @@
 import { Button } from "@ui/button"
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@ui/dialog"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { useState } from "react"
-import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
+import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ProjectCollection, ProvidedProjects, type Project } from "schema/Project"
-import type { TimeEntry } from "schema/TimeEntry"
-import { csvToTimeEntries } from "../../../../../lib/csvToTimeEntries"
+import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
+import { csvToTimeEntries } from "lib/csvToTimeEntries"
+import { NO_OP } from "lib/constants"
 
-export const TimeEntryImporter = ({
-  defaultOpen = false,
-  clients = [],
-  contacts = [],
-  projects = [],
-  add = () => {},
-  onClose = () => {},
-}: Props) => {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
+export const TimeEntryImporter = ({ add = NO_OP, contacts = [], clients, projects }: Props) => {
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [timeEntries, setTimeEntries] = useState<TimeEntry[]>([])
+  const [timeEntries, setTimes] = useState<TimeEntry[]>([])
 
-  const clientProvider = new ClientCollection(clients)
-  const contactProvider = new ContactCollection(contacts)
-  const projectProvider = new ProjectCollection(projects)
-
-  const decodeCsv = (csv: string) => {
-    return pipe(
+  const decode = (csv: string) =>
+    pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(ProvidedClients, clientProvider),
-      E.provideService(ProvidedProjects, projectProvider),
-      E.provideService(ProvidedContacts, contactProvider),
+      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
+      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
+      E.provideService(ProvidedClients, new ClientCollection(clients)),
       $,
     )
-  }
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
     setImportData(csv)
-    const [errors, entries] = decodeCsv(csv)
+    const [errors, timeEntries] = decode(csv)
     setErrors(errors)
-    setTimeEntries(entries)
-  }
-
-  const getTotalHours = () => {
-    const totalMins = timeEntries.reduce((total, entry) => total + entry.duration, 0)
-    return (totalMins / 60).toFixed(1)
+    setTimes(timeEntries)
   }
 
   const onImport = () => {
     for (const d of timeEntries) add(d)
-    setIsOpen(false)
-    onClose()
-  }
-
-  const onCancel = () => {
-    setIsOpen(false)
-    onClose()
   }
 
   return (
     <>
-      <Dialog
-        open={isOpen}
-        onOpenChange={open => {
-          if (!open) onClose()
-          setIsOpen(open)
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Import data</DialogTitle>
-          </DialogHeader>
-          <DialogBody>
-            <div className="flex flex-col space-y-4">
-              <textarea
-                className="block w-full border p-2 font-mono text-xs"
-                value={importData}
-                onChange={onImportDataChange}
-                rows={20}
-                cols={200}
-                placeholder="Enter comma-delimited entries, one per line in this format: &#10;userId,date,duration,project,client,description &#10;&#10;Example: &#10;brent,2023-01-27,1.4,Tech Wealth: Bug Fixing,,Fixed data table import error"
-              ></textarea>
-              <span className="ml-3">
-                {errors.length > 0 ?
-                  <>
-                    <p>⚠️ These lines can't be imported:</p>
-                    <ul>
-                      {errors.map((e, i) => (
-                        <li key={i}>{e.message}</li>
-                      ))}
-                    </ul>
-                  </>
-                : timeEntries.length > 0 ?
-                  <p>
-                    ✅ {timeEntries.length} time entries ({getTotalHours()} hrs) will be imported
-                  </p>
-                : null}
-              </span>
+      <div className="">
+        <div>
+          <textarea
+            className="relative z-10 block w-full rounded-md border p-2 font-mono text-xs"
+            value={importData}
+            onChange={onImportDataChange}
+            rows={20}
+            cols={200}
+            placeholder={[
+              "Enter comma-delimited entries, one per line in this format: ",
+              "userId,date,duration,project,client,description",
+              "",
+
+              "Example: ",
+              "brent,2023-01-27,1.4,Tech Wealth: Bug Fixing,,Fixed data table import error",
+            ].join("\n")}
+          ></textarea>
+        </div>
+        <div className="-mt-1 mb-2 rounded-md rounded-t-none border border-t-0 bg-neutral-50 p-2 pt-3">
+          {errors.length > 0 ?
+            <div className="text-sm">
+              <div className="flex flex-row gap-1 ">
+                <IconExclamationCircleFilled className="text-lg text-danger" />
+                <p>Can't import &mdash; check these lines:</p>
+              </div>
+              <ul>
+                {errors.map((e, i) => (
+                  <li key={i}>{e.message}</li>
+                ))}
+              </ul>
             </div>
-          </DialogBody>
-          <DialogFooter>
-            <Button onClick={onCancel}>Cancel</Button>
-            <Button
-              onClick={onImport}
-              intent="primary"
-              disabled={timeEntries.length === 0 || errors.length > 0}
-            >
-              Import
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          : timeEntries.length > 0 ?
+            <div className="flex flex-row gap-1 text-sm">
+              <IconCircleCheckFilled className="text-lg text-success" />
+              <p>{timeEntries.length} entries will be imported.</p>
+            </div>
+          : null}
+        </div>
+      </div>
+      <div className="flex flex-row gap-2">
+        <Button
+          onClick={onImport}
+          intent="danger"
+          disabled={timeEntries.length === 0 || errors.length > 0}
+        >
+          Replace ALL hours with imported data
+        </Button>
+      </div>
     </>
   )
 }
 
 type Props = {
   defaultOpen: boolean
-  clients: Client[]
   contacts: Contact[]
   projects: Project[]
-  add(entry: TimeEntry): void
-  onClose?(): void
+  clients: Client[]
+  add(t: TimeEntryInput): void
 }

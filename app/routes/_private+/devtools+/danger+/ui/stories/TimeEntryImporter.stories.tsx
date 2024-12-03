@@ -14,15 +14,13 @@ const meta: Meta<typeof TimeEntryImporter> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const join = (...lines: string[]) => lines.join("\n")
-
 export const Empty: Story = {}
 
 const paste = async (canvasElement: HTMLElement, ...text: string[]) => {
   const canvas = within(canvasElement)
   const input = canvas.getByRole("textbox")
   await userEvent.click(input)
-  await userEvent.paste(join(...text))
+  await userEvent.paste(text.join("\n"))
 }
 
 export const NoErrors: Story = {

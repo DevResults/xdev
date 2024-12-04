@@ -4,11 +4,12 @@ import { dummyDones } from "data/dummyDones"
 import type { Client } from "schema/Client"
 import type { Project } from "schema/Project"
 import { TimeEntry } from "schema/TimeEntry"
-import type { ContactId } from "schema/Contact"
+import type { Contact, ContactId } from "schema/Contact"
 import { getWorkDays } from "./getWorkDays"
+import { $ } from "./Effect"
 
 export function generateTimeEntries({
-  contactIds,
+  contacts,
   projects,
   clients,
   startDate,
@@ -22,7 +23,8 @@ export function generateTimeEntries({
   const timeEntries: TimeEntry[] = []
 
   const workDays = getWorkDays(weekCount, startDate)
-  // console.log(`Generating time entries for ${workDays.length} days...`)
+
+  const contactIds = contacts.map(c => c.id)
 
   let percentComplete = 0
   let dayIndex = 0
@@ -73,7 +75,7 @@ export function generateTimeEntries({
 }
 
 type Inputs = {
-  contactIds: ContactId[]
+  contacts: Contact[]
   projects: Project[]
   clients: Client[]
   startDate: LocalDate

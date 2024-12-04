@@ -4,6 +4,7 @@ import { Context, Effect as E, Either, pipe } from "effect"
 import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
+import { stripUndefined } from "../lib/stripUndefined"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
@@ -16,12 +17,19 @@ export class Project extends S.Class<Project>("Project")({
   requiresClient: S.Boolean.pipe(withDefault(() => false)),
 }) {
   static decode = S.decodeSync(Project)
-  static encode = S.encodeSync(Project)
+  static encode = (project: Project) =>
+    pipe(
+      project, //
+      S.encodeSync(Project),
+      stripUndefined,
+    )
 
   get fullCode() {
     return makeFullCode(this.code, this.subCode)
   }
 }
+
+export type ProjectEncoded = typeof Project.Encoded
 
 // COLLECTION
 

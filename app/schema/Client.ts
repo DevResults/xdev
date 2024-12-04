@@ -1,13 +1,11 @@
 import { ParseResult, Schema as S } from "@effect/schema"
 import { Collection } from "context/Database/Collection"
-import { Context, Effect as E, pipe, type Data } from "effect"
+import { Context, Effect as E, pipe } from "effect"
+import { stripUndefined } from "lib/stripUndefined"
+import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefaultId } from "./withDefault"
-import { BaseError } from "./BaseError"
-import type { TaggedErrorClass } from "@effect/schema/Schema"
-import { KeyNotFoundError } from "context/Database/Errors"
 
-// branded ID
 export const ClientId = pipe(Cuid, S.brand("ClientId"))
 export type ClientId = typeof ClientId.Type
 
@@ -17,7 +15,12 @@ export class Client extends S.Class<Client>("Client")({
   description: S.optional(S.String),
 }) {
   static decode = S.decodeSync(Client)
-  static encode = S.encodeSync(Client)
+  static encode = (client: Client) =>
+    pipe(
+      client, //
+      S.encodeSync(Client),
+      stripUndefined,
+    )
 }
 
 export type ClientEncoded = typeof Client.Encoded

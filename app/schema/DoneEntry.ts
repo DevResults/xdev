@@ -7,6 +7,7 @@ import { Cuid } from "schema/Cuid"
 import { LocalDateFromString } from "schema/LocalDate"
 import type { Optional } from "types/types"
 import { withDefaultId } from "./withDefault"
+import { stripUndefined } from "lib/stripUndefined"
 
 // branded ID
 export const DoneEntryId = pipe(Cuid, S.brand("DoneEntryId"))
@@ -21,7 +22,12 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
   timestamp: S.optionalWith(S.DateFromNumber, { default: () => new Date(), exact: true }),
 }) {
   static decode = S.decodeSync(DoneEntry)
-  static encode = S.encodeSync(DoneEntry)
+  static encode = (decoded: DoneEntry) =>
+    pipe(
+      decoded, //
+      S.encodeSync(DoneEntry),
+      stripUndefined,
+    )
 }
 export type DoneEntryEncoded = typeof DoneEntry.Encoded
 

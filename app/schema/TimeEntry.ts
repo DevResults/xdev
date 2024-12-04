@@ -9,6 +9,7 @@ import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
+import { stripUndefined } from "lib/stripUndefined"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
@@ -48,11 +49,12 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       decoded,
       S.encode(TimeEntry),
 
-      // but these are necessary - not sure why, since we only need these to decode
+      // these are necessary - not sure why, since we only need these to decode
       E.provideService(ProvidedProjects, new ProjectCollection([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
       $,
+      stripUndefined,
     )
 }
 

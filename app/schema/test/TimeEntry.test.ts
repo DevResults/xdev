@@ -49,12 +49,12 @@ describe("TimeEntry", () => {
 
     expect(timeEntry).toEqual({
       id: expect.any(String),
-      contactId: "1234",
+      contactId: expect.any(String),
       date: LocalDate.parse("2024-06-10"), // hydrated LocalDate
       input: "1h #Support: Ongoing @ABA update geography",
       project: {
         // hydrated project
-        id: "051",
+        id: expect.any(String),
         code: "Support",
         subCode: "Ongoing",
         description: "Includes engineering support to individual clients (but not bug fixing)",
@@ -62,7 +62,7 @@ describe("TimeEntry", () => {
       },
       client: {
         // hydrated client
-        id: "001",
+        id: expect.any(String),
         code: "aba",
       },
       description: "update geography",
@@ -78,10 +78,10 @@ describe("TimeEntry", () => {
 
     expect(encoded).toEqual({
       id: timeEntry.id,
-      contactId: "1234",
+      contactId: expect.any(String),
       date: "2024-06-10", // string
-      project: "051", // projectId
-      client: "001", // clientId
+      project: expect.any(String), // projectId
+      client: expect.any(String), // clientId
       duration: 60,
       description: "update geography",
       input: "1h #Support: Ongoing @ABA update geography",

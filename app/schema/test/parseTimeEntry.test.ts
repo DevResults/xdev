@@ -27,20 +27,20 @@ describe("parseTimeEntry", () => {
     {
       input: "#out 1:15",
       duration: 75,
-      projectId: "046",
+      projectId: expect.any(String),
       description: "",
     },
     {
       input: "#out 1:15 doctor",
       duration: 75,
-      projectId: "046",
+      projectId: expect.any(String),
       description: "doctor",
     },
     {
       input: "1h #Support: Ongoing @ABA update geography",
       duration: 60,
-      projectId: "051",
-      clientId: "001",
+      projectId: expect.any(String),
+      clientId: expect.any(String),
       description: "update geography",
     },
   ] as TestCase[]

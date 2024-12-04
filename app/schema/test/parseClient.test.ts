@@ -12,8 +12,8 @@ describe("parseClient", () => {
       { input: "@aba @chemonics", error: "MultipleClients" },
       { input: "#out @aaba 1h", error: "KeyNotFound" },
       { input: "#out 1h", noClient: true },
-      { input: "1h #Support: ongoing @aba", id: "001", text: "@aba" },
-      { input: "1h #Ongoing @chemonics", id: "012", text: "@chemonics" },
+      { input: "1h #Support: ongoing @aba", code: "aba", text: "@aba" },
+      { input: "1h #Ongoing @chemonics", code: "chemonics", text: "@chemonics" },
     ] as TestCase[],
     decoder: (input: string) =>
       pipe(
@@ -26,7 +26,7 @@ describe("parseClient", () => {
         expect(testCase.noClient).toBe(true)
       } else {
         expect(testCase.noClient).not.toBe(true)
-        expect(result.client.id).toEqual(testCase.id)
+        expect(result.client.code).toEqual(testCase.code)
         expect(result.text).toEqual(testCase.text)
       }
     },
@@ -34,7 +34,7 @@ describe("parseClient", () => {
 })
 
 type TestCase = BaseTestCase & {
-  id?: string
+  code?: string
   text?: string
   noClient?: boolean
 }

@@ -18,7 +18,7 @@ const TestClients = new ClientCollection(clients)
 
 const data6wks = generateTimeEntries({
   clients,
-  contactIds: contacts.slice(0, 5).map(d => d.id),
+  contacts: contacts.slice(0, 5),
   projects,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,
@@ -36,29 +36,29 @@ describe("TimeEntryView", () => {
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
+          "client": {},
           "contactId": "herb",
           "date": "2024-07-15",
           "description": "Developed a new data collection tool for Inlap to optimize their data collection",
           "duration": 69,
           "input": "",
-          "project": Project {
+          "project": {
             "code": "Feature",
             "description": undefined,
-            "id": "019",
             "requiresClient": false,
             "subCode": "EditGrid",
           },
         },
         {
+          "client": {},
           "contactId": "herb",
           "date": "2024-07-15",
           "description": "Updated data visualization in reports",
           "duration": 69,
           "input": "",
-          "project": Project {
+          "project": {
             "code": "Feature",
             "description": undefined,
-            "id": "019",
             "requiresClient": false,
             "subCode": "EditGrid",
           },
@@ -73,37 +73,37 @@ describe("TimeEntryView", () => {
     expect(actual.entries.length).toMatchInlineSnapshot(`116`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
-        [
-          {
-            "contactId": "herb",
-            "date": "2024-07-08",
-            "description": "Out",
-            "duration": 480,
-            "input": "Out 480mins",
-            "project": Project {
-              "code": "Out",
-              "description": undefined,
-              "id": "046",
-              "requiresClient": false,
-              "subCode": undefined,
-            },
+      [
+        {
+          "client": {},
+          "contactId": "herb",
+          "date": "2024-07-08",
+          "description": "Out",
+          "duration": 480,
+          "input": "Out 480mins",
+          "project": {
+            "code": "Out",
+            "description": undefined,
+            "requiresClient": false,
+            "subCode": undefined,
           },
-          {
-            "contactId": "herb",
-            "date": "2024-07-09",
-            "description": "Elevated the standard of data management for Counterpart.",
-            "duration": 160,
-            "input": "",
-            "project": Project {
-              "code": "Feature",
-              "description": undefined,
-              "id": "036",
-              "requiresClient": false,
-              "subCode": "Pseudonyms",
-            },
+        },
+        {
+          "client": {},
+          "contactId": "herb",
+          "date": "2024-07-09",
+          "description": "Elevated the standard of data management for Counterpart.",
+          "duration": 160,
+          "input": "",
+          "project": {
+            "code": "Feature",
+            "description": undefined,
+            "requiresClient": false,
+            "subCode": "Pseudonyms",
           },
-        ]
-      `)
+        },
+      ]
+    `)
   })
 
   test("byYear", () => {
@@ -143,34 +143,31 @@ describe("TimeEntryView", () => {
     expect(actual.entries.map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
-          "client": undefined,
+          "client": {},
           "contactId": "leslie",
           "date": "2023-05-17",
           "description": "",
           "duration": 160,
           "input": "160min #Security",
-          "project": Project {
+          "project": {
             "code": "Security",
             "description": "All things security",
-            "id": "048",
             "requiresClient": false,
             "subCode": undefined,
           },
         },
         {
-          "client": Client {
+          "client": {
             "code": "aba",
-            "id": "001",
           },
           "contactId": "leslie",
           "date": "2023-05-17",
           "description": "",
           "duration": 160,
           "input": "160min #Support: Setup @aba",
-          "project": Project {
+          "project": {
             "code": "Support",
             "description": "Everything before the instance goes live",
-            "id": "053",
             "requiresClient": true,
             "subCode": "Setup",
           },
@@ -216,6 +213,8 @@ describe("TimeEntryView", () => {
 })
 
 const strip = (d: TimeEntry) => {
+  const { id: projectId, ...project } = d.project
+  const { id: clientId, ...client } = d.client || {}
   const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
-  return rest
+  return { ...rest, project, client }
 }

@@ -9,7 +9,7 @@ describe("generateTimeEntries", () => {
   test("generates 1 week of data for 1 contact", () => {
     const entries = generateTimeEntries({
       clients,
-      contactIds: contacts.slice(0, 1).map(d => d.id),
+      contacts: contacts.slice(0, 1),
       projects,
       startDate: LocalDate.now(),
       weekCount: 1,
@@ -27,7 +27,7 @@ describe("generateTimeEntries", () => {
   test("generates 6 weeks of data for 5 contacts", () => {
     const entries = generateTimeEntries({
       clients,
-      contactIds: contacts.slice(0, 5).map(d => d.id),
+      contacts: contacts.slice(0, 5),
       projects,
       startDate: LocalDate.now(),
       weekCount: 6,
@@ -43,7 +43,7 @@ describe("generateTimeEntries", () => {
   test("generates 104 weeks of data for 10 contacts", () => {
     const entries = generateTimeEntries({
       clients,
-      contactIds: contacts.map(d => d.id),
+      contacts,
       projects,
       startDate: LocalDate.now(),
       weekCount: 104,

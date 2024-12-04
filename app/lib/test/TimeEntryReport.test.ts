@@ -8,7 +8,7 @@ import { generateTimeEntries } from "../generateTimeEntries"
 
 const data6wks = generateTimeEntries({
   clients,
-  contactIds: contacts.map(d => d.id),
+  contacts,
   projects,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,

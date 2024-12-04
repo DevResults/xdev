@@ -23,18 +23,18 @@ describe("parseProject", () => {
 
       // VALID
 
-      { input: "#Support: Ongoing", id: "051" }, // one space after colon
-      { input: "#Support:Ongoing", id: "051" }, // no space
-      { input: "#Support:    Ongoing", id: "051" }, // multiple spaces
+      { input: "#Support: Ongoing", code: "Support", subCode: "Ongoing" }, // one space after colon
+      { input: "#Support:Ongoing", code: "Support", subCode: "Ongoing" }, // no space
+      { input: "#Support:    Ongoing", code: "Support", subCode: "Ongoing" }, // multiple spaces
 
-      { input: "#DevOps: Azure-migration", id: "004" }, // multiple words need to be separated by dashes
+      { input: "#DevOps: Azure-migration", code: "DevOps", subCode: "Azure-migration" }, // multiple words need to be separated by dashes
 
-      { input: "#Feature: API", id: "009", text: "#Feature: API" },
+      { input: "#Feature: API", code: "Feature", subCode: "API", text: "#Feature: API" },
 
-      { input: "1h #Ongoing", id: "051", text: "#Ongoing" },
-      { input: "1h #onGoiNG", id: "051", text: "#onGoiNG" }, // case doesn't matter
+      { input: "1h #Ongoing", code: "Support", subCode: "Ongoing", text: "#Ongoing" },
+      { input: "1h #onGoiNG", code: "Support", subCode: "Ongoing", text: "#onGoiNG" }, // case doesn't matter
 
-      { input: "8h #out vacation day", id: "046", text: "#out" },
+      { input: "8h #out vacation day", code: "Out", text: "#out" },
     ] as TestCase[],
 
     decoder: (input: string) =>
@@ -45,13 +45,15 @@ describe("parseProject", () => {
       ),
 
     validate(expected, actual) {
-      expect(actual.project.id).toEqual(expected.id)
+      expect(actual.project.code).toEqual(expected.code)
+      expect(actual.project.subCode).toEqual(expected.subCode)
       if (expected.text) expect(actual.text).toEqual(expected.text)
     },
   })
 })
 
 type TestCase = BaseTestCase & {
-  id?: string
+  code?: string
+  subCode?: string
   text?: string
 }

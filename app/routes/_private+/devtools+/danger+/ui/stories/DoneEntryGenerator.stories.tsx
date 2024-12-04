@@ -3,7 +3,7 @@ import { contacts } from "data/contacts"
 import { DoneEntryGenerator } from "../DoneEntryGenerator"
 
 const meta: Meta<typeof DoneEntryGenerator> = {
-  title: "DevTools/DoneGenerator",
+  title: "DevTools/DoneEntryGenerator",
   args: {
     contacts,
   },
@@ -12,4 +12,4 @@ const meta: Meta<typeof DoneEntryGenerator> = {
 
 export default meta
 
-export const _DoneGenerator = {}
+export const _DoneEntryGenerator = {}

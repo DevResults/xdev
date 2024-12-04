@@ -4,7 +4,7 @@ import { userEvent, within } from "@storybook/test"
 import { DoneEntryImporter } from "../DoneEntryImporter"
 
 const meta: Meta<typeof DoneEntryImporter> = {
-  title: "DevTools/DoneImporter",
+  title: "DevTools/DoneEntryImporter",
   component: DoneEntryImporter,
   args: { contacts },
 }

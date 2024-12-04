@@ -4,7 +4,7 @@ import { cx } from "lib/cx"
 export const PageLayout = ({ nav, children, removePadding = false }: Props) => (
   <>
     <div className="h-12 border-b px-4 max-lg:pl-16">{nav}</div>
-    <div className={cx("grow", { "p-4": !removePadding })}>{children}</div>
+    <div className={cx("overflow-auto", { "p-4": !removePadding })}>{children}</div>
   </>
 )
 

@@ -24,6 +24,7 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
 
         return (
           <h2
+            key={date.toString()}
             className={cx([
               "items-center p-2 text-center tracking-tight",
               // mobile: dark line to right, day & date horizontal
@@ -53,7 +54,10 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
 
       {days.map((date, i) => {
         return (
-          <div className={cx("border-b border-r border-t ", { "border-l": i === 0 })}>
+          <div
+            key={date.toString()}
+            className={cx("border-b border-r border-t ", { "border-l": i === 0 })}
+          >
             something
           </div>
         )
@@ -66,12 +70,11 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
       {days.map((date, i) => {
         const donesOfDay = dones.filter(d => d.date.equals(date))
         return (
-          <div className={cx("border-b border-r border-t ", { "border-l": i === 0 })}>
-            <MyDay
-              key={date.toString()}
-              dones={donesOfDay}
-              {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }}
-            />
+          <div
+            key={date.toString()}
+            className={cx("border-b border-r border-t ", { "border-l": i === 0 })}
+          >
+            <MyDay dones={donesOfDay} {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }} />
           </div>
         )
       })}

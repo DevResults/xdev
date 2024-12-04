@@ -9,7 +9,13 @@ import { createDevice, type UserInfo } from "context/Auth/createDevice"
 import { getInitialContacts } from "context/Auth/getInitialContacts"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
 import { storeRootDocumentIdOnTeam } from "context/Auth/storeRootDocumentIdOnTeam"
+import type { CollectionItem } from "context/Database/types"
+import { clients } from "data/clients"
+import { projects } from "data/projects"
 import { useLocalState } from "hooks/useLocalState"
+import { Client } from "schema/Client"
+import { Contact } from "schema/Contact"
+import { Project } from "schema/Project"
 import { type RootEncoded } from "schema/Root"
 import { TeamNameForm } from "ui/TeamNameForm"
 
@@ -43,9 +49,9 @@ export default function CreateTeam() {
         // Initialize the root document
         const contacts = getInitialContacts(user, teamName)
         const rootDoc: RootEncoded = {
-          contacts: Object.fromEntries(contacts.map(contact => [contact.id, contact])),
-          projects: {},
-          clients: {},
+          contacts: encode(contacts, Contact.encode),
+          projects: encode(projects, Project.encode),
+          clients: encode(clients, Client.encode),
           doneEntries: {},
           timeEntries: {},
         }
@@ -67,3 +73,6 @@ export default function CreateTeam() {
     />
   )
 }
+
+const encode = <T extends CollectionItem>(values: T[], encoder: (value: T) => any) =>
+  Object.fromEntries(values.map(value => [value.id, encoder(value)]))

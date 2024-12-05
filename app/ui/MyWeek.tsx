@@ -4,7 +4,7 @@ import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
-import { MyDay } from "./MyDay"
+import { DailyDones } from "./DailyDones"
 
 export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }: Props) => {
   const days = getDaysOfWeek(start)
@@ -74,7 +74,10 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
             key={date.toString()}
             className={cx("border-b border-r border-t ", { "border-l": i === 0 })}
           >
-            <MyDay dones={donesOfDay} {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }} />
+            <DailyDones
+              dones={donesOfDay}
+              {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }}
+            />
           </div>
         )
       })}

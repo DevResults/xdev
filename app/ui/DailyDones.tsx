@@ -6,7 +6,14 @@ import { DoneEditable } from "ui/DoneEditable"
 import { DoneInput } from "ui/DoneInput"
 
 /** Displays a single day of the current user's dones */
-export const MyDay = ({ date, dones, onAddDone, onUpdateDone, onDestroyDone, self }: Props) => {
+export const DailyDones = ({
+  date,
+  dones,
+  onAddDone,
+  onUpdateDone,
+  onDestroyDone,
+  self,
+}: Props) => {
   const isToday = date.equals(LocalDate.now())
 
   const [focus, setFocus] = useState<number>(-1)

@@ -5,16 +5,31 @@ import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
 import { DailyDones } from "./DailyDones"
+import { isWeekend } from "lib/isWeekend"
+import { date } from "zod"
 
-export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, self }: Props) => {
-  const days = getDaysOfWeek(start)
+export const MyWeek = ({
+  start,
+  showWeekends = false,
+  doneEntries: dones,
+  onAddDone,
+  onUpdateDone,
+  onDestroyDone,
+  self,
+}: Props) => {
+  const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
+
   return (
     <div
       className={cx(
         // mobile
-        "grid-flow-col grid-cols-[auto_1fr_1fr] grid-rows-7 ",
+        "grid-flow-col grid-cols-[auto_1fr_1fr]  ",
+        { "grid-rows-7": showWeekends },
+        { "grid-rows-5": !showWeekends },
         // desktop
-        "sm:grid-flow-row sm:grid-cols-7 sm:grid-rows-[auto_auto_1fr_auto_1fr]  ",
+        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_1fr] ",
+        { "sm:grid-cols-7": showWeekends },
+        { "sm:grid-cols-5": !showWeekends },
         // common
         " grid h-full w-full",
       )}
@@ -25,13 +40,14 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
         return (
           <h2
             key={date.toString()}
-            className={cx([
+            className={cx(
               "items-center p-2 text-center tracking-tight",
               // mobile: dark line to right, day & date horizontal
               "flex border-b border-r border-r-black ",
               // desktop: dark line below, day & date vertical
               "sm:flex-col sm:border-r-0 sm:border-b-black",
-            ])}
+              { "bg-neutral-50": isWeekend(date) },
+            )}
           >
             <span className="block flex-1 p-1 text-xs font-normal uppercase text-neutral-500">
               {formatDate(date, DAY_OF_WEEK)}
@@ -56,7 +72,10 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
         return (
           <div
             key={date.toString()}
-            className={cx("border-b border-r border-t ", { "border-l": i === 0 })}
+            className={cx("border-b border-r border-t", {
+              "border-l": i === 0,
+              "bg-neutral-50": isWeekend(date),
+            })}
           >
             something
           </div>
@@ -68,14 +87,17 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
       </div>
 
       {days.map((date, i) => {
-        const donesOfDay = dones.filter(d => d.date.equals(date))
+        const donesForDay = dones.filter(d => d.date.equals(date))
         return (
           <div
             key={date.toString()}
-            className={cx("border-b border-r border-t ", { "border-l": i === 0 })}
+            className={cx("overflow-auto border-b border-r border-t", {
+              "border-l": i === 0,
+              "bg-neutral-50": isWeekend(date),
+            })}
           >
             <DailyDones
-              dones={donesOfDay}
+              dones={donesForDay}
               {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }}
             />
           </div>
@@ -87,7 +109,8 @@ export const MyWeek = ({ start, dones, onAddDone, onUpdateDone, onDestroyDone, s
 
 type Props = {
   start: LocalDate
-  dones: DoneEntry[]
+  showWeekends?: boolean
+  doneEntries: DoneEntry[]
   onAddDone: (input: DoneEntryInput) => void
   onUpdateDone: (done: { id: DoneEntryId } & Pick<DoneEntry, "content" | "likes">) => void
   onDestroyDone: (doneEntryId: DoneEntryId) => void

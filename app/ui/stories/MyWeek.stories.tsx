@@ -33,12 +33,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const NoDones: Story = {
-  args: { dones: [] },
+  args: { doneEntries: [] },
 }
 
 export const OneDone: Story = {
   args: {
-    dones: [
+    doneEntries: [
       new DoneEntry({
         contactId: herb.id,
         date: LocalDate.parse("2024-11-07"),
@@ -50,7 +50,7 @@ export const OneDone: Story = {
 
 export const ManyDones: Story = {
   args: {
-    dones: generateDones({
+    doneEntries: generateDones({
       today: LocalDate.parse("2024-11-09"),
       weeks: 1,
       productivity: 3,

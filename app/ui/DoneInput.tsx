@@ -84,7 +84,7 @@ export const DoneInput = ({
   return (
     <TextareaAutosize
       ref={doneInput}
-      className="done-entry"
+      className="done-entry bg-transparent"
       value={newContent}
       onFocus={() => {
         onFocus(index)

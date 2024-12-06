@@ -8,7 +8,7 @@ const sans = "IBM Plex Sans"
 const condensed = "IBM Plex Sans Condensed"
 const serif = "IBM Plex Serif"
 
-const { blue, zinc, green, orange, red } = tailwindColors
+const { white, black, blue, zinc, green, orange, red } = tailwindColors
 
 const config: Config = {
   plugins: [tailwindAnimate],
@@ -27,6 +27,10 @@ const config: Config = {
         success: green,
         warning: orange,
         danger: red,
+        background: white,
+        "primary-foreground": white,
+        ring: blue,
+        text: black,
       }),
       fontWeight: {
         thin: "100",

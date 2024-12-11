@@ -6,7 +6,6 @@ import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
 import { DailyDones } from "./DailyDones"
 import { isWeekend } from "lib/isWeekend"
-import { date } from "zod"
 
 export const MyWeek = ({
   start,

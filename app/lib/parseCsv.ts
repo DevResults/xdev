@@ -21,29 +21,36 @@ export const parseCsv = <K extends string, T extends Record<K, string>>(
   return parsedRows
 }
 
-export const csvToSchema = <Encoded extends Record<string, string>, Decoded>(
+export const csvToSchema = <
+  Encoded extends Record<string, string>,
+  Decoded,
+  ParsedRow = { input: string; index: number } & Decoded,
+>(
   csvData: string,
   OutputSchema: S.Schema<Decoded, Encoded> & { fields: S.Struct.Fields },
 ) =>
   E.gen(function* (_) {
     const fields = Object.keys(OutputSchema.fields as Record<string, unknown>)
-    const rows = parseCsv(csvData, fields)
-
-    return yield* E.partition(rows, row => {
-      const { input, index, ...rest } = row
-      return pipe(
-        rest as Encoded,
-        S.decode(OutputSchema),
-        E.mapBoth({
-          onFailure(error) {
-            return new CsvParseError({ input, index }, error)
-          },
-          onSuccess(value: Decoded) {
-            return { index, input, ...value }
-          },
-        }),
-      )
-    })
+    try {
+      const rows = parseCsv(csvData, fields)
+      return yield* E.partition(rows, row => {
+        const { input, index, ...rest } = row
+        return pipe(
+          rest as Encoded,
+          S.decode(OutputSchema),
+          E.mapBoth({
+            onFailure: error => new CsvParseError({ input, index }, error),
+            onSuccess: (value: Decoded) => ({ index, input, ...value }),
+          }),
+        )
+      })
+    } catch (error) {
+      // If the overall CSV parsing step fails (as opposed to an individual row failing to parse),
+      // still return in [errors, rows] format
+      const errors = [new CsvParseError({ input: csvData, index: 0 }, error as Error)]
+      const rows = [] as ParsedRow[]
+      return [errors, rows] as const
+    }
   })
 
 type CsvErrorContext = { input: string; index: number }

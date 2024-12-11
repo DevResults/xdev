@@ -1,11 +1,12 @@
 import { Button } from "@ui/button"
-import { Effect as E, pipe } from "effect"
+import { Effect as E, Either, pipe } from "effect"
+import { NO_OP } from "lib/constants"
+import { csvToDoneEntries } from "lib/csvToDoneEntries"
 import { $ } from "lib/Effect"
+import type { CsvParseError } from "lib/parseCsv"
 import { useState } from "react"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
-import { csvToDoneEntries } from "lib/csvToDoneEntries"
-import { NO_OP } from "lib/constants"
 
 export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = [] }: Props) => {
   const [importData, setImportData] = useState("")
@@ -24,7 +25,9 @@ export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
     setImportData(csv)
-    const [errors, dones] = decode(csv)
+
+    const decodeResult = decode(csv)
+    const [errors, dones] = decodeResult
     setErrors(errors)
     setDones(dones)
   }

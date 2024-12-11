@@ -32,6 +32,14 @@ const testCases = [
     error: "Invalid date",
   },
 
+  {
+    input: join(
+      `herb, 2024-05-30, "quoted content`, //
+      `continued on next line"`,
+    ),
+    error: "Quote Not Closed",
+  },
+
   // VALID
   {
     input: "",

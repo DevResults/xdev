@@ -15,7 +15,7 @@ export default function _MyWeek() {
   const { self } = useTeam()
   const [showWeekends, setShowWeekends] = useState(false)
 
-  const dones = $(doneEntries.findBy("week", start)).filter(done => done.userId === self.id)
+  const dones = $(doneEntries.findBy("week", start)).filter(done => done.contactId === self.id)
 
   return (
     <PageLayout

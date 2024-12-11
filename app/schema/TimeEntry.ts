@@ -3,13 +3,13 @@ import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
+import { stripUndefined } from "lib/stripUndefined"
 import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
-import { stripUndefined } from "lib/stripUndefined"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type

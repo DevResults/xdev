@@ -78,8 +78,10 @@ const TestProjects = new ProjectCollection(projects)
 const TestClients = new ClientCollection(clients)
 const TestContacts = new ContactCollection(contacts)
 
-const decode = (csv: string) =>
-  pipe(
+for (const testCase of testCases) testCsvToTimeEntries(testCase)
+
+function decode(csv: string) {
+  return pipe(
     csv,
     csvToTimeEntries,
     E.provideService(ProvidedContacts, TestContacts),
@@ -87,8 +89,9 @@ const decode = (csv: string) =>
     E.provideService(ProvidedClients, TestClients),
     $,
   )
+}
 
-for (const testCase of testCases) {
+export function testCsvToTimeEntries(testCase: TestCase) {
   const { input, only, skip } = testCase
 
   const testName =

@@ -33,7 +33,7 @@ export type DoneEntryEncoded = typeof DoneEntry.Encoded
 
 export type DoneEntryInput = Optional<Omit<DoneEntry, "id" | "timestamp">, "likes">
 
-export class DoneEntryCollection extends Collection<"doneEntries"> {
+export class DoneEntryCollection extends Collection<"doneEntries", DoneEntry> {
   override readonly name = "doneEntries" as const
 
   override readonly indexes = {

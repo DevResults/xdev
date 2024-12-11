@@ -9,7 +9,7 @@ import { $ } from "lib/Effect"
 import { Checkbox } from "@ui/checkbox"
 import { useState } from "react"
 
-export default function _MyWeek() {
+export default function MyWeekByDate() {
   const { doneEntries } = useDatabase()
   const { start } = useSelectedWeek()
   const { self } = useTeam()

@@ -8,7 +8,7 @@ import { PageLayout } from "ui/layouts/PageLayout"
 import { TeamDones } from "ui/TeamDones"
 import { WeekNav } from "ui/WeekNav"
 
-export default function Dones() {
+export default function TeamDonesByDate() {
   const { doneEntries } = useDatabase()
   const { start } = useSelectedWeek()
   const { self, contacts } = useTeam()

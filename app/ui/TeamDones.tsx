@@ -17,8 +17,8 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
         <Card key={contact.id}>
           <CardHeader>
             {/* user's avatar & photo */}
-            <CardTitle className="flex flex-row items-center ">
-              <Avatar size="sm" className="mr-2" contact={contact} />
+            <CardTitle className="flex flex-row items-center gap-2">
+              <Avatar size="md" contact={contact} />
               <span>{contact.firstName}</span>
             </CardTitle>
           </CardHeader>

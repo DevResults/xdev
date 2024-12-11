@@ -16,7 +16,7 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
       {contacts.map(contact => (
         <Card key={contact.id}>
           <CardHeader>
-            {/* user's avatar & photo */}
+            {/* user's avatar & name */}
             <CardTitle className="flex flex-row items-center gap-2">
               <Avatar size="md" contact={contact} />
               <span>{contact.firstName}</span>
@@ -24,14 +24,14 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
           </CardHeader>
           <CardContent>
             {/* user's dones */}
-            <ul className="flex flex-col divide-y font-normal text-neutral-700 ">
+            <ul className="flex flex-col divide-y  font-normal text-neutral-700">
               {donesByUser[contact.id]?.map(done => (
                 <DoneDisplay
                   key={done.id}
                   done={done}
-                  className="py-1"
                   updateLikes={likes => updateLikes(done.id, likes)}
                   self={self}
+                  className="py-1"
                 />
               ))}
             </ul>

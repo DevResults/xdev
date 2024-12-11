@@ -27,7 +27,7 @@ export const DailyDones = ({
 
   return (
     <>
-      <ul className="flex flex-col divide-y  p-2 ">
+      <ul className="flex flex-col divide-y p-2 ">
         {/* existing dones */}
         {dones.map((done, index) => (
           <li key={done.id}>

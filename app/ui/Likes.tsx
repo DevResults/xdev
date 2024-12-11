@@ -7,10 +7,11 @@ export function Likes({ likes, self }: Props) {
 
   return (
     <span
-      className="block font-sans text-xs text-neutral-500"
+      className="block font-sans text-xs text-neutral-400"
       title={likesDescription(likes, self.id)}
     >
-      👍🏿<span className="pl-1">{numLikes}</span>
+      <IconHeartFilled className="relative -top-px inline-block size-3 text-primary" />
+      <span className="pl-1">{numLikes}</span>
     </span>
   )
 }

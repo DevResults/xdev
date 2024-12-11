@@ -24,6 +24,7 @@ export const WithTopNav: Story = {
         nav={
           <SecondaryNav
             heading="Test"
+            parent="foo"
             items={[
               { to: `/one`, label: "One" },
               { to: `/two`, label: "Two" },

@@ -2,7 +2,7 @@ import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
 import { Effect as E } from "effect"
 import { BaseError } from "schema/BaseError"
-import { ProvidedContacts } from "schema/Contact"
+import { ProvidedContacts, type Contact, type ContactId } from "schema/Contact"
 import { DoneEntry, DoneEntryId } from "schema/DoneEntry"
 import { csvToSchema } from "./parseCsv"
 
@@ -10,6 +10,8 @@ class DoneEntryCsvRow extends S.Class<DoneEntryCsvRow>("DoneEntryCsvRow")({
   userName: S.String,
   date: S.String,
   content: S.String,
+  likes: S.String,
+  timestamp: S.String,
 }) {}
 
 export const csvToDoneEntries = (csvData: string) =>
@@ -24,11 +26,21 @@ export const csvToDoneEntries = (csvData: string) =>
         const contacts = yield* ProvidedContacts
         const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
 
+        // `likes` comes in as as serialized array of user names; need to convert that to contactIDs
+        const likesUserNames = JSON.parse(row.likes) as string[]
+        const likes = [] as ContactId[]
+        for (const userName of likesUserNames) {
+          const contact = yield* contacts.findBy("userName", userName.toLowerCase())
+          likes.push(contact.id)
+        }
+
         return yield* S.decode(DoneEntry)({
           id: DoneEntryId.make(createId()),
           contactId: contact.id,
           date: row.date,
           content: row.content,
+          likes,
+          timestamp: Number(row.timestamp),
         })
       }).pipe(E.mapError(cause => new DoneEntryCsvParseError({ input, index }, cause)))
     })

@@ -6,9 +6,27 @@ import { isWeekend } from "lib/isWeekend"
 import type { Contact } from "schema/Contact"
 import { type DoneEntryCollection } from "schema/DoneEntry"
 import { DailyDones } from "./DailyDones"
+import { DailyTimeEntries } from "./DailyTimeEntries"
+import type { TimeEntryCollection } from "schema/TimeEntry"
+import { $ } from "lib/Effect"
+import { formatDuration } from "../lib/formatDuration"
 
-export const MyWeek = ({ start, showWeekends = false, doneEntries, self }: Props) => {
+export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, self }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
+
+  const entries = $(timeEntries.findBy("week", start)).filter(
+    ({ contactId }) => contactId === self.id,
+  )
+  const dailyTotals = entries.reduce<Record<string, number>>((acc, { date, duration }) => {
+    const day = date.toString()
+    return {
+      ...acc,
+      [day]: (acc[day] || 0) + duration,
+    }
+  }, {})
+
+  // find the longest day to set the height of the time entries
+  const longestDay = Math.max(...Object.values(dailyTotals))
 
   return (
     <div
@@ -18,7 +36,7 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, self }: Props
         { "grid-rows-7": showWeekends },
         { "grid-rows-5": !showWeekends },
         // desktop
-        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_1fr] ",
+        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_auto_1fr] ",
         { "sm:grid-cols-7": showWeekends },
         { "sm:grid-cols-5": !showWeekends },
         // common
@@ -55,28 +73,35 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, self }: Props
         )
       })}
 
-      <div className="col-span-7 hidden py-3 sm:block">
-        <h3>Hours</h3>
-      </div>
-
-      {days.map((date, i) => {
-        return (
-          <div
-            key={date.toString()}
-            className={cx("border-b border-r border-t", {
-              "border-l": i === 0,
-              "bg-neutral-50": isWeekend(date),
-            })}
-          >
-            something
+      <h3 className="col-span-full hidden py-3 sm:block">Hours</h3>
+      {days.map((date, i) => (
+        <div
+          key={date.toString()}
+          className={cx("border-b border-r border-t", {
+            "border-l": i === 0,
+            "bg-neutral-50": isWeekend(date),
+          })}
+        >
+          <DailyTimeEntries {...{ timeEntries, date, self, longestDay }} />
+        </div>
+      ))}
+      {/* daily totals */}
+      {days.map((date, i) => (
+        <div
+          key={date.toString()}
+          className={cx("border-b border-r", {
+            "border-l": i === 0,
+            "bg-neutral-50": isWeekend(date),
+          })}
+        >
+          <div className="flex flex-row gap-px p-2 text-sm font-semibold text-neutral-600">
+            <IconStopwatch />
+            {formatDuration(dailyTotals[date.toString()] || 0)}
           </div>
-        )
-      })}
+        </div>
+      ))}
 
-      <div className="col-span-7 hidden py-3 sm:block">
-        <h3>Dones</h3>
-      </div>
-
+      <h3 className="col-span-full hidden py-3 sm:block">Dones</h3>
       {days.map((date, i) => {
         return (
           <div
@@ -86,7 +111,7 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, self }: Props
               "bg-neutral-50": isWeekend(date),
             })}
           >
-            <DailyDones doneEntries={doneEntries} {...{ date, self }} />
+            <DailyDones {...{ doneEntries, date, self }} />
           </div>
         )
       })}
@@ -98,5 +123,6 @@ type Props = {
   start: LocalDate
   showWeekends?: boolean
   doneEntries: DoneEntryCollection
+  timeEntries: TimeEntryCollection
   self: Contact
 }

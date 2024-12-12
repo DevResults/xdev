@@ -2,11 +2,10 @@ import { makeRandom } from "@herbcaudill/random"
 import { type LocalDate } from "@js-joda/core"
 import { dummyDones } from "data/dummyDones"
 import type { Client } from "schema/Client"
+import type { Contact } from "schema/Contact"
 import type { Project } from "schema/Project"
 import { TimeEntry } from "schema/TimeEntry"
-import type { Contact, ContactId } from "schema/Contact"
 import { getWorkDays } from "./getWorkDays"
-import { $ } from "./Effect"
 
 export function generateTimeEntries({
   contacts,
@@ -18,7 +17,7 @@ export function generateTimeEntries({
 }: Inputs) {
   const random = makeRandom(seed)
 
-  const out = projects.find(d => d.code.toLowerCase() === "out")!
+  const OUT = projects.find(d => d.code.toLowerCase() === "out")!
 
   const timeEntries: TimeEntry[] = []
 
@@ -34,36 +33,45 @@ export function generateTimeEntries({
 
     // generate hrs of timeEntries for each contact
     for (const contactId of contactIds) {
-      const contactDayEntryCount = random.integer(1, 8)
-      if (contactDayEntryCount === 1) {
-        // Single entry, take the day off :)
+      if (random.probability(0.15)) {
+        // take the day off :)
         const duration = 60 * 8
         timeEntries.push(
           new TimeEntry({
             contactId,
             date,
-            project: out,
-            input: `Out ${duration}mins`,
+            project: OUT,
             duration,
-            description: "Out",
+            input: `Out ${duration}mins`,
           }),
         )
       } else {
-        // create N entries for the day (with identical durations for simplicity)
-        for (let index = 0; index < contactDayEntryCount; index++) {
+        const todaysTotal = random.integer(28, 36) * 15
+        let totalDuration = 0
+        while (totalDuration < todaysTotal) {
+          const duration = Math.min(random.integer(1, 32) * 15, todaysTotal - totalDuration)
           const project = random.pick(projects)
           const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
+          const description = random.probability(0.05) ? random.pick(dummyDones) : ""
+          const input = [
+            project.code,
+            project.subCode ? `:${project.subCode}` : "",
+            " ",
+            maybeClient.client ? maybeClient.client.code + " " : "",
+            `${duration}mins`,
+          ].join("")
           timeEntries.push(
             new TimeEntry({
               contactId,
               date,
               project,
               ...maybeClient,
-              duration: Math.ceil(60 * (8 / contactDayEntryCount)),
-              input: "",
-              description: random.pick(dummyDones),
+              duration,
+              input,
+              description,
             }),
           )
+          totalDuration += duration
         }
       }
     }

@@ -24,7 +24,7 @@ export const TimeEntryGenerator = ({
   const onConfirm = () => {
     destroyAll()
     const timeEntries = generateTimeEntries({
-      startDate: getSunday(LocalDate.now()),
+      startDate: getSunday(LocalDate.now().minusWeeks(weeks - 1)),
       weekCount: weeks,
       contacts,
       projects,

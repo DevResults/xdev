@@ -2,20 +2,12 @@ import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
-import type { Contact } from "schema/Contact"
-import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
-import { DailyDones } from "./DailyDones"
 import { isWeekend } from "lib/isWeekend"
+import type { Contact } from "schema/Contact"
+import { type DoneEntryCollection } from "schema/DoneEntry"
+import { DailyDones } from "./DailyDones"
 
-export const MyWeek = ({
-  start,
-  showWeekends = false,
-  doneEntries: dones,
-  onAddDone,
-  onUpdateDone,
-  onDestroyDone,
-  self,
-}: Props) => {
+export const MyWeek = ({ start, showWeekends = false, doneEntries, self }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
   return (
@@ -86,7 +78,6 @@ export const MyWeek = ({
       </div>
 
       {days.map((date, i) => {
-        const donesForDay = dones.filter(d => d.date.equals(date))
         return (
           <div
             key={date.toString()}
@@ -95,10 +86,7 @@ export const MyWeek = ({
               "bg-neutral-50": isWeekend(date),
             })}
           >
-            <DailyDones
-              dones={donesForDay}
-              {...{ date, onAddDone, onUpdateDone, onDestroyDone, self }}
-            />
+            <DailyDones doneEntries={doneEntries} {...{ date, self }} />
           </div>
         )
       })}
@@ -109,9 +97,6 @@ export const MyWeek = ({
 type Props = {
   start: LocalDate
   showWeekends?: boolean
-  doneEntries: DoneEntry[]
-  onAddDone: (input: DoneEntryInput) => void
-  onUpdateDone: (done: { id: DoneEntryId } & Pick<DoneEntry, "content" | "likes">) => void
-  onDestroyDone: (doneEntryId: DoneEntryId) => void
+  doneEntries: DoneEntryCollection
   self: Contact
 }

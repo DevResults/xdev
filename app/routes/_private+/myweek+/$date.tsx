@@ -1,21 +1,17 @@
+import { Checkbox } from "@ui/checkbox"
 import { useDatabase } from "hooks/useDatabase"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
-import { DoneEntry } from "schema/DoneEntry"
+import { useState } from "react"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { MyWeek } from "ui/MyWeek"
 import { WeekNav } from "ui/WeekNav"
-import { $ } from "lib/Effect"
-import { Checkbox } from "@ui/checkbox"
-import { useState } from "react"
 
 export default function MyWeekByDate() {
   const { doneEntries } = useDatabase()
   const { start } = useSelectedWeek()
   const { self } = useTeam()
   const [showWeekends, setShowWeekends] = useState(false)
-
-  const dones = $(doneEntries.findBy("week", start)).filter(done => done.contactId === self.id)
 
   return (
     <PageLayout
@@ -42,15 +38,7 @@ export default function MyWeekByDate() {
       }
     >
       <div className="h-full">
-        <MyWeek
-          start={start}
-          showWeekends={showWeekends}
-          doneEntries={dones}
-          self={self}
-          onAddDone={done => $(doneEntries.add(new DoneEntry(done)))}
-          onUpdateDone={done => $(doneEntries.update(done))}
-          onDestroyDone={id => $(doneEntries.destroy(id))}
-        />
+        <MyWeek start={start} showWeekends={showWeekends} doneEntries={doneEntries} self={self} />
       </div>
     </PageLayout>
   )

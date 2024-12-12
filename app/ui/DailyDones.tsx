@@ -1,23 +1,21 @@
 import { LocalDate } from "@js-joda/core"
+import { $ } from "lib/Effect"
 import { useEffect, useState } from "react"
 import type { Contact } from "schema/Contact"
-import { type DoneEntry, type DoneEntryId, type DoneEntryInput } from "schema/DoneEntry"
+import { DoneEntry, type DoneEntryCollection } from "schema/DoneEntry"
 import { DoneEditable } from "ui/DoneEditable"
 import { DoneInput } from "ui/DoneInput"
 
 /** Displays a single day of the current user's dones */
-export const DailyDones = ({
-  date,
-  dones,
-  onAddDone,
-  onUpdateDone,
-  onDestroyDone,
-  self,
-}: Props) => {
+export const DailyDones = ({ date, doneEntries, self }: Props) => {
   const isToday = date.equals(LocalDate.now())
 
-  const [focus, setFocus] = useState<number>(-1)
+  const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
+  const dones = $(doneEntries.findBy("date", date)) // for this day
+    .filter(done => done.contactId === self.id) // for this contact
+
+  // auto focus the new done input for today
   useEffect(() => {
     if (isToday) setFocus(dones.length)
   }, [dones.length])
@@ -34,8 +32,8 @@ export const DailyDones = ({
             <DoneEditable
               done={done}
               index={index}
-              onUpdate={content => onUpdateDone({ ...done, content })}
-              onDestroy={() => onDestroyDone(done.id)}
+              onUpdate={content => $(doneEntries.update({ id: done.id, content }))}
+              onDestroy={() => $(doneEntries.destroy(done.id))}
               isFocused={focus === index}
               onFocus={setFocus}
               onFocusNext={focusNext}
@@ -56,7 +54,7 @@ export const DailyDones = ({
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              onAddDone({ content, date, contactId: self.id })
+              $(doneEntries.add(new DoneEntry({ date, contactId: self.id, content })))
               setFocus(dones.length + 1)
             }}
           />
@@ -68,9 +66,6 @@ export const DailyDones = ({
 
 type Props = {
   date: LocalDate
-  dones: DoneEntry[]
-  onAddDone: (input: DoneEntryInput) => void
-  onUpdateDone: (done: { id: DoneEntryId } & Pick<DoneEntry, "content" | "likes">) => void
-  onDestroyDone: (doneEntryId: DoneEntryId) => void
+  doneEntries: DoneEntryCollection
   self: Contact
 }

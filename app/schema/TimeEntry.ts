@@ -64,10 +64,11 @@ export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
   override readonly name = "timeEntries" as const
 
   override readonly indexes = {
-    week: { unique: false, accessor: (d: TimeEntry) => getSunday(d.date).toString() },
+    date: { unique: false, accessor: (e: TimeEntry) => e.date.toString() },
+    week: { unique: false, accessor: (e: TimeEntry) => getSunday(e.date).toString() },
     userName: { unique: false },
-    project: { unique: false, accessor: (d: TimeEntry) => d.project.id as string },
-    client: { unique: false, accessor: (d: TimeEntry) => d.client?.id as string },
+    project: { unique: false, accessor: (e: TimeEntry) => e.project.id as string },
+    client: { unique: false, accessor: (e: TimeEntry) => e.client?.id as string },
   } as const
 
   override readonly encode = TimeEntry.encode

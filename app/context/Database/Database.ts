@@ -1,5 +1,6 @@
 import type { ChangeFn } from "@automerge/automerge"
 import type { Team, User } from "@localfirst/auth"
+import { NO_OP } from "lib/constants"
 import { ClientCollection } from "schema/Client"
 import { ContactCollection, type ExtendedContact } from "schema/Contact"
 import { DoneEntryCollection } from "schema/DoneEntry"
@@ -14,7 +15,7 @@ export class Database {
   doneEntries: DoneEntryCollection
   timeEntries: TimeEntryCollection
 
-  constructor({ user, team, rootDoc, change }: Props) {
+  constructor({ user, team, rootDoc, change = NO_OP }: Props) {
     const { projects, clients, doneEntries, timeEntries } = rootDoc
     const contacts = rootDoc.extendedContacts({ user, team })
 
@@ -30,5 +31,5 @@ type Props = {
   user: User
   team: Team
   rootDoc: Root
-  change: (fn: ChangeFn<RootEncoded>) => void
+  change?: (fn: ChangeFn<RootEncoded>) => void
 }

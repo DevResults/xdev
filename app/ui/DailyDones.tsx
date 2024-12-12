@@ -13,12 +13,7 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
   const dones = $(doneEntries.findBy("date", date)) // for this day
-    .filter(done => done.contactId === self.id) // for this contact
-
-  // auto focus the new done input for today
-  useEffect(() => {
-    if (isToday) setFocus(dones.length)
-  }, [dones.length])
+    .filter(({ contactId }) => contactId === self.id) // for this contact
 
   const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length))
   const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))

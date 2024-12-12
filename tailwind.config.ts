@@ -32,6 +32,9 @@ const config: Config = {
         ring: blue,
         text: black,
       }),
+      fontSize: {
+        "2xs": "0.625rem",
+      },
       fontWeight: {
         thin: "100",
         extralight: "200",

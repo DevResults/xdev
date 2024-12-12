@@ -53,7 +53,7 @@ export default function DangerZone() {
                     clients={$(clients.all())}
                     projects={$(projects.all())}
                     add={t => $(timeEntries.add(t))}
-                    destroyAll={() => $(doneEntries.destroyAll())}
+                    destroyAll={() => $(timeEntries.destroyAll())}
                   />
                 </div>
               ),

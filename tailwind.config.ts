@@ -93,16 +93,6 @@ const config: Config = {
 
 export default config
 
-function omitDeprecated(colors: ColorDefinition) {
-  const deprecated = new Set(["lightBlue", "warmGray", "trueGray", "coolGray", "blueGray"])
-
-  return Object.fromEntries(
-    Object.keys(colors)
-      .filter(key => !deprecated.has(key))
-      .map(key => [key, colors[key]]),
-  )
-}
-
 function withDefaults(colors: ColorDefinition) {
   return Object.fromEntries(
     Object.entries(colors).map(([key, value]) => [

@@ -4,7 +4,7 @@ import { Context, Effect as E, pipe } from "effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
-import { withDefaultId } from "./withDefault"
+import { withDefault, withDefaultId } from "./withDefault"
 
 export const ClientId = pipe(Cuid, S.brand("ClientId"))
 export type ClientId = typeof ClientId.Type
@@ -13,6 +13,7 @@ export class Client extends S.Class<Client>("Client")({
   id: withDefaultId(ClientId),
   code: S.String,
   description: S.optional(S.String),
+  // timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
 }) {
   static decode = S.decodeSync(Client)
   static encode = (client: Client) =>

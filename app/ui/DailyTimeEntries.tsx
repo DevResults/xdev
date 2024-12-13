@@ -26,8 +26,13 @@ export const DailyTimeEntries = ({ date, timeEntries, longestDay, self }: Props)
           const height = Math.round((entry.duration / day) * 100)
           return (
             // set the height to a percentage of the container height
-            <div key={entry.id} style={{ height: `${height}cqh` }}>
-              <TimeEntryDisplay key={entry.id} timeEntry={entry} self={self} />
+            <div key={entry.id} className="min-h-[2.5em]" style={{ height: `${height}cqh` }}>
+              <TimeEntryDisplay
+                key={entry.id}
+                timeEntry={entry}
+                projectColor="" //{timeEntries.}
+                self={self}
+              />
             </div>
           )
         })}

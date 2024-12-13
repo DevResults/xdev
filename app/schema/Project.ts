@@ -1,11 +1,11 @@
 import { ParseResult, Schema as S } from "@effect/schema"
 import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, Either, pipe } from "effect"
+import tailwindColors from "tailwindcss/colors"
 import { stripUndefined } from "lib/stripUndefined"
 import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
-import { stripUndefined } from "../lib/stripUndefined"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
@@ -120,3 +120,23 @@ export class AmbiguousProjectCodeError extends BaseError("ProjectCollection/Ambi
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)
   }
 }
+
+const colorNames: Array<keyof typeof tailwindColors> = [
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "lime",
+  "green",
+  "emerald",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
+  "pink",
+  "rose",
+]

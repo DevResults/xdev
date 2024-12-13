@@ -1,9 +1,8 @@
 import { cx } from "lib/cx"
-import { type Contact, type ContactId } from "schema/Contact"
-import { type TimeEntry } from "schema/TimeEntry"
-import { Likes } from "./Likes"
 import type { ReactNode } from "react"
-import { formatDuration } from "../lib/formatDuration"
+import { type Contact } from "schema/Contact"
+import { type TimeEntry } from "schema/TimeEntry"
+import { formatDuration } from "lib/formatDuration"
 
 /**
  * Displays a read-only TimeEntry
@@ -16,7 +15,7 @@ export function TimeEntryDisplay({ className = "", timeEntry, self }: Props) {
   return (
     <li
       className={cx(
-        "block h-full w-full resize-none overflow-hidden break-words rounded-md p-2",
+        "block h-full w-full resize-none overflow-hidden break-words rounded-md p-1",
         "text-sm font-normal leading-tight",
         "bg-neutral-100",
         "focus:outline-none",
@@ -27,7 +26,7 @@ export function TimeEntryDisplay({ className = "", timeEntry, self }: Props) {
         <Badge icon={<IconStopwatch />} className="font-semibold">
           {formatDuration(duration)}
         </Badge>
-        <Badge icon={<IconClipboard />} className="uppercase">
+        <Badge icon={<IconClipboard />} className="bg-primary uppercase text-white">
           {project.code}
           {project.subCode ?
             <>
@@ -42,7 +41,7 @@ export function TimeEntryDisplay({ className = "", timeEntry, self }: Props) {
           </Badge>
         : null}
       </div>
-      <div>{description}</div>
+      <div className="p-1">{description}</div>
     </li>
   )
 }
@@ -59,7 +58,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        "flex flex-row items-center gap-px whitespace-nowrap",
+        "flex flex-row items-center gap-px whitespace-nowrap rounded p-1",
         "text-2xs leading-none text-neutral-500",
         className,
       )}
@@ -73,5 +72,6 @@ export function Badge({
 type Props = {
   className?: string
   timeEntry: TimeEntry
+  projectColor: string
   self: Contact
 }

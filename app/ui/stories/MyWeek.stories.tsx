@@ -3,9 +3,10 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { contacts } from "data/contacts"
 import { getSunday } from "lib/getSunday"
 import { generateDones } from "lib/generateDones"
-import { DoneEntry } from "schema/DoneEntry"
+import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
 import { storyContact } from "ui/stories/util/storyContact"
 import { MyWeek } from "../MyWeek"
+import { TimeEntryCollection } from "schema/TimeEntry"
 
 const herb = storyContact("herb")
 
@@ -16,9 +17,6 @@ const meta = {
   args: {
     self: herb,
     start: getSunday(LocalDate.parse("2024-11-07")),
-    onAddDone() {},
-    onUpdateDone() {},
-    onDestroyDone() {},
   },
   decorators: [
     Story => (
@@ -33,29 +31,36 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const NoDones: Story = {
-  args: { doneEntries: [] },
+  args: {
+    doneEntries: new DoneEntryCollection([]),
+    timeEntries: new TimeEntryCollection([]),
+  },
 }
 
 export const OneDone: Story = {
   args: {
-    doneEntries: [
+    doneEntries: new DoneEntryCollection([
       new DoneEntry({
         contactId: herb.id,
         date: LocalDate.parse("2024-11-07"),
         content: "Completed terabytes of coding and compiling",
       }),
-    ],
+    ]),
+    timeEntries: new TimeEntryCollection([]),
   },
 }
 
 export const ManyDones: Story = {
   args: {
-    doneEntries: generateDones({
-      today: LocalDate.parse("2024-11-09"),
-      weeks: 1,
-      productivity: 3,
-      enthusiasm: 0.1,
-      contacts,
-    }).filter(d => d.contactId === herb.id),
+    doneEntries: new DoneEntryCollection(
+      generateDones({
+        today: LocalDate.parse("2024-11-09"),
+        weeks: 1,
+        productivity: 3,
+        enthusiasm: 0.1,
+        contacts,
+      }).filter(d => d.contactId === herb.id),
+    ),
+    timeEntries: new TimeEntryCollection([]),
   },
 }

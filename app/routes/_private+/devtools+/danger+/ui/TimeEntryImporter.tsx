@@ -6,7 +6,8 @@ import { $ } from "lib/Effect"
 import { useState } from "react"
 import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
 import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
-import { ProjectCollection, ProvidedProjects, type Project } from "schema/Project"
+import { type Project } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { type TimeEntry } from "schema/TimeEntry"
 
 export const TimeEntryImporter = ({

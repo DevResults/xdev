@@ -1,9 +1,9 @@
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
+import { runTestCases, type BaseTestCase } from "lib/runTestCases"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
-import { ProvidedProjects, ProjectCollection } from "../Project"
 import { parseProject } from "../parse/parseProject"
-import { runTestCases, type BaseTestCase } from "../../lib/runTestCases"
 
 describe("parseProject", () => {
   const testProjects = new ProjectCollection(projects)

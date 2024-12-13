@@ -4,7 +4,7 @@ import { NO_OP } from "lib/constants"
 import { ClientCollection } from "schema/Client"
 import { ContactCollection, type ExtendedContact } from "schema/Contact"
 import { DoneEntryCollection } from "schema/DoneEntry"
-import { ProjectCollection } from "schema/Project"
+import { ProjectCollection } from "schema/ProjectCollection"
 import type { Root, RootEncoded } from "schema/Root"
 import { TimeEntryCollection } from "schema/TimeEntry"
 

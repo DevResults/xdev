@@ -7,7 +7,7 @@ import { $ } from "lib/Effect"
 import { type BaseTestCase } from "lib/runTestCases"
 import { ClientCollection, ProvidedClients } from "schema/Client"
 import { ContactCollection, ProvidedContacts } from "schema/Contact"
-import { ProjectCollection, ProvidedProjects } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { assert, expect, test } from "vitest"
 import { csvToDoneEntries } from "../csvToDoneEntries"
 

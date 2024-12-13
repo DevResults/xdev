@@ -2,12 +2,12 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
+import { runTestCases, type BaseTestCase } from "lib/runTestCases"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
-import { ProvidedClients, ClientCollection } from "../Client"
-import { ProvidedProjects, ProjectCollection } from "../Project"
-import { parseTimeEntry } from "../parse/parseTimeEntry"
+import { ClientCollection, ProvidedClients } from "../Client"
 import type { ContactId } from "../Contact"
-import { runTestCases, type BaseTestCase } from "../../lib/runTestCases"
+import { parseTimeEntry } from "../parse/parseTimeEntry"
 
 describe("parseTimeEntry", () => {
   const TestProjects = new ProjectCollection(projects)

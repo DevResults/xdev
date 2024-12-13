@@ -8,7 +8,9 @@ import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
+import { type Project } from "./Project"
+import { ProjectFromId } from "./ProjectFromId"
+import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))

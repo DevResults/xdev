@@ -4,7 +4,7 @@ import { Effect as E } from "effect"
 import { BaseError } from "schema/BaseError"
 import { ProvidedClients } from "schema/Client"
 import { ProvidedContacts } from "schema/Contact"
-import { ProvidedProjects } from "schema/Project"
+import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
 import { csvToSchema } from "./parseCsv"
 

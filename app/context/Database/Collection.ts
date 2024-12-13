@@ -199,7 +199,7 @@ export abstract class Collection<
   }
 
   /** Returns an index by name, creating it if it doesn't exist. */
-  private getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
+  protected getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
     const { unique, accessor } = this.indexes[name]
     const key = accessor ?? (name as string as StringKeyOf<Item>)
     const indexes = unique ? this.uniqueIndexes : this.nonUniqueIndexes

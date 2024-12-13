@@ -3,7 +3,7 @@ import type * as Auth from "@localfirst/auth"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/Client"
-import { ProjectCollection, ProvidedProjects } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { Client, ClientId } from "./Client"
 import {
   Contact,

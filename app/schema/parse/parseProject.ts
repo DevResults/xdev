@@ -10,7 +10,7 @@ import {
   zeroOrMore,
 } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { ProvidedProjects } from "../Project"
+import { ProvidedProjects } from "schema/ProjectCollection"
 
 export const parseProject = (input: string) =>
   E.gen(function* () {

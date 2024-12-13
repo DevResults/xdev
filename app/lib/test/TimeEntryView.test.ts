@@ -12,7 +12,9 @@ import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { describe, expect, test } from "vitest"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
+import { stripFields } from "./stripFields"
 
+const strip = stripFields(["id", "timestamp"])
 const TestProjects = new ProjectCollection(projects)
 const TestClients = new ClientCollection(clients)
 
@@ -31,36 +33,42 @@ describe("TimeEntryView", () => {
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
     const actual = view.byWeek(sunday)
 
-    expect(actual.entries.length).toMatchInlineSnapshot(`104`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`56`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
-          "client": {},
           "contactId": "herb",
-          "date": "2024-07-15",
-          "description": "Developed a new data collection tool for Inlap to optimize their data collection",
-          "duration": 69,
-          "input": "",
+          "date": {
+            "_day": 15,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 390,
+          "input": "Feature:Metadata-visualization 390mins",
           "project": {
             "code": "Feature",
             "description": undefined,
             "requiresClient": false,
-            "subCode": "EditGrid",
+            "subCode": "Metadata-visualization",
           },
         },
         {
-          "client": {},
           "contactId": "herb",
-          "date": "2024-07-15",
-          "description": "Updated data visualization in reports",
-          "duration": 69,
-          "input": "",
+          "date": {
+            "_day": 15,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 30,
+          "input": "Feature:DevIndicators 30mins",
           "project": {
             "code": "Feature",
             "description": undefined,
             "requiresClient": false,
-            "subCode": "EditGrid",
+            "subCode": "DevIndicators",
           },
         },
       ]
@@ -70,15 +78,17 @@ describe("TimeEntryView", () => {
   test("byContact", () => {
     const view = new TimeEntryView(data6wks)
     const actual = view.byContact("herb")
-    expect(actual.entries.length).toMatchInlineSnapshot(`116`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`67`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
-          "client": {},
           "contactId": "herb",
-          "date": "2024-07-08",
-          "description": "Out",
+          "date": {
+            "_day": 8,
+            "_month": 7,
+            "_year": 2024,
+          },
           "duration": 480,
           "input": "Out 480mins",
           "project": {
@@ -89,17 +99,20 @@ describe("TimeEntryView", () => {
           },
         },
         {
-          "client": {},
           "contactId": "herb",
-          "date": "2024-07-09",
-          "description": "Elevated the standard of data management for Counterpart.",
-          "duration": 160,
-          "input": "",
+          "date": {
+            "_day": 9,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 360,
+          "input": "Support:Ongoing 360mins",
           "project": {
-            "code": "Feature",
-            "description": undefined,
+            "code": "Support",
+            "description": "Includes engineering support to individual clients (but not bug fixing)",
             "requiresClient": false,
-            "subCode": "Pseudonyms",
+            "subCode": "Ongoing",
           },
         },
       ]
@@ -143,9 +156,13 @@ describe("TimeEntryView", () => {
     expect(actual.entries.map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
-          "client": {},
+          "client": undefined,
           "contactId": "leslie",
-          "date": "2023-05-17",
+          "date": {
+            "_day": 17,
+            "_month": 5,
+            "_year": 2023,
+          },
           "description": "",
           "duration": 160,
           "input": "160min #Security",
@@ -161,7 +178,11 @@ describe("TimeEntryView", () => {
             "code": "aba",
           },
           "contactId": "leslie",
-          "date": "2023-05-17",
+          "date": {
+            "_day": 17,
+            "_month": 5,
+            "_year": 2023,
+          },
           "description": "",
           "duration": 160,
           "input": "160min #Support: Setup @aba",
@@ -200,21 +221,14 @@ describe("TimeEntryView", () => {
     const herbWeek1 = week1.byContact("herb").entries
     const leslieWeek1 = week1.byContact("leslie").entries
 
-    expect(herbWeek1.length).toMatchInlineSnapshot(`18`)
-    expect(leslieWeek1.length).toMatchInlineSnapshot(`21`)
+    expect(herbWeek1.length).toMatchInlineSnapshot(`9`)
+    expect(leslieWeek1.length).toMatchInlineSnapshot(`15`)
 
     const week2 = view.byWeek(sundays[1])
     const herbWeek2 = week2.byContact("herb").entries
     const leslieWeek2 = week2.byContact("leslie").entries
 
-    expect(herbWeek2.length).toMatchInlineSnapshot(`29`)
-    expect(leslieWeek2.length).toMatchInlineSnapshot(`16`)
+    expect(herbWeek2.length).toMatchInlineSnapshot(`11`)
+    expect(leslieWeek2.length).toMatchInlineSnapshot(`10`)
   })
 })
-
-const strip = (d: TimeEntry) => {
-  const { id: projectId, ...project } = d.project
-  const { id: clientId, ...client } = d.client || {}
-  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
-  return { ...rest, project, client }
-}

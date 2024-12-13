@@ -1,6 +1,7 @@
 import { ParseResult, Schema as S } from "@effect/schema"
 import { Collection } from "context/Database/Collection"
 import { Context, Effect as E, Either, pipe } from "effect"
+import { stripUndefined } from "lib/stripUndefined"
 import { BaseError } from "./BaseError"
 import { Cuid } from "./Cuid"
 import { withDefault, withDefaultId } from "./withDefault"
@@ -15,6 +16,7 @@ export class Project extends S.Class<Project>("Project")({
   subCode: S.optional(S.String),
   description: S.optional(S.String),
   requiresClient: S.Boolean.pipe(withDefault(() => false)),
+  timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
 }) {
   static decode = S.decodeSync(Project)
   static encode = (project: Project) =>
@@ -93,7 +95,7 @@ export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
 
 // TRANSFORMATIONS
 
-export const ProjectFromId = S.transformOrFail(ProjectId, Project, {
+export const ProjectFromId = S.transformOrFail(ProjectId, S.typeSchema(Project), {
   strict: true,
   decode: (id, _, ast) =>
     E.gen(function* () {

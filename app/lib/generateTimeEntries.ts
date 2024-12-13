@@ -46,7 +46,7 @@ export function generateTimeEntries({
           }),
         )
       } else {
-        const todaysTotal = random.integer(28, 36) * 15
+        const todaysTotal = random.integer(28, 36) * 15 // between 7 and 9 hours
         let totalDuration = 0
         while (totalDuration < todaysTotal) {
           const duration = Math.min(random.integer(1, 32) * 15, todaysTotal - totalDuration)

@@ -21,7 +21,13 @@ describe("generateTimeEntries", () => {
 
     expect(distinctContacts).toHaveLength(1)
     const totalHours = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
-    expect(totalHours).toBeGreaterThanOrEqual(60 * 40 * 1 * 1)
+    expect(totalHours).toBeGreaterThanOrEqual(
+      60 * // mins per hour
+        7 * // hours per day (lower bound in generator)
+        5 * // days per week
+        1 * // weeks
+        1, // contacts
+    )
   })
 
   test("generates 6 weeks of data for 5 contacts", () => {
@@ -37,7 +43,13 @@ describe("generateTimeEntries", () => {
     const distinctContacts = new Set(entries.map(d => d.contactId))
     expect(distinctContacts).toHaveLength(5)
     const totalMins = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
-    expect(totalMins).toBeGreaterThanOrEqual(60 * 40 * 6 * 5)
+    expect(totalMins).toBeGreaterThanOrEqual(
+      60 * // mins per hour
+        7 * // hours per day (lower bound in generator)
+        5 * // days per week
+        6 * // weeks
+        5, // contacts
+    )
   })
 
   test("generates 104 weeks of data for 10 contacts", () => {
@@ -53,6 +65,12 @@ describe("generateTimeEntries", () => {
     const distinctContacts = new Set(entries.map(d => d.contactId))
     expect(distinctContacts).toHaveLength(10)
     const totalMins = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
-    expect(totalMins).toBeGreaterThanOrEqual(60 * 40 * 104 * 10)
+    expect(totalMins).toBeGreaterThanOrEqual(
+      60 * // mins per hour
+        7 * // hours per day (lower bound in generator)
+        5 * // days per week
+        104 * // weeks
+        10, // contacts
+    )
   })
 })

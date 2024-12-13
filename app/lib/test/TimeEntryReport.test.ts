@@ -26,17 +26,17 @@ describe("TimeEntryReport", () => {
     const herbData = report.contactData.find(d => d.contactId === "herb")
     expect(herbData).toMatchInlineSnapshot(`
       {
-        "averageMins": 2402,
+        "averageMins": 2378,
         "completedWeeks": 6,
         "contactId": "herb",
-        "totalMins": 14412,
+        "totalMins": 14265,
         "weeks": {
-          "2024-07-07": 2406,
-          "2024-07-14": 2400,
-          "2024-07-21": 2403,
-          "2024-07-28": 2403,
-          "2024-08-04": 2400,
-          "2024-08-11": 2400,
+          "2024-07-07": 2490,
+          "2024-07-14": 2370,
+          "2024-07-21": 2205,
+          "2024-07-28": 2370,
+          "2024-08-04": 2460,
+          "2024-08-11": 2370,
         },
       }
     `)
@@ -50,19 +50,19 @@ describe("TimeEntryReport", () => {
       {
         "completedContactWeeks": 10,
         "contactMins": {
-          "aasit": 2400,
-          "brent": 2400,
-          "colleen": 2403,
-          "fred": 2400,
-          "herb": 2400,
-          "leslie": 2403,
-          "nathan": 2406,
-          "reid": 2400,
-          "ritika": 2406,
-          "shane": 2400,
+          "aasit": 2370,
+          "brent": 2415,
+          "colleen": 2310,
+          "fred": 2355,
+          "herb": 2370,
+          "leslie": 2370,
+          "nathan": 2280,
+          "reid": 2355,
+          "ritika": 2385,
+          "shane": 2325,
         },
         "isCompleted": true,
-        "totalMins": 24018,
+        "totalMins": 23535,
       }
     `)
   })

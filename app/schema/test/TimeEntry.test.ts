@@ -59,6 +59,7 @@ describe("TimeEntry", () => {
         subCode: "Ongoing",
         description: "Includes engineering support to individual clients (but not bug fixing)",
         requiresClient: false,
+        timestamp: expect.any(Date),
       },
       client: {
         // hydrated client

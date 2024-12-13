@@ -2,7 +2,7 @@ import { Link } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { by } from "lib/by"
 import { cx } from "lib/cx"
-import { type ExtendedContact } from "schema/Contact"
+import { type ExtendedContact } from "schema/ExtendedContact"
 import { Avatar } from "ui/Avatar"
 
 export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {

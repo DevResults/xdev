@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { type ExtendedContact } from "schema/Contact"
+import { type ExtendedContact } from "schema/ExtendedContact"
 import { storyContact } from "ui/stories/util/storyContact"
 import { Members } from "../Members"
 

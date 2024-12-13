@@ -8,7 +8,7 @@ import { useTeam } from "hooks/useTeam"
 import { HOUR } from "lib/constants"
 import { $ } from "lib/Effect"
 import { useEffect, useState } from "react"
-import { type ExtendedContact } from "schema/Contact"
+import { type ExtendedContact } from "schema/ExtendedContact"
 import { useDatabase } from "./useDatabase"
 
 export function useMemberInvitationGenerator(contact?: ExtendedContact) {

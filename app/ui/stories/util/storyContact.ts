@@ -1,5 +1,5 @@
 import { contacts } from "data/contacts"
-import { ExtendedContact } from "schema/Contact"
+import { ExtendedContact } from "schema/ExtendedContact"
 import { type InvitationStatus } from "types/types"
 
 export function storyContact(

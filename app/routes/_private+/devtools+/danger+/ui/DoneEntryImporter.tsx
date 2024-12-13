@@ -1,11 +1,11 @@
 import { Button } from "@ui/button"
-import { Effect as E, Either, pipe } from "effect"
+import { Effect as E, pipe } from "effect"
 import { NO_OP } from "lib/constants"
 import { csvToDoneEntries } from "lib/csvToDoneEntries"
 import { $ } from "lib/Effect"
-import type { CsvParseError } from "lib/parseCsv"
 import { useState } from "react"
-import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
+import { type Contact } from "schema/Contact"
+import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
 import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
 
 export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = [] }: Props) => {

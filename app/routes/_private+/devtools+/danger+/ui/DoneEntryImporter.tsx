@@ -12,7 +12,7 @@ export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = 
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
   const [doneEntries, setDones] = useState<DoneEntry[]>([])
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
   const decode = (csv: string) =>
     pipe(

@@ -1,15 +1,15 @@
 import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
+import { $ } from "lib/Effect"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import { isWeekend } from "lib/isWeekend"
 import type { Contact } from "schema/Contact"
-import { type DoneEntryCollection } from "schema/DoneEntryCollection"
+import type { DoneEntryCollection } from "schema/DoneEntryCollection"
+import type { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { formatDuration } from "../lib/formatDuration"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
-import type { TimeEntryCollection } from "schema/TimeEntryCollection"
-import { $ } from "lib/Effect"
-import { formatDuration } from "../lib/formatDuration"
 
 export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, self }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))

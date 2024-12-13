@@ -1,4 +1,4 @@
-import { Client, type ClientId } from "schema/Client"
+import { Client } from "schema/Client"
 
 export const clients = `
 2scale

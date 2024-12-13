@@ -1,13 +1,13 @@
 import { cx } from "lib/cx"
+import { formatDuration } from "lib/formatDuration"
 import type { ReactNode } from "react"
 import { type Contact } from "schema/Contact"
 import { type TimeEntry } from "schema/TimeEntry"
-import { formatDuration } from "lib/formatDuration"
 
 /**
  * Displays a read-only TimeEntry
  */
-export function TimeEntryDisplay({ className = "", timeEntry, self }: Props) {
+export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
   if (timeEntry === undefined) return null
 
   const { client, project, duration, description } = timeEntry

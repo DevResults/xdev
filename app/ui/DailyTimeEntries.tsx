@@ -1,4 +1,4 @@
-import { LocalDate } from "@js-joda/core"
+import type { LocalDate } from "@js-joda/core"
 import { $ } from "lib/Effect"
 import type { Contact } from "schema/Contact"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
@@ -30,7 +30,7 @@ export const DailyTimeEntries = ({ date, timeEntries, longestDay, self }: Props)
               <TimeEntryDisplay
                 key={entry.id}
                 timeEntry={entry}
-                projectColor="" //{timeEntries.}
+                projectColor="" // {timeEntries.}
                 self={self}
               />
             </div>

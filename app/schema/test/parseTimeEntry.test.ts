@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */ // expect.any is `any`
+
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
@@ -5,7 +7,7 @@ import { Effect as E, pipe } from "effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
-import { ClientCollection, ProvidedClients } from "../Client"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import type { ContactId } from "../Contact"
 import { parseTimeEntry } from "../parse/parseTimeEntry"
 

@@ -5,15 +5,16 @@
  */
 export const stripFields =
   (fields: string[]) =>
-  (obj: any): any => {
+  (obj: unknown): unknown => {
     // array - strip each element
     if (Array.isArray(obj)) return obj.map(stripFields(fields))
 
     // object - remove targeted fields, and then strip each remaining value
     if (obj && typeof obj === "object") {
-      const stripped = { ...obj }
-      for (const field of fields as Array<keyof typeof stripped>)
+      const stripped = { ...obj } as Record<string, unknown>
+      for (const field of fields) {
         if (field in stripped) delete stripped[field]
+      }
 
       return Object.fromEntries(
         Object.entries(stripped).map(([k, v]) => [k, stripFields(fields)(v)]),

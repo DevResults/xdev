@@ -1,7 +1,7 @@
 import { clients } from "data/clients"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { ProvidedClients, ClientCollection } from "../Client"
+import { ProvidedClients, ClientCollection } from "schema/ClientCollection"
 import { parseClient } from "../parse/parseClient"
 import { runTestCases, type BaseTestCase } from "../../lib/runTestCases"
 

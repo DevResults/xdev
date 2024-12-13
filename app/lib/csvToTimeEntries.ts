@@ -2,7 +2,7 @@ import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
 import { Effect as E } from "effect"
 import { BaseError } from "schema/BaseError"
-import { ProvidedClients } from "schema/Client"
+import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
@@ -46,12 +46,14 @@ export const csvToTimeEntries = (csvData: string) =>
       }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index }, cause)))
     })
 
-    const allErrors = upstreamErrors
-      .map(cause => {
+    const allErrors = [
+      ...upstreamErrors.map(cause => {
         const { input, index } = cause.context
         return new TimeEntryCsvParseError({ input, index }, cause)
-      })
-      .concat(errors)
+      }),
+      ...errors,
+    ]
+
     return [allErrors, entries] as const
   })
 

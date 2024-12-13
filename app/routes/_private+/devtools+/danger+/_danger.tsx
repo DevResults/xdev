@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@ui/alert"
+import { Alert, AlertDescription } from "@ui/alert"
 import { useDatabase } from "hooks/useDatabase"
 import { $ } from "lib/Effect"
 import { DoneEntry } from "schema/DoneEntry"

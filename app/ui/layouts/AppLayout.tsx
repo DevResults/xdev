@@ -1,6 +1,6 @@
 import { Drawer, DrawerContent } from "@ui/drawer"
 import { useState } from "react"
-import { type ExtendedContact } from "schema/ExtendedContact"
+import { type ExtendedContact } from "schema/Contact"
 import { Sidebar } from "ui/Sidebar"
 
 export function AppLayout({ self, children }: Props) {

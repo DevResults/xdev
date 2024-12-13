@@ -4,7 +4,7 @@ import { by } from "lib/by"
 import { $ } from "lib/Effect"
 import tailwindColors from "tailwindcss/colors"
 import { BaseError } from "./BaseError"
-import { Project } from "./Project"
+import { makeFullCode, Project } from "./Project"
 
 export class ProjectCollection extends Collection<"projects", Project> {
   override readonly name = "projects" as const
@@ -66,7 +66,7 @@ export class ProjectCollection extends Collection<"projects", Project> {
   }
 
   /** Returns a color that is guaranteed to be (a) unique to this project code and (b) stable as more projects are added */
-  private codeColor = (code: string) => {
+  private readonly codeColor = (code: string) => {
     const uniqueCodes = [
       ...new Set(
         $(this.all())
@@ -80,9 +80,6 @@ export class ProjectCollection extends Collection<"projects", Project> {
     return colors[index % colors.length]
   }
 }
-
-export const makeFullCode = (code: string, subCode?: string) =>
-  subCode ? `${code}: ${subCode}` : code
 
 export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
   ProvidedProjects,

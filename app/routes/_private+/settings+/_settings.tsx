@@ -1,4 +1,3 @@
-import { useRedirect } from "hooks/useRedirect"
 import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { PageLayout } from "ui/layouts/PageLayout"

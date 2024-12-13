@@ -1,8 +1,8 @@
 import { Effect as E } from "effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
+import { ProvidedClients } from "schema/ClientCollection"
 import { buildRegExp, capture, oneOrMore } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { ProvidedClients } from "../Client"
 
 /**
  * Given a string of text, finds a client code (marked by the `@` character), and looks up the

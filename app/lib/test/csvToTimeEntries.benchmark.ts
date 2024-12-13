@@ -1,5 +1,5 @@
 import hoursCsv from "data/csv/actual-hours.csv?raw"
-import { bench, describe, expect } from "vitest"
+import { bench, describe } from "vitest"
 import { testCsvToTimeEntries } from "./csvToTimeEntries.test"
 
 describe("csvToTimeEntries", () => {

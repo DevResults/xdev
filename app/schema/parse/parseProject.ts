@@ -1,5 +1,6 @@
 import { Effect as E } from "effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
+import { ProvidedProjects } from "schema/ProjectCollection"
 import {
   buildRegExp,
   capture,
@@ -10,7 +11,6 @@ import {
   zeroOrMore,
 } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { ProvidedProjects } from "schema/ProjectCollection"
 
 export const parseProject = (input: string) =>
   E.gen(function* () {

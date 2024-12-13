@@ -4,7 +4,8 @@ import { NO_OP } from "lib/constants"
 import { csvToTimeEntries } from "lib/csvToTimeEntries"
 import { $ } from "lib/Effect"
 import { useState } from "react"
-import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
+import { type Client } from "schema/Client"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { type Contact } from "schema/Contact"
 import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
 import { type Project } from "schema/Project"
@@ -22,7 +23,7 @@ export const TimeEntryImporter = ({
   const [errors, setErrors] = useState<Error[]>([])
   const [timeEntries, setTimes] = useState<TimeEntry[]>([])
 
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
   const decode = (csv: string) =>
     pipe(
@@ -84,7 +85,7 @@ export const TimeEntryImporter = ({
               <IconCircleCheckFilled className="text-lg text-success" />
               <p>{timeEntries.length} entries will be imported.</p>
             </div>
-          : null}
+          : undefined}
         </div>
       </div>
       <div className="py-4">
@@ -100,7 +101,7 @@ export const TimeEntryImporter = ({
             <IconCircleCheckFilled className="text-lg text-success" />
             {successMessage}
           </div>
-        : null}
+        : undefined}
       </div>
     </>
   )

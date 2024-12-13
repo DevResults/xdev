@@ -1,4 +1,4 @@
-import { Project, type ProjectId } from "schema/Project"
+import { Project } from "schema/Project"
 
 export const projects = `Business: Contracts	yes	Contract negotiation & other back-and-forth
 Business: Marketing		Work on DevResults.com, writing blogs, creating materials, etc.
@@ -63,7 +63,7 @@ Tech wealth: Webpack
 Thought Leadership		`
   .trim()
   .split("\n")
-  .map((line, i) => {
+  .map(line => {
     const [fullCode, requiresClient, description] = line.trim().split("\t")
     const [code, subCode] = fullCode.split(/:\s+/).map(s => s.trim().replaceAll(" ", "-"))
     return new Project({ code, subCode, requiresClient: requiresClient === `yes`, description })

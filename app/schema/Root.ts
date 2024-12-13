@@ -2,11 +2,17 @@ import { Schema as S } from "@effect/schema"
 import type * as Auth from "@localfirst/auth"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
-import { ClientCollection, ProvidedClients } from "schema/Client"
 import { Client, ClientId } from "./Client"
-import { Contact, ContactId, ProvidedTeam, ProvidedUser } from "./Contact"
+import { ClientCollection, ProvidedClients } from "./ClientCollection"
+import {
+  Contact,
+  ContactId,
+  extendContact,
+  ProvidedTeam,
+  ProvidedUser,
+  type ExtendedContact,
+} from "./Contact"
 import { DoneEntry, DoneEntryId } from "./DoneEntry"
-import { extendContact, type ExtendedContact } from "./ExtendedContact"
 import { Project, ProjectId } from "./Project"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { TimeEntry, TimeEntryId } from "./TimeEntry"

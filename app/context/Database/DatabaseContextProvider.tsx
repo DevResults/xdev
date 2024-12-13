@@ -1,9 +1,9 @@
 import { useAuth } from "hooks/useAuth"
 import { useRootDocument } from "hooks/useRootDocument"
-import { createContext, useEffect, useMemo, useState } from "react"
+import { NO_OP } from "lib/constants"
+import { createContext, useEffect, useState } from "react"
 import { Root } from "schema/Root"
 import { Database } from "./Database"
-import { NO_OP } from "lib/constants"
 
 const EMPTY_ROOT_DOC = new Root({
   contacts: {},
@@ -17,7 +17,7 @@ export function DatabaseContextProvider({ children }: { children: React.ReactNod
   const { user, team } = useAuth()
 
   const [rootDoc, change] = useRootDocument()
-  const [database, setDatabase] = useState<Database | null>(null)
+  const [database, setDatabase] = useState<Database | undefined>(undefined)
 
   useEffect(() => {
     setDatabase(
@@ -30,7 +30,7 @@ export function DatabaseContextProvider({ children }: { children: React.ReactNod
     )
   }, [rootDoc])
 
-  if (!database) return null
+  if (!database) return undefined
   return <DatabaseContext.Provider value={database}>{children}</DatabaseContext.Provider>
 }
 

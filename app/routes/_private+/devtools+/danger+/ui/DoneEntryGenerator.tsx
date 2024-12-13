@@ -1,18 +1,17 @@
 import { LocalDate } from "@js-joda/core"
 import { Button } from "@ui/button"
+import { NO_OP } from "lib/constants"
+import { generateDones } from "lib/generateDones"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
-import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
+import { type DoneEntry } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
-import { generateDones } from "lib/generateDones"
-import { NO_OP } from "lib/constants"
-import { Alert, AlertDescription, AlertTitle } from "@ui/alert"
 
 export const DoneEntryGenerator = ({ destroyAll = NO_OP, add = () => {}, contacts }: Props) => {
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
   const productivityOptions = [
     { value: ".5", label: "chill", title: "3-4 dones per person, per week" },

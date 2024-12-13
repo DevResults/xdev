@@ -1,7 +1,6 @@
 import { Collection } from "context/Database/Collection"
-import { Contact } from "./Contact"
-import type { ExtendedContact } from "./ExtendedContact"
 import { Context } from "effect"
+import { Contact, type ExtendedContact } from "./Contact"
 
 export class ContactCollection<
   T extends Contact | ExtendedContact = Contact | ExtendedContact,

@@ -45,12 +45,13 @@ export const csvToDoneEntries = (csvData: string) =>
         })
       }).pipe(E.mapError(cause => new DoneEntryCsvParseError({ input, index }, cause)))
     })
-    const allErrors = upstreamErrors
-      .map(cause => {
+    const allErrors = [
+      ...upstreamErrors.map(cause => {
         const { input, index } = cause.context
         return new DoneEntryCsvParseError({ input, index }, cause)
-      })
-      .concat(errors)
+      }),
+      ...errors,
+    ]
     return [allErrors, entries] as const
   })
 

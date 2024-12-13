@@ -19,7 +19,7 @@ export const TimeEntryGenerator = ({
   const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
   const [weeks, setWeeks] = useState(Number(weekOptions[0]))
 
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
   const onConfirm = () => {
     destroyAll()

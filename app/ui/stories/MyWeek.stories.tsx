@@ -1,13 +1,13 @@
 import { LocalDate } from "@js-joda/core"
 import type { Meta, StoryObj } from "@storybook/react"
 import { contacts } from "data/contacts"
-import { getSunday } from "lib/getSunday"
 import { generateDones } from "lib/generateDones"
+import { getSunday } from "lib/getSunday"
 import { DoneEntry } from "schema/DoneEntry"
 import { DoneEntryCollection } from "schema/DoneEntryCollection"
+import { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { storyContact } from "ui/stories/util/storyContact"
 import { MyWeek } from "../MyWeek"
-import { TimeEntryCollection } from "schema/TimeEntryCollection"
 
 const herb = storyContact("herb")
 

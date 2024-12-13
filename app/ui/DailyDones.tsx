@@ -1,7 +1,7 @@
-import { LocalDate } from "@js-joda/core"
+import { type LocalDate } from "@js-joda/core"
 import { $ } from "lib/Effect"
-import { useEffect, useState } from "react"
-import type { Contact } from "schema/Contact"
+import { useState } from "react"
+import { type Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"
 import { type DoneEntryCollection } from "schema/DoneEntryCollection"
 import { DoneEditable } from "ui/DoneEditable"
@@ -9,8 +9,6 @@ import { DoneInput } from "ui/DoneInput"
 
 /** Displays a single day of the current user's dones */
 export const DailyDones = ({ date, doneEntries, self }: Props) => {
-  const isToday = date.equals(LocalDate.now())
-
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
   const dones = $(doneEntries.findBy("date", date)) // for this day

@@ -5,7 +5,7 @@ import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
 import { type BaseTestCase } from "lib/runTestCases"
-import { ClientCollection, ProvidedClients } from "schema/Client"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { assert, expect, test } from "vitest"
@@ -70,7 +70,8 @@ const testCases = [
   },
 ] as TestCase[]
 
-const label = ({ label, input }: TestCase) => label ?? (input.length ? `\`${input}\`` : "(empty)")
+const label = ({ label, input }: TestCase) =>
+  label ?? (input.length > 0 ? `\`${input}\`` : "(empty)")
 
 const errorPadding = Math.max(...testCases.filter(tc => tc.error).map(tc => label(tc).length))
 

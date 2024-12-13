@@ -2,7 +2,6 @@ import { Schema as S } from "@effect/schema"
 import { pipe } from "effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { Cuid } from "./Cuid"
-import { makeFullCode } from "./ProjectCollection"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
@@ -29,5 +28,8 @@ export class Project extends S.Class<Project>("Project")({
     return makeFullCode(this.code, this.subCode)
   }
 }
+
+export const makeFullCode = (code: string, subCode?: string) =>
+  subCode ? `${code}: ${subCode}` : code
 
 export type ProjectEncoded = typeof Project.Encoded

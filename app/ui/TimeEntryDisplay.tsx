@@ -26,7 +26,11 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
         <Badge icon={<IconStopwatch />} className="font-semibold">
           {formatDuration(duration)}
         </Badge>
-        <Badge icon={<IconClipboard />} className="bg-primary uppercase text-white">
+        <Badge
+          icon={<IconClipboard />}
+          className="uppercase text-white"
+          style={{ backgroundColor: project.color }}
+        >
           {project.code}
           {project.subCode ?
             <>
@@ -49,10 +53,12 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
 export function Badge({
   icon,
   className,
+  style = {},
   children,
 }: {
   icon: ReactNode
   className?: string
+  style?: React.CSSProperties
   children: ReactNode
 }) {
   return (
@@ -62,6 +68,7 @@ export function Badge({
         "text-2xs leading-none text-neutral-500",
         className,
       )}
+      style={style}
     >
       <span className="">{icon}</span>
       <span className="">{children}</span>

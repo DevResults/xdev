@@ -1,7 +1,5 @@
 import { Collection } from "context/Database/Collection"
-import { by } from "lib/by"
-import { $, Context, E, Either } from "lib/Effect"
-import tailwindColors from "tailwindcss/colors"
+import { Context, E, Either } from "lib/Effect"
 import { BaseError } from "./BaseError"
 import { makeFullCode, Project } from "./Project"
 
@@ -15,16 +13,6 @@ export class ProjectCollection extends Collection<"projects", Project> {
   } as const
 
   override readonly encode = Project.encode
-
-  /** Assign a color to each new project */
-  override add(project: Project) {
-    return super.add(
-      new Project({
-        ...project,
-        color: this.codeColor(project.code),
-      }),
-    )
-  }
 
   /**
    * We have particular requirements for looking up projects by code, so we can't just use an index.
@@ -63,53 +51,12 @@ export class ProjectCollection extends Collection<"projects", Project> {
       return yield* E.fail(new ProjectCodeNotFoundError({ input }))
     })
   }
-
-  /** Returns a color that is guaranteed to be (a) unique to this project code and (b) stable as more projects are added */
-  private readonly codeColor = (code: string) => {
-    const uniqueCodes = [
-      ...new Set(
-        $(this.all())
-          .sort(by("timestamp")) // as new project codes are added they get
-          .map(p => p.code),
-      ),
-    ]
-
-    const index = uniqueCodes.indexOf(code)
-
-    return colors[index % colors.length]
-  }
 }
 
 export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
   ProvidedProjects,
   ProjectCollection
 >() {}
-
-const colorNames: Array<keyof typeof tailwindColors> = [
-  "red",
-  "orange",
-  "amber",
-  "yellow",
-  "lime",
-  "green",
-  "emerald",
-  "teal",
-  "cyan",
-  "sky",
-  "blue",
-  "indigo",
-  "violet",
-  "purple",
-  "fuchsia",
-  "pink",
-  "rose",
-]
-
-export const colors = [
-  ...colorNames.map(name => tailwindColors[name][500]),
-  ...colorNames.map(name => tailwindColors[name][300]),
-  ...colorNames.map(name => tailwindColors[name][800]),
-]
 
 // ERRORS
 

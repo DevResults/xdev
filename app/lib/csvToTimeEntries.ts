@@ -1,6 +1,5 @@
-import { S } from "lib/Effect"
 import { createId } from "@paralleldrive/cuid2"
-import { E } from "lib/Effect"
+import { E, S } from "lib/Effect"
 import { BaseError } from "schema/BaseError"
 import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"
@@ -37,7 +36,7 @@ export const csvToTimeEntries = (csvData: string) =>
         return yield* S.decode(TimeEntry)({
           ...row,
           id: createId(),
-          duration: row.duration * 60,
+          duration: Math.floor(row.duration * 60), // duration comes in as hours
           project: project.id,
           client: client?.id,
           contactId: contact.id,

@@ -34,15 +34,18 @@ module.exports = {
     "@typescript-eslint/no-dynamic-delete": OFF, // need to be able to do e.g. `delete s.dones[id]`
     "@typescript-eslint/no-empty-function": OFF, // don't see the problem
     "@typescript-eslint/no-redeclare": OFF, // already checked by tsc
+    "@typescript-eslint/no-this-alias": OFF, // with generator functions in class methods, `const _this=this` is the cleanest approach
     "ban-types": OFF, // deprecated
     "capitalized-comments": OFF, // case in point this comment
     "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
     "n/file-extension-in-import": OFF, // duplicate of import/extensions
     "n/prefer-global/process": OFF, // not helpful for browser code
     "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors
+    "require-yield": OFF, // Effect.gen generator functions won't always yield
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
     "unicorn/no-array-callback-reference": OFF, // too many false positives (e.g. repo.find(id))
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce
+    "unicorn/no-this-assignment": OFF, // with generator functions in class methods, `const _this=this` is the cleanest approach
     "unicorn/prevent-abbreviations": OFF, // gets mad about "numLikes" etc.
 
     // MODIFIED RULES

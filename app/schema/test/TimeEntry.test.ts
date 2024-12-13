@@ -4,43 +4,44 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { Clients, ClientsProvider } from "schema/Client"
+import { $ } from "lib/Effect"
+import { ClientCollection, ProvidedClients } from "schema/Client"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import { describe, expect, it } from "vitest"
-import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 import type { ContactId } from "../Contact"
+import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 
 describe("TimeEntry", () => {
-  const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestProjects = new ProjectCollection(projects)
+  const TestClients = new ClientCollection(clients)
 
   const parse = (input: string) =>
     pipe(
       input,
       input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
       parseTimeEntry,
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
-      E.runSync,
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   const encode = (decoded: TimeEntry) =>
     pipe(
       decoded,
       S.encode(TimeEntry),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
-      E.runSync,
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   const decode = (encoded: TimeEntryEncoded) =>
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
-      E.runSync,
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   it("parses a TimeEntry", () => {

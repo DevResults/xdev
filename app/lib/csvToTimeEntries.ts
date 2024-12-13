@@ -3,9 +3,9 @@ import { createId } from "@paralleldrive/cuid2"
 import { parse } from "csv-parse/sync"
 import { Effect as E } from "effect"
 import { BaseError } from "schema/BaseError"
-import { Clients } from "schema/Client"
-import { Contacts } from "schema/Contact"
-import { Projects } from "schema/Project"
+import { ProvidedClients } from "schema/Client"
+import { ProvidedContacts } from "schema/Contact"
+import { ProvidedProjects } from "schema/Project"
 import { TimeEntry, type TimeEntryEncoded, type TimeEntryId } from "schema/TimeEntry"
 
 class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
@@ -40,13 +40,14 @@ const csvRows = (csvData: string) => {
 
 export const csvRowToTimeEntry = (row: TimeEntryCsvRow) =>
   E.gen(function* () {
-    const contacts = yield* Contacts
-    const projects = yield* Projects
-    const clients = yield* Clients
+    const contacts = yield* ProvidedContacts
+    const projects = yield* ProvidedProjects
+    const clients = yield* ProvidedClients
 
-    const contact = yield* contacts.getByUserName(row.userName)
-    const project = yield* projects.getByCode(row.project)
-    const client = row.client.length > 0 ? yield* clients.getByCode(row.client) : undefined
+    const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
+    const project = yield* projects.findByCode(row.project)
+
+    const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
     const duration = row.duration * 60
     const encoded: TimeEntryEncoded = {
       id: createId() as TimeEntryId,

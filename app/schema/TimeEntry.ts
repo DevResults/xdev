@@ -1,10 +1,13 @@
 import { Schema as S } from "@effect/schema"
+import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
-import { type Client, ClientFromId, Clients, ClientsProvider } from "./Client"
+import { $ } from "lib/Effect"
+import { getSunday } from "lib/getSunday"
+import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectFromId, Projects, ProjectsProvider } from "./Project"
+import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
 import { withDefault, withDefaultId } from "./withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -35,22 +38,35 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(Projects, new ProjectsProvider(projects)),
-      E.provideService(Clients, new ClientsProvider(clients)),
-      E.runSync,
+      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
+      E.provideService(ProvidedClients, new ClientCollection(clients)),
+      $,
     )
 
-  static encode = (
-    decoded: TimeEntry,
-    { projects, clients }: { projects: Project[]; clients: Client[] },
-  ) =>
+  static encode = (decoded: TimeEntry) =>
     pipe(
-      decoded, //
+      decoded,
       S.encode(TimeEntry),
-      E.provideService(Projects, new ProjectsProvider(projects)),
-      E.provideService(Clients, new ClientsProvider(clients)),
-      E.runSync,
+
+      // but these are necessary - not sure why, since we only need these to decode
+      E.provideService(ProvidedProjects, new ProjectCollection([])),
+      E.provideService(ProvidedClients, new ClientCollection([])),
+
+      $,
     )
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded
+
+export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
+  override readonly name = "timeEntries" as const
+
+  override readonly indexes = {
+    week: { unique: false, accessor: (d: TimeEntry) => getSunday(d.date).toString() },
+    userName: { unique: false },
+    project: { unique: false, accessor: (d: TimeEntry) => d.project.id as string },
+    client: { unique: false, accessor: (d: TimeEntry) => d.client?.id as string },
+  } as const
+
+  override readonly encode = TimeEntry.encode
+}

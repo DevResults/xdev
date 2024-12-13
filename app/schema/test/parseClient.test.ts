@@ -1,16 +1,16 @@
 import { clients } from "data/clients"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { Clients, ClientsProvider } from "../Client"
+import { ProvidedClients, ClientCollection } from "../Client"
 import { parseClient } from "../parse/parseClient"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseClient", () => {
-  const TestClients = new ClientsProvider(clients)
+  const TestClients = new ClientCollection(clients)
   runTestCases({
     testCases: [
       { input: "@aba @chemonics", error: "MultipleClients" },
-      { input: "#out @aaba 1h", error: "CodeNotFound" },
+      { input: "#out @aaba 1h", error: "KeyNotFound" },
       { input: "#out 1h", noClient: true },
       { input: "1h #Support: ongoing @aba", id: "001", text: "@aba" },
       { input: "1h #Ongoing @chemonics", id: "012", text: "@chemonics" },
@@ -19,7 +19,7 @@ describe("parseClient", () => {
       pipe(
         input, //
         parseClient,
-        E.provideService(Clients, TestClients),
+        E.provideService(ProvidedClients, TestClients),
       ),
     validate(testCase, result) {
       if (result.client === undefined) {

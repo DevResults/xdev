@@ -3,15 +3,15 @@ import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { Clients, ClientsProvider } from "../Client"
-import { Projects, ProjectsProvider } from "../Project"
+import { ProvidedClients, ClientCollection } from "../Client"
+import { ProvidedProjects, ProjectCollection } from "../Project"
 import { parseTimeEntry } from "../parse/parseTimeEntry"
 import type { ContactId } from "../Contact"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseTimeEntry", () => {
-  const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestProjects = new ProjectCollection(projects)
+  const TestClients = new ClientCollection(clients)
 
   const testCases = [
     // failure
@@ -52,8 +52,8 @@ describe("parseTimeEntry", () => {
         input,
         input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2021-01-01`), input }), // this stuff is provided by the app when an entry is made
         parseTimeEntry,
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
+        E.provideService(ProvidedProjects, TestProjects),
+        E.provideService(ProvidedClients, TestClients),
       ),
     validate(expected, actual) {
       expect(actual.id).toBeTypeOf("string")

@@ -1,4 +1,3 @@
-import type { DocumentId } from "@automerge/automerge-repo"
 import type { UserWithSecrets } from "@localfirst/auth"
 import { contacts } from "data/contacts"
 import { ContactId, Contact } from "schema/Contact"
@@ -32,7 +31,6 @@ export const getInitialContacts = (user: UserWithSecrets, teamName: string): Con
       avatarUrl: "",
       firstName: user.userName,
       lastName: "",
-      documentId: "" as DocumentId,
       userName: user.userName,
     }),
   ]

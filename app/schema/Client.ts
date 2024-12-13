@@ -1,8 +1,8 @@
 import { ParseResult, Schema as S } from "@effect/schema"
-import { Context, Effect as E, Either, pipe } from "effect"
+import { Collection } from "context/Database/Collection"
+import { Context, Effect as E, pipe } from "effect"
 import { Cuid } from "./Cuid"
 import { withDefaultId } from "./withDefault"
-import { BaseError } from "./BaseError"
 
 // branded ID
 export const ClientId = pipe(Cuid, S.brand("ClientId"))
@@ -12,32 +12,27 @@ export class Client extends S.Class<Client>("Client")({
   id: withDefaultId(ClientId),
   code: S.String,
   description: S.optional(S.String),
-}) {}
+}) {
+  static decode = S.decodeSync(Client)
+  static encode = S.encodeSync(Client)
+}
 
 export type ClientEncoded = typeof Client.Encoded
 
-// PROVIDER
+// COLLECTION
 
-/** Give this class a list of clients and you can use it to look up clientIds  */
-export class ClientsProvider {
-  private readonly index: Record<ClientId, Client> = {}
+export class ClientCollection extends Collection<"clients", Client> {
+  override readonly name = "clients" as const
 
-  constructor(private readonly clients: Client[]) {
-    this.index = Object.fromEntries(clients.map(client => [client.id, client])) // turn array into map by id
-  }
+  override readonly indexes = {
+    code: { unique: true },
+  } as const
 
-  getById = (id: ClientId) => {
-    const client = this.index[id]
-    return client ? E.succeed(client) : E.fail(new IdNotFoundError({ id }))
-  }
-
-  getByCode = (input: string) => {
-    const client = this.clients.find(p => p.code.toLowerCase() === input.toLowerCase())
-    return client ? E.succeed(client) : E.fail(new CodeNotFoundError({ input }))
-  }
+  override readonly encode = Client.encode
 }
 
-export class Clients extends Context.Tag("Clients")<Clients, ClientsProvider>() {}
+// prettier-ignore
+export class ProvidedClients extends Context.Tag("ProvidedClients")<ProvidedClients, ClientCollection>() {}
 
 // TRANSFORMATIONS
 
@@ -45,31 +40,9 @@ export const ClientFromId = S.transformOrFail(ClientId, Client, {
   strict: true,
   decode: (id, _, ast) =>
     E.gen(function* () {
-      const clients = yield* Clients
-      const result = yield* E.either(clients.getById(id))
-
-      if (Either.isLeft(result)) {
-        const error = result.left
-        return yield* ParseResult.fail(new ParseResult.Type(ast, id, error.message))
-      }
-
-      const client = result.right
-      return yield* ParseResult.succeed(client)
-    }),
+      const clients = yield* ProvidedClients
+      return yield* clients.find(id)
+    }).pipe(E.mapError(error => new ParseResult.Type(ast, id, error.message))),
 
   encode: p => ParseResult.succeed(ClientId.make(p.id)),
 })
-
-// ERROR
-
-export class IdNotFoundError extends BaseError("ClientProvider/IdNotFound") {
-  constructor(context: { id: ClientId }) {
-    super(`The client ID "${context.id}" doesn't match a known client`, context)
-  }
-}
-
-export class CodeNotFoundError extends BaseError("ClientProvider/CodeNotFound") {
-  constructor(context: { input: string }) {
-    super(`The client code "${context.input}" doesn't match a known client`, context)
-  }
-}

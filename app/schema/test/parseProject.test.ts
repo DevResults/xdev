@@ -1,12 +1,12 @@
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
 import { describe, expect } from "vitest"
-import { Projects, ProjectsProvider } from "../Project"
+import { ProvidedProjects, ProjectCollection } from "../Project"
 import { parseProject } from "../parse/parseProject"
 import { runTestCases, type BaseTestCase } from "./lib/runTestCases"
 
 describe("parseProject", () => {
-  const testProjects = new ProjectsProvider(projects)
+  const testProjects = new ProjectCollection(projects)
 
   runTestCases({
     testCases: [
@@ -41,7 +41,7 @@ describe("parseProject", () => {
       pipe(
         input, //
         parseProject,
-        E.provideService(Projects, testProjects),
+        E.provideService(ProvidedProjects, testProjects),
       ),
 
     validate(expected, actual) {

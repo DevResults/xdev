@@ -1,4 +1,5 @@
 import { Effect as E, Either, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { test as _test, assert, expect } from "vitest"
 
 export const runTestCases = <
@@ -27,7 +28,7 @@ export const runTestCases = <
         input, //
         decoder,
         E.either,
-        E.runSync,
+        $,
       )
 
     const errorPadding = Math.max(...testCases.filter(tc => tc.error).map(tc => label(tc).length))

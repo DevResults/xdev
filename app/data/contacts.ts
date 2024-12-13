@@ -1,4 +1,3 @@
-import type { DocumentId } from "@automerge/automerge-repo"
 import { type ContactId, Contact } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
@@ -70,6 +69,5 @@ export const contacts = [
     new Contact({
       ...contact,
       id: contact.userName as ContactId,
-      documentId: "" as DocumentId,
     }),
 )

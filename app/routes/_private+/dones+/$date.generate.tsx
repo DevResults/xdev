@@ -1,18 +1,21 @@
-import { useNavigate } from "react-router-dom"
+import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { useDones } from "hooks/useDones"
+import { $ } from "lib/Effect"
+import { useNavigate } from "react-router-dom"
+import { DoneEntry } from "schema/DoneEntry"
 import { DoneGenerator } from "ui/DoneGenerator"
 
 export default function generateDones() {
   const { contacts } = useTeam()
-  const { add, destroyAll } = useDones()
+  const { doneEntries } = useDatabase()
+
   const navigate = useNavigate()
   return (
     <DoneGenerator
       defaultOpen={true}
-      contacts={contacts}
-      add={add}
-      destroyAll={destroyAll}
+      contacts={Object.values(contacts)}
+      add={done => $(doneEntries.add(new DoneEntry(done)))}
+      destroyAll={() => $(doneEntries.destroyAll())}
       onClose={() => navigate("..")}
     />
   )

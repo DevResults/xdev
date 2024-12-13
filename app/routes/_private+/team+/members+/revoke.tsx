@@ -1,15 +1,16 @@
 import { useInvitation } from "hooks/useInvitation"
 import { useTeam } from "hooks/useTeam"
 import { useLocation, useNavigate } from "react-router-dom"
+import type { ContactId } from "schema/Contact"
 import { RevokeInvitationDialog } from "ui/RevokeInvitationDialog"
 
 export default function RevokeInvitation() {
-  const { userId } = useLocation().state as { userId: string }
+  const { userId } = useLocation().state as { userId: ContactId }
 
-  const { self, getContact } = useTeam()
+  const { self, contacts } = useTeam()
   const navigate = useNavigate()
 
-  const contact = getContact(userId)
+  const contact = contacts[userId]
   const { invitation, revoke } = useInvitation(contact)
 
   // ----- ↑ hooks

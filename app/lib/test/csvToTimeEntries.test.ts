@@ -3,9 +3,10 @@ import { contacts } from "data/contacts"
 import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
-import { Clients, ClientsProvider } from "schema/Client"
-import { Contacts, ContactsProvider } from "schema/Contact"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { $ } from "lib/Effect"
+import { ClientCollection, ProvidedClients } from "schema/Client"
+import { ContactCollection, ProvidedContacts } from "schema/Contact"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { describe, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
@@ -93,7 +94,7 @@ brent,2024-05-30,1,Support: Ongoing,aba,
         "description": "Meeting + followup with JP at CRR/DEI",
         "duration": 2
       }
-      ClientProvider/CodeNotFound: The client code "crr" doesn't match a known client"
+      KeyNotFound: An item with \`code\` equal to "crr" wasn't found"
     `,
     )
 
@@ -123,18 +124,18 @@ const strip = (d: TimeEntry) => {
 }
 
 export const testCsvToTimeEntries = (csvData: string) => {
-  const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
-  const TestContacts = new ContactsProvider(contacts)
+  const TestProjects = new ProjectCollection(projects)
+  const TestClients = new ClientCollection(clients)
+  const TestContacts = new ContactCollection(contacts)
 
   const decode = (csv: string) =>
     pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(Contacts, TestContacts),
-      E.provideService(Projects, TestProjects),
-      E.provideService(Clients, TestClients),
-      E.runSync,
+      E.provideService(ProvidedContacts, TestContacts),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   return decode(csvData)

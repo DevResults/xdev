@@ -8,10 +8,11 @@ import {
   DialogTitle,
 } from "@ui/dialog"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { useState } from "react"
-import { Clients, ClientsProvider, type Client } from "schema/Client"
-import { Contacts, ContactsProvider, type Contact } from "schema/Contact"
-import { Projects, ProjectsProvider, type Project } from "schema/Project"
+import { ClientCollection, ProvidedClients, type Client } from "schema/Client"
+import { ContactCollection, ProvidedContacts, type Contact } from "schema/Contact"
+import { ProjectCollection, ProvidedProjects, type Project } from "schema/Project"
 import type { TimeEntry } from "schema/TimeEntry"
 import { csvToTimeEntries } from "../lib/csvToTimeEntries"
 
@@ -28,18 +29,18 @@ export const TimeEntryImporter = ({
   const [errors, setErrors] = useState<Error[]>([])
   const [timeEntries, setTimeEntries] = useState<TimeEntry[]>([])
 
-  const clientProvider = new ClientsProvider(clients)
-  const contactProvider = new ContactsProvider(contacts)
-  const projectProvider = new ProjectsProvider(projects)
+  const clientProvider = new ClientCollection(clients)
+  const contactProvider = new ContactCollection(contacts)
+  const projectProvider = new ProjectCollection(projects)
 
   const decodeCsv = (csv: string) => {
     return pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(Clients, clientProvider),
-      E.provideService(Projects, projectProvider),
-      E.provideService(Contacts, contactProvider),
-      E.runSync,
+      E.provideService(ProvidedClients, clientProvider),
+      E.provideService(ProvidedProjects, projectProvider),
+      E.provideService(ProvidedContacts, contactProvider),
+      $,
     )
   }
 

@@ -3,17 +3,18 @@ import { clients } from "data/clients"
 import { contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { Effect as E, pipe } from "effect"
+import { $ } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
-import { Clients, ClientsProvider } from "schema/Client"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { ClientCollection, ProvidedClients } from "schema/Client"
+import { ProjectCollection, ProvidedProjects } from "schema/Project"
 import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
 import { parseTimeEntry } from "schema/parse/parseTimeEntry"
 import { describe, expect, test } from "vitest"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
 
-const TestProjects = new ProjectsProvider(projects)
-const TestClients = new ClientsProvider(clients)
+const TestProjects = new ProjectCollection(projects)
+const TestClients = new ClientCollection(clients)
 
 const data6wks = generateTimeEntries({
   clients,
@@ -131,9 +132,9 @@ describe("TimeEntryView", () => {
       pipe(
         d as TimeEntryInput,
         parseTimeEntry,
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-        E.runSync,
+        E.provideService(ProvidedProjects, TestProjects),
+        E.provideService(ProvidedClients, TestClients),
+        $,
       ),
     )
     const view = new TimeEntryView(sampleData)

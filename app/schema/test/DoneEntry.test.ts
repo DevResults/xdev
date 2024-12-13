@@ -4,10 +4,10 @@ import { DoneEntry, type DoneEntryEncoded } from "../DoneEntry"
 import type { ContactId } from "../Contact"
 
 describe("DoneEntry", () => {
-  it("decodes DoneEntry", () => {
-    const decoded = DoneEntry.decode({
-      contactId: "0001",
-      date: "2024-06-10",
+  it("constructs a DoneEntry", () => {
+    const decoded = new DoneEntry({
+      contactId: "0001" as ContactId,
+      date: LocalDate.parse("2024-06-10"),
       content: "Coded and compiled terabytes of data",
     })
 
@@ -36,10 +36,10 @@ describe("DoneEntry", () => {
     expectTypeOf(decoded).toMatchTypeOf<DoneEntry>()
   })
 
-  it("encodes DoneEntry", () => {
-    const decoded = DoneEntry.decode({
-      contactId: "0001",
-      date: "2024-06-10",
+  it("encodes and decodes DoneEntry", () => {
+    const decoded = new DoneEntry({
+      contactId: "0001" as ContactId,
+      date: LocalDate.parse("2024-06-10"),
       content: "Coded and compiled terabytes of data",
     })
 

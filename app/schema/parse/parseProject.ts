@@ -10,11 +10,11 @@ import {
   zeroOrMore,
 } from "ts-regex-builder"
 import { BaseError } from "../BaseError"
-import { Projects } from "../Project"
+import { ProvidedProjects } from "../Project"
 
 export const parseProject = (input: string) =>
   E.gen(function* () {
-    const projects = yield* Projects
+    const projects = yield* ProvidedProjects
     const projectCodeRegex = buildRegExp(
       [
         startWord,
@@ -43,7 +43,7 @@ export const parseProject = (input: string) =>
     if (results.length === 0) return yield* E.fail(new NoProjectError({ input }))
 
     const { code, text } = results[0]
-    const project = yield* projects.getByCode(code)
+    const project = yield* projects.findByCode(code)
     return { project, text }
   })
 

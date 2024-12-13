@@ -1,14 +1,17 @@
 import { Outlet } from "@remix-run/react"
-import { AuthContextProvider } from "context/AuthContextProvider"
+import { AuthContextProvider } from "context/Auth/AuthContextProvider"
+import { DatabaseContextProvider } from "context/Database/DatabaseContextProvider"
 import { useTeam } from "hooks/useTeam"
 import { AppLayout } from "ui/layouts/AppLayout"
 
 export default function Private() {
   return (
     <AuthContextProvider>
-      <Layout>
-        <Outlet />
-      </Layout>
+      <DatabaseContextProvider>
+        <Layout>
+          <Outlet />
+        </Layout>
+      </DatabaseContextProvider>
     </AuthContextProvider>
   )
 }

@@ -1,6 +1,3 @@
-// false positive on repo.find
-/* eslint-disable unicorn/no-array-callback-reference */
-
 // unexplained false positives - eslint thinks `Auth.createUser()` returns `any`
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
@@ -9,16 +6,15 @@ import * as Auth from "@localfirst/auth"
 import { createUser } from "@localfirst/auth"
 import { type AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
 import { useNavigate, useParams } from "@remix-run/react"
-import { createDevice, type UserInfo } from "context/createDevice"
-import { getRootDocumentIdFromTeam } from "context/getRootDocumentIdFromTeam"
-import { initializeAuthRepo } from "context/initializeAuthRepo"
-import { parseInvitationCode } from "context/parseInvitationCode"
-import { type Mutable } from "effect/Types"
+import { createDevice, type UserInfo } from "context/Auth/createDevice"
+import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
+import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
+import { parseInvitationCode } from "context/Auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { withTimeout } from "lib/withTimeout"
 import { useState } from "react"
-import { type Contact } from "schema/Contact"
-import { type SharedState } from "types/types"
+import { Contact, type ContactId } from "schema/Contact"
+import type { Root } from "schema/Root"
 import { InvitationForm } from "ui/InvitationForm"
 import { load } from "./lib/load"
 
@@ -55,11 +51,10 @@ export default function JoinTeam() {
 
     auth.on("remoteError", error => {
       setError(error.message)
-      // throw new Error(error.message)
     })
+
     auth.on("localError", error => {
       setError(error.message)
-      // throw new Error(error.message)
     })
 
     const { team } = await withTimeout(eventPromise(auth, "joined"), {
@@ -75,23 +70,29 @@ export default function JoinTeam() {
     // to derive it again.
     const invitationId = Auth.invitation.deriveId(invitationSeed)
 
-    // Now we need the contact document that's linked to our invitation. We can't use `useTeam`
+    // Now we need our contact record, which is linked to our invitation. We can't use `useTeam`
     // here because it relies on auth context already existing. But we do have the repo, and we can
     // get the root document ID from the team, and get the list of contacts from there.
     const rootDocumentId = getRootDocumentIdFromTeam(team)
-    const rootDoc = await load<SharedState>(repo, rootDocumentId)
-    const contactDocs = await load<Contact>(repo, rootDoc.contacts)
-    const ourContactDoc = contactDocs.find(doc => doc?.invitationId === invitationId)
+    const rootDoc = await load<Root>(repo, rootDocumentId)
+    const rootDocHandle = repo.find<Root>(rootDocumentId)
 
-    if (!ourContactDoc)
-      throw new Error(`Didn't find a contact doc containing our invitation ID ${invitationId}`)
+    // Find the contact that has our invitation ID - that's us
+    const ourContact = Object.values(rootDoc.contacts).find(c => c.invitationId === invitationId)
 
-    // Update the contact document with our new user ID
-    const ourContactDocHandle = repo.find<Contact>(ourContactDoc.documentId)
-    ourContactDocHandle.change((s: Mutable<Contact>) => {
-      s.id = user.userId
+    if (!ourContact)
+      throw new Error(`Didn't find a contact containing our invitation ID ${invitationId}`)
+
+    // Create a contact with our new id, and delete the old contact
+    const oldId = ourContact.id
+    const newId = user.userId as ContactId
+    const updatedContact = new Contact({ ...ourContact, id: newId })
+    rootDocHandle.change(s => {
+      s.contacts[newId] = updatedContact
+      delete s.contacts[oldId]
     })
 
+    // Save our user info etc. to local storage
     update({ user, device, rootDocumentId, shareId })
 
     navigate("/")

@@ -1,6 +1,3 @@
-// false positive on repo.find
-/* eslint-disable unicorn/no-array-callback-reference */
-
 import type { Repo, AnyDocumentId } from "@automerge/automerge-repo"
 
 /** Awaitable utility for getting documents from an Automerge Repo instance. */

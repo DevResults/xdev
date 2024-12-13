@@ -1,6 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { Effect as E, Either } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, Either } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { createId } from "schema/Cuid"
 import { assert, describe, expect, it } from "vitest"

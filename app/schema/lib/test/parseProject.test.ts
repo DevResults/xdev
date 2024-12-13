@@ -1,5 +1,5 @@
 import { projects } from "data/projects"
-import { Effect as E, pipe } from "effect"
+import { E, pipe } from "lib/Effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"

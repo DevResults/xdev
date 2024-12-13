@@ -1,5 +1,4 @@
-import { Effect as E, Either, pipe } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, Either, pipe } from "lib/Effect"
 import { test as _test, assert, expect } from "vitest"
 
 export const runTestCases = <

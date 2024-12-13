@@ -1,4 +1,4 @@
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import {

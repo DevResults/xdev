@@ -1,4 +1,4 @@
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { BaseError } from "schema/BaseError"
 import type { Project } from "schema/Project"
 import { TimeEntry, type TimeEntryInput } from "../TimeEntry"

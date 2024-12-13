@@ -1,6 +1,5 @@
-import { Schema as S } from "@effect/schema"
 import { parse } from "csv-parse/sync"
-import { Effect as E, pipe } from "effect"
+import { E, pipe, S } from "lib/Effect"
 import { BaseError } from "schema/BaseError"
 
 export const parseCsv = <K extends string, T extends Record<K, string>>(

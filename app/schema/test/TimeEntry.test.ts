@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Schema as S } from "@effect/schema"
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, pipe, S } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"

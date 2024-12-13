@@ -1,5 +1,5 @@
 import { Collection } from "context/Database/Collection"
-import { Context } from "effect"
+import { Context } from "lib/Effect"
 import { Contact, type ExtendedContact } from "./Contact"
 
 export class ContactCollection<

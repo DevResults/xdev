@@ -1,4 +1,4 @@
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
 import { ProvidedClients } from "schema/ClientCollection"
 import { buildRegExp, capture, oneOrMore } from "ts-regex-builder"

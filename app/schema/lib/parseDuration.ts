@@ -1,4 +1,4 @@
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { number } from "lib/regex"
 import {
   buildRegExp,

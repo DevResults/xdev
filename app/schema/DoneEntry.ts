@@ -1,5 +1,4 @@
-import { Schema as S } from "@effect/schema"
-import { pipe } from "effect"
+import { pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"

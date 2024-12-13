@@ -1,6 +1,6 @@
-import { Schema as S } from "@effect/schema"
+import { S } from "lib/Effect"
 import { createId } from "@paralleldrive/cuid2"
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { BaseError } from "schema/BaseError"
 import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"

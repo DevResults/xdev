@@ -1,6 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { Effect as E, Either } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, Either } from "lib/Effect"
 import { Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"
 import { DoneEntryCollection } from "schema/DoneEntryCollection"

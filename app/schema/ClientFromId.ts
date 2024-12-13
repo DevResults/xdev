@@ -1,5 +1,5 @@
-import { ParseResult, Schema as S } from "@effect/schema"
-import { Effect as E } from "effect"
+import { ParseResult, S } from "lib/Effect"
+import { E } from "lib/Effect"
 import { Client, ClientId } from "./Client"
 import { ProvidedClients } from "./ClientCollection"
 

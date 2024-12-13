@@ -1,4 +1,4 @@
-import { Data } from "effect"
+import { Data } from "lib/Effect"
 
 // export const BaseError = <Context extends Record<string, unknown>>(tag: string) => {
 //   abstract class CustomError extends Data.TaggedError(tag) {

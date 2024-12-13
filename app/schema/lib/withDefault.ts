@@ -1,6 +1,5 @@
-import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
-import { pipe, type Types } from "effect"
+import { pipe, S, type Types } from "lib/Effect"
 
 export const withDefault =
   <T extends S.Schema.All>(defaultValue: () => Types.NoInfer<T["Type"]>) =>

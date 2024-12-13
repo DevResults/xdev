@@ -1,7 +1,5 @@
-import { Schema as S } from "@effect/schema"
 import type * as Auth from "@localfirst/auth"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, pipe, S } from "lib/Effect"
 import { Client, ClientId } from "./Client"
 import { ClientCollection, ProvidedClients } from "./ClientCollection"
 import {

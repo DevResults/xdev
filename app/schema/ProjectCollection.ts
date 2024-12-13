@@ -1,7 +1,6 @@
 import { Collection } from "context/Database/Collection"
-import { Context, Effect as E, Either } from "effect"
 import { by } from "lib/by"
-import { $ } from "lib/Effect"
+import { $, Context, E, Either } from "lib/Effect"
 import tailwindColors from "tailwindcss/colors"
 import { BaseError } from "./BaseError"
 import { makeFullCode, Project } from "./Project"

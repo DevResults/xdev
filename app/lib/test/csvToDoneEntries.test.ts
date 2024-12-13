@@ -28,7 +28,7 @@ const testCases = [
     error: "The field `content` is required",
   },
   {
-    input: "herb,2024-05-42,something something",
+    input: `herb,2024-05-42,something something,"[""reid"",""leslie"",""fred""]",1709913601023`,
     error: "Invalid date",
   },
 
@@ -50,9 +50,9 @@ const testCases = [
   {
     label: "3 well-formed entries",
     input: join(
-      "herb,2024-05-30,something something",
-      "brent,2024-05-30,something something",
-      "leslie,2024-05-30,something something",
+      "herb,2024-05-30,something something,[],1709913601023",
+      "brent,2024-05-30,something something,[],1709913601024",
+      "leslie,2024-05-30,something something,[],1709913601025",
     ),
     entries: 3,
     errors: 0,

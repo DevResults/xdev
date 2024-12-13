@@ -6,7 +6,7 @@ import { ContactCollection, type ExtendedContact } from "schema/Contact"
 import { DoneEntryCollection } from "schema/DoneEntry"
 import { ProjectCollection } from "schema/ProjectCollection"
 import type { Root, RootEncoded } from "schema/Root"
-import { TimeEntryCollection } from "schema/TimeEntry"
+import { TimeEntryCollection } from "schema/TimeEntryCollection"
 
 export class Database {
   contacts: ContactCollection<ExtendedContact>

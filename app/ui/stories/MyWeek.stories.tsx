@@ -6,7 +6,7 @@ import { generateDones } from "lib/generateDones"
 import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
 import { storyContact } from "ui/stories/util/storyContact"
 import { MyWeek } from "../MyWeek"
-import { TimeEntryCollection } from "schema/TimeEntry"
+import { TimeEntryCollection } from "schema/TimeEntryCollection"
 
 const herb = storyContact("herb")
 

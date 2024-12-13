@@ -7,7 +7,7 @@ import type { Contact } from "schema/Contact"
 import { type DoneEntryCollection } from "schema/DoneEntry"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
-import type { TimeEntryCollection } from "schema/TimeEntry"
+import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { $ } from "lib/Effect"
 import { formatDuration } from "../lib/formatDuration"
 

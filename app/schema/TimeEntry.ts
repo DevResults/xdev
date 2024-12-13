@@ -1,8 +1,6 @@
 import { Schema as S } from "@effect/schema"
-import { Collection } from "context/Database/Collection"
 import { Effect as E, pipe } from "effect"
 import { $ } from "lib/Effect"
-import { getSunday } from "lib/getSunday"
 import { stripUndefined } from "lib/stripUndefined"
 import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
 import { ContactId } from "./Contact"
@@ -61,17 +59,3 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded
-
-export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
-  override readonly name = "timeEntries" as const
-
-  override readonly indexes = {
-    date: { unique: false, accessor: (e: TimeEntry) => e.date.toString() },
-    week: { unique: false, accessor: (e: TimeEntry) => getSunday(e.date).toString() },
-    userName: { unique: false },
-    project: { unique: false, accessor: (e: TimeEntry) => e.project.id as string },
-    client: { unique: false, accessor: (e: TimeEntry) => e.client?.id as string },
-  } as const
-
-  override readonly encode = TimeEntry.encode
-}

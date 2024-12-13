@@ -1,7 +1,7 @@
 import { LocalDate } from "@js-joda/core"
 import { $ } from "lib/Effect"
 import type { Contact } from "schema/Contact"
-import type { TimeEntryCollection } from "schema/TimeEntry"
+import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 
 /** Displays a single day of the current user's timeentries */

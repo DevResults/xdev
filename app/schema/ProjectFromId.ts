@@ -1,5 +1,4 @@
-import { ParseResult, S } from "lib/Effect"
-import { E } from "lib/Effect"
+import { E, ParseResult, S } from "lib/Effect"
 import { Project, ProjectId } from "./Project"
 import { ProvidedProjects } from "./ProjectCollection"
 

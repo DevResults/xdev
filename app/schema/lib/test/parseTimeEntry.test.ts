@@ -8,8 +8,8 @@ import { runTestCases, type BaseTestCase } from "lib/runTestCases"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
 import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
-import type { ContactId } from "../Contact"
-import { parseTimeEntry } from "../parse/parseTimeEntry"
+import type { ContactId } from "../../Contact"
+import { parseTimeEntry } from "../parseTimeEntry"
 
 describe("parseTimeEntry", () => {
   const TestProjects = new ProjectCollection(projects)

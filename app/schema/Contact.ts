@@ -6,7 +6,7 @@ import { $ } from "lib/Effect"
 import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
-import { withDefaultId } from "./withDefault"
+import { withDefaultId } from "./lib/withDefault"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type

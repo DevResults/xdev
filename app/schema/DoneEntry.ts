@@ -5,7 +5,7 @@ import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
 import { LocalDateFromString } from "schema/LocalDate"
 import type { Optional } from "types/types"
-import { withDefaultId } from "./withDefault"
+import { withDefaultId } from "./lib/withDefault"
 
 export const DoneEntryId = pipe(Cuid, S.brand("DoneEntryId"))
 export type DoneEntryId = typeof DoneEntryId.Type

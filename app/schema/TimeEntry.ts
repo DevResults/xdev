@@ -11,7 +11,7 @@ import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { type Project } from "./Project"
 import { ProjectFromId } from "./ProjectFromId"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
-import { withDefault, withDefaultId } from "./withDefault"
+import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type

@@ -2,7 +2,7 @@ import { Schema as S } from "@effect/schema"
 import { pipe } from "effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { Cuid } from "./Cuid"
-import { withDefault, withDefaultId } from "./withDefault"
+import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type

@@ -1,6 +1,6 @@
+import { type BaseTestCase, runTestCases } from "lib/runTestCases"
 import { describe, expect } from "vitest"
-import { parseDuration } from "../parse/parseDuration"
-import { type BaseTestCase, runTestCases } from "../../lib/runTestCases"
+import { parseDuration } from "../parseDuration"
 
 describe("Duration", () => {
   const testCases: TestCase[] = [

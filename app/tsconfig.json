@@ -6,5 +6,5 @@
       "@ui/*": ["./ui/shadcn/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", "routes/_private+/dones+/lib/generateDones.ts"]
+  "include": ["**/*.ts", "**/*.tsx"]
 }

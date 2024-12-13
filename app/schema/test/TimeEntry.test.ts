@@ -65,6 +65,7 @@ describe("TimeEntry", () => {
         // hydrated client
         id: expect.any(String),
         code: "aba",
+        timestamp: expect.any(Date),
       },
       description: "update geography",
       duration: 60,

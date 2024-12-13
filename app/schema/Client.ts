@@ -13,7 +13,7 @@ export class Client extends S.Class<Client>("Client")({
   id: withDefaultId(ClientId),
   code: S.String,
   description: S.optional(S.String),
-  // timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
+  timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
 }) {
   static decode = S.decodeSync(Client)
   static encode = (client: Client) =>
@@ -43,7 +43,7 @@ export class ProvidedClients extends Context.Tag("ProvidedClients")<ProvidedClie
 
 // TRANSFORMATIONS
 
-export const ClientFromId = S.transformOrFail(ClientId, Client, {
+export const ClientFromId = S.transformOrFail(ClientId, S.typeSchema(Client), {
   strict: true,
   decode: (id, _, ast) =>
     E.gen(function* () {

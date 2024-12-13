@@ -2,7 +2,8 @@ import { LocalDate } from "@js-joda/core"
 import { Effect as E, Either } from "effect"
 import { $ } from "lib/Effect"
 import { Contact } from "schema/Contact"
-import { DoneEntry, DoneEntryCollection } from "schema/DoneEntry"
+import { DoneEntry } from "schema/DoneEntry"
+import { DoneEntryCollection } from "schema/DoneEntryCollection"
 import { describe, expect, it } from "vitest"
 
 describe("Collection", () => {

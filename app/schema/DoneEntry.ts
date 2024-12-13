@@ -1,7 +1,5 @@
 import { Schema as S } from "@effect/schema"
-import { Collection, type IndexSpecs } from "context/Database/Collection"
 import { pipe } from "effect"
-import { getSunday } from "lib/getSunday"
 import { stripUndefined } from "lib/stripUndefined"
 import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
@@ -31,15 +29,3 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
 export type DoneEntryEncoded = typeof DoneEntry.Encoded
 
 export type DoneEntryInput = Optional<Omit<DoneEntry, "id" | "timestamp">, "likes">
-
-export class DoneEntryCollection extends Collection<"doneEntries", DoneEntry> {
-  override readonly name = "doneEntries" as const
-
-  override readonly indexes = {
-    date: { unique: false, accessor: (d: DoneEntry) => d.date.toString() },
-    week: { unique: false, accessor: (d: DoneEntry) => getSunday(d.date).toString() },
-    contactId: { unique: false },
-  } as const
-
-  override readonly encode = DoneEntry.encode
-}

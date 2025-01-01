@@ -48,6 +48,7 @@ describe("TimeEntryView", () => {
           "input": "Feature:Metadata-visualization 390mins",
           "project": {
             "code": "Feature",
+            "color": "#f59e0b",
             "description": undefined,
             "requiresClient": false,
             "subCode": "Metadata-visualization",
@@ -65,6 +66,7 @@ describe("TimeEntryView", () => {
           "input": "Feature:DevIndicators 30mins",
           "project": {
             "code": "Feature",
+            "color": "#f59e0b",
             "description": undefined,
             "requiresClient": false,
             "subCode": "DevIndicators",
@@ -92,6 +94,7 @@ describe("TimeEntryView", () => {
           "input": "Out 480mins",
           "project": {
             "code": "Out",
+            "color": "#eab308",
             "description": undefined,
             "requiresClient": false,
             "subCode": undefined,
@@ -109,6 +112,7 @@ describe("TimeEntryView", () => {
           "input": "Support:Ongoing 360mins",
           "project": {
             "code": "Support",
+            "color": "#10b981",
             "description": "Includes engineering support to individual clients (but not bug fixing)",
             "requiresClient": false,
             "subCode": "Ongoing",
@@ -167,6 +171,7 @@ describe("TimeEntryView", () => {
           "input": "160min #Security",
           "project": {
             "code": "Security",
+            "color": "#22c55e",
             "description": "All things security",
             "requiresClient": false,
             "subCode": undefined,
@@ -187,6 +192,7 @@ describe("TimeEntryView", () => {
           "input": "160min #Support: Setup @aba",
           "project": {
             "code": "Support",
+            "color": "#10b981",
             "description": "Everything before the instance goes live",
             "requiresClient": true,
             "subCode": "Setup",

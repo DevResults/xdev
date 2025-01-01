@@ -54,6 +54,7 @@ describe("TimeEntry", () => {
         // hydrated project
         id: expect.any(String),
         code: "Support",
+        color: expect.any(String),
         subCode: "Ongoing",
         description: "Includes engineering support to individual clients (but not bug fixing)",
         requiresClient: false,

@@ -29,16 +29,21 @@ export const DailyTimeEntries = ({
 
   const contactId = self.id
 
-  const addEntry = (input: string) => {
-    const entry = $(
-      pipe(
-        { contactId, date, input },
-        parseTimeEntry,
-        E.provideService(ProvidedProjects, projects),
-        E.provideService(ProvidedClients, clients),
-      ),
-    )
-    $(timeEntries.add(entry))
+  const addEntry = (content: string) => {
+    const inputs = content.split("\n")
+    for (const input of inputs) {
+      const entry = $(
+        pipe(
+          { contactId, date, input },
+          parseTimeEntry,
+          E.provideService(ProvidedProjects, projects),
+          E.provideService(ProvidedClients, clients),
+        ),
+      )
+      $(timeEntries.add(entry))
+    }
+
+    setFocus(entries.length + inputs.length)
   }
 
   return (

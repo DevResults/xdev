@@ -22,10 +22,12 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
         className,
       )}
     >
-      <div className="flex flex-row flex-wrap gap-x-2 py-1 text-xs">
-        <Badge icon={<IconStopwatch />} className="font-semibold">
+      <div className="flex flex-row flex-wrap gap-x-2 gap-y-1 p-1">
+        {/* duration */}
+        <Badge icon={<IconStopwatch />} className="bg-neutral-200 font-bold">
           {formatDuration(duration)}
         </Badge>
+        {/* project */}
         <Badge
           icon={<IconClipboard />}
           className="uppercase text-white"
@@ -37,8 +39,9 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
               <span className="inline-block px-px">:</span>
               {project.subCode}
             </>
-          : ""}
+          : null}
         </Badge>
+        {/* client */}
         {client ?
           <Badge icon={<IconMoodSmile />} className="uppercase">
             {client.code}
@@ -64,7 +67,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        "flex flex-row items-center gap-px whitespace-nowrap rounded p-1",
+        "flex flex-row items-center gap-px whitespace-nowrap rounded px-2 py-1",
         "text-2xs leading-none text-neutral-500",
         className,
       )}
@@ -79,6 +82,5 @@ export function Badge({
 type Props = {
   className?: string
   timeEntry: TimeEntry
-  projectColor: string
   self: Contact
 }

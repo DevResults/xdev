@@ -4,20 +4,31 @@ import { $ } from "lib/Effect"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import { isWeekend } from "lib/isWeekend"
+import type { ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
 import type { DoneEntryCollection } from "schema/DoneEntryCollection"
+import type { ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { formatDuration } from "../lib/formatDuration"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
 
-export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, self }: Props) => {
+export const MyWeek = ({
+  start,
+  showWeekends = false,
+  doneEntries,
+  timeEntries,
+  projects,
+  clients,
+  self,
+}: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
-  const entries = $(timeEntries.findBy("week", start)).filter(
-    ({ contactId }) => contactId === self.id,
-  )
-  const dailyTotals = entries.reduce<Record<string, number>>((acc, { date, duration }) => {
+  const myTimeEntries = $(timeEntries.findBy("week", start)) // for the week being shown
+    // only my entries
+    .filter(({ contactId }) => contactId === self.id)
+
+  const dailyTotals = myTimeEntries.reduce<Record<string, number>>((acc, { date, duration }) => {
     const day = date.toString()
     return {
       ...acc,
@@ -43,6 +54,8 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, 
         " grid h-full w-full",
       )}
     >
+      {/* DAYS OF WEEK HEADINGS */}
+
       {days.map(date => {
         const isToday = date.equals(LocalDate.now())
 
@@ -58,9 +71,11 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, 
               { "bg-neutral-50": isWeekend(date) },
             )}
           >
+            {/* day of week */}
             <span className="block flex-1 p-1 text-xs font-normal uppercase text-neutral-500">
               {formatDate(date, DAY_OF_WEEK)}
             </span>
+            {/* day of month */}
             <span
               className={cx([
                 "flex aspect-square w-10 items-center justify-center rounded-full font-serif text-xl font-bold text-neutral-900",
@@ -73,33 +88,36 @@ export const MyWeek = ({ start, showWeekends = false, doneEntries, timeEntries, 
         )
       })}
 
+      {/* HOURS */}
+
       <h3 className="col-span-full hidden py-3 sm:block">Hours</h3>
-      {days.map((date, i) => (
+      {days.map(date => (
         <div
           key={date.toString()}
-          className={cx("border-b border-r border-t", {
-            "border-l": i === 0,
+          className={cx("pr-2", {
             "bg-neutral-50": isWeekend(date),
           })}
         >
-          <DailyTimeEntries {...{ timeEntries, date, self, longestDay }} />
+          <DailyTimeEntries {...{ timeEntries, projects, clients, date, self, longestDay }} />
         </div>
       ))}
+
       {/* daily totals */}
-      {days.map((date, i) => (
+      {days.map(date => (
         <div
           key={date.toString()}
-          className={cx("border-b border-r", {
-            "border-l": i === 0,
+          className={cx("mt-2", {
             "bg-neutral-50": isWeekend(date),
           })}
         >
-          <div className="flex flex-row gap-px p-2 text-sm font-semibold text-neutral-600">
+          <div className="flex flex-row gap-px text-sm font-semibold text-neutral-600">
             <IconStopwatch />
             {formatDuration(dailyTotals[date.toString()] || 0)}
           </div>
         </div>
       ))}
+
+      {/* DONES */}
 
       <h3 className="col-span-full hidden py-3 sm:block">Dones</h3>
       {days.map((date, i) => {
@@ -124,5 +142,7 @@ type Props = {
   showWeekends?: boolean
   doneEntries: DoneEntryCollection
   timeEntries: TimeEntryCollection
+  projects: ProjectCollection
+  clients: ClientCollection
   self: Contact
 }

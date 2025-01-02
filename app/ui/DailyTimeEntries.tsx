@@ -1,44 +1,75 @@
 import type { LocalDate } from "@js-joda/core"
-import { $ } from "lib/Effect"
+import { NO_OP } from "lib/constants"
+import { $, E, pipe } from "lib/Effect"
+import { useState } from "react"
+import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
+import { parseTimeEntry } from "schema/lib/parseTimeEntry"
+import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
+import { TimeEntryInput } from "./TimeEntryInput"
 
 /** Displays a single day of the current user's timeentries */
-export const DailyTimeEntries = ({ date, timeEntries, longestDay, self }: Props) => {
-  // const isToday = date.equals(LocalDate.now())
-
-  // const [focus, setFocus] = useState<number>(-1) // nothing focused by default
+export const DailyTimeEntries = ({
+  date,
+  timeEntries,
+  projects,
+  clients,
+  longestDay,
+  self,
+}: Props) => {
+  const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
   const entries = $(timeEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
-  // const focusNext = () => setFocus((f: number) => Math.min(f + 1, entries.length))
-  // const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+  const focusNext = () => setFocus((f: number) => Math.min(f + 1, entries.length))
+  const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+
+  const contactId = self.id
+
+  const addEntry = (input: string) => {
+    const entry = $(
+      pipe(
+        { contactId, date, input },
+        parseTimeEntry,
+        E.provideService(ProvidedProjects, projects),
+        E.provideService(ProvidedClients, clients),
+      ),
+    )
+    $(timeEntries.add(entry))
+  }
 
   return (
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
-      <ul className="flex h-full flex-col gap-2 p-2" style={{ containerType: "size" }}>
+      <ul className="flex h-full flex-col gap-2 " style={{ containerType: "size" }}>
         {/* existing entries */}
         {entries.map(entry => {
+          // the container height corresponds to either the greatest number of hours this week, or 8 hours, whichever is longer
           const day = Math.max(longestDay, 60 * 8)
+          // set the height to a percentage of the container height
           const height = Math.round((entry.duration / day) * 100)
           return (
-            // set the height to a percentage of the container height
             <div key={entry.id} className="min-h-[2.5em]" style={{ height: `${height}cqh` }}>
-              <TimeEntryDisplay
-                key={entry.id}
-                timeEntry={entry}
-                projectColor="" // {timeEntries.}
-                self={self}
-              />
+              <TimeEntryDisplay key={entry.id} timeEntry={entry} self={self} />
             </div>
           )
         })}
 
-        <li className="min-h-[2rem] grow py-1">
-          <div className=""></div>
+        <li className="min-h-[2rem] grow bg-yellow-100">
+          <TimeEntryInput
+            key={entries.length} // this way we get a new instance after adding a done
+            content=""
+            isFocused={focus === entries.length}
+            index={entries.length}
+            onFocus={setFocus}
+            onFocusNext={focusNext}
+            onFocusPrev={focusPrev}
+            onDestroy={NO_OP}
+            onChange={addEntry}
+          />
         </li>
       </ul>
     </>
@@ -48,6 +79,8 @@ export const DailyTimeEntries = ({ date, timeEntries, longestDay, self }: Props)
 type Props = {
   date: LocalDate
   timeEntries: TimeEntryCollection
+  projects: ProjectCollection
+  clients: ClientCollection
   longestDay: number
   self: Contact
 }

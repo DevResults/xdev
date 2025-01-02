@@ -49,21 +49,24 @@ export const DailyTimeEntries = ({
   return (
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
-      <ul className="flex h-full flex-col gap-2 " style={{ containerType: "size" }}>
+      <ul
+        className="flex h-full flex-col gap-1 overflow-auto"
+        style={{ containerName: "day", containerType: "size" }}
+      >
         {/* existing entries */}
         {entries.map(entry => {
           // the container height corresponds to either the greatest number of hours this week, or 8 hours, whichever is longer
           const day = Math.max(longestDay, 60 * 8)
-          // set the height to a percentage of the container height
-          const height = Math.round((entry.duration / day) * 100)
+          // set the height proportional the container height
+          const height = Math.round((entry.duration / day) * 100) * 0.8 // leave space for the input
           return (
-            <div key={entry.id} className="min-h-[2.5em]" style={{ height: `${height}cqh` }}>
+            <li key={entry.id} className="" style={{ minHeight: `max(${height}cqh,1em)` }}>
               <TimeEntryDisplay key={entry.id} timeEntry={entry} self={self} />
-            </div>
+            </li>
           )
         })}
 
-        <li className="min-h-[2rem] grow bg-yellow-100">
+        <li className="min-h-[2rem] grow">
           <TimeEntryInput
             key={entries.length} // this way we get a new instance after adding a done
             content=""

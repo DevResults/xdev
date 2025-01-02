@@ -33,7 +33,7 @@ const config: Config = {
         text: black,
       }),
       fontSize: {
-        "2xs": "0.625rem",
+        "2xs": "0.6875rem", // 11px
       },
       fontWeight: {
         thin: "100",

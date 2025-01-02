@@ -10,30 +10,31 @@ import { type TimeEntry } from "schema/TimeEntry"
 export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
   if (timeEntry === undefined) return null
 
-  const { client, project, duration, description } = timeEntry
+  const { input, client, project, duration, description } = timeEntry
 
   return (
-    <li
+    <div
       className={cx(
-        "block h-full w-full resize-none overflow-hidden break-words rounded-md p-1",
+        "block h-full w-full resize-none overflow-hidden  rounded-md p-px",
         "text-sm font-normal leading-tight",
         "bg-neutral-100",
         "focus:outline-none",
         className,
       )}
+      title={input}
     >
-      <div className="flex flex-row flex-wrap gap-x-2 gap-y-1 p-1">
+      <div className="flex flex-row gap-x-1 gap-y-px p-1">
         {/* duration */}
-        <Badge icon={<IconStopwatch />} className="bg-neutral-200 font-bold">
+        <Badge
+          truncate={false}
+          className="bg-neutral-200 font-bold text-black"
+          icon={<IconStopwatch />}
+        >
           {formatDuration(duration)}
         </Badge>
         {/* project */}
-        <Badge
-          icon={<IconClipboard />}
-          className="uppercase text-white"
-          style={{ backgroundColor: project.color }}
-        >
-          {project.code}
+        <Badge className=" text-white" style={{ backgroundColor: project.color }}>
+          <span className="font-bold">{project.code}</span>
           {project.subCode ?
             <>
               <span className="inline-block px-px">:</span>
@@ -43,13 +44,13 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
         </Badge>
         {/* client */}
         {client ?
-          <Badge icon={<IconMoodSmile />} className="uppercase">
-            {client.code}
-          </Badge>
+          <Badge className="border border-neutral-200 text-black">{client.code}</Badge>
         : null}
       </div>
-      <div className="p-1">{description}</div>
-    </li>
+      {description ?
+        <div className="px-1 text-xs">{description}</div>
+      : null}
+    </div>
   )
 }
 
@@ -58,23 +59,28 @@ export function Badge({
   className,
   style = {},
   children,
+  truncate = true,
 }: {
-  icon: ReactNode
+  icon?: ReactNode
   className?: string
   style?: React.CSSProperties
   children: ReactNode
+  truncate?: boolean
 }) {
   return (
     <span
       className={cx(
-        "flex flex-row items-center gap-px whitespace-nowrap rounded px-2 py-1",
-        "text-2xs leading-none text-neutral-500",
+        "flex flex-row items-center gap-px rounded px-2 py-1",
+        "text-2xs text-neutral-500",
+        { "min-w-0 overflow-hidden": truncate },
         className,
       )}
       style={style}
     >
-      <span className="">{icon}</span>
-      <span className="">{children}</span>
+      <span className="shrink-0">{icon}</span>
+      <span className={cx({ "overflow-hidden text-ellipsis whitespace-nowrap": truncate })}>
+        {children}
+      </span>
     </span>
   )
 }

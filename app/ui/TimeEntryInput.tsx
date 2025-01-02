@@ -85,7 +85,8 @@ export const TimeEntryInput = ({
     <textarea
       ref={timeEntryInput}
       className={cx(
-        "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2 text-sm font-normal leading-tight",
+        "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
+        "text-sm font-normal leading-tight",
       )}
       value={newContent}
       onFocus={() => {

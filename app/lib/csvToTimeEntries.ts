@@ -6,6 +6,7 @@ import { ProvidedContacts } from "schema/ContactCollection"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
 import { csvToSchema } from "./parseCsv"
+import { formatDuration } from "./formatDuration"
 
 class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
   userName: S.String,
@@ -41,6 +42,7 @@ export const csvToTimeEntries = (csvData: string) =>
           client: client?.id,
           contactId: contact.id,
           timestamp: Date.now(),
+          input: reconstructInput(row),
         })
       }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index }, cause)))
     })
@@ -83,3 +85,13 @@ const adaptError = (error: Error) => {
 
   return message
 }
+
+const reconstructInput = ({ duration, project, client, description }: TimeEntryCsvRow) =>
+  [
+    formatDuration(duration * 60), //
+    `#${project}`,
+    client ? `@${client}` : undefined,
+    description,
+  ]
+    .filter(Boolean)
+    .join(" ")

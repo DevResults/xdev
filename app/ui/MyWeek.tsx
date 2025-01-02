@@ -47,7 +47,7 @@ export const MyWeek = ({
         { "grid-rows-7": showWeekends },
         { "grid-rows-5": !showWeekends },
         // desktop
-        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_auto_1fr] ",
+        "sm:grid-flow-row sm:grid-rows-[auto_auto_2fr_auto_auto_1fr] ",
         { "sm:grid-cols-7": showWeekends },
         { "sm:grid-cols-5": !showWeekends },
         // common

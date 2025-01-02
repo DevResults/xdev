@@ -3,11 +3,8 @@ import { cx } from "lib/cx"
 import { type ExtendedContact } from "schema/Contact"
 import { type NavItem } from "types/types"
 import { Avatar } from "ui/Avatar"
-import { Loading } from "ui/Loading"
 
 export function Sidebar({ self, close }: Props) {
-  if (self === undefined) return <Loading />
-
   const navigation: NavItem[] = [
     { name: "My week", to: "/myweek", icon: IconCalendarWeekFilled },
     { name: "Hours", to: "/hours", icon: IconClock2 },

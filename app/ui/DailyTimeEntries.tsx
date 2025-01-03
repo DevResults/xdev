@@ -85,12 +85,14 @@ export const DailyTimeEntries = ({
             </li>
           </PopoverAnchor>
           <PopoverContent asChild side="top" className="p-0">
-            <div className="flex flex-col gap-1 bg-danger p-2 text-sm">
+            <div className="flex flex-col gap-1 bg-danger p-2 ">
               <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
               {errors.map((error, i) => (
                 <div key={i} className="flex flex-row gap-1 leading-tight text-white">
-                  <IconExclamationCircleFilled className="-mt-px text-lg text-white" />
-                  <span className="pt-px ">{error.message}</span>
+                  <span className="text-sm">
+                    <IconExclamationCircleFilled className="text-white" />
+                  </span>
+                  <span className="text-sm">{error.message}</span>
                 </div>
               ))}
             </div>

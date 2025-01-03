@@ -60,13 +60,17 @@ export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
 
 // ERRORS
 
-export class ProjectCodeNotFoundError extends BaseError("ProjectCollection/CodeNotFound") {
+export class ProjectCodeNotFoundError //
+  extends BaseError<{ input: string }>("ProjectCollection/CodeNotFound")
+{
   constructor(context: { input: string }) {
     super(`The project code "${context.input}" doesn't match a known project`, context)
   }
 }
 
-export class AmbiguousProjectCodeError extends BaseError("ProjectCollection/AmbiguousCodeError") {
+export class AmbiguousProjectCodeError //
+  extends BaseError<{ input: string; matches: string[] }>("ProjectCollection/AmbiguousCodeError")
+{
   constructor(context: { input: string; matches: string[] }) {
     const { input, matches } = context
     super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)

@@ -1,26 +1,26 @@
 import { BaseError } from "schema/BaseError"
 import type { CollectionItem } from "./types"
 
-export class KeyNotFoundError extends BaseError("KeyNotFound") {
+export class KeyNotFoundError //
+  extends BaseError<{ field: string; value: string }>("KeyNotFound")
+{
   constructor(context: { field: string; value: string }) {
-    super(`An item with \`${context.field}\` equal to "${context.value}" wasn't found`, context)
+    super(`An item with ${context.field} "${context.value}" wasn't found`, context)
   }
 }
 
-export class ItemNotFoundError<Item extends CollectionItem> extends BaseError("ItemNotFound") {
+export class ItemNotFoundError<Item extends CollectionItem> //
+  extends BaseError<{ id: string }>("ItemNotFound")
+{
   constructor(context: { id: Item["id"] }) {
     super(`The item with ID "${context.id}" wasn't found`, context)
   }
 }
 
-export class KeyExistsError extends BaseError("KeyExists") {
+export class KeyExistsError //
+  extends BaseError<{ field: string; value: string }>("KeyExists")
+{
   constructor(context: { field: string; value: string }) {
-    super(`An item with \`${context.field}\` equal to "${context.value}" already exists`, context)
-  }
-}
-
-export class DuplicateKeyError extends BaseError("DuplicateKey") {
-  constructor(context: { key: string }) {
-    super(`Duplicate values for \`${context.key}\` were found when building index`, context)
+    super(`An item with ${context.field} "${context.value}" already exists`, context)
   }
 }

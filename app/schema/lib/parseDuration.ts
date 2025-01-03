@@ -72,13 +72,17 @@ export const parseDuration = (input: string) => {
   return E.succeed(results[0])
 }
 
-export class MultipleDurationsError extends BaseError("parseDuration/MultipleDurations") {
+export class MultipleDurationsError //
+  extends BaseError<{ input: string }>("parseDuration/MultipleDurations")
+{
   constructor(context: { input: string }) {
     super(`An entry can only have one duration.`, context)
   }
 }
 
-export class NoDurationError extends BaseError("parseDuration/NoDuration") {
+export class NoDurationError //
+  extends BaseError<{ input: string }>("parseDuration/NoDuration")
+{
   constructor(context: { input: string }) {
     super(`An entry must include a duration`, context)
   }

@@ -1,4 +1,5 @@
 import type { LocalDate } from "@js-joda/core"
+import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
 import { NO_OP } from "lib/constants"
 import { $, E, pipe } from "lib/Effect"
 import { useState } from "react"
@@ -41,10 +42,8 @@ export const DailyTimeEntries = ({
       ),
     )
 
-    if (errors.length > 0) {
-      console.log(errors)
-      setErrors(errors)
-    } else {
+    setErrors(errors)
+    if (errors.length === 0) {
       for (const entry of parsedEntries) $(timeEntries.add(entry))
       setFocus(entries.length + parsedEntries.length)
     }
@@ -54,7 +53,7 @@ export const DailyTimeEntries = ({
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
       <ul
-        className="flex h-full flex-col gap-1 overflow-auto"
+        className="relative flex h-full flex-col gap-1 overflow-auto"
         style={{ containerName: "day", containerType: "size" }}
       >
         {/* existing entries */}
@@ -69,27 +68,34 @@ export const DailyTimeEntries = ({
             </li>
           )
         })}
-
-        <li className="min-h-[2rem] grow">
-          <TimeEntryInput
-            key={entries.length} // this way we get a new instance after adding a done
-            content=""
-            isFocused={focus === entries.length}
-            index={entries.length}
-            onFocus={setFocus}
-            onFocusNext={focusNext}
-            onFocusPrev={focusPrev}
-            onDestroy={NO_OP}
-            onChange={addEntry}
-          />
-          <div>
-            {errors.map((error, i) => (
-              <div key={i} className="text-red-500">
-                {error.message}
-              </div>
-            ))}
-          </div>
-        </li>
+        <Popover open={errors.length > 0}>
+          <PopoverAnchor asChild>
+            <li className="min-h-[2rem] grow">
+              <TimeEntryInput
+                key={entries.length} // this way we get a new instance after adding a done
+                content=""
+                isFocused={focus === entries.length}
+                index={entries.length}
+                onFocus={setFocus}
+                onFocusNext={focusNext}
+                onFocusPrev={focusPrev}
+                onDestroy={NO_OP}
+                onChange={addEntry}
+              />
+            </li>
+          </PopoverAnchor>
+          <PopoverContent asChild side="top" className="p-0">
+            <div className="flex flex-col gap-1 bg-danger p-2 text-sm">
+              <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
+              {errors.map((error, i) => (
+                <div key={i} className="flex flex-row gap-1 leading-tight text-white">
+                  <IconExclamationCircleFilled className="-mt-px text-lg text-white" />
+                  <span className="pt-px ">{error.message}</span>
+                </div>
+              ))}
+            </div>
+          </PopoverContent>
+        </Popover>
       </ul>
     </>
   )

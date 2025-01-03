@@ -36,28 +36,25 @@ export const DailyTimeEntries = ({
     const lines = content.split("\n")
     const [errors, parsedEntries] = $(
       pipe(
-        E.partition(lines, input => parseTimeEntry({ contactId, date, input })),
+        E.partition(lines, input =>
+          parseTimeEntry({ contactId, date, input }).pipe(
+            // rewrite some error messages
+            E.mapError(error => {
+              if (error._tag === "KeyNotFound") {
+                const { context } = error as KeyNotFoundError
+                return { ...error, message: `The client @${context.value} wasn't found.` }
+              }
+
+              return error
+            }),
+          ),
+        ),
         E.provideService(ProvidedProjects, projects),
         E.provideService(ProvidedClients, clients),
       ),
     )
 
-    setErrors(
-      errors.map(error => {
-        switch (error._tag) {
-          case "KeyNotFound": {
-            const { context } = error as KeyNotFoundError
-            if (context.field === "client")
-              return { ...error, message: `The client @${context.value} wasn't found.` }
-            return error
-          }
-
-          default: {
-            return error
-          }
-        }
-      }),
-    )
+    setErrors(errors)
     if (errors.length === 0) {
       for (const entry of parsedEntries) $(timeEntries.add(entry))
       setFocus(entries.length + parsedEntries.length)

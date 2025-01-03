@@ -51,7 +51,7 @@ export class MultipleProjectsError //
   extends BaseError<{ input: string }>("parseProject/MultipleProjects")
 {
   constructor(context: { input: string }) {
-    super(`An entry can only have one project code.`, context)
+    super(`An entry can only have one #project code.`, context)
   }
 }
 
@@ -59,6 +59,6 @@ export class NoProjectError //
   extends BaseError<{ input: string }>("parseProject/NoProject")
 {
   constructor(context: { input: string }) {
-    super(`An entry must include a project code`, context)
+    super(`You need to include a #project code`, context)
   }
 }

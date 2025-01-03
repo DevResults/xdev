@@ -64,7 +64,7 @@ export class ProjectCodeNotFoundError //
   extends BaseError<{ input: string }>("ProjectCollection/CodeNotFound")
 {
   constructor(context: { input: string }) {
-    super(`The project code "${context.input}" doesn't match a known project`, context)
+    super(`There is no project with code "${context.input}"`, context)
   }
 }
 

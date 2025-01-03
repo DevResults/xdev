@@ -58,7 +58,7 @@ export class MultipleClientsError //
   extends BaseError<{ input: string }>("parseClient/MultipleClients")
 {
   constructor(readonly context: { input: string }) {
-    super("An entry can only include one client code", context)
+    super("An entry can only include one @client code.", context)
   }
 }
 
@@ -66,6 +66,6 @@ export class ClientNotFoundError //
   extends BaseError<{ input: string; code: string }>("parseClient/ClientNotFound")
 {
   constructor(readonly context: { input: string; code: string }) {
-    super(`The client code "${context.code}" doesn't match a known client.`, context)
+    super(`There is no client with code @${context.code}.`, context)
   }
 }

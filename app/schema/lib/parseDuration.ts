@@ -76,7 +76,7 @@ export class MultipleDurationsError //
   extends BaseError<{ input: string }>("parseDuration/MultipleDurations")
 {
   constructor(context: { input: string }) {
-    super(`An entry can only have one duration.`, context)
+    super(`More than one duration was found.`, context)
   }
 }
 
@@ -84,6 +84,6 @@ export class NoDurationError //
   extends BaseError<{ input: string }>("parseDuration/NoDuration")
 {
   constructor(context: { input: string }) {
-    super(`An entry must include a duration`, context)
+    super(`No duration found.`, context)
   }
 }

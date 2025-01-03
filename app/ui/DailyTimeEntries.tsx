@@ -79,7 +79,7 @@ export const DailyTimeEntries = ({
                 onFocus={setFocus}
                 onFocusNext={focusNext}
                 onFocusPrev={focusPrev}
-                onDestroy={NO_OP}
+                onDestroy={() => setErrors([])}
                 onChange={addEntry}
               />
             </li>

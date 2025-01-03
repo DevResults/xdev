@@ -40,11 +40,11 @@ const testCases = [
   },
   {
     input: "brent,2024-05-30,2.25,Sick,,",
-    error: 'The project code "Sick" doesn\'t match a known project',
+    error: 'There is no project with code "Sick"',
   },
   {
     input: "leslie,2024-05-30,1,Support: Ongoing,qrs,tickets",
-    error: 'An item with `code` equal to "qrs" wasn\'t found',
+    error: `An item with code "qrs" wasn't found`,
   },
 
   // VALID

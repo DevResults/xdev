@@ -3,7 +3,7 @@ import { NO_OP } from "lib/constants"
 import { $, E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
-import type { Contact } from "schema/Contact"
+import type { Contact, ContactId } from "schema/Contact"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
@@ -20,6 +20,7 @@ export const DailyTimeEntries = ({
   self,
 }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
+  const [errors, setErrors] = useState<Error[]>([])
 
   const entries = $(timeEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
@@ -31,19 +32,22 @@ export const DailyTimeEntries = ({
 
   const addEntry = (content: string) => {
     const inputs = content.split("\n")
-    for (const input of inputs) {
-      const entry = $(
-        pipe(
-          { contactId, date, input },
-          parseTimeEntry,
-          E.provideService(ProvidedProjects, projects),
-          E.provideService(ProvidedClients, clients),
-        ),
-      )
-      $(timeEntries.add(entry))
-    }
 
-    setFocus(entries.length + inputs.length)
+    const [errors, parsedEntries] = $(
+      pipe(
+        inputsToTimeEntries(inputs, contactId, date),
+        E.provideService(ProvidedProjects, projects),
+        E.provideService(ProvidedClients, clients),
+      ),
+    )
+
+    if (errors.length > 0) {
+      console.log(errors)
+      setErrors(errors)
+    } else {
+      for (const entry of parsedEntries) $(timeEntries.add(entry))
+      setFocus(entries.length + parsedEntries.length)
+    }
   }
 
   return (
@@ -78,10 +82,39 @@ export const DailyTimeEntries = ({
             onDestroy={NO_OP}
             onChange={addEntry}
           />
+          <div>
+            {errors.map((error, i) => (
+              <div key={i} className="text-red-500">
+                {error.message}
+              </div>
+            ))}
+          </div>
         </li>
       </ul>
     </>
   )
+}
+
+const inputsToTimeEntries = (inputs: string[], contactId: ContactId, date: LocalDate) => {
+  return E.gen(function* () {
+    const projects = yield* ProvidedProjects
+    const clients = yield* ProvidedClients
+
+    const [errors, entries] = yield* E.partition(inputs, input => {
+      return E.gen(function* () {
+        const entry = yield* pipe(
+          { contactId, date, input },
+          parseTimeEntry,
+          E.provideService(ProvidedProjects, projects),
+          E.provideService(ProvidedClients, clients),
+        )
+
+        return entry
+      })
+    })
+
+    return [errors, entries] as const
+  })
 }
 
 type Props = {

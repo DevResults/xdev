@@ -1,10 +1,9 @@
 import type { LocalDate } from "@js-joda/core"
 import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
-import { NO_OP } from "lib/constants"
 import { $, E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
-import type { Contact, ContactId } from "schema/Contact"
+import type { Contact } from "schema/Contact"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
@@ -32,11 +31,11 @@ export const DailyTimeEntries = ({
   const contactId = self.id
 
   const addEntry = (content: string) => {
-    const inputs = content.split("\n")
-
+    // process each line as a separate entry
+    const lines = content.split("\n")
     const [errors, parsedEntries] = $(
       pipe(
-        inputsToTimeEntries(inputs, contactId, date),
+        E.partition(lines, input => parseTimeEntry({ contactId, date, input })),
         E.provideService(ProvidedProjects, projects),
         E.provideService(ProvidedClients, clients),
       ),
@@ -101,28 +100,6 @@ export const DailyTimeEntries = ({
       </ul>
     </>
   )
-}
-
-const inputsToTimeEntries = (inputs: string[], contactId: ContactId, date: LocalDate) => {
-  return E.gen(function* () {
-    const projects = yield* ProvidedProjects
-    const clients = yield* ProvidedClients
-
-    const [errors, entries] = yield* E.partition(inputs, input => {
-      return E.gen(function* () {
-        const entry = yield* pipe(
-          { contactId, date, input },
-          parseTimeEntry,
-          E.provideService(ProvidedProjects, projects),
-          E.provideService(ProvidedClients, clients),
-        )
-
-        return entry
-      })
-    })
-
-    return [errors, entries] as const
-  })
 }
 
 type Props = {

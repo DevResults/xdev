@@ -11,9 +11,9 @@ import { parseProject } from "./parseProject"
  */
 export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
   E.gen(function* (_) {
-    const { duration, text: durationText } = yield* _(parseDuration(input))
-    const { project, text: projectText } = yield* _(parseProject(input))
-    const { client, text: clientText = "" } = yield* _(parseClient(input))
+    const { duration, text: durationText } = yield* parseDuration(input)
+    const { project, text: projectText } = yield* parseProject(input)
+    const { client, text: clientText = "" } = yield* parseClient(input)
 
     // Check if this project requires a client to be specified
     if (project.requiresClient && !client)

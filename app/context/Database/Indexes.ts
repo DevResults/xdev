@@ -75,16 +75,14 @@ export abstract class BaseIndex<Item extends CollectionItem> {
 
   /** Updates an existing item. Throws an error if there is not an existing item. */
   update(item: Item) {
-    const _this = this
-    return E.gen(function* () {
-      const key = _this.accessor(item)
-      const items = [yield* _this.find(key)].flat() as Item[]
+    return E.gen(this, function* () {
+      const key = this.accessor(item)
+      const items = [yield* this.find(key)].flat() as Item[]
       const matchingItem = items.find(i => i.id === item.id)
-      if (!matchingItem)
-        return yield* E.fail(new KeyNotFoundError({ field: _this.name, value: key }))
+      if (!matchingItem) yield* E.fail(new KeyNotFoundError({ field: this.name, value: key }))
 
-      _this.index = {
-        ..._this.index,
+      this.index = {
+        ...this.index,
         [key]: items.map(i => (i.id === item.id ? item : i)),
       }
     })
@@ -92,16 +90,14 @@ export abstract class BaseIndex<Item extends CollectionItem> {
 
   /** Removes an item from the index */
   destroy(item: Item) {
-    const _this = this
-    return E.gen(function* () {
-      const key = _this.accessor(item)
-      const items = [yield* _this.find(key)].flat() as Item[]
+    return E.gen(this, function* () {
+      const key = this.accessor(item)
+      const items = [yield* this.find(key)].flat() as Item[]
       const matchingItem = items.find(i => i.id === item.id)
-      if (!matchingItem)
-        return yield* E.fail(new KeyNotFoundError({ field: _this.name, value: key }))
+      if (!matchingItem) yield* E.fail(new KeyNotFoundError({ field: this.name, value: key }))
 
-      _this.index = {
-        ..._this.index,
+      this.index = {
+        ...this.index,
         [key]: items.filter(i => i.id !== item.id),
       }
     })
@@ -109,9 +105,8 @@ export abstract class BaseIndex<Item extends CollectionItem> {
 
   /** Removes all items from the index */
   destroyAll() {
-    const _this = this
-    return E.gen(function* () {
-      _this.index = {}
+    return E.gen(this, function* () {
+      this.index = {}
     })
   }
 

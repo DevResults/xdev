@@ -1,6 +1,5 @@
 import { parse } from "csv-parse/sync"
-import { E, pipe, S } from "lib/Effect"
-import { BaseError } from "schema/BaseError"
+import { E, pipe, S, Data } from "lib/Effect"
 
 export const parseCsv = <K extends string, T extends Record<K, string>>(
   csvData: string,
@@ -38,7 +37,7 @@ export const csvToSchema = <
           rest as Encoded,
           S.decode(OutputSchema),
           E.mapBoth({
-            onFailure: error => new CsvParseError({ input, index }, error),
+            onFailure: cause => new CsvParseError({ input, index, cause }),
             onSuccess: (value: Decoded) => ({ index, input, ...value }),
           }),
         )
@@ -46,19 +45,14 @@ export const csvToSchema = <
     } catch (error) {
       // If the overall CSV parsing step fails (as opposed to an individual row failing to parse),
       // still return in [errors, rows] format
-      const errors = [new CsvParseError({ input: csvData, index: 0 }, error as Error)]
+      const errors = [new CsvParseError({ input: csvData, index: 0, cause: error as Error })]
       const rows = [] as ParsedRow[]
       return [errors, rows] as const
     }
   })
 
 export class CsvParseError //
-  extends BaseError<{ input: string; index: number }>("CsvParseError")
+  extends Data.TaggedError("CsvParseError")<{ input: string; index: number; cause: Error }>
 {
-  constructor(
-    context: { input: string; index: number },
-    public readonly cause: Error,
-  ) {
-    super(`Couldn't parse CSV: \n${cause.message}`, context, cause)
-  }
+  message = `Couldn't parse CSV: \n${this.cause.message}`
 }

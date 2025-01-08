@@ -1,4 +1,4 @@
-import { E } from "lib/Effect"
+import { E, Data } from "lib/Effect"
 import { number } from "lib/regex"
 import {
   buildRegExp,
@@ -8,7 +8,6 @@ import {
   optional,
   startOfString,
 } from "ts-regex-builder"
-import { BaseError } from "../BaseError"
 
 /** Finds and parses a duration, expressed in decimal or hours:minutes, from inside a string of text */
 export const parseDuration = (input: string) => {
@@ -73,17 +72,13 @@ export const parseDuration = (input: string) => {
 }
 
 export class MultipleDurationsError //
-  extends BaseError<{ input: string }>("parseDuration/MultipleDurations")
+  extends Data.TaggedError("parseDuration/MultipleDurations")<{ input: string }>
 {
-  constructor(context: { input: string }) {
-    super(`More than one duration was found.`, context)
-  }
+  message = `More than one duration was found.`
 }
 
 export class NoDurationError //
-  extends BaseError<{ input: string }>("parseDuration/NoDuration")
+  extends Data.TaggedError("parseDuration/NoDuration")<{ input: string }>
 {
-  constructor(context: { input: string }) {
-    super(`No duration found.`, context)
-  }
+  message = `No duration found.`
 }

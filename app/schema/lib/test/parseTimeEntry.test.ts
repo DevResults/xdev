@@ -3,11 +3,11 @@
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
-import { E, pipe } from "lib/Effect"
+import { E } from "lib/Effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
-import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import type { ContactId } from "../../Contact"
 import { parseTimeEntry } from "../parseTimeEntry"
 
@@ -50,10 +50,11 @@ describe("parseTimeEntry", () => {
   runTestCases({
     testCases,
     decoder: (input: string) =>
-      pipe(
+      parseTimeEntry({
+        contactId: "1234" as ContactId,
+        date: LocalDate.parse(`2021-01-01`),
         input,
-        input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2021-01-01`), input }), // this stuff is provided by the app when an entry is made
-        parseTimeEntry,
+      }).pipe(
         E.provideService(ProvidedProjects, TestProjects),
         E.provideService(ProvidedClients, TestClients),
       ),

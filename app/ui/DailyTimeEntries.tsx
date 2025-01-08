@@ -1,6 +1,5 @@
 import type { LocalDate } from "@js-joda/core"
 import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
-import type { KeyNotFoundError } from "context/Database/Errors"
 import { $, E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
@@ -40,10 +39,8 @@ export const DailyTimeEntries = ({
           parseTimeEntry({ contactId, date, input }).pipe(
             // rewrite some error messages
             E.mapError(error => {
-              if (error._tag === "KeyNotFound") {
-                const { context } = error as KeyNotFoundError
-                return { ...error, message: `The client @${context.value} wasn't found.` }
-              }
+              if (error._tag === "KeyNotFound")
+                return { ...error, message: `The client @${error.value} wasn't found.` }
 
               return error
             }),

@@ -1,5 +1,4 @@
-import { E } from "lib/Effect"
-import { BaseError } from "schema/BaseError"
+import { E, Data } from "lib/Effect"
 import type { Project } from "schema/Project"
 import { TimeEntry, type TimeEntryInput } from "../TimeEntry"
 import { parseClient } from "./parseClient"
@@ -33,9 +32,10 @@ export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()
 
 export class ProjectRequiresClientError //
-  extends BaseError<{ input: string; project: Project }>("parseTimeEntry/ProjectRequiresClient")
+  extends Data.TaggedError("parseTimeEntry/ProjectRequiresClient")<{
+    input: string
+    project: Project
+  }>
 {
-  constructor(context: { input: string; project: Project }) {
-    super(`For ${context.project.fullCode}, you need to specify a @client`, context)
-  }
+  message = `For ${this.project.fullCode}, you need to specify a @client`
 }

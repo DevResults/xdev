@@ -8,7 +8,7 @@ import { generateTimeEntries } from "../generateTimeEntries"
 const doWork = (years: number) => {
   generateTimeEntries({
     clients,
-    contactIds: contacts.map(d => d.id),
+    contacts,
     projects,
     startDate: LocalDate.now(),
     weekCount: 52 * years,

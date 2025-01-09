@@ -1,14 +1,15 @@
-import { Schema as S } from "@effect/schema"
-import { Collection } from "context/Database/Collection"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
-import { getSunday } from "lib/getSunday"
-import { type Client, ClientCollection, ClientFromId, ProvidedClients } from "./Client"
+import { $, E, pipe, S } from "lib/Effect"
+import { stripUndefined } from "lib/stripUndefined"
+import { type Client } from "./Client"
+import { ClientCollection, ProvidedClients } from "./ClientCollection"
+import { ClientFromId } from "./ClientFromId"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project, ProjectCollection, ProjectFromId, ProvidedProjects } from "./Project"
-import { withDefault, withDefaultId } from "./withDefault"
+import { type Project } from "./Project"
+import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
+import { ProjectFromId } from "./ProjectFromId"
+import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
@@ -48,25 +49,13 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       decoded,
       S.encode(TimeEntry),
 
-      // but these are necessary - not sure why, since we only need these to decode
+      // these are necessary - not sure why, since we only need these to decode
       E.provideService(ProvidedProjects, new ProjectCollection([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
       $,
+      stripUndefined,
     )
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded
-
-export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
-  override readonly name = "timeEntries" as const
-
-  override readonly indexes = {
-    week: { unique: false, accessor: (d: TimeEntry) => getSunday(d.date).toString() },
-    userName: { unique: false },
-    project: { unique: false, accessor: (d: TimeEntry) => d.project.id as string },
-    client: { unique: false, accessor: (d: TimeEntry) => d.client?.id as string },
-  } as const
-
-  override readonly encode = TimeEntry.encode
-}

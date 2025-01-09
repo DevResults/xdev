@@ -1,6 +1,5 @@
-import { Schema as S } from "@effect/schema"
 import { LocalDate } from "@js-joda/core"
-import { Either } from "effect"
+import { Either, S } from "lib/Effect"
 import { assert, describe, expect, expectTypeOf, it } from "vitest"
 import { LocalDateFromString } from "../LocalDate"
 

@@ -1,4 +1,4 @@
-import { Effect as E } from "effect"
+import { E } from "lib/Effect"
 import { KeyExistsError, KeyNotFoundError } from "./Errors"
 import { normalizeKey } from "./normalizeKey"
 import type { Accessor, CollectionItem, StringKeyOf } from "./types"

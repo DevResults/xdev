@@ -33,7 +33,7 @@ export function RadioGroup<T extends string | number | boolean>({
               value={value}
               className={({ checked }) =>
                 cx([
-                  "relative inline-flex cursor-pointer items-center border  px-3 py-1 text-sm text-zinc-700",
+                  "relative inline-flex cursor-pointer items-center border  px-3 py-1 text-sm text-neutral-700",
                   // focused
                   "focus:z-20 focus:border-primary-700 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary-700 ",
                   // first item
@@ -43,7 +43,7 @@ export function RadioGroup<T extends string | number | boolean>({
                   // last item
                   { "rounded-l-md": i === 0 },
                   // selected
-                  { "z-10 border-neutral-400 bg-neutral-100 font-medium text-black": checked },
+                  { "z-10 border-primary-500 bg-primary-100 font-medium text-black": checked },
                   // unselected
                   { "border-neutral-300": !checked },
                   // unselected (hover)

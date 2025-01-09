@@ -1,10 +1,7 @@
-import { Schema as S } from "@effect/schema"
 import type * as Auth from "@localfirst/auth"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
-import { ClientCollection, ProvidedClients } from "schema/Client"
-import { ProjectCollection, ProvidedProjects } from "schema/Project"
+import { $, E, pipe, S } from "lib/Effect"
 import { Client, ClientId } from "./Client"
+import { ClientCollection, ProvidedClients } from "./ClientCollection"
 import {
   Contact,
   ContactId,
@@ -15,6 +12,7 @@ import {
 } from "./Contact"
 import { DoneEntry, DoneEntryId } from "./DoneEntry"
 import { Project, ProjectId } from "./Project"
+import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { TimeEntry, TimeEntryId } from "./TimeEntry"
 
 const Record = <K extends S.Schema.Any, T extends S.Schema.Any>(key: K, value: T) =>

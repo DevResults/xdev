@@ -10,7 +10,7 @@ import { generateTimeEntries } from "../generateTimeEntries"
 const generateData = (years: number) =>
   generateTimeEntries({
     clients,
-    contactIds: contacts.slice(0, 5).map(d => d.id),
+    contacts: contacts.slice(0, 5),
     projects,
     startDate: LocalDate.now(),
     weekCount: 52 * years,

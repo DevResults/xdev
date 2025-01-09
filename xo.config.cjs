@@ -42,6 +42,7 @@ module.exports = {
     "n/prefer-global/process": OFF, // not helpful for browser code
     "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors
     "require-yield": OFF, // Effect.gen generator functions won't always yield
+    "unicorn/filename-case": OFF, // there are different rules for routes, maybe at some point we should enforce them but not now
     "unicorn/no-abusive-eslint-disable": OFF, // when we say ignore, we mean it
     "unicorn/no-array-callback-reference": OFF, // too many false positives (e.g. repo.find(id))
     "unicorn/no-array-reduce": OFF, // sometimes I like to reduce
@@ -67,9 +68,6 @@ module.exports = {
     // default is to always require extensions in imports. We don't want them for .js imports,
     // but we do for everything else
     "import/extensions": [ERROR, NEVER, { json: ALWAYS, css: ALWAYS, csv: ALWAYS }],
-
-    // default is kebabCase
-    "unicorn/filename-case": [ERROR, { cases: { camelCase: true, pascalCase: true } }],
 
     // use only-throw-error instead of no-throw-literal https://typescript-eslint.io/rules/no-throw-literal/
     "no-throw-literal": OFF,

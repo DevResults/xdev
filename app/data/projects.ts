@@ -1,6 +1,9 @@
-import { Project, type ProjectId } from "schema/Project"
+import { unique } from "lib/unique"
+import { Project } from "schema/Project"
+import tailwindColors from "tailwindcss/colors"
 
-export const projects = `Business: Contracts	yes	Contract negotiation & other back-and-forth
+const projectList = `
+Business: Contracts	yes	Contract negotiation & other back-and-forth
 Business: Marketing		Work on DevResults.com, writing blogs, creating materials, etc.
 Business: Outreach	sometimes	Conferences, coffee, donuts, cold calls, etc
 Business: Proposals	yes	Writing/editing proposals for specific prospects
@@ -63,9 +66,56 @@ Tech wealth: Webpack
 Thought Leadership		`
   .trim()
   .split("\n")
-  .map((line, i) => {
+  .map(line => {
     const [fullCode, requiresClient, description] = line.trim().split("\t")
-    const id = i.toString().padStart(3, "0") as ProjectId
     const [code, subCode] = fullCode.split(/:\s+/).map(s => s.trim().replaceAll(" ", "-"))
-    return new Project({ id, code, subCode, requiresClient: requiresClient === `yes`, description })
+    return {
+      code,
+      subCode,
+      fullCode,
+      requiresClient: requiresClient === "yes",
+      description,
+    }
   })
+
+const uniqueCodes = unique(projectList.map(p => p.code))
+
+const colorNames: Array<keyof typeof tailwindColors> = [
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "lime",
+  "green",
+  "emerald",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
+  "pink",
+  "rose",
+]
+
+export const colors = [
+  ...colorNames.map(name => tailwindColors[name][500]),
+  ...colorNames.map(name => tailwindColors[name][300]),
+  ...colorNames.map(name => tailwindColors[name][800]),
+]
+
+/** Returns a color that is guaranteed to be (a) unique to this project code and (b) stable as more projects are added */
+const codeColor = (code: string) => {
+  const index = uniqueCodes.indexOf(code)
+  return colors[index % colors.length]
+}
+
+export const projects = projectList.map(
+  p =>
+    new Project({
+      ...p,
+      color: codeColor(p.code),
+    }),
+)

@@ -1,13 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Schema as S } from "@effect/schema"
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
-import { ClientCollection, ProvidedClients } from "schema/Client"
-import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { ProjectCollection, ProvidedProjects } from "schema/Project"
+import { $, E, pipe, S } from "lib/Effect"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
+import { parseTimeEntry } from "schema/lib/parseTimeEntry"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect, it } from "vitest"
 import type { ContactId } from "../Contact"
 import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
@@ -49,21 +47,24 @@ describe("TimeEntry", () => {
 
     expect(timeEntry).toEqual({
       id: expect.any(String),
-      contactId: "1234",
+      contactId: expect.any(String),
       date: LocalDate.parse("2024-06-10"), // hydrated LocalDate
       input: "1h #Support: Ongoing @ABA update geography",
       project: {
         // hydrated project
-        id: "051",
+        id: expect.any(String),
         code: "Support",
+        color: expect.any(String),
         subCode: "Ongoing",
         description: "Includes engineering support to individual clients (but not bug fixing)",
         requiresClient: false,
+        timestamp: expect.any(Date),
       },
       client: {
         // hydrated client
-        id: "001",
+        id: expect.any(String),
         code: "aba",
+        timestamp: expect.any(Date),
       },
       description: "update geography",
       duration: 60,
@@ -78,10 +79,10 @@ describe("TimeEntry", () => {
 
     expect(encoded).toEqual({
       id: timeEntry.id,
-      contactId: "1234",
+      contactId: expect.any(String),
       date: "2024-06-10", // string
-      project: "051", // projectId
-      client: "001", // clientId
+      project: expect.any(String), // projectId
+      client: expect.any(String), // clientId
       duration: 60,
       description: "update geography",
       input: "1h #Support: Ongoing @ABA update geography",

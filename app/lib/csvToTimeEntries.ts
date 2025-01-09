@@ -1,12 +1,11 @@
-import { Schema as S } from "@effect/schema"
 import { createId } from "@paralleldrive/cuid2"
-import { parse } from "csv-parse/sync"
-import { Effect as E } from "effect"
+import { E, S } from "lib/Effect"
 import { BaseError } from "schema/BaseError"
-import { ProvidedClients } from "schema/Client"
-import { ProvidedContacts } from "schema/Contact"
-import { ProvidedProjects } from "schema/Project"
-import { TimeEntry, type TimeEntryEncoded, type TimeEntryId } from "schema/TimeEntry"
+import { ProvidedClients } from "schema/ClientCollection"
+import { ProvidedContacts } from "schema/ContactCollection"
+import { ProvidedProjects } from "schema/ProjectCollection"
+import { TimeEntry } from "schema/TimeEntry"
+import { csvToSchema } from "./parseCsv"
 
 class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
   userName: S.String,
@@ -17,81 +16,70 @@ class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
   description: S.String,
 }) {}
 
-const csvRows = (csvData: string) => {
-  const options = {
-    columns: ["userName", "date", "duration", "project", "client", "description"],
-    skip_empty_lines: true,
-    relax_column_count: true,
-    rtrim: true,
-    ltrim: true,
+export const csvToTimeEntries = (csvData: string) =>
+  E.gen(function* (_) {
+    // Parse the CSV into TimeEntryCsvRow objects
+    const [upstreamErrors, rows] = yield* csvToSchema(csvData, TimeEntryCsvRow)
+
+    // Convert each TimeEntryCsvRow into a TimeEntry
+    const [errors, entries] = yield* E.partition(rows, row => {
+      const { input, index } = row
+      return E.gen(function* () {
+        const contacts = yield* ProvidedContacts
+        const projects = yield* ProvidedProjects
+        const clients = yield* ProvidedClients
+
+        const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
+        const project = yield* projects.findByCode(row.project)
+        const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
+
+        return yield* S.decode(TimeEntry)({
+          ...row,
+          id: createId(),
+          duration: Math.floor(row.duration * 60), // duration comes in as hours
+          project: project.id,
+          client: client?.id,
+          contactId: contact.id,
+          timestamp: Date.now(),
+        })
+      }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index }, cause)))
+    })
+
+    const allErrors = [
+      ...upstreamErrors.map(cause => {
+        const { input, index } = cause.context
+        return new TimeEntryCsvParseError({ input, index }, cause)
+      }),
+      ...errors,
+    ]
+
+    return [allErrors, entries] as const
+  })
+
+export class TimeEntryCsvParseError extends BaseError("TimeEntryCsvParseError") {
+  constructor(
+    context: { input: string; index: number },
+    public readonly cause: Error & { context?: Record<string, unknown> },
+  ) {
+    super(`Couldn't parse row ${context.index + 1}. ${adaptError(cause)}`, context)
   }
-
-  const parsedRows = parse(csvData, options) as Array<{
-    userName: string
-    date: string
-    duration: string
-    project: string
-    client: string
-    description: string
-  }>
-
-  return E.all(parsedRows.map(row => S.decode(TimeEntryCsvRow)(row)))
 }
 
-export const csvRowToTimeEntry = (row: TimeEntryCsvRow) =>
-  E.gen(function* () {
-    const contacts = yield* ProvidedContacts
-    const projects = yield* ProvidedProjects
-    const clients = yield* ProvidedClients
+const adaptError = (error: Error) => {
+  const { message } = error
 
-    const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
-    const project = yield* projects.findByCode(row.project)
-
-    const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
-    const duration = row.duration * 60
-    const encoded: TimeEntryEncoded = {
-      id: createId() as TimeEntryId,
-      date: row.date,
-      duration,
-      project: project.id,
-      client: client?.id,
-      contactId: contact.id,
-      timestamp: Date.now(),
-      description: row.description,
-      input: "",
-    }
-    return yield* S.decode(TimeEntry)(encoded)
-  })
-
-export const csvToTimeEntries = (csvData: string) =>
-  E.gen(function* () {
-    const rows = yield* csvRows(csvData)
-
-    return yield* E.partition(rows, (row: TimeEntryCsvRow) =>
-      E.gen(function* () {
-        const entry = yield* E.either(csvRowToTimeEntry(row))
-        return yield* E.mapBoth(entry, {
-          onFailure: error => new CsvParseError({ row }, error),
-          onSuccess: entry => entry,
-        })
-      }),
-    )
-  })
-
-/** Wraps the underlying error, adding the row that caused the error to context */
-export class CsvParseError extends BaseError("csvRowToTimeEntry/TimeEntryCsvParseError") {
-  constructor(
-    context: { row: TimeEntryCsvRow },
-    public readonly cause: Error,
-  ) {
-    const causeContext = "context" in cause ? (cause.context as Record<string, unknown>) : {}
-    const mergedContext = {
-      ...causeContext,
-      ...context,
-    }
-    super(
-      `Couldn't parse CSV to TimeEntry in row ${JSON.stringify(context.row, null, 2)}\n${cause.name}: ${cause.message}`,
-      mergedContext,
-    )
+  if (message.includes("could not be parsed as LocalDate")) {
+    return "Invalid date."
   }
+
+  if (message.includes("is missing")) {
+    const field = /"([^"]+)"/.exec(message)?.[1]
+    return `The field \`${field}\` is required.`
+  }
+
+  if (message.includes("duration") && message.includes("NumberFromString")) {
+    return "Duration must be a valid number."
+  }
+
+  return message
 }

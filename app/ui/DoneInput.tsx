@@ -6,7 +6,7 @@ import TextareaAutosize from "react-textarea-autosize"
 const { enter, escape, up, down, left, right } = Keys
 
 /**
- * Used to create a new done or edit an existing one. Used by MyDay (for creating new dones)
+ * Used to create a new done or edit an existing one. Used by DailyDones (for creating new dones)
  * and DoneEditable (for editing existing ones).
  */
 export const DoneInput = ({
@@ -84,7 +84,7 @@ export const DoneInput = ({
   return (
     <TextareaAutosize
       ref={doneInput}
-      className="done-entry"
+      className="done-entry bg-transparent"
       value={newContent}
       onFocus={() => {
         onFocus(index)

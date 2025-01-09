@@ -33,7 +33,7 @@ const generateDonesForContacts = (contacts: Contact[]) => {
 
 export const Empty: Story = {
   args: {
-    dones: generateDonesForContacts([]),
+    dones: [],
   },
 }
 

@@ -1,12 +1,14 @@
 import type { Config } from "tailwindcss"
 import tailwindAnimate from "tailwindcss-animate"
-import colors from "tailwindcss/colors"
+import tailwindColors from "tailwindcss/colors"
 
 const emoji = "Segoe UI Emoji"
 const mono = "IBM Plex Mono"
 const sans = "IBM Plex Sans"
 const condensed = "IBM Plex Sans Condensed"
 const serif = "IBM Plex Serif"
+
+const { white, black, blue, zinc, green, orange, red } = tailwindColors
 
 const config: Config = {
   plugins: [tailwindAnimate],
@@ -19,12 +21,19 @@ const config: Config = {
         condensed: [condensed, emoji, "sans-serif"],
         serif: [serif, emoji, "serif"],
       },
-      colors: {
-        primary: colors.blue,
-        neutral: colors.zinc,
-        success: colors.green,
-        warning: colors.orange,
-        danger: colors.red,
+      colors: withDefaults({
+        primary: blue,
+        neutral: zinc,
+        success: green,
+        warning: orange,
+        danger: red,
+        background: white,
+        "primary-foreground": white,
+        ring: blue,
+        text: black,
+      }),
+      fontSize: {
+        "2xs": "0.625rem",
       },
       fontWeight: {
         thin: "100",
@@ -83,3 +92,16 @@ const config: Config = {
 }
 
 export default config
+
+function withDefaults(colors: ColorDefinition) {
+  return Object.fromEntries(
+    Object.entries(colors).map(([key, value]) => [
+      key,
+      typeof value === "string" || !(500 in value) ? value : { ...value, DEFAULT: value[500] },
+    ]),
+  )
+}
+
+type ColorDefinition = {
+  [key: string | number]: string | ColorDefinition
+}

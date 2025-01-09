@@ -2,23 +2,24 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { contacts } from "data/contacts"
 import { projects } from "data/projects"
-import { Effect as E, pipe } from "effect"
-import { $ } from "lib/Effect"
+import { $, E, pipe } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
-import { ClientCollection, ProvidedClients } from "schema/Client"
-import { ProjectCollection, ProvidedProjects } from "schema/Project"
-import { type TimeEntry, type TimeEntryInput } from "schema/TimeEntry"
-import { parseTimeEntry } from "schema/parse/parseTimeEntry"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
+import { type TimeEntryInput } from "schema/TimeEntry"
+import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { describe, expect, test } from "vitest"
 import { TimeEntryView } from "../TimeEntryView"
 import { generateTimeEntries } from "../generateTimeEntries"
+import { stripFields } from "./stripFields"
 
+const strip = stripFields(["id", "timestamp"])
 const TestProjects = new ProjectCollection(projects)
 const TestClients = new ClientCollection(clients)
 
 const data6wks = generateTimeEntries({
   clients,
-  contactIds: contacts.slice(0, 5).map(d => d.id),
+  contacts: contacts.slice(0, 5),
   projects,
   startDate: LocalDate.parse("2024-07-09"),
   weekCount: 6,
@@ -31,36 +32,44 @@ describe("TimeEntryView", () => {
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
     const actual = view.byWeek(sunday)
 
-    expect(actual.entries.length).toMatchInlineSnapshot(`104`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`56`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
         {
           "contactId": "herb",
-          "date": "2024-07-15",
-          "description": "Developed a new data collection tool for Inlap to optimize their data collection",
-          "duration": 69,
-          "input": "",
-          "project": Project {
+          "date": {
+            "_day": 15,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 390,
+          "input": "Feature:Metadata-visualization 390mins",
+          "project": {
             "code": "Feature",
+            "color": "#f59e0b",
             "description": undefined,
-            "id": "019",
             "requiresClient": false,
-            "subCode": "EditGrid",
+            "subCode": "Metadata-visualization",
           },
         },
         {
           "contactId": "herb",
-          "date": "2024-07-15",
-          "description": "Updated data visualization in reports",
-          "duration": 69,
-          "input": "",
-          "project": Project {
+          "date": {
+            "_day": 15,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 30,
+          "input": "Feature:DevIndicators 30mins",
+          "project": {
             "code": "Feature",
+            "color": "#f59e0b",
             "description": undefined,
-            "id": "019",
             "requiresClient": false,
-            "subCode": "EditGrid",
+            "subCode": "DevIndicators",
           },
         },
       ]
@@ -70,40 +79,47 @@ describe("TimeEntryView", () => {
   test("byContact", () => {
     const view = new TimeEntryView(data6wks)
     const actual = view.byContact("herb")
-    expect(actual.entries.length).toMatchInlineSnapshot(`116`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`67`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
-        [
-          {
-            "contactId": "herb",
-            "date": "2024-07-08",
-            "description": "Out",
-            "duration": 480,
-            "input": "Out 480mins",
-            "project": Project {
-              "code": "Out",
-              "description": undefined,
-              "id": "046",
-              "requiresClient": false,
-              "subCode": undefined,
-            },
+      [
+        {
+          "contactId": "herb",
+          "date": {
+            "_day": 8,
+            "_month": 7,
+            "_year": 2024,
           },
-          {
-            "contactId": "herb",
-            "date": "2024-07-09",
-            "description": "Elevated the standard of data management for Counterpart.",
-            "duration": 160,
-            "input": "",
-            "project": Project {
-              "code": "Feature",
-              "description": undefined,
-              "id": "036",
-              "requiresClient": false,
-              "subCode": "Pseudonyms",
-            },
+          "duration": 480,
+          "input": "Out 480mins",
+          "project": {
+            "code": "Out",
+            "color": "#eab308",
+            "description": undefined,
+            "requiresClient": false,
+            "subCode": undefined,
           },
-        ]
-      `)
+        },
+        {
+          "contactId": "herb",
+          "date": {
+            "_day": 9,
+            "_month": 7,
+            "_year": 2024,
+          },
+          "description": "",
+          "duration": 360,
+          "input": "Support:Ongoing 360mins",
+          "project": {
+            "code": "Support",
+            "color": "#10b981",
+            "description": "Includes engineering support to individual clients (but not bug fixing)",
+            "requiresClient": false,
+            "subCode": "Ongoing",
+          },
+        },
+      ]
+    `)
   })
 
   test("byYear", () => {
@@ -145,32 +161,39 @@ describe("TimeEntryView", () => {
         {
           "client": undefined,
           "contactId": "leslie",
-          "date": "2023-05-17",
+          "date": {
+            "_day": 17,
+            "_month": 5,
+            "_year": 2023,
+          },
           "description": "",
           "duration": 160,
           "input": "160min #Security",
-          "project": Project {
+          "project": {
             "code": "Security",
+            "color": "#22c55e",
             "description": "All things security",
-            "id": "048",
             "requiresClient": false,
             "subCode": undefined,
           },
         },
         {
-          "client": Client {
+          "client": {
             "code": "aba",
-            "id": "001",
           },
           "contactId": "leslie",
-          "date": "2023-05-17",
+          "date": {
+            "_day": 17,
+            "_month": 5,
+            "_year": 2023,
+          },
           "description": "",
           "duration": 160,
           "input": "160min #Support: Setup @aba",
-          "project": Project {
+          "project": {
             "code": "Support",
+            "color": "#10b981",
             "description": "Everything before the instance goes live",
-            "id": "053",
             "requiresClient": true,
             "subCode": "Setup",
           },
@@ -203,19 +226,14 @@ describe("TimeEntryView", () => {
     const herbWeek1 = week1.byContact("herb").entries
     const leslieWeek1 = week1.byContact("leslie").entries
 
-    expect(herbWeek1.length).toMatchInlineSnapshot(`18`)
-    expect(leslieWeek1.length).toMatchInlineSnapshot(`21`)
+    expect(herbWeek1.length).toMatchInlineSnapshot(`9`)
+    expect(leslieWeek1.length).toMatchInlineSnapshot(`15`)
 
     const week2 = view.byWeek(sundays[1])
     const herbWeek2 = week2.byContact("herb").entries
     const leslieWeek2 = week2.byContact("leslie").entries
 
-    expect(herbWeek2.length).toMatchInlineSnapshot(`29`)
-    expect(leslieWeek2.length).toMatchInlineSnapshot(`16`)
+    expect(herbWeek2.length).toMatchInlineSnapshot(`11`)
+    expect(leslieWeek2.length).toMatchInlineSnapshot(`10`)
   })
 })
-
-const strip = (d: TimeEntry) => {
-  const { id, timestamp, ...rest } = d // eslint-disable-line unused-imports/no-unused-vars
-  return rest
-}

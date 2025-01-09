@@ -1,8 +1,6 @@
 import type { ChangeFn } from "@automerge/automerge"
-import { Effect as E } from "effect"
-import type { Mutable } from "effect/Types"
 import { NO_OP } from "lib/constants"
-import { $ } from "lib/Effect"
+import { $, E, type Types } from "lib/Effect"
 import type { Root, RootEncoded } from "schema/Root"
 import type { KeyNotFoundError } from "./Errors"
 import { NonUniqueIndex, UniqueIndex } from "./Indexes"
@@ -122,7 +120,7 @@ export abstract class Collection<
       for (const index of _this.allIndexes) yield* index.add(item)
 
       // update automerge-repo
-      _this.change((root: Mutable<RootEncoded>) => {
+      _this.change((root: Types.Mutable<RootEncoded>) => {
         const rootElement = root[_this.name]
         rootElement[item.id] = _this.encode(item)
       })
@@ -199,7 +197,7 @@ export abstract class Collection<
   }
 
   /** Returns an index by name, creating it if it doesn't exist. */
-  private getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
+  protected getIndex<IndexName extends AnyIndexName<this>>(name: IndexName) {
     const { unique, accessor } = this.indexes[name]
     const key = accessor ?? (name as string as StringKeyOf<Item>)
     const indexes = unique ? this.uniqueIndexes : this.nonUniqueIndexes

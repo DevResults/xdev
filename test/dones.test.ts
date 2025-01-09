@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
 
 const userName = "herb"
@@ -10,7 +10,7 @@ test("creates a done", async ({ context }) => {
   await herb.createTeam(userName, teamName)
 
   await herb.createDone(doneText)
-  const doneEntry = await herb.firstDoneEntry()
+  const doneEntry = herb.firstDoneEntryInput()
   await expect(doneEntry).toContainText(doneText)
 })
 
@@ -19,12 +19,12 @@ test("persists a done", async ({ context }) => {
   await herb.createTeam(userName, teamName)
 
   await herb.createDone(doneText)
-  const doneEntry = await herb.firstDoneEntry()
+  const doneEntry = herb.firstDoneEntryInput()
   await expect(doneEntry).toContainText(doneText)
 
   await herb.reload()
 
-  const doneEntryAfterReload = await herb.firstDoneEntry()
+  const doneEntryAfterReload = herb.firstDoneEntryInput()
   await expect(doneEntryAfterReload).toContainText(doneText)
 })
 
@@ -33,7 +33,7 @@ test("edits a done", async ({ context }) => {
   await herb.createTeam(userName, teamName)
 
   await herb.createDone(doneText)
-  const doneEntry = await herb.firstDoneEntry()
+  const doneEntry = herb.firstDoneEntryInput()
   await expect(doneEntry).toContainText(doneText)
 
   await doneEntry.click()
@@ -43,7 +43,7 @@ test("edits a done", async ({ context }) => {
 
   await herb.reload()
 
-  const doneEntryAfterReload = await herb.firstDoneEntry()
+  const doneEntryAfterReload = herb.firstDoneEntryInput()
   await expect(doneEntryAfterReload).toContainText("Completed petabytes of coding and compiling")
 })
 
@@ -53,14 +53,14 @@ test("deletes a done", async ({ context }) => {
 
   await herb.createDone(doneText)
 
-  const doneEntry = await herb.firstDoneEntry()
+  const doneEntry = herb.firstDoneEntryInput()
   await expect(doneEntry).toContainText(doneText)
   await doneEntry.click()
 
   const deleteButton = herb.page.getByTitle("Delete")
   await deleteButton.click()
 
-  const doneEntryAfterReload = await herb.firstDoneEntry()
+  const doneEntryAfterReload = herb.firstDoneEntryInput()
   await expect(doneEntryAfterReload).not.toContainText(doneText)
 })
 
@@ -109,7 +109,7 @@ test(`syncs edits to other members`, async ({ context }) => {
   // herb edits the done
 
   await herb.navigateTo("My week")
-  const doneEntry = await herb.firstDoneEntry()
+  const doneEntry = herb.firstDoneEntryInput()
   await doneEntry.click()
   await doneEntry.press("Control+A")
   await doneEntry.fill("Completed petabytes of coding and compiling")

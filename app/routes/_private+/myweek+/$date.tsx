@@ -8,7 +8,7 @@ import { MyWeek } from "ui/MyWeek"
 import { WeekNav } from "ui/WeekNav"
 
 export default function MyWeekByDate() {
-  const { doneEntries, timeEntries } = useDatabase()
+  const { doneEntries, timeEntries, projects, clients } = useDatabase()
   const { start } = useSelectedWeek()
   const { self } = useTeam()
   const [showWeekends, setShowWeekends] = useState(false)
@@ -38,7 +38,7 @@ export default function MyWeekByDate() {
       }
     >
       <div className="h-full">
-        <MyWeek {...{ start, showWeekends, doneEntries, timeEntries, self }} />
+        <MyWeek {...{ start, showWeekends, doneEntries, timeEntries, projects, clients, self }} />
       </div>
     </PageLayout>
   )

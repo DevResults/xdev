@@ -13,6 +13,8 @@ export const TimeEntryInput = ({
   content,
   index,
   isFocused = false,
+  hasError,
+  errorMessageId,
   onFocus,
   onFocusNext,
   onFocusPrev,
@@ -28,7 +30,7 @@ export const TimeEntryInput = ({
   // handle entering and exiting edit mode
   useEffect(() => {
     // blur when leaving editing mode
-    if (!editing) timeEntryInput.current?.blur()
+    if (!editing) inputWithHotkeys.current?.blur()
   }, [editing])
 
   // update the input when the content of the time entry is modified from elsewhere
@@ -38,44 +40,26 @@ export const TimeEntryInput = ({
 
   // focus the input when isFocused is true
   useEffect(() => {
-    if (isFocused) timeEntryInput.current?.focus()
+    if (isFocused) inputWithHotkeys.current?.focus()
   }, [isFocused])
 
-  const timeEntryInput = useHotkeys<HTMLTextAreaElement>(
+  const inputWithHotkeys = useHotkeys<HTMLTextAreaElement>(
     [enter, escape, up, down, left, right],
     (e, handler) => {
-      if (!timeEntryInput.current) return
-      const { value, selectionStart } = timeEntryInput.current
-
+      if (!inputWithHotkeys.current) return
+      const { value, selectionStart } = inputWithHotkeys.current
       const key = handler.keys?.join("")
-      switch (key) {
-        case escape: {
-          // restore the original content
-          setNewContent(content)
-          setEditing(false)
-          break
-        }
-
-        case enter: {
-          e.preventDefault()
-          setEditing(false)
-          onFocusNext()
-          break
-        }
-
-        case up: {
-          if (selectionStart === 0) onFocusPrev()
-          break
-        }
-
-        case down: {
-          if (selectionStart === value.length) onFocusNext()
-          break
-        }
-
-        default: {
-          break
-        }
+      if (key === escape) {
+        setNewContent(content) // restore the original content
+        setEditing(false)
+      } else if (key === enter) {
+        e.preventDefault()
+        setEditing(false)
+        onFocusNext()
+      } else if (key === up && selectionStart === 0) {
+        onFocusPrev()
+      } else if (key === down && selectionStart === value.length) {
+        onFocusNext()
       }
     },
     { enableOnFormTags: true },
@@ -83,12 +67,14 @@ export const TimeEntryInput = ({
 
   return (
     <textarea
-      ref={timeEntryInput}
+      ref={inputWithHotkeys}
       className={cx(
         "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
         "text-sm font-normal leading-tight",
       )}
       value={newContent}
+      aria-invalid={hasError}
+      aria-errormessage={errorMessageId}
       onFocus={() => {
         onFocus(index)
         setEditing(true)
@@ -114,6 +100,8 @@ export type Props = {
   content: string
   index: number
   isFocused?: boolean
+  hasError: boolean
+  errorMessageId: string
   onFocus: (index: number) => void
   onFocusNext: () => void
   onFocusPrev: () => void

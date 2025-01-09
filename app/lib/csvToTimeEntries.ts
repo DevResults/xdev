@@ -58,7 +58,9 @@ export const csvToTimeEntries = (csvData: string) =>
     return [allErrors, entries] as const
   })
 
-export class TimeEntryCsvParseError extends BaseError("TimeEntryCsvParseError") {
+export class TimeEntryCsvParseError //
+  extends BaseError<{ input: string; index: number }>("TimeEntryCsvParseError")
+{
   constructor(
     context: { input: string; index: number },
     public readonly cause: Error & { context?: Record<string, unknown> },

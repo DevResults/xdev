@@ -32,8 +32,10 @@ export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
 
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()
 
-export class ProjectRequiresClientError extends BaseError("parseTimeEntry/ProjectRequiresClient") {
+export class ProjectRequiresClientError //
+  extends BaseError<{ input: string; project: Project }>("parseTimeEntry/ProjectRequiresClient")
+{
   constructor(context: { input: string; project: Project }) {
-    super(`For ${context.project.fullCode} entries, you need to specify a client`, context)
+    super(`For ${context.project.fullCode}, you need to specify a @client`, context)
   }
 }

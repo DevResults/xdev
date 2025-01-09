@@ -228,7 +228,7 @@ describe("NonUniqueIndex", () => {
 
       const result = index.update(done).pipe(E.either, $)
       assert(Either.isLeft(result))
-      expect(result.left.message).toBe('An item with `userName` equal to "charlie" wasn\'t found')
+      expect(result.left.message).toBe(`An item with userName "charlie" wasn't found`)
     })
   })
 
@@ -247,7 +247,7 @@ describe("NonUniqueIndex", () => {
 
       const result = index.destroy(done).pipe(E.either, $)
       assert(Either.isLeft(result))
-      expect(result.left.message).toBe('An item with `userName` equal to "charlie" wasn\'t found')
+      expect(result.left.message).toBe(`An item with userName "charlie" wasn't found`)
     })
   })
 

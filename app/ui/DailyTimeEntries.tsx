@@ -1,5 +1,6 @@
 import type { LocalDate } from "@js-joda/core"
-import { NO_OP } from "lib/constants"
+import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
+import type { KeyNotFoundError } from "context/Database/Errors"
 import { $, E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
@@ -20,6 +21,7 @@ export const DailyTimeEntries = ({
   self,
 }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
+  const [errors, setErrors] = useState<Error[]>([])
 
   const entries = $(timeEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
@@ -30,27 +32,40 @@ export const DailyTimeEntries = ({
   const contactId = self.id
 
   const addEntry = (content: string) => {
-    const inputs = content.split("\n")
-    for (const input of inputs) {
-      const entry = $(
-        pipe(
-          { contactId, date, input },
-          parseTimeEntry,
-          E.provideService(ProvidedProjects, projects),
-          E.provideService(ProvidedClients, clients),
-        ),
-      )
-      $(timeEntries.add(entry))
-    }
+    // process each line as a separate entry
+    const lines = content.split("\n")
+    const [errors, parsedEntries] = $(
+      pipe(
+        E.partition(lines, input =>
+          parseTimeEntry({ contactId, date, input }).pipe(
+            // rewrite some error messages
+            E.mapError(error => {
+              if (error._tag === "KeyNotFound") {
+                const { context } = error as KeyNotFoundError
+                return { ...error, message: `The client @${context.value} wasn't found.` }
+              }
 
-    setFocus(entries.length + inputs.length)
+              return error
+            }),
+          ),
+        ),
+        E.provideService(ProvidedProjects, projects),
+        E.provideService(ProvidedClients, clients),
+      ),
+    )
+
+    setErrors(errors)
+    if (errors.length === 0) {
+      for (const entry of parsedEntries) $(timeEntries.add(entry))
+      setFocus(entries.length + parsedEntries.length)
+    }
   }
 
   return (
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
       <ul
-        className="flex h-full flex-col gap-1 overflow-auto"
+        className="relative flex h-full flex-col gap-1 overflow-auto"
         style={{ containerName: "day", containerType: "size" }}
       >
         {/* existing entries */}
@@ -65,20 +80,36 @@ export const DailyTimeEntries = ({
             </li>
           )
         })}
-
-        <li className="min-h-[2rem] grow">
-          <TimeEntryInput
-            key={entries.length} // this way we get a new instance after adding a done
-            content=""
-            isFocused={focus === entries.length}
-            index={entries.length}
-            onFocus={setFocus}
-            onFocusNext={focusNext}
-            onFocusPrev={focusPrev}
-            onDestroy={NO_OP}
-            onChange={addEntry}
-          />
-        </li>
+        <Popover open={errors.length > 0}>
+          <PopoverAnchor asChild>
+            <li className="min-h-[2rem] grow">
+              <TimeEntryInput
+                key={entries.length} // this way we get a new instance after adding a done
+                content=""
+                isFocused={focus === entries.length}
+                index={entries.length}
+                onFocus={setFocus}
+                onFocusNext={focusNext}
+                onFocusPrev={focusPrev}
+                onDestroy={() => setErrors([])}
+                onChange={addEntry}
+              />
+            </li>
+          </PopoverAnchor>
+          <PopoverContent asChild side="top" className="p-0">
+            <div className="flex flex-col gap-1 bg-danger p-2 ">
+              <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
+              {errors.map((error, i) => (
+                <div key={i} className="flex flex-row gap-1 leading-tight text-white">
+                  <span className="text-sm">
+                    <IconExclamationCircleFilled className="text-white" />
+                  </span>
+                  <span className="text-sm">{error.message}</span>
+                </div>
+              ))}
+            </div>
+          </PopoverContent>
+        </Popover>
       </ul>
     </>
   )

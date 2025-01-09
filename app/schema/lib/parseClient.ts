@@ -47,21 +47,13 @@ export const parseClient = (input: string) =>
 
     const { code, text } = results[0]
     const client = yield* clients.findBy("code", code)
-    return yield* (
-      client //
-    ) ?
-      E.succeed({ text, client })
-    : E.fail(new ClientNotFoundError({ input, code }))
+    return yield* E.succeed({ text, client })
   })
 
-export class MultipleClientsError extends BaseError("parseClient/MultipleClients") {
+export class MultipleClientsError //
+  extends BaseError<{ input: string }>("parseClient/MultipleClients")
+{
   constructor(readonly context: { input: string }) {
-    super("An entry can only include one client code", context)
-  }
-}
-
-export class ClientNotFoundError extends BaseError("parseClient/ClientNotFound") {
-  constructor(readonly context: { input: string; code: string }) {
-    super(`The client code "${context.code}" doesn't match a known client.`, context)
+    super("An entry can only include one @client code.", context)
   }
 }

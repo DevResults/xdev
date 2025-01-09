@@ -52,10 +52,11 @@ export const csvToSchema = <
     }
   })
 
-type CsvErrorContext = { input: string; index: number }
-export class CsvParseError extends BaseError<CsvErrorContext>("CsvParseError") {
+export class CsvParseError //
+  extends BaseError<{ input: string; index: number }>("CsvParseError")
+{
   constructor(
-    context: CsvErrorContext,
+    context: { input: string; index: number },
     public readonly cause: Error,
   ) {
     super(`Couldn't parse CSV: \n${cause.message}`, context, cause)

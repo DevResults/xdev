@@ -29,3 +29,17 @@ test("rejects a time entry containing no duration", async ({ context }) => {
   const errorMessage = herb.page.locator(`#${errorMessageId}`)
   await expect(errorMessage).toContainText("No duration found")
 })
+
+test("persists a time entry", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createTimeEntry("90min #out")
+  await expect(herb.hoursArea()).toContainText("1:30")
+  await expect(herb.hoursArea()).toContainText("Out")
+
+  await herb.reload()
+
+  await expect(herb.hoursArea()).toContainText("1:30")
+  await expect(herb.hoursArea()).toContainText("Out")
+})

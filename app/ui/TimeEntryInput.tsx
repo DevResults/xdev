@@ -3,7 +3,7 @@ import { Keys } from "lib/keys"
 import { useEffect, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 
-const { enter, escape, up, down, left, right } = Keys
+const { enter, tab, escape, up, down, left, right } = Keys
 
 /**
  * Used to create a new time entry or edit an existing one. Used by DailyTimeEntries (for creating new entries)
@@ -29,8 +29,13 @@ export const TimeEntryInput = ({
 
   // handle entering and exiting edit mode
   useEffect(() => {
-    // blur when leaving editing mode
-    if (!editing) inputWithHotkeys.current?.blur()
+    if (editing) {
+      // select the content when entering editing mode
+      inputWithHotkeys.current?.select()
+    } else {
+      // blur when leaving editing mode
+      inputWithHotkeys.current?.blur()
+    }
   }, [editing])
 
   // update the input when the content of the time entry is modified from elsewhere
@@ -44,7 +49,7 @@ export const TimeEntryInput = ({
   }, [isFocused])
 
   const inputWithHotkeys = useHotkeys<HTMLTextAreaElement>(
-    [enter, escape, up, down, left, right],
+    [enter, escape, up, down, left, right, tab],
     (e, handler) => {
       if (!inputWithHotkeys.current) return
       const { value, selectionStart } = inputWithHotkeys.current
@@ -52,9 +57,17 @@ export const TimeEntryInput = ({
       if (key === escape) {
         setNewContent(content) // restore the original content
         setEditing(false)
-      } else if (key === enter) {
-        e.preventDefault()
-        setEditing(false)
+      } else if (key === enter || key === tab) {
+        // save the content when leaving editing mode
+        if (!inputWithHotkeys.current) return
+
+        const newContent = inputWithHotkeys.current.textContent?.trim() ?? ""
+
+        // if user has removed all the content of the time entry, delete it
+        if (newContent.length === 0) onDestroy()
+        // otherwise, update the content
+        else onChange(newContent)
+
         onFocusNext()
       } else if (key === up && selectionStart === 0) {
         onFocusPrev()
@@ -79,14 +92,7 @@ export const TimeEntryInput = ({
         onFocus(index)
         setEditing(true)
       }}
-      onBlur={e => {
-        const newContent = e.target.value.trim()
-
-        // if user has removed all the content of the time entry, delete it
-        if (newContent.length === 0) onDestroy()
-        // otherwise, update the content
-        else onChange(newContent)
-
+      onBlur={() => {
         setEditing(false)
       }}
       onChange={e => {

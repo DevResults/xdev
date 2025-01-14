@@ -1,11 +1,12 @@
 import type { LocalDate } from "@js-joda/core"
 import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
-import { $, E, pipe } from "lib/Effect"
+import { $, E, Either } from "lib/Effect"
 import { useState } from "react"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
+import type { TimeEntryId } from "schema/TimeEntry"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 import { TimeEntryInput } from "./TimeEntryInput"
@@ -30,33 +31,46 @@ export const DailyTimeEntries = ({
 
   const contactId = self.id
 
-  const addEntry = (content: string) => {
-    // process each line as a separate entry
-    const lines = content.split("\n")
-    const [errors, parsedEntries] = $(
-      pipe(
-        E.partition(lines, input =>
-          parseTimeEntry({ contactId, date, input }).pipe(
-            // rewrite some error messages
-            E.mapError(error => {
-              if (error._tag === "KeyNotFound")
-                return { ...error, message: `The client @${error.value} wasn't found.` }
+  const projectService = E.provideService(ProvidedProjects, projects)
+  const clientService = E.provideService(ProvidedClients, clients)
 
-              return error
-            }),
-          ),
-        ),
-        E.provideService(ProvidedProjects, projects),
-        E.provideService(ProvidedClients, clients),
+  const parse = (input: string) =>
+    parseTimeEntry({ contactId, date, input }).pipe(
+      // rewrite some error messages
+      E.mapError(error =>
+        error._tag === "KeyNotFound" ?
+          { ...error, message: `The client @${error.value} wasn't found.` }
+        : error,
       ),
+      projectService,
+      clientService,
     )
 
-    setErrors(errors)
-    if (errors.length === 0) {
-      for (const entry of parsedEntries) $(timeEntries.add(entry))
-      setFocus(entries.length + parsedEntries.length)
-    }
-  }
+  const addEntry = (content: string) =>
+    $(
+      E.gen(function* () {
+        // process each line as a separate entry
+        const lines = content.split("\n")
+        const [errors, parsedEntries] = yield* E.partition(lines, input => parse(input))
+        setErrors(errors)
+        if (errors.length === 0) {
+          for (const entry of parsedEntries) yield* timeEntries.add(entry)
+          setFocus(entries.length + parsedEntries.length)
+        }
+      }),
+    )
+
+  const updateEntry = (id: TimeEntryId) => (input: string) =>
+    $(
+      E.gen(function* () {
+        const updatedEntry = yield* parse(input).pipe(E.either)
+        if (Either.isLeft(updatedEntry)) {
+          setErrors([updatedEntry.left])
+        } else {
+          yield* timeEntries.update({ ...updatedEntry.right, id })
+        }
+      }),
+    )
 
   const errorMessageId = `time-entry-error-${date.toString()}`
   return (
@@ -67,19 +81,44 @@ export const DailyTimeEntries = ({
         style={{ containerName: "day", containerType: "size" }}
       >
         {/* existing entries */}
-        {entries.map(entry => {
+        {entries.map((entry, index) => {
           // the container height corresponds to either the greatest number of hours this week, or 8 hours, whichever is longer
           const day = Math.max(longestDay, 60 * 8)
           // set the height proportional the container height
           const height = Math.round((entry.duration / day) * 100) * 0.8 // leave space for the input
           return (
-            <li key={entry.id} className="" style={{ minHeight: `max(${height}cqh,1em)` }}>
-              <TimeEntryDisplay key={entry.id} timeEntry={entry} self={self} />
+            <li
+              key={entry.id}
+              className=""
+              style={{ minHeight: `max(${height}cqh,1em)` }}
+              onDoubleClick={e => {
+                setFocus(index)
+                e.preventDefault()
+              }}
+            >
+              {focus === index ?
+                <TimeEntryInput
+                  content={entry.input}
+                  index={index}
+                  isFocused={focus === index}
+                  hasError={errors.length > 0}
+                  errorMessageId={errorMessageId}
+                  onFocus={setFocus}
+                  onFocusNext={focusNext}
+                  onFocusPrev={focusPrev}
+                  onDestroy={() => {
+                    $(timeEntries.destroy(entry.id))
+                    setErrors([])
+                  }}
+                  onChange={updateEntry(entry.id)}
+                />
+              : <TimeEntryDisplay key={index} timeEntry={entry} self={self} />}
             </li>
           )
         })}
         <Popover open={errors.length > 0}>
           <PopoverAnchor asChild>
+            {/* Input for new entry */}
             <li className="min-h-[2rem] grow">
               <TimeEntryInput
                 key={entries.length} // this way we get a new instance after adding a done
@@ -96,6 +135,7 @@ export const DailyTimeEntries = ({
               />
             </li>
           </PopoverAnchor>
+          {/* Error popover */}
           <PopoverContent asChild side="top">
             <div id={errorMessageId} className="flex flex-col gap-1 bg-danger p-2">
               <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />

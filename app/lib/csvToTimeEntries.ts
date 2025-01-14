@@ -41,7 +41,7 @@ export const csvToTimeEntries = (csvData: string) =>
           client: client?.id,
           contactId: contact.id,
           timestamp: Date.now(),
-          input: reconstructInput(row),
+          input: reconstructInput({ ...row, project: project.fullCode }),
         })
       }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index, cause })))
     })
@@ -86,11 +86,15 @@ const adaptError = (error: Error) => {
   return message
 }
 
+/**
+ * Constructs a text input that could be parsed to recreate this entry. This is what is used
+ * when the entry is edited.
+ */
 const reconstructInput = ({ duration, project, client, description }: TimeEntryCsvRow) =>
   [
-    formatDuration(duration * 60), //
-    `#${project}`,
-    client ? `@${client}` : undefined,
+    `${formatDuration(duration * 60)}`, // duration in hours
+    `#${project}`, // project code
+    client ? `@${client}` : undefined, // (maybe) client code
     description,
   ]
     .filter(Boolean)

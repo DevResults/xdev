@@ -1,5 +1,4 @@
-import { E } from "lib/Effect"
-import { BaseError } from "schema/BaseError"
+import { E, Data } from "lib/Effect"
 import type { Project } from "schema/Project"
 import { TimeEntry, type TimeEntryInput } from "../TimeEntry"
 import { parseClient } from "./parseClient"
@@ -11,9 +10,9 @@ import { parseProject } from "./parseProject"
  */
 export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
   E.gen(function* (_) {
-    const { duration, text: durationText } = yield* _(parseDuration(input))
-    const { project, text: projectText } = yield* _(parseProject(input))
-    const { client, text: clientText = "" } = yield* _(parseClient(input))
+    const { duration, text: durationText } = yield* parseDuration(input)
+    const { project, text: projectText } = yield* parseProject(input)
+    const { client, text: clientText = "" } = yield* parseClient(input)
 
     // Check if this project requires a client to be specified
     if (project.requiresClient && !client)
@@ -33,9 +32,10 @@ export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()
 
 export class ProjectRequiresClientError //
-  extends BaseError<{ input: string; project: Project }>("parseTimeEntry/ProjectRequiresClient")
+  extends Data.TaggedError("parseTimeEntry/ProjectRequiresClient")<{
+    input: string
+    project: Project
+  }>
 {
-  constructor(context: { input: string; project: Project }) {
-    super(`For ${context.project.fullCode}, you need to specify a @client`, context)
-  }
+  message = `For ${this.project.fullCode}, you need to specify a @client`
 }

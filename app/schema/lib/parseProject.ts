@@ -1,4 +1,4 @@
-import { E } from "lib/Effect"
+import { Data, E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import {
@@ -10,7 +10,6 @@ import {
   whitespace,
   zeroOrMore,
 } from "ts-regex-builder"
-import { BaseError } from "../BaseError"
 
 export const parseProject = (input: string) =>
   E.gen(function* () {
@@ -47,18 +46,14 @@ export const parseProject = (input: string) =>
     return { project, text }
   })
 
-export class MultipleProjectsError //
-  extends BaseError<{ input: string }>("parseProject/MultipleProjects")
+class MultipleProjectsError //
+  extends Data.TaggedError("parseProject/MultipleProjects")<{ input: string }>
 {
-  constructor(context: { input: string }) {
-    super(`An entry can only have one #project code.`, context)
-  }
+  message = `An entry can only have one #project code.`
 }
 
 export class NoProjectError //
-  extends BaseError<{ input: string }>("parseProject/NoProject")
+  extends Data.TaggedError("parseProject/NoProject")<{ input: string }>
 {
-  constructor(context: { input: string }) {
-    super(`You need to include a #project code`, context)
-  }
+  message = `You need to include a #project code.`
 }

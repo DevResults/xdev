@@ -1,26 +1,20 @@
-import { BaseError } from "schema/BaseError"
+import { Data } from "lib/Effect"
 import type { CollectionItem } from "./types"
 
 export class KeyNotFoundError //
-  extends BaseError<{ field: string; value: string }>("KeyNotFound")
+  extends Data.TaggedError("KeyNotFound")<{ field: string; value: string }>
 {
-  constructor(context: { field: string; value: string }) {
-    super(`An item with ${context.field} "${context.value}" wasn't found`, context)
-  }
+  message = `An item with ${this.field} "${this.value}" wasn't found`
 }
 
 export class ItemNotFoundError<Item extends CollectionItem> //
-  extends BaseError<{ id: string }>("ItemNotFound")
+  extends Data.TaggedError("ItemNotFound")<{ id: Item["id"] }>
 {
-  constructor(context: { id: Item["id"] }) {
-    super(`The item with ID "${context.id}" wasn't found`, context)
-  }
+  message = `The item with ID "${this.id}" wasn't found`
 }
 
 export class KeyExistsError //
-  extends BaseError<{ field: string; value: string }>("KeyExists")
+  extends Data.TaggedError("KeyExists")<{ field: string; value: string }>
 {
-  constructor(context: { field: string; value: string }) {
-    super(`An item with ${context.field} "${context.value}" already exists`, context)
-  }
+  message = `An item with ${this.field} "${this.value}" already exists`
 }

@@ -1,6 +1,5 @@
 import { Collection } from "context/Database/Collection"
-import { Context, E, Either } from "lib/Effect"
-import { BaseError } from "./BaseError"
+import { Context, E, Either, Data } from "lib/Effect"
 import { makeFullCode, Project } from "./Project"
 
 export class ProjectCollection extends Collection<"projects", Project> {
@@ -45,7 +44,7 @@ export class ProjectCollection extends Collection<"projects", Project> {
           return yield* E.fail(new AmbiguousProjectCodeError({ input, matches }))
         }
 
-        return yield* E.succeed(subCodeMatches[0])
+        return subCodeMatches[0]
       }
 
       return yield* E.fail(new ProjectCodeNotFoundError({ input }))
@@ -61,18 +60,16 @@ export class ProvidedProjects extends Context.Tag("ProvidedProjects")<
 // ERRORS
 
 export class ProjectCodeNotFoundError //
-  extends BaseError<{ input: string }>("ProjectCollection/CodeNotFound")
+  extends Data.TaggedError("ProjectCollection/CodeNotFound")<{ input: string }>
 {
-  constructor(context: { input: string }) {
-    super(`There is no project with code "${context.input}"`, context)
-  }
+  message = `There is no project with code "${this.input}"`
 }
 
 export class AmbiguousProjectCodeError //
-  extends BaseError<{ input: string; matches: string[] }>("ProjectCollection/AmbiguousCodeError")
+  extends Data.TaggedError("ProjectCollection/AmbiguousCodeError")<{
+    input: string
+    matches: string[]
+  }>
 {
-  constructor(context: { input: string; matches: string[] }) {
-    const { input, matches } = context
-    super(`The project code "${input}" could match any of these: ${matches.join(",")}`, context)
-  }
+  message = `The project code "${this.input}" could match any of these: ${this.matches.join(",")}`
 }

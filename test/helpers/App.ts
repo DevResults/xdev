@@ -1,9 +1,9 @@
 import {
+  expect,
   type BrowserContext,
   type ConsoleMessage,
-  type Page,
-  expect,
   type Locator,
+  type Page,
 } from "@playwright/test"
 import { pause } from "../../app/lib/pause"
 import { expect as customExpect } from "./expect"
@@ -201,14 +201,36 @@ export class App {
 
   // DONES
 
-  async firstDoneEntry() {
-    return this.page.locator(".done-entry").first()
+  donesArea() {
+    return this.page.locator("h3:has-text('Dones') + div").first()
+  }
+
+  firstDoneEntryInput() {
+    // finds the first textarea after the "Dones" heading
+    return this.donesArea().locator("textarea").first()
   }
 
   async createDone(doneText: string) {
-    const doneEntry = await this.firstDoneEntry()
+    const doneEntry = this.firstDoneEntryInput()
     await doneEntry.click()
     await doneEntry.fill(doneText)
     await doneEntry.press("Tab")
+  }
+
+  // HOURS
+
+  hoursArea() {
+    return this.page.locator("h3:has-text('Hours') + div")
+  }
+
+  firstTimeEntryInput() {
+    // finds the first textarea after the "Hours" heading
+    return this.hoursArea().locator("textarea").first()
+  }
+
+  async createTimeEntry(timeEntryText: string) {
+    const timeEntry = this.firstTimeEntryInput()
+    await timeEntry.fill(timeEntryText)
+    await this.page.keyboard.press("Enter")
   }
 }

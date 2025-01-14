@@ -1,8 +1,7 @@
-import { E } from "lib/Effect"
+import { Data, E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
 import { ProvidedClients } from "schema/ClientCollection"
 import { buildRegExp, capture, oneOrMore } from "ts-regex-builder"
-import { BaseError } from "../BaseError"
 
 /**
  * Given a string of text, finds a client code (marked by the `@` character), and looks up the
@@ -43,17 +42,15 @@ export const parseClient = (input: string) =>
 
     // Input must contain exactly one project code
     if (results.length > 1) return yield* E.fail(new MultipleClientsError({ input }))
-    if (results.length === 0) return yield* E.succeed({ client: undefined, text: "" })
+    if (results.length === 0) return { client: undefined, text: "" }
 
     const { code, text } = results[0]
     const client = yield* clients.findBy("code", code)
-    return yield* E.succeed({ text, client })
+    return { text, client }
   })
 
 export class MultipleClientsError //
-  extends BaseError<{ input: string }>("parseClient/MultipleClients")
+  extends Data.TaggedError("parseClient/MultipleClients")<{ input: string }>
 {
-  constructor(readonly context: { input: string }) {
-    super("An entry can only include one @client code.", context)
-  }
+  message = "An entry can only include one @client code."
 }

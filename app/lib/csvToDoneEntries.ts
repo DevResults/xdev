@@ -1,6 +1,5 @@
 import { createId } from "@paralleldrive/cuid2"
-import { E, S } from "lib/Effect"
-import { BaseError } from "schema/BaseError"
+import { Data, E, S } from "lib/Effect"
 import { type ContactId } from "schema/Contact"
 import { ProvidedContacts } from "schema/ContactCollection"
 import { DoneEntry, DoneEntryId } from "schema/DoneEntry"
@@ -42,12 +41,12 @@ export const csvToDoneEntries = (csvData: string) =>
           likes,
           timestamp: Number(row.timestamp),
         })
-      }).pipe(E.mapError(cause => new DoneEntryCsvParseError({ input, index }, cause)))
+      }).pipe(E.mapError(cause => new DoneEntryCsvParseError({ input, index, cause })))
     })
     const allErrors = [
       ...upstreamErrors.map(cause => {
-        const { input, index } = cause.context
-        return new DoneEntryCsvParseError({ input, index }, cause)
+        const { input, index } = cause
+        return new DoneEntryCsvParseError({ input, index, cause })
       }),
       ...errors,
     ]
@@ -55,14 +54,13 @@ export const csvToDoneEntries = (csvData: string) =>
   })
 
 export class DoneEntryCsvParseError //
-  extends BaseError<{ input: string; index: number }>("DoneEntryCsvParseError")
+  extends Data.TaggedError("DoneEntryCsvParseError")<{
+    input: string
+    index: number
+    cause: Error
+  }>
 {
-  constructor(
-    context: { input: string; index: number },
-    public readonly cause: Error & { context?: Record<string, unknown> },
-  ) {
-    super(`Couldn't parse row ${context.index + 1}. ${adaptError(cause)}`, context)
-  }
+  message = `Couldn't parse row ${this.index + 1}. ${adaptError(this.cause)}`
 }
 
 const adaptError = (error: Error) => {

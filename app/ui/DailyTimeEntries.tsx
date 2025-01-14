@@ -58,6 +58,7 @@ export const DailyTimeEntries = ({
     }
   }
 
+  const errorMessageId = `time-entry-error-${date.toString()}`
   return (
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
@@ -83,8 +84,10 @@ export const DailyTimeEntries = ({
               <TimeEntryInput
                 key={entries.length} // this way we get a new instance after adding a done
                 content=""
-                isFocused={focus === entries.length}
                 index={entries.length}
+                isFocused={focus === entries.length}
+                hasError={errors.length > 0}
+                errorMessageId={errorMessageId}
                 onFocus={setFocus}
                 onFocusNext={focusNext}
                 onFocusPrev={focusPrev}
@@ -93,8 +96,8 @@ export const DailyTimeEntries = ({
               />
             </li>
           </PopoverAnchor>
-          <PopoverContent asChild side="top" className="p-0">
-            <div className="flex flex-col gap-1 bg-danger p-2 ">
+          <PopoverContent asChild side="top">
+            <div id={errorMessageId} className="flex flex-col gap-1 bg-danger p-2">
               <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
               {errors.map((error, i) => (
                 <div key={i} className="flex flex-row gap-1 leading-tight text-white">

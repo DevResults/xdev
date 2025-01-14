@@ -26,6 +26,11 @@ pnpm dev
 This will start a local sync server, and run `vite` in parallel to build and launch the application
 with hot reloading after code changes.
 
+Troubleshooting:
+
+1. If it works in an incognito window but you see errors otherwise, you need to clear your local storage in the normal browser window.
+2. Some things are still hardcoded, so from [localhost:3000](http://localhost:3000/), you need to use your **first name** as the **user** and create **DevResults** as a **new team**.
+
 ## Additional topics
 
 - [Tests and stories](https://github.com/devresults/xdev/wiki/tests-and-stories)

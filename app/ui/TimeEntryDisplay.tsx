@@ -15,7 +15,7 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
   return (
     <div
       className={cx(
-        "block h-full w-full resize-none overflow-hidden  rounded-md p-px",
+        "block h-full w-full resize-none overflow-hidden rounded-md p-px",
         "text-sm font-normal leading-tight",
         "bg-neutral-100",
         "focus:outline-none",

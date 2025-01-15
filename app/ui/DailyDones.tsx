@@ -14,7 +14,7 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
   const dones = $(doneEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
-  const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length))
+  const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length + 1))
   const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
 
   return (

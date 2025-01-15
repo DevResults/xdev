@@ -1,10 +1,10 @@
-import { E, Data } from "lib/Effect"
+import { createId } from "@paralleldrive/cuid2"
+import { Data, E } from "lib/Effect"
 import type { Project } from "schema/Project"
 import { TimeEntry, TimeEntryId, type TimeEntryInput } from "../TimeEntry"
 import { parseClient } from "./parseClient"
 import { parseDuration } from "./parseDuration"
 import { parseProject } from "./parseProject"
-import { createId } from "@paralleldrive/cuid2"
 
 /**
  * Takes a string input like "1h #out doctor" and parses it into a TimeEntry object.

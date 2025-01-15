@@ -22,9 +22,9 @@ export const DailyTimeEntries = ({
   const entries = $(timeEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
-  const focusNext = () => setFocus((f: number) => f + 1)
-  const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
-  const discard = () => setFocus(-1)
+  const onFocusNext = () => setFocus((f: number) => f + 1)
+  const onFocusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+  const onDiscard = () => setFocus(-1)
 
   return (
     <>
@@ -32,6 +32,7 @@ export const DailyTimeEntries = ({
       <ul
         className="relative flex h-full flex-col gap-1 overflow-auto"
         style={{ containerName: "day", containerType: "size" }}
+        onBlur={() => setFocus(-1)}
       >
         {/* existing entries */}
         {entries.map((timeEntry, index) => {
@@ -43,26 +44,16 @@ export const DailyTimeEntries = ({
               key={timeEntry.id}
               className=""
               style={{ minHeight: `max(${height}cqh,1em)` }}
-              onDoubleClick={e => {
-                setFocus(index)
-                e.preventDefault()
-              }}
+              onFocus={() => setFocus(index)}
             >
               {focus === index ?
                 <TimeEntryInput
                   content={timeEntry.input}
-                  index={index}
-                  self={self}
-                  date={date}
-                  projects={projects}
-                  clients={clients}
+                  {...{ index, date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
                   isFocused={focus === index}
                   onFocus={setFocus}
-                  onFocusNext={focusNext}
-                  onFocusPrev={focusPrev}
                   onDestroy={() => $(timeEntries.destroy(timeEntry.id))}
                   onCommit={e => $(timeEntries.update({ ...e, id: timeEntry.id }))}
-                  onDiscard={discard}
                 />
               : <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />}
             </li>
@@ -74,16 +65,10 @@ export const DailyTimeEntries = ({
             key={entries.length} // this way we get a new instance after adding a done
             content=""
             index={entries.length}
-            self={self}
-            date={date}
-            projects={projects}
-            clients={clients}
+            {...{ date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
             isFocused={focus === entries.length}
             onFocus={setFocus}
-            onFocusNext={focusNext}
-            onFocusPrev={focusPrev}
             onCommit={e => $(timeEntries.add(e))}
-            onDiscard={discard}
           />
         </li>
       </ul>

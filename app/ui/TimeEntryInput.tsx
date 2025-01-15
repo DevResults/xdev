@@ -12,7 +12,7 @@ import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntry } from "schema/TimeEntry"
 
-const { enter, tab, escape, up, down, left, right } = Keys
+const { enter, escape, up, down, left, right } = Keys
 
 /**
  * Used to create a new time entry or edit an existing one. Used by DailyTimeEntries (for creating new entries)
@@ -68,38 +68,41 @@ export const TimeEntryInput = ({
     )
 
   const commit = (content: string) => {
-    // process each line as a separate entry
-    const lines = content.split("\n")
-    const [errors, parsedEntries] = $(E.partition(lines, input => parse(input)))
-    setErrors(errors)
-    if (errors.length === 0) {
-      for (const entry of parsedEntries) {
-        onCommit(entry)
-        onFocusNext()
+    content = content.trim()
+    if (content.length === 0) {
+      // empty content means the entry should be removed
+      onDestroy()
+    } else {
+      // process each line as a separate entry
+      const lines = content.split("\n")
+      const [errors, parsedEntries] = $(E.partition(lines, input => parse(input)))
+      setErrors(errors)
+      if (errors.length === 0) {
+        for (const entry of parsedEntries) {
+          onCommit(entry)
+          onFocusNext()
+        }
       }
     }
   }
 
   const input = useHotkeys<HTMLTextAreaElement>(
-    [enter, tab, escape, up, down, left, right],
-    (e, { keys: [key] = [] }) => {
+    [enter, escape, up, down, left, right],
+    (e, { keys = [] }) => {
+      const key = keys.join("")
       if (!input.current) return
       const { value, selectionStart } = input.current
       if (key === escape) {
         setNewContent(content) // restore the original content
         setErrors([])
         onDiscard()
-        input.current.blur()
       } else if (key === up && selectionStart === 0) {
         onFocusPrev()
       } else if (key === down && selectionStart === value.length) {
         onFocusNext()
-      } else if (key === enter || key === tab) {
+      } else if (key === enter) {
         e.preventDefault()
-        const newContent = input.current.textContent?.trim() ?? ""
-        if (newContent.length === 0)
-          onDestroy() // if the content is has been cleared, destroy the entry
-        else commit(newContent)
+        commit(input.current.textContent ?? "")
       }
     },
     { enableOnFormTags: true },
@@ -118,6 +121,7 @@ export const TimeEntryInput = ({
           aria-invalid={errors.length > 0}
           aria-errormessage={errorMessageId}
           onFocus={() => onFocus(index)}
+          onBlur={e => commit(e.target.value)}
           onChange={e => setNewContent(e.target.value)}
         />
       </PopoverAnchor>

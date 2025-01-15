@@ -220,17 +220,21 @@ export class App {
   // HOURS
 
   hoursArea() {
-    return this.page.locator("h3:has-text('Hours') + div").first()
+    return this.page.locator("h3:has-text('Hours') ~ div ul")
+  }
+
+  hoursForDay(index: number) {
+    return this.hoursArea().nth(index)
   }
 
   firstTimeEntryInput() {
     // locates the first textarea after the "Hours" heading
-    return this.hoursArea().locator("textarea").first()
+    return this.hoursForDay(0).getByRole("textbox").first()
   }
 
   firstTimeEntry() {
     // locates the first list item after the "Hours" heading
-    return this.hoursArea().locator("li").first()
+    return this.hoursForDay(0).getByRole("listitem").first()
   }
 
   async createTimeEntry(timeEntryText: string) {

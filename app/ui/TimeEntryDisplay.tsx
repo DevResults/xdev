@@ -18,10 +18,10 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
         "block h-full w-full resize-none overflow-hidden rounded-md p-px",
         "text-sm font-normal leading-tight",
         "bg-neutral-100",
-        "focus:outline-none",
         className,
       )}
       title={input}
+      tabIndex={0}
     >
       <div className="flex flex-row gap-x-1 gap-y-px p-1">
         {/* duration */}

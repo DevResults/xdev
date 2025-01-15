@@ -39,26 +39,17 @@ export const TimeEntryInput = ({
   // errors detected on the input
   const [errors, setErrors] = useState<Error[]>([])
 
-  // handle entering and exiting edit mode
   useEffect(() => {
     if (isFocused) {
-      // select the content when entering editing mode
+      // select the content when entering focus
       input.current?.select()
-    } else {
-      // blur when leaving editing mode
-      input.current?.blur()
     }
   }, [isFocused])
 
-  // update the input when the content of the time entry is modified from elsewhere
   useEffect(() => {
+    // update the input when the content of the time entry is modified from elsewhere
     setNewContent(content)
   }, [content])
-
-  // focus the input when isFocused is true
-  useEffect(() => {
-    if (isFocused) input.current?.focus()
-  }, [isFocused])
 
   const errorMessageId = `time-entry-error-${date.toString()}`
 
@@ -78,7 +69,6 @@ export const TimeEntryInput = ({
 
   const commit = (content: string) => {
     // process each line as a separate entry
-
     const lines = content.split("\n")
     const [errors, parsedEntries] = $(E.partition(lines, input => parse(input)))
     setErrors(errors)
@@ -92,14 +82,14 @@ export const TimeEntryInput = ({
 
   const input = useHotkeys<HTMLTextAreaElement>(
     [enter, tab, escape, up, down, left, right],
-    (e, { keys = [] }) => {
+    (e, { keys: [key] = [] }) => {
       if (!input.current) return
       const { value, selectionStart } = input.current
-      const [key] = keys
       if (key === escape) {
         setNewContent(content) // restore the original content
         setErrors([])
         onDiscard()
+        input.current.blur()
       } else if (key === up && selectionStart === 0) {
         onFocusPrev()
       } else if (key === down && selectionStart === value.length) {
@@ -109,7 +99,7 @@ export const TimeEntryInput = ({
         const newContent = input.current.textContent?.trim() ?? ""
         if (newContent.length === 0)
           onDestroy() // if the content is has been cleared, destroy the entry
-        else commit(newContent) // otherwise, update the content
+        else commit(newContent)
       }
     },
     { enableOnFormTags: true },
@@ -128,12 +118,11 @@ export const TimeEntryInput = ({
           aria-invalid={errors.length > 0}
           aria-errormessage={errorMessageId}
           onFocus={() => onFocus(index)}
-          onBlur={() => {}}
           onChange={e => setNewContent(e.target.value)}
         />
       </PopoverAnchor>
       {/* Error popover */}
-      <PopoverContent asChild side="top">
+      <PopoverContent asChild side="top" onOpenAutoFocus={e => e.preventDefault()}>
         <div id={errorMessageId} className="flex flex-col gap-1 bg-danger p-2">
           <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
           {errors.map((error, i) => (

@@ -13,6 +13,37 @@ test("creates a time entry", async ({ context }) => {
   await expect(herb.hoursArea()).toContainText("Out")
 })
 
+test("creates two consecutive time entries", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  const timeEntry = herb.firstTimeEntryInput()
+  await timeEntry.click()
+  await herb.page.keyboard.type("1h #out")
+  await timeEntry.press("Enter")
+  await herb.page.keyboard.type("2h #overhead")
+  await timeEntry.press("Enter")
+
+  await expect(herb.hoursArea()).toContainText("1:00")
+  await expect(herb.hoursArea()).toContainText("Out")
+  await expect(herb.hoursArea()).toContainText("2:00")
+  await expect(herb.hoursArea()).toContainText("Overhead")
+})
+
+test("creates two time entries at once", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  const timeEntry = herb.firstTimeEntryInput()
+  await timeEntry.click()
+  await herb.createTimeEntry(`1h #out\n 2h #overhead`)
+
+  await expect(herb.hoursArea()).toContainText("1:00")
+  await expect(herb.hoursArea()).toContainText("Out")
+  await expect(herb.hoursArea()).toContainText("2:00")
+  await expect(herb.hoursArea()).toContainText("Overhead")
+})
+
 test("rejects a time entry containing no duration", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)

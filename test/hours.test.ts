@@ -125,8 +125,10 @@ test("persists a time entry", async ({ context }) => {
   await expect(herb.hoursArea()).toContainText("1:30")
   await expect(herb.hoursArea()).toContainText("Out")
 
+  // reload the page
   await herb.reload()
 
+  // the entry is still there
   await expect(herb.hoursArea()).toContainText("1:30")
   await expect(herb.hoursArea()).toContainText("Out")
 })
@@ -136,6 +138,45 @@ test("edits a time entry", async ({ context }) => {
   await herb.createTeam(userName, teamName)
 
   await herb.createTimeEntry("90min #out")
+
+  const timeEntry = herb.firstTimeEntry()
+  await expect(timeEntry).toContainText("1:30")
+  await expect(timeEntry).toContainText("Out")
+
+  // double-click to edit
+  await timeEntry.dblclick()
+
+  // change the text
+  await herb.page.keyboard.type("2h #overhead")
+  await herb.page.keyboard.press("Enter")
+
+  // the entry is updated
+  await expect(timeEntry).toContainText("2:00")
+  await expect(timeEntry).toContainText("Overhead")
+
+  // the previous entry is gone
+  await expect(herb.hoursArea()).not.toContainText("1:30")
+  await expect(herb.hoursArea()).not.toContainText("Out")
+})
+
+test("deletes a time entry by clearing its text", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createTimeEntry("90min #out")
+
   await expect(herb.hoursArea()).toContainText("1:30")
   await expect(herb.hoursArea()).toContainText("Out")
+
+  // edit the entry
+  const timeEntry = herb.firstTimeEntry()
+  await timeEntry.dblclick()
+
+  // remove the text
+  await herb.page.keyboard.press("Delete")
+  await herb.page.keyboard.press("Enter")
+
+  // the time entry is gone
+  await expect(herb.hoursArea()).not.toContainText("1:30")
+  await expect(herb.hoursArea()).not.toContainText("Out")
 })

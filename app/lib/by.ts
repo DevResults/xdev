@@ -6,13 +6,9 @@
  * ```
  */
 export const by =
-  <T extends Record<K, ConvertibleToString>, K extends keyof T>(key: K) =>
+  <T, K extends keyof T>(key: K) =>
   (a: T, b: T) => {
-    const aVal = a[key].toString() ?? ""
-    const bVal = b[key].toString() ?? ""
+    const aVal = String(a[key])
+    const bVal = String(b[key])
     return aVal.localeCompare(bVal)
   }
-
-type ConvertibleToString = {
-  toString(): string
-}

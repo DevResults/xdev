@@ -1,6 +1,5 @@
 const isDev = !import.meta.env.PROD
 const devPort = (import.meta.env.VITE_SYNC_SERVER_PORT as string) ?? "3030"
-console.log("devPort", devPort)
 
 const httpProtocol = isDev ? "http:" : "https:"
 const wsProtocol = isDev ? "ws:" : "wss:"

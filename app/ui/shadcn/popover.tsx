@@ -3,9 +3,7 @@ import { cx } from "lib/cx"
 import * as React from "react"
 
 const Popover = PopoverPrimitive.Root
-
 const PopoverTrigger = PopoverPrimitive.Trigger
-
 const PopoverAnchor = PopoverPrimitive.Anchor
 const PopoverArrow = PopoverPrimitive.Arrow
 
@@ -19,7 +17,7 @@ const PopoverContent = React.forwardRef<
       align={align}
       sideOffset={sideOffset}
       className={cx(
-        "z-50 w-72 rounded-md border p-4 shadow-md outline-none",
+        "z-50 ",
         "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 ",
         "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
         "data-[side=bottom]:slide-in-from-top-2",

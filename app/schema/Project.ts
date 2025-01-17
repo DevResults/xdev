@@ -30,7 +30,7 @@ export class Project extends S.Class<Project>("Project")({
 }
 
 export const makeFullCode = (code: string, subCode?: string) =>
-  subCode ? `${code}: ${subCode}` : code
+  subCode ? `${code}:${subCode}` : code
 
 export type ProjectEncoded = typeof Project.Encoded
 /**

@@ -45,7 +45,7 @@ describe("TimeEntryView", () => {
           },
           "description": "",
           "duration": 390,
-          "input": "Feature:Metadata-visualization 390mins",
+          "input": "6:30 #Feature:Metadata-visualization",
           "project": {
             "code": "Feature",
             "color": "#f59e0b",
@@ -63,7 +63,7 @@ describe("TimeEntryView", () => {
           },
           "description": "",
           "duration": 30,
-          "input": "Feature:DevIndicators 30mins",
+          "input": "0:30 #Feature:DevIndicators",
           "project": {
             "code": "Feature",
             "color": "#f59e0b",
@@ -109,7 +109,7 @@ describe("TimeEntryView", () => {
           },
           "description": "",
           "duration": 360,
-          "input": "Support:Ongoing 360mins",
+          "input": "6:00 #Support:Ongoing",
           "project": {
             "code": "Support",
             "color": "#10b981",

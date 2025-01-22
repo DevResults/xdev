@@ -1,22 +1,25 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type BrowserContext } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
 
-const userName = "herb"
-const teamName = "DevResults"
+export const userName = "herb"
+export const teamName = "DevResults"
 const doneText = "Completed terabytes of coding and compiling"
 
-test("creates a done", async ({ context }) => {
+const setup = async (context: BrowserContext) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)
+  return { herb }
+}
 
+test("creates a done", async ({ context }) => {
+  const { herb } = await setup(context)
   await herb.createDone(doneText)
   const doneEntry = herb.firstDoneEntryInput()
   await expect(doneEntry).toContainText(doneText)
 })
 
 test("persists a done", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
   const doneEntry = herb.firstDoneEntryInput()
@@ -29,8 +32,7 @@ test("persists a done", async ({ context }) => {
 })
 
 test("edits a done", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
   const doneEntry = herb.firstDoneEntryInput()
@@ -48,8 +50,7 @@ test("edits a done", async ({ context }) => {
 })
 
 test("deletes a done", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
 
@@ -65,8 +66,7 @@ test("deletes a done", async ({ context }) => {
 })
 
 test("shows dones in team view", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
 
@@ -75,8 +75,7 @@ test("shows dones in team view", async ({ context }) => {
 })
 
 test(`shows other team members' dones`, async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
 
@@ -93,8 +92,7 @@ test(`shows other team members' dones`, async ({ context }) => {
 })
 
 test.fixme(`syncs edits to other members`, async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
 
@@ -121,8 +119,7 @@ test.fixme(`syncs edits to other members`, async ({ context }) => {
 })
 
 test.fixme("likes a done", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam("herb", "DevResults")
+  const { herb } = await setup(context)
 
   await herb.createDone(doneText)
 

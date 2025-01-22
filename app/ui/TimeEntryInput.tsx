@@ -228,21 +228,24 @@ export const TimeEntryInput = ({
               <AutocompleteMenu
                 items={autocompleteItems}
                 onSelect={async value => {
-                  const before = newContent.slice(0, autocompleteState.start)
-                  const after = newContent.slice(autocompleteState.end)
-                  const newPosition =
-                    autocompleteState.start + autocompleteState.trigger.length + value.length + 1
+                  const { start, end, trigger } = autocompleteState
 
-                  setNewContent(`${before}${autocompleteState.trigger}${value} ${after}`)
-                  setAutocompleteState(undefined)
+                  // insert the selected value into the text
+                  const before = newContent.slice(0, start)
+                  const after = newContent.slice(end)
+                  setNewContent(`${before}${trigger}${value} ${after}`)
 
                   // put the cursor in the right place
                   await nextFrame() // let DOM update
                   const textarea = textareaRef.current
-                  if (!textarea) return
-                  textarea.setSelectionRange(newPosition, newPosition)
+                  if (textarea) {
+                    const newPosition = start + trigger.length + value.length + 1
+                    textarea.setSelectionRange(newPosition, newPosition)
+                    textarea.focus()
+                  }
 
-                  textarea.focus()
+                  // we're done autocompleting
+                  setAutocompleteState(undefined)
                 }}
               />
             : <>

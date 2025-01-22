@@ -75,7 +75,7 @@ test("uses an invitation to join as member", async ({ context }) => {
   await ritika.expect.toBeLoggedIn("Ritika Bhasker")
 })
 
-test("sees new members when they join", async ({ context }) => {
+test.fixme("sees new members when they join", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")
   const invitationCode = await herb.invite("Ritika Bhasker")

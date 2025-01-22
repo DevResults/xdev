@@ -240,6 +240,7 @@ export class App {
   async createTimeEntry(timeEntryText: string) {
     const timeEntry = this.firstTimeEntryInput()
     await timeEntry.fill(timeEntryText)
+    await this.page.keyboard.press("Space") // clear autocomplete
     await this.page.keyboard.press("Enter")
   }
 }

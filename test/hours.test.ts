@@ -1,12 +1,17 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type BrowserContext } from "@playwright/test"
 import { newBrowser } from "./helpers/App"
 
 const userName = "herb"
 const teamName = "DevResults"
 
-test("creates a time entry", async ({ context }) => {
+const setup = async (context: BrowserContext) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)
+  return { herb }
+}
+
+test("creates a time entry", async ({ context }) => {
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
   await expect(herb.hoursForDay(0)).toContainText("1:30")
@@ -14,14 +19,13 @@ test("creates a time entry", async ({ context }) => {
 })
 
 test("creates two time entries (using enter key)", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   const timeEntry = herb.firstTimeEntryInput()
   await timeEntry.click()
-  await herb.page.keyboard.type("1h #out")
+  await herb.page.keyboard.type("1h #out ")
   await herb.page.keyboard.press("Enter")
-  await herb.page.keyboard.type("2h #overhead")
+  await herb.page.keyboard.type("2h #overhead ")
   await herb.page.keyboard.press("Enter")
 
   await expect(herb.hoursForDay(0)).toContainText("1:00")
@@ -33,14 +37,13 @@ test("creates two time entries (using enter key)", async ({ context }) => {
 })
 
 test("creates two time entries (using tab key)", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   const timeEntry = herb.firstTimeEntryInput()
   await timeEntry.click()
-  await herb.page.keyboard.type("1h #out")
+  await herb.page.keyboard.type("1h #out ")
   await herb.page.keyboard.press("Tab")
-  await herb.page.keyboard.type("2h #overhead")
+  await herb.page.keyboard.type("2h #overhead ")
   await herb.page.keyboard.press("Tab")
 
   await expect(herb.hoursForDay(0)).toContainText("1:00")
@@ -52,11 +55,8 @@ test("creates two time entries (using tab key)", async ({ context }) => {
 })
 
 test("creates two time entries at once", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
-  const timeEntry = herb.firstTimeEntryInput()
-  await timeEntry.click()
   await herb.createTimeEntry(`
     1h #out
     2h #overhead`)
@@ -68,11 +68,10 @@ test("creates two time entries at once", async ({ context }) => {
 })
 
 test("rejects a time entry containing no duration", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   // try to create an invalid time entry with no duration
-  await herb.createTimeEntry("#out")
+  await herb.createTimeEntry("#ou")
 
   // the input is invalid
   const input = herb.firstTimeEntryInput()
@@ -91,13 +90,12 @@ test("rejects a time entry containing no duration", async ({ context }) => {
 })
 
 test("accepts a time entry once mistakes have been corrected", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   // try to create an invalid time entry with no duration
   const input = herb.firstTimeEntryInput()
   await input.click()
-  await herb.page.keyboard.type("#out")
+  await herb.page.keyboard.type("#out ")
   await herb.page.keyboard.press("Enter")
 
   // the input is invalid
@@ -123,12 +121,11 @@ test("accepts a time entry once mistakes have been corrected", async ({ context 
 
 test("entries are committed on blur", async ({ context }) => {
   // we need this since we're using focus/blur to control whether it's editable or not
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   const input = herb.firstTimeEntryInput()
   await input.click()
-  await herb.page.keyboard.type("90min #out")
+  await herb.page.keyboard.type("90min #out ")
 
   // click away from the input
   await herb.page.locator("header").click()
@@ -139,8 +136,7 @@ test("entries are committed on blur", async ({ context }) => {
 })
 
 test("edits a time entry", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
 
@@ -152,7 +148,7 @@ test("edits a time entry", async ({ context }) => {
   await timeEntry.click()
 
   // change the text
-  await herb.page.keyboard.type("2h #overhead")
+  await herb.page.keyboard.type("2h #overhead ")
   await herb.page.keyboard.press("Enter")
 
   // the entry is updated
@@ -165,8 +161,7 @@ test("edits a time entry", async ({ context }) => {
 })
 
 test("deletes a time entry by clearing its text", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
 
@@ -187,8 +182,7 @@ test("deletes a time entry by clearing its text", async ({ context }) => {
 })
 
 test("cancels an edit using the escape key", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
 
@@ -209,8 +203,7 @@ test("cancels an edit using the escape key", async ({ context }) => {
 })
 
 test("uses keyboard to navigate time entries", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   // create a few time entries
   await herb.createTimeEntry(`
@@ -257,8 +250,7 @@ test("uses keyboard to navigate time entries", async ({ context }) => {
 })
 
 test("deletes a time entry", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
 
@@ -275,8 +267,7 @@ test("deletes a time entry", async ({ context }) => {
 })
 
 test("persists a time entry", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
   await expect(herb.hoursForDay(0)).toContainText("1:30")
@@ -291,8 +282,7 @@ test("persists a time entry", async ({ context }) => {
 })
 
 test("persists edits", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
   await expect(herb.hoursForDay(0)).toContainText("1:30")
@@ -301,7 +291,7 @@ test("persists edits", async ({ context }) => {
   // edit the entry
   const timeEntry = herb.firstTimeEntry()
   await timeEntry.click()
-  await herb.page.keyboard.type("2h #overhead")
+  await herb.page.keyboard.type("2h #overhead ")
   await herb.page.keyboard.press("Enter")
   await expect(timeEntry).toContainText("2:00")
   await expect(timeEntry).toContainText("Overhead")
@@ -315,8 +305,7 @@ test("persists edits", async ({ context }) => {
 })
 
 test("persists deletion", async ({ context }) => {
-  const herb = await newBrowser(context)
-  await herb.createTeam(userName, teamName)
+  const { herb } = await setup(context)
 
   await herb.createTimeEntry("90min #out")
   await expect(herb.hoursForDay(0)).toContainText("1:30")
@@ -335,3 +324,5 @@ test("persists deletion", async ({ context }) => {
   await expect(herb.hoursForDay(0)).not.toContainText("1:30")
   await expect(herb.hoursForDay(0)).not.toContainText("Out")
 })
+
+test("autocompletes a project", async ({ context }) => {})

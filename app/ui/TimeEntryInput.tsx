@@ -69,8 +69,8 @@ export const TimeEntryInput = ({
   const [autocompleteState, setAutocompleteState] = useState<AutocompleteState | undefined>()
   const autocompleteItems =
     autocompleteState ? getAutocompleteItems(autocompleteState, autocompleteModes) : []
-
   const [autocompletePosition, setAutocompletePosition] = useState({ x: 0, y: 0 })
+  const autocompleteMenuId = `autocomplete-menu-${date.toString()}`
 
   // If the only autocomplete item is the current query, we've either typed out a valid
   // item by hand, or we just selected it. In either case, we should not show the autocomplete.
@@ -166,6 +166,11 @@ export const TimeEntryInput = ({
           value={newContent}
           aria-invalid={showError}
           aria-errormessage={errorMessageId}
+          role="combobox"
+          aria-expanded={showAutocomplete}
+          aria-controls={autocompleteMenuId}
+          aria-haspopup="listbox"
+          aria-autocomplete="list"
           onFocus={() => onFocus(index)}
           onBlur={e => {
             // interaction with the autocomplete causes the textarea to lose focus
@@ -226,6 +231,7 @@ export const TimeEntryInput = ({
           >
             {autocompleteItems.length > 0 ?
               <AutocompleteMenu
+                id={autocompleteMenuId}
                 items={autocompleteItems}
                 onSelect={async value => {
                   const { start, end, trigger } = autocompleteState

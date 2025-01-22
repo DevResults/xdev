@@ -9,7 +9,7 @@ import type { RootEncoded } from "schema/Root"
 
 const { enter, up, down } = Keys
 
-export const AutocompleteMenu = ({ items, onSelect }: Props) => {
+export const AutocompleteMenu = ({ items, onSelect, id }: Props) => {
   if (items.length === 0) return null
 
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -27,10 +27,12 @@ export const AutocompleteMenu = ({ items, onSelect }: Props) => {
   )
 
   return (
-    <>
+    <div role="listbox" id={id} aria-label={`Suggestions`}>
       {items.map((item, index) => (
         <div
           key={item}
+          role="option"
+          aria-selected={index === selectedIndex}
           className={cx(
             "cursor-pointer rounded px-2 py-1",
             index === selectedIndex && "bg-primary-100",
@@ -43,11 +45,12 @@ export const AutocompleteMenu = ({ items, onSelect }: Props) => {
           {item}
         </div>
       ))}
-    </>
+    </div>
   )
 }
 
 type Props = {
+  id: string
   items: string[]
   onSelect: (selection: string) => void
 }

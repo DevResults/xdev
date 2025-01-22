@@ -15,6 +15,7 @@ export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
 
 export class TimeEntryInput extends S.Class<TimeEntryInput>("TimeEntryInput")({
+  id: S.optional(TimeEntryId),
   contactId: ContactId,
   date: LocalDateSchema,
   input: S.String,

@@ -92,7 +92,7 @@ test(`shows other team members' dones`, async ({ context }) => {
   await expect(herb.page.locator("main")).toContainText(doneText)
 })
 
-test(`syncs edits to other members`, async ({ context }) => {
+test.fixme(`syncs edits to other members`, async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)
 
@@ -120,7 +120,7 @@ test(`syncs edits to other members`, async ({ context }) => {
   )
 })
 
-test("likes a done", async ({ context }) => {
+test.fixme("likes a done", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")
 

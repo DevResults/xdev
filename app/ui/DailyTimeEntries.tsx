@@ -1,14 +1,13 @@
 import type { LocalDate } from "@js-joda/core"
-import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
-import { $, E, pipe } from "lib/Effect"
+import { $ } from "lib/Effect"
 import { useState } from "react"
-import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
+import { type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
-import { parseTimeEntry } from "schema/lib/parseTimeEntry"
-import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
+import { type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 import { TimeEntryInput } from "./TimeEntryInput"
+import { DeleteButton } from "./DeleteButton"
 
 /** Displays a single day of the current user's timeentries */
 export const DailyTimeEntries = ({
@@ -20,96 +19,64 @@ export const DailyTimeEntries = ({
   self,
 }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
-  const [errors, setErrors] = useState<Error[]>([])
 
   const entries = $(timeEntries.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
-  const focusNext = () => setFocus((f: number) => Math.min(f + 1, entries.length))
-  const focusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+  const onFocusNext = () => setFocus((f: number) => f + 1)
+  const onFocusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
+  const onDiscard = () => setFocus(-1)
 
-  const contactId = self.id
-
-  const addEntry = (content: string) => {
-    // process each line as a separate entry
-    const lines = content.split("\n")
-    const [errors, parsedEntries] = $(
-      pipe(
-        E.partition(lines, input =>
-          parseTimeEntry({ contactId, date, input }).pipe(
-            // rewrite some error messages
-            E.mapError(error => {
-              if (error._tag === "KeyNotFound")
-                return { ...error, message: `The client @${error.value} wasn't found.` }
-
-              return error
-            }),
-          ),
-        ),
-        E.provideService(ProvidedProjects, projects),
-        E.provideService(ProvidedClients, clients),
-      ),
-    )
-
-    setErrors(errors)
-    if (errors.length === 0) {
-      for (const entry of parsedEntries) $(timeEntries.add(entry))
-      setFocus(entries.length + parsedEntries.length)
-    }
-  }
-
-  const errorMessageId = `time-entry-error-${date.toString()}`
   return (
     <>
       {/* the day takes up the available vertical space, and acts as a container for proportionally setting the height of each entry */}
       <ul
         className="relative flex h-full flex-col gap-1 overflow-auto"
         style={{ containerName: "day", containerType: "size" }}
+        onBlur={() => setFocus(-1)}
       >
         {/* existing entries */}
-        {entries.map(entry => {
+        {entries.map((timeEntry, index) => {
           // the container height corresponds to either the greatest number of hours this week, or 8 hours, whichever is longer
           const day = Math.max(longestDay, 60 * 8)
-          // set the height proportional the container height
-          const height = Math.round((entry.duration / day) * 100) * 0.8 // leave space for the input
+          const height = Math.round((timeEntry.duration / day) * 100) * 0.8 // leave space for the input
           return (
-            <li key={entry.id} className="" style={{ minHeight: `max(${height}cqh,1em)` }}>
-              <TimeEntryDisplay key={entry.id} timeEntry={entry} self={self} />
+            <li
+              key={timeEntry.id}
+              style={{ minHeight: `max(${height}cqh,1em)` }}
+              onFocus={() => setFocus(index)}
+            >
+              {focus === index ?
+                <TimeEntryInput
+                  content={timeEntry.input}
+                  {...{ index, date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
+                  isFocused={focus === index}
+                  onFocus={setFocus}
+                  onDestroy={() => $(timeEntries.destroy(timeEntry.id))}
+                  onCommit={e => $(timeEntries.update({ ...e, id: timeEntry.id }))}
+                />
+              : <div className="group relative h-full">
+                  <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />
+                  <span className="absolute right-0 top-0 z-10">
+                    <DeleteButton onDestroy={() => $(timeEntries.destroy(timeEntry.id))} />
+                  </span>
+                </div>
+              }
             </li>
           )
         })}
-        <Popover open={errors.length > 0}>
-          <PopoverAnchor asChild>
-            <li className="min-h-[2rem] grow">
-              <TimeEntryInput
-                key={entries.length} // this way we get a new instance after adding a done
-                content=""
-                index={entries.length}
-                isFocused={focus === entries.length}
-                hasError={errors.length > 0}
-                errorMessageId={errorMessageId}
-                onFocus={setFocus}
-                onFocusNext={focusNext}
-                onFocusPrev={focusPrev}
-                onDestroy={() => setErrors([])}
-                onChange={addEntry}
-              />
-            </li>
-          </PopoverAnchor>
-          <PopoverContent asChild side="top">
-            <div id={errorMessageId} className="flex flex-col gap-1 bg-danger p-2">
-              <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
-              {errors.map((error, i) => (
-                <div key={i} className="flex flex-row gap-1 leading-tight text-white">
-                  <span className="text-sm">
-                    <IconExclamationCircleFilled className="text-white" />
-                  </span>
-                  <span className="text-sm">{error.message}</span>
-                </div>
-              ))}
-            </div>
-          </PopoverContent>
-        </Popover>
+        {/* Input for new entry */}
+        <li className="min-h-[2rem] grow">
+          <TimeEntryInput
+            key={entries.length} // this way we get a new instance after adding a done
+            content=""
+            index={entries.length}
+            {...{ date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
+            isFocused={focus === entries.length}
+            onFocus={setFocus}
+            onCommit={e => $(timeEntries.add(e))}
+          />
+        </li>
       </ul>
     </>
   )

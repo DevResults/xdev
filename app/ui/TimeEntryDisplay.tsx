@@ -33,8 +33,12 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
           {formatDuration(duration)}
         </Badge>
         {/* project */}
-        <Badge className=" text-white" style={{ backgroundColor: project.color }}>
-          <span className="font-bold">{project.code}</span>
+        <Badge
+          className=" text-white"
+          style={{ backgroundColor: project.color }}
+          // icon={<IconHash />}
+        >
+          #<span className="font-bold">{project.code}</span>
           {project.subCode ?
             <>
               <span className="inline-block px-px">:</span>
@@ -44,7 +48,7 @@ export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
         </Badge>
         {/* client */}
         {client ?
-          <Badge className="border border-neutral-200 text-black">{client.code}</Badge>
+          <Badge className="border border-neutral-200 text-black">@{client.code}</Badge>
         : null}
       </div>
       {description ?

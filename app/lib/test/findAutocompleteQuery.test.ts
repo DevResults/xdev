@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest"
 import {
   findAutocompleteQuery,
-  type AutocompleteQuery,
+  type AutocompleteState,
   type AutocompleteTrigger,
 } from "ui/AutocompleteMenu"
 import { assert } from "lib/assert"
@@ -80,5 +80,5 @@ describe("findAutocompleteTriggerAtCursor", () => {
 type TestCase = {
   name: string
   input: string // includes `|` marker
-  expected: Pick<AutocompleteQuery, "trigger" | "query" | "start" | "end"> | undefined
+  expected: Pick<AutocompleteState, "trigger" | "query" | "start" | "end"> | undefined
 }

@@ -17,12 +17,9 @@ export const AutocompleteMenu = ({ items, onSelect }: Props) => {
   useHotkeys(
     [enter, up, down],
     (e, { keys = [] }) => {
+      e.preventDefault() // Prevent form submission
       const key = keys.join("")
-      if (key === enter) {
-        e.preventDefault() // Prevent form submission
-        onSelect(items[selectedIndex])
-      }
-
+      if (key === enter) onSelect(items[selectedIndex])
       if (key === up) setSelectedIndex(i => Math.max(i - 1, 0))
       if (key === down) setSelectedIndex(i => Math.min(i + 1, items.length - 1))
     },
@@ -35,7 +32,7 @@ export const AutocompleteMenu = ({ items, onSelect }: Props) => {
         <div
           key={item}
           className={cx(
-            "cursor-pointer rounded px-2 py-1 text-sm",
+            "cursor-pointer rounded px-2 py-1",
             index === selectedIndex && "bg-primary-100",
           )}
           onMouseDown={e => {
@@ -68,7 +65,7 @@ export const findAutocompleteQuery = (
   position: number,
   /** The trigger definitions */
   triggers: AutocompleteTrigger[],
-): AutocompleteQuery | undefined => {
+): AutocompleteState | undefined => {
   // Find start of current word
   let start = position
   while (start > 0 && !/\s/.test(text[start - 1])) start--
@@ -95,7 +92,7 @@ export const getAutocompleteItems = <
   Name extends keyof RootEncoded,
   Item extends CollectionItem = ItemOf<Name>,
 >(
-  { query, trigger }: AutocompleteQuery,
+  { query, trigger }: AutocompleteState,
   autocompleteModes: Array<AutocompleteMode<Name, Item>>,
 ) => {
   const mode = autocompleteModes.find(m => m.trigger === trigger)
@@ -123,7 +120,7 @@ export type AutocompleteMode<
   collection: C
 }
 
-export type AutocompleteQuery = AutocompleteTrigger & {
+export type AutocompleteState = AutocompleteTrigger & {
   start: number
   end: number
   query: string

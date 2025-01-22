@@ -11,12 +11,13 @@ import type { Contact } from "schema/Contact"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntry } from "schema/TimeEntry"
+import { Caret } from "textarea-caret-ts"
 import {
   AutocompleteMenu,
   findAutocompleteQuery,
   getAutocompleteItems,
   type AutocompleteMode,
-  type AutocompleteQuery,
+  type AutocompleteState,
 } from "./AutocompleteMenu"
 
 const { enter, escape, up, down, left, right } = Keys
@@ -48,14 +49,14 @@ export const TimeEntryInput = ({
   // the content of the entry while editing
   const [newContent, setNewContent] = useState(content)
 
-  // errors detected on the input
+  // errors detected in the input
   const [errors, setErrors] = useState<Error[]>([])
   const showError = errors.length > 0
   const errorMessageId = `time-entry-error-${date.toString()}`
 
   useEffect(() => {
     // select the content when entering focus
-    if (isFocused) textarea.current?.select()
+    if (isFocused) textareaRef.current?.select()
   }, [isFocused])
 
   useEffect(() => {
@@ -65,46 +66,48 @@ export const TimeEntryInput = ({
 
   // if the user is currently typing an autocomplete query, this will contain
   // the query and information about what to do with it
-  const [query, setQuery] = useState<AutocompleteQuery | undefined>(undefined)
+  const [autocompleteState, setAutocompleteState] = useState<AutocompleteState | undefined>()
+  const autocompleteItems =
+    autocompleteState ? getAutocompleteItems(autocompleteState, autocompleteModes) : []
 
-  const autocompleteItems = query ? getAutocompleteItems(query, autocompleteModes) : []
+  const [autocompletePosition, setAutocompletePosition] = useState({ x: 0, y: 0 })
 
   // If the only autocomplete item is the current query, we've either typed out a valid
   // item by hand, or we just selected it. In either case, we should not show the autocomplete.
-  const autocompleteItemSelected =
-    query !== undefined &&
-    query.query.length > 0 &&
+  const justAutocompleted =
+    autocompleteState !== undefined &&
+    autocompleteState.query.length > 0 &&
     autocompleteItems.length === 1 &&
-    autocompleteItems[0] === query.query
+    autocompleteItems[0] === autocompleteState.query
 
   // show the autocomplete if the user is typing a query and there are items to show
   const showAutocomplete =
-    query !== undefined && //
+    autocompleteState !== undefined && //
     isFocused &&
-    autocompleteItems.length > 0 &&
-    !autocompleteItemSelected
+    !justAutocompleted
 
   // bind textarea to hotkeys
-  const textarea = useHotkeys<HTMLTextAreaElement>(
+  const textareaRef = useHotkeys<HTMLTextAreaElement>(
     [enter, escape, up, down, left, right],
     (e, { keys = [] }) => {
       const key = keys.join("")
-      if (!textarea.current) return
-      const { value, selectionStart } = textarea.current
+      if (!textareaRef.current) return
+      const { value, selectionStart } = textareaRef.current
 
       if (key === escape) {
         setNewContent(content) // restore the original content
         setErrors([])
         onDiscard()
-      } else if (query) {
-        // let the autocomplete handle arrow keys and enter
-      } else if (key === up && selectionStart === 0) {
-        onFocusPrev()
-      } else if (key === down && selectionStart === value.length) {
-        onFocusNext()
-      } else if (key === enter) {
-        e.preventDefault()
-        commit(textarea.current.textContent ?? "")
+      } else if (!showAutocomplete) {
+        // only handle arrow keys and enter if we're not in an autocomplete query
+        if (key === up && selectionStart === 0) {
+          onFocusPrev()
+        } else if (key === down && selectionStart === value.length) {
+          onFocusNext()
+        } else if (key === enter) {
+          e.preventDefault()
+          commit(textareaRef.current.textContent ?? "")
+        }
       }
     },
     { enableOnFormTags: true },
@@ -155,7 +158,7 @@ export const TimeEntryInput = ({
       <PopoverAnchor asChild>
         {/* INPUT TEXTBOX */}
         <textarea
-          ref={textarea}
+          ref={textareaRef}
           className={cx(
             "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
             "text-xs font-normal leading-tight",
@@ -174,9 +177,17 @@ export const TimeEntryInput = ({
             setNewContent(e.target.value)
           }}
           onKeyUp={(e: KeyboardEvent<HTMLTextAreaElement>) => {
-            const { value, selectionStart } = e.target as HTMLTextAreaElement
+            const textarea = e.target as HTMLTextAreaElement
+            const { value, selectionStart } = textarea
             const query = findAutocompleteQuery(value, selectionStart, autocompleteModes)
-            setQuery(query)
+            setAutocompleteState(query)
+            if (query) {
+              const { top, left, height } = Caret.getRelativePosition(textarea)
+              const textareaRect = textarea.getBoundingClientRect()
+              const x = left - textareaRect.width / 2
+              const y = top - textareaRect.height + height
+              setAutocompletePosition({ x, y })
+            }
           }}
         />
       </PopoverAnchor>
@@ -204,17 +215,46 @@ export const TimeEntryInput = ({
           </div>
         : showAutocomplete ?
           // AUTOCOMPLETE MENU
-          <div className="font-xs max-h-64 w-full overflow-auto border bg-white text-sm shadow-md outline-none">
-            <AutocompleteMenu
-              items={autocompleteItems}
-              onSelect={value => {
-                const before = newContent.slice(0, query.start)
-                const after = newContent.slice(query.end)
-                setNewContent(`${before}${query.trigger}${value} ${after}`)
-                setQuery(undefined)
-                textarea.current?.focus()
-              }}
-            />
+          <div
+            className="max-h-64 w-64 overflow-auto border bg-white text-xs shadow-md outline-none"
+            style={{
+              position: "absolute",
+              zIndex: 1000,
+              left: autocompletePosition.x,
+              top: autocompletePosition.y,
+            }}
+          >
+            {autocompleteItems.length > 0 ?
+              <AutocompleteMenu
+                items={autocompleteItems}
+                onSelect={async value => {
+                  const before = newContent.slice(0, autocompleteState.start)
+                  const after = newContent.slice(autocompleteState.end)
+                  const newPosition =
+                    autocompleteState.start + autocompleteState.trigger.length + value.length + 1
+
+                  setNewContent(`${before}${autocompleteState.trigger}${value} ${after}`)
+                  setAutocompleteState(undefined)
+
+                  // put the cursor in the right place
+                  await nextFrame() // let DOM update
+                  const textarea = textareaRef.current
+                  if (!textarea) return
+                  textarea.setSelectionRange(newPosition, newPosition)
+
+                  textarea.focus()
+                }}
+              />
+            : <>
+                <div className="p-2">
+                  No {autocompleteState.type.toLowerCase()}s found matching{" "}
+                  <b>
+                    {autocompleteState.trigger}
+                    {autocompleteState.query}
+                  </b>
+                </div>
+              </>
+            }
           </div>
         : null}
       </PopoverContent>
@@ -237,3 +277,10 @@ export type Props = {
   onCommit?: (timeEntry: TimeEntry) => void
   onDiscard?: () => void
 }
+
+// HELPERS
+
+const nextFrame = async () =>
+  new Promise(resolve => {
+    requestAnimationFrame(resolve)
+  })

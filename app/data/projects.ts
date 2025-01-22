@@ -15,7 +15,7 @@ Feature:Ag Grid conversions
 Feature:API		
 Feature:Baselines		
 Feature:ContentObject Validation		
-Feature:Count First/Last		
+Feature:Count First-Last		
 Feature:Count Unique Per Reporting Period		
 Feature:Dashboard		
 Feature:Data Tables		

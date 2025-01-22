@@ -71,7 +71,7 @@ test("rejects a time entry containing no duration", async ({ context }) => {
   const { herb } = await setup(context)
 
   // try to create an invalid time entry with no duration
-  await herb.createTimeEntry("#ou")
+  await herb.createTimeEntry("#out")
 
   // the input is invalid
   const input = herb.firstTimeEntryInput()
@@ -325,4 +325,58 @@ test("persists deletion", async ({ context }) => {
   await expect(herb.hoursForDay(0)).not.toContainText("Out")
 })
 
-test("autocompletes a project", async ({ context }) => {})
+test("autocompletes a project", async ({ context }) => {
+  const { herb } = await setup(context)
+
+  const timeEntry = herb.firstTimeEntryInput()
+
+  //  no autocomplete menu is visible
+  await expect(timeEntry).toHaveAttribute("aria-expanded", "false")
+
+  await timeEntry.click()
+  await herb.page.keyboard.type("1h #bus")
+
+  // the autocomplete menu is visible
+  await expect(timeEntry).toHaveAttribute("aria-expanded", "true")
+
+  // find the autocomplete menu using aria properties
+  const autocompleteId = await timeEntry.getAttribute("aria-controls")
+  const autocompleteMenu = herb.page.locator(`#${autocompleteId}`)
+  await expect(autocompleteMenu).toBeVisible()
+
+  // confirm the expected options are present
+  const options = await autocompleteMenu.locator("[role=option]").all()
+  const optionsText = await Promise.all(options.map(async option => option.textContent()))
+  expect(optionsText).toEqual([
+    "Business:Contracts",
+    "Business:Marketing",
+    "Business:Outreach",
+    "Business:Proposals",
+  ])
+
+  // select an option
+  await options[1].click()
+
+  // the menu is hidden
+  await expect(autocompleteMenu).not.toBeVisible()
+  await expect(timeEntry).toHaveAttribute("aria-expanded", "false")
+
+  // the option is selected
+  await expect(timeEntry).toContainText("#Business:Marketing")
+})
+
+test("autocompletes a client", async ({ context }) => {
+  const { herb } = await setup(context)
+
+  const timeEntry = herb.firstTimeEntryInput()
+
+  await timeEntry.click()
+  await herb.page.keyboard.type("1h @chem")
+
+  // select the first option
+  await herb.page.keyboard.press("ArrowDown")
+  await herb.page.keyboard.press("Enter")
+
+  // the option is selected
+  await expect(timeEntry).toContainText("@chemonics")
+})

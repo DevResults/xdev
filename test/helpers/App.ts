@@ -229,7 +229,7 @@ export class App {
 
   firstTimeEntryInput() {
     // locates the first textarea after the "Hours" heading
-    return this.hoursForDay(0).getByRole("textbox").first()
+    return this.hoursForDay(0).locator("textarea").first()
   }
 
   firstTimeEntry() {

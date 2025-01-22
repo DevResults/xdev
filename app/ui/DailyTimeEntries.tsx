@@ -7,6 +7,7 @@ import { type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 import { TimeEntryInput } from "./TimeEntryInput"
+import { DeleteButton } from "./DeleteButton"
 
 /** Displays a single day of the current user's timeentries */
 export const DailyTimeEntries = ({
@@ -42,7 +43,6 @@ export const DailyTimeEntries = ({
           return (
             <li
               key={timeEntry.id}
-              className=""
               style={{ minHeight: `max(${height}cqh,1em)` }}
               onFocus={() => setFocus(index)}
             >
@@ -55,7 +55,13 @@ export const DailyTimeEntries = ({
                   onDestroy={() => $(timeEntries.destroy(timeEntry.id))}
                   onCommit={e => $(timeEntries.update({ ...e, id: timeEntry.id }))}
                 />
-              : <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />}
+              : <div className="group relative h-full">
+                  <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />
+                  <span className="absolute right-0 top-0 z-10">
+                    <DeleteButton onDestroy={() => $(timeEntries.destroy(timeEntry.id))} />
+                  </span>
+                </div>
+              }
             </li>
           )
         })}

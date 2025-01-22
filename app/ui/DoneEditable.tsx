@@ -16,7 +16,7 @@ export const DoneEditable = ({ done, onDestroy, onUpdate, self, ...passthruProps
     <span className="group relative block py-1">
       <DoneInput content={content} {...passthruProps} onDestroy={onDestroy} onChange={onUpdate} />
       <Likes likes={[...likes]} self={self} />
-      <span className="absolute right-0 top-0 opacity-5 focus:opacity-100 group-hover:opacity-100 ">
+      <span className="absolute right-0 top-0">
         <DeleteButton onDestroy={onDestroy} />
       </span>
     </span>

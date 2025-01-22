@@ -256,6 +256,24 @@ test("uses keyboard to navigate time entries", async ({ context }) => {
   await expect(herb.page.locator(":focus")).toContainText("doctor")
 })
 
+test("deletes a time entry", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createTimeEntry("90min #out")
+
+  await expect(herb.hoursForDay(0)).toContainText("1:30")
+  await expect(herb.hoursForDay(0)).toContainText("Out")
+
+  // delete the entry
+  const deleteButton = herb.firstTimeEntry().getByTitle("Delete")
+  await deleteButton.click()
+
+  // the time entry is gone
+  await expect(herb.hoursForDay(0)).not.toContainText("1:30")
+  await expect(herb.hoursForDay(0)).not.toContainText("Out")
+})
+
 test("persists a time entry", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam(userName, teamName)
@@ -294,4 +312,26 @@ test("persists edits", async ({ context }) => {
   // the modified entry is still there
   await expect(herb.hoursForDay(0)).toContainText("2:00")
   await expect(herb.hoursForDay(0)).toContainText("Overhead")
+})
+
+test("persists deletion", async ({ context }) => {
+  const herb = await newBrowser(context)
+  await herb.createTeam(userName, teamName)
+
+  await herb.createTimeEntry("90min #out")
+  await expect(herb.hoursForDay(0)).toContainText("1:30")
+  await expect(herb.hoursForDay(0)).toContainText("Out")
+
+  // delete the entry
+  const deleteButton = herb.firstTimeEntry().getByTitle("Delete")
+  await deleteButton.click()
+  await expect(herb.hoursForDay(0)).not.toContainText("1:30")
+  await expect(herb.hoursForDay(0)).not.toContainText("Out")
+
+  // reload the page
+  await herb.reload()
+
+  // the entry is still gone
+  await expect(herb.hoursForDay(0)).not.toContainText("1:30")
+  await expect(herb.hoursForDay(0)).not.toContainText("Out")
 })

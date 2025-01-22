@@ -4,7 +4,7 @@ import { NO_OP } from "lib/constants"
 import { cx } from "lib/cx"
 import { $, E } from "lib/Effect"
 import { Keys } from "lib/keys"
-import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from "react"
+import { useEffect, useState, type ChangeEvent } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
 import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
@@ -176,7 +176,7 @@ export const TimeEntryInput = ({
             setErrors([]) // don't keep errors around of the user starts typing again
             setNewContent(e.target.value)
           }}
-          onKeyUp={(e: KeyboardEvent<HTMLTextAreaElement>) => {
+          onInput={e => {
             const textarea = e.target as HTMLTextAreaElement
             const { value, selectionStart } = textarea
             const query = findAutocompleteQuery(value, selectionStart, autocompleteModes)

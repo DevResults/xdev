@@ -133,6 +133,7 @@ export const TimeEntryInput = ({
           className={cx(
             "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
             "text-xs font-normal leading-tight",
+            showError && "border-danger",
           )}
           value={newContent}
           modes={

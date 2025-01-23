@@ -18,6 +18,7 @@ export const AutocompleteMenu = ({ items, onSelect, id }: Props) => {
     [enter, up, down],
     (e, { keys = [] }) => {
       e.preventDefault() // Prevent form submission
+      e.stopImmediatePropagation()
       const key = keys.join("")
       if (key === enter) onSelect(items[selectedIndex])
       if (key === up) setSelectedIndex(i => Math.max(i - 1, 0))
@@ -106,7 +107,14 @@ export const getAutocompleteItems = <
   return $(collection.all())
     .map(item => String(item[property]))
     .filter(value => value.toLowerCase().includes(query.toLowerCase()))
-    .sort()
+    .sort((a, b) => {
+      // list matches that start with the query first, otherwise sort alphabetically
+      const aStartsWith = a.toLowerCase().startsWith(query.toLowerCase())
+      const bStartsWith = b.toLowerCase().startsWith(query.toLowerCase())
+      if (aStartsWith && !bStartsWith) return -1
+      if (!aStartsWith && bStartsWith) return 1
+      return a.localeCompare(b)
+    })
 }
 
 export type AutocompleteTrigger = {

@@ -52,31 +52,34 @@ export const TimeEntryInput = ({
     setNewContent(content)
   }, [content])
 
+  const [autocompleteOpen, setAutocompleteOpen] = useState(false)
+
   // bind textarea to hotkeys
   const textareaRef = useHotkeys<HTMLTextAreaElement>(
     [enter, escape, up, down, left, right],
     (e, { keys = [] }) => {
       const key = keys.join("")
       if (!textareaRef.current) return
-      const { value, selectionStart } = textareaRef.current
+      const textarea = textareaRef.current
+      const { value, selectionStart } = textarea
 
       if (key === escape) {
         setNewContent(content) // restore the original content
         setErrors([])
         onDiscard()
-      }
-      // else if (!showAutocomplete) { // TODO
-      // only handle arrow keys and enter if we're not in an autocomplete query
-
-      if (key === up && selectionStart === 0) {
-        onFocusPrev()
-      } else if (key === down && selectionStart === value.length) {
-        onFocusNext()
+        // yield a tick to let the content be restored and then blur
+        setTimeout(() => textarea.blur(), 1)
       } else if (key === enter) {
         e.preventDefault()
         commit(textareaRef.current.textContent ?? "")
+      } else if (!autocompleteOpen) {
+        // only handle arrow keys if we're not in an autocomplete query
+        if (key === up && selectionStart === 0) {
+          onFocusPrev()
+        } else if (key === down && selectionStart === value.length) {
+          onFocusNext()
+        }
       }
-      // }
     },
     { enableOnFormTags: true },
   )
@@ -142,15 +145,14 @@ export const TimeEntryInput = ({
           aria-errormessage={errorMessageId}
           onFocus={() => onFocus(index)}
           onBlur={e => {
-            // interaction with the autocomplete causes the textarea to lose focus
-            // we only want to commit when we actually leave the textarea
-            // if (!showAutocomplete) // TODO
             commit(e.target.value)
           }}
           onChange={(value: string) => {
             setErrors([]) // don't keep errors around of the user starts typing again
             setNewContent(value)
           }}
+          onOpen={() => setAutocompleteOpen(true)}
+          onClose={() => setAutocompleteOpen(false)}
         />
       </PopoverAnchor>
       <PopoverContent
@@ -158,6 +160,7 @@ export const TimeEntryInput = ({
         side={showError ? "top" : "bottom"}
         onOpenAutoFocus={e => e.preventDefault()}
       >
+        {/* ERRORS */}
         {showError ?
           <div
             id={errorMessageId}

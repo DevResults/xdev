@@ -1,6 +1,7 @@
 import { Popover, PopoverAnchor, PopoverContent } from "@ui/popover"
+import { NO_OP } from "lib/constants"
 import { cx } from "lib/cx"
-import { forwardRef, useRef, useState, type ForwardedRef } from "react"
+import { forwardRef, useEffect, useRef, useState, type ForwardedRef } from "react"
 import { Caret } from "textarea-caret-ts"
 import {
   AutocompleteMenu,
@@ -12,7 +13,18 @@ import {
 
 export const AutocompleteTextarea = forwardRef<HTMLTextAreaElement, Props>(
   (
-    { id, value, onChange, modes, onBlur, onFocus, className, ...props }: Props,
+    {
+      id,
+      value,
+      modes,
+      className,
+      onChange = NO_OP,
+      onBlur = NO_OP,
+      onFocus = NO_OP,
+      onOpen = NO_OP,
+      onClose = NO_OP,
+      ...props
+    }: Props,
     forwardedRef: ForwardedRef<HTMLTextAreaElement>,
   ) => {
     const [isFocused, setIsFocused] = useState(false)
@@ -44,6 +56,11 @@ export const AutocompleteTextarea = forwardRef<HTMLTextAreaElement, Props>(
       isFocused &&
       !justAutocompleted
 
+    useEffect(() => {
+      if (showAutocomplete) onOpen()
+      else onClose()
+    }, [showAutocomplete])
+
     return (
       <Popover open={showAutocomplete}>
         <PopoverAnchor asChild>
@@ -56,7 +73,10 @@ export const AutocompleteTextarea = forwardRef<HTMLTextAreaElement, Props>(
             }}
             onBlur={e => {
               setIsFocused(false)
-              if (onBlur) onBlur(e)
+
+              // Interaction with the autocomplete causes the textarea to lose focus. We only want
+              // to blur if the user is actually leaving the textarea
+              if (onBlur && !showAutocomplete) onBlur(e)
             }}
             onChange={e => onChange(e.target.value)}
             onInput={e => {
@@ -142,7 +162,9 @@ AutocompleteTextarea.displayName = "AutocompleteTextarea"
 export type Props = {
   value: string
   modes: AutocompleteMode[]
-  onChange: (value: string) => void
+  onChange?: (value: string) => void
+  onOpen?: () => void
+  onClose?: () => void
 } & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "onChange">
 
 // HELPERS

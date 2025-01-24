@@ -51,6 +51,7 @@ const config: Config = {
         15: "15deg",
         30: "30deg",
       },
+
       keyframes: {
         shake: {
           "10%, 90%": { transform: "translate3d(-1px, 0, 0)" },
@@ -61,28 +62,32 @@ const config: Config = {
 
         celebrate: {
           "0%,100%": {
-            outline: "4px dotted transparent",
+            outline: "1px dotted transparent",
             borderRadius: "100%",
-          },
-          "0%": {},
-          "25%": {
-            outline: "4px dotted white",
-            transform: "scale(.8) rotate(-30deg)",
             outlineOpacity: "0",
+          },
+          "25%": {
+            outline: ".3em dotted currentColor",
+            transform: "scale(.8) rotate(-30deg)",
+            outlineOffset: ".3em",
+            outlineOpacity: "1",
           },
           "50%": {},
           "75%": {
-            transform: "scale(1.4) rotate(0deg)",
-            outlineOffset: ".5em",
+            outlineOffset: ".6em",
+            transform: "scale(1.5) rotate(0deg)",
           },
           "100%": {
             transform: "rotate(0deg)",
+            outlineOffset: ".3em",
+            outlineOpacity: "0",
           },
         },
       },
 
       animation: {
         shake: "500ms shake",
+        shortshake: "100ms shake",
 
         /** use for icons in a button confirming an action, e.g. checkmark on a `Copy` button */
         celebrate: "200ms celebrate linear",

@@ -7,27 +7,19 @@ import { Likes } from "./Likes"
  * Displays a read-only DoneEntry along with the Like button.
  */
 export function DoneDisplay({ className = "", done, updateLikes, self }: Props) {
-  if (done === undefined) return null
-
   const { content, likes } = done
-  const likesCount = likes?.length ?? 0
-
-  function toggleLike() {
-    const newLikes = new Set(likes ?? [])
-    if (!newLikes.delete(self.id)) newLikes.add(self.id)
-    updateLikes([...newLikes])
-  }
-
   return (
-    <li
-      title="Click to like"
-      className={cx(className, "done-entry cursor-pointer hover:bg-white")}
-      onClick={toggleLike}
-    >
-      <span className="whitespace-pre-line">{content}</span>
-      {likesCount ?
-        <Likes likes={[...likes]} self={self} />
-      : null}
+    <li className="rounded-md bg-neutral-50 p-2">
+      <span className={cx("done-entry whitespace-pre-line", className)}>{content}</span>
+      <Likes
+        likes={[...likes]}
+        self={self}
+        onToggle={() => {
+          const newLikes = new Set(likes ?? [])
+          if (!newLikes.delete(self.id)) newLikes.add(self.id)
+          updateLikes([...newLikes])
+        }}
+      />
     </li>
   )
 }

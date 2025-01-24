@@ -1,4 +1,5 @@
 import { type LocalDate } from "@js-joda/core"
+import { cx } from "lib/cx"
 import { $ } from "lib/Effect"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
@@ -19,7 +20,7 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
 
   return (
     <>
-      <ul className="flex flex-col divide-y p-2 ">
+      <ul className="flex h-full flex-col gap-1 p-2">
         {/* existing dones */}
         {dones.map((done, index) => (
           <li key={done.id}>
@@ -37,7 +38,12 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
           </li>
         ))}
         {/* new done */}
-        <li className="py-1 focus-within:border-b">
+        <li
+          className={cx(
+            "flex grow flex-col rounded-md border p-2",
+            "focus-within:border-2 focus-within:border-primary-600",
+          )}
+        >
           <DoneInput
             key={dones.length} // this way we get a new instance after adding a done
             content=""

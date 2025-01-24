@@ -1,13 +1,14 @@
 import type { LocalDate } from "@js-joda/core"
+import { cx } from "lib/cx"
 import { $ } from "lib/Effect"
 import { useState } from "react"
 import { type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
 import { type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { DeleteButton } from "./DeleteButton"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 import { TimeEntryInput } from "./TimeEntryInput"
-import { DeleteButton } from "./DeleteButton"
 
 /** Displays a single day of the current user's timeentries */
 export const DailyTimeEntries = ({
@@ -39,11 +40,17 @@ export const DailyTimeEntries = ({
         {entries.map((timeEntry, index) => {
           // the container height corresponds to either the greatest number of hours this week, or 8 hours, whichever is longer
           const day = Math.max(longestDay, 60 * 8)
-          const height = Math.round((timeEntry.duration / day) * 100) * 0.8 // leave space for the input
+          const height =
+            0.8 * // leave space for the input
+            Math.round((timeEntry.duration / day) * 100) // proportional to duration
           return (
             <li
+              className={cx(
+                "flex-shrink",
+                "hover:min-h-[2rem] hover:flex-shrink-0 hover:flex-grow",
+              )}
               key={timeEntry.id}
-              style={{ minHeight: `max(${height}cqh,1em)` }}
+              style={{ minHeight: `${height}cqh` }}
               onFocus={() => setFocus(index)}
             >
               {focus === index ?
@@ -55,7 +62,7 @@ export const DailyTimeEntries = ({
                   onDestroy={() => $(timeEntries.destroy(timeEntry.id))}
                   onCommit={e => $(timeEntries.update({ ...e, id: timeEntry.id }))}
                 />
-              : <div className="group relative h-full">
+              : <div className="group relative h-full cursor-pointer">
                   <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />
                   <span className="absolute right-0 top-0 z-10">
                     <DeleteButton onDestroy={() => $(timeEntries.destroy(timeEntry.id))} />

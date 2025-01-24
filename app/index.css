@@ -24,7 +24,7 @@ h3 {
 
 .done-entry {
   @apply block w-full resize-none overflow-hidden break-words text-sm font-normal leading-tight;
-  @apply focus:outline-none;
+  @apply bg-transparent;
 }
 
 /* Menus */

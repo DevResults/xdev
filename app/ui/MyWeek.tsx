@@ -51,7 +51,7 @@ export const MyWeek = ({
         { "grid-rows-7": showWeekends },
         { "grid-rows-5": !showWeekends },
         // desktop
-        "sm:grid-flow-row sm:grid-rows-[auto_auto_2fr_auto_auto_1fr] ",
+        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_auto_1fr] ",
         { "sm:grid-cols-7": showWeekends },
         { "sm:grid-cols-5": !showWeekends },
         // common
@@ -91,7 +91,10 @@ export const MyWeek = ({
         )
       })}
       {/* HOURS */}
-      <h3 className="col-span-full py-2">Hours</h3>
+      <h3 className="col-span-full flex items-center gap-1 py-2">
+        <IconClock2 />
+        Hours
+      </h3>
       {days.map(date => (
         <div key={date.toString()} className={cx("p-1", weekendShading(date))}>
           <DailyTimeEntries {...{ timeEntries, projects, clients, date, self, longestDay }} />
@@ -116,17 +119,13 @@ export const MyWeek = ({
         )
       })}
       {/* DONES */}
-      <h3 className="col-span-full hidden py-2 sm:block">Dones</h3>
-      {days.map((date, i) => {
+      <h3 className="col-span-full flex items-center gap-1 py-2">
+        <IconClipboardCheck />
+        Dones
+      </h3>
+      {days.map(date => {
         return (
-          <div
-            key={date.toString()}
-            className={cx(
-              "overflow-auto border-b border-r border-t",
-              weekendShading(date),
-              i === 0 && "border-l",
-            )}
-          >
+          <div key={date.toString()} className={cx("overflow-auto", weekendShading(date))}>
             <DailyDones {...{ doneEntries, date, self }} />
           </div>
         )

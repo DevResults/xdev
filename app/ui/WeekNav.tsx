@@ -1,5 +1,4 @@
 import { NavLink, useLocation, useParams } from "@remix-run/react"
-import { Button } from "@ui/button"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"
@@ -11,48 +10,47 @@ export const WeekNav = () => {
   const { pathname } = useLocation()
   const { date = "" } = useParams()
 
-  const current = pathname.replace(date, getSunday().toString())
-  const prev = pathname.replace(date, start.minusWeeks(1).toString())
-  const next = pathname.replace(date, start.plusWeeks(1).toString())
+  const goToCurrent = pathname.replace(date, getSunday().toString())
+  const toToPrev = pathname.replace(date, start.minusWeeks(1).toString())
+  const goToNext = pathname.replace(date, start.plusWeeks(1).toString())
 
-  useNavigationHotkey("t", current)
-  useNavigationHotkey("p,j,pageup", prev)
-  useNavigationHotkey("n,k,pagedown", next)
+  useNavigationHotkey("t", goToCurrent)
+  useNavigationHotkey("p,j,pageup", toToPrev)
+  useNavigationHotkey("n,k,pagedown", goToNext)
 
   return (
-    <div className="my-2 flex flex-row items-stretch gap-2">
-      <Button asChild className="px-4">
+    <div className="flex flex-row items-center gap-2 ">
+      <span className="whitespace-nowrap font-serif tracking-tight">
+        {formatDateRange(start, end)}
+      </span>
+
+      <div className="flex flex-row items-center gap-2 rounded-lg border ">
         <NavLink
+          className="border-r px-3 py-1"
           title="Previous week (p)"
           relative="path"
-          to={prev}
+          to={toToPrev}
           children={<IconCaretLeftFilled className="size-4" />}
         />
-      </Button>
-      <Button asChild className="px-4">
         <NavLink
+          className="border-r px-3 py-1"
           title="Today (t)"
           relative="path"
-          to={current}
+          to={goToCurrent}
           children={
             <>
               <IconCalendarDue className="size-4" />
-              <span>Today</span>
             </>
           }
         />
-      </Button>
-      <Button asChild className="px-4">
         <NavLink
+          className="px-3 py-1"
           title="Next week (n)" //
           relative="path"
-          to={next}
+          to={goToNext}
           children={<IconCaretRightFilled className="size-4" />}
         />
-      </Button>
-      <span className="mx-2 whitespace-nowrap font-serif text-xl tracking-tight">
-        {formatDateRange(start, end)}
-      </span>
+      </div>
     </div>
   )
 }

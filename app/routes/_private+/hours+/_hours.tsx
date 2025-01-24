@@ -1,10 +1,9 @@
-import { ComingSoon } from "ui/ComingSoon"
+import { Outlet } from "@remix-run/react"
+import { useRedirect } from "hooks/useRedirect"
 
-/** This will be the hours completeness report */
-export default function Hours() {
-  return (
-    <ComingSoon>
-      <IconCalendarSmile />
-    </ComingSoon>
-  )
+export const currentYear = new Date().getFullYear()
+
+export default function HoursPage() {
+  useRedirect({ from: "/hours", to: `/hours/${currentYear}` })
+  return <Outlet />
 }

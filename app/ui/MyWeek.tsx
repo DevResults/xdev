@@ -9,11 +9,13 @@ import type { Contact } from "schema/Contact"
 import type { DoneEntryCollection } from "schema/DoneEntryCollection"
 import type { ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
-import { formatDuration } from "../lib/formatDuration"
+import { formatDuration } from "lib/formatDuration"
+import { sum } from "lib/sum"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
 
-const FULL_DAY = 8 * 60
+const FULL_DAY = 7 * 60
+const FULL_WEEK = FULL_DAY * 5
 
 export const MyWeek = ({
   start,
@@ -37,6 +39,8 @@ export const MyWeek = ({
       [day]: (acc[day] || 0) + duration,
     }
   }, {})
+
+  const weeklyTotal = sum(Object.values(dailyTotals))
 
   // find the longest day to set the height of the time entries
   const longestDay = Math.max(...Object.values(dailyTotals))
@@ -91,10 +95,19 @@ export const MyWeek = ({
         )
       })}
       {/* HOURS */}
-      <h3 className="col-span-full flex items-center gap-1 py-2">
-        <IconClock2 />
-        Hours
-      </h3>
+      <div className="col-span-full flex items-center gap-1 p-2">
+        <h3 className="flex grow items-center gap-1 ">
+          <IconClock2 />
+          Hours
+        </h3>
+        <div className="flex items-center text-xs font-semibold text-neutral-400">
+          <IconStopwatch />
+          {formatDuration(weeklyTotal)}
+          {weeklyTotal >= FULL_WEEK ?
+            <IconSquareRoundedCheckFilled className="mx-2 size-5 text-success" />
+          : null}
+        </div>
+      </div>
       {days.map(date => (
         <div key={date.toString()} className={cx("p-1", weekendShading(date))}>
           <DailyTimeEntries {...{ timeEntries, projects, clients, date, self, longestDay }} />
@@ -108,11 +121,11 @@ export const MyWeek = ({
             key={date.toString()}
             className={cx("flex flex-col items-center", weekendShading(date))}
           >
-            <div className="flex flex-row items-center gap-px pb-1 pt-2 text-sm font-semibold text-neutral-600">
+            <div className="flex flex-row items-center gap-px pb-1 pt-2 text-xs font-semibold text-neutral-400">
               <IconStopwatch />
               {formatDuration(total)}
               {total >= FULL_DAY ?
-                <IconSquareRoundedCheckFilled className="mx-2 size-6 text-success" />
+                <IconSquareRoundedCheckFilled className="mx-2 size-4 text-success" />
               : null}
             </div>
           </div>

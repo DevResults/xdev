@@ -33,9 +33,13 @@ export class TimeEntryReport {
     const allEntriesView = new TimeEntryView(entries)
     this.weeks = allEntriesView.getSundays()
 
-    this.contactData = allEntriesView
-      .getContacts()
-      .map(contactId => ({ contactId, averageMins: 0, totalMins: 0, completedWeeks: 0, weeks: {} }))
+    this.contactData = allEntriesView.getContacts().map(contactId => ({
+      contactId,
+      averageMins: 0,
+      totalMins: 0,
+      completedWeeks: 0,
+      weeks: {},
+    }))
 
     // calculate contact data for each week
     for (const sunday of this.weeks) {

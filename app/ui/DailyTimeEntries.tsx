@@ -46,8 +46,8 @@ export const DailyTimeEntries = ({
           return (
             <li
               className={cx(
-                "flex-shrink",
-                "hover:min-h-[2rem] hover:flex-shrink-0 hover:flex-grow",
+                "flex-shrink transition-all",
+                "hover:min-h-[2rem] hover:flex-shrink-0 hover:flex-grow", // grow to display all text on hover
               )}
               key={timeEntry.id}
               style={{ minHeight: `${height}cqh` }}

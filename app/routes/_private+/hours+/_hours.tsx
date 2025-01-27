@@ -1,9 +1,8 @@
 import { Outlet } from "@remix-run/react"
 import { useRedirect } from "hooks/useRedirect"
-
-export const currentYear = new Date().getFullYear()
+import { getCurrentYear } from "lib/getCurrentYear"
 
 export default function HoursPage() {
-  useRedirect({ from: "/hours", to: `/hours/${currentYear}` })
+  useRedirect({ from: "/hours", to: `/hours/${getCurrentYear()}` })
   return <Outlet />
 }

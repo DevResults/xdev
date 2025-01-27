@@ -1,7 +1,6 @@
 import { Collection } from "context/Database/Collection"
 import { getSunday } from "lib/getSunday"
 import { DoneEntry } from "./DoneEntry"
-import type { TimeEntry } from "./TimeEntry"
 
 export class DoneEntryCollection extends Collection<"doneEntries", DoneEntry> {
   override readonly name = "doneEntries" as const

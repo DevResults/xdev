@@ -2,12 +2,14 @@ import { useDatabase } from "hooks/useDatabase"
 import { useRedirect } from "hooks/useRedirect"
 import { useSelectedYear } from "hooks/useSelectedYear"
 import { useTeam } from "hooks/useTeam"
+import { getCurrentYear } from "lib/getCurrentYear"
+import { HoursReport } from "ui/HoursReport"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { YearNav } from "ui/YearNav"
-import { currentYear } from "./_hours"
 
 export default function HoursByYearPage() {
-  const { timeEntries } = useDatabase()
+  const { contacts, timeEntries } = useDatabase()
+  const currentYear = getCurrentYear()
 
   const { self } = useTeam()
 
@@ -25,7 +27,9 @@ export default function HoursByYearPage() {
         </div>
       }
     >
-      <div className="h-full">Hours report todo for {year}</div>
+      <div className="h-full">
+        <HoursReport {...{ self, year, contacts, timeEntries }} />
+      </div>
     </PageLayout>
   )
 }

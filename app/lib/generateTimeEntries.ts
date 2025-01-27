@@ -15,6 +15,8 @@ export function generateTimeEntries({
   weekCount,
   seed = "1234",
 }: Inputs) {
+  const startTime = performance.now()
+
   const random = makeRandom(seed)
 
   const OUT = projects.find(d => d.code.toLowerCase() === "out")!
@@ -77,6 +79,10 @@ export function generateTimeEntries({
 
     dayIndex++
   }
+
+  const endTime = performance.now()
+  const elapsedMs = Math.round(endTime - startTime)
+  // console.log(`generated ${timeEntries.length} time entries in ${elapsedMs}ms`)
 
   return timeEntries
 }

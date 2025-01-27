@@ -1,5 +1,7 @@
 import { LocalDate } from "@js-joda/core"
+import { contacts } from "data/contacts"
 import { $, E, Either } from "lib/Effect"
+import { generateDones } from "lib/generateDones"
 import { Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"
 import { DoneEntryCollection } from "schema/DoneEntryCollection"
@@ -105,6 +107,23 @@ describe("Collection", () => {
       expect($(collection.all())).toHaveLength(15)
       expect($(collection.findBy("contactId", alice.id))).toHaveLength(8)
       expect($(collection.findBy("week", "2024-11-03"))).toHaveLength(9)
+    })
+
+    it("adds multiple items to the collection", () => {
+      const { collection } = setup()
+      expect($(collection.all())).toHaveLength(14)
+
+      // generate a bunch of dones
+      const dones = generateDones({
+        today: LocalDate.parse("2024-11-09"),
+        weeks: 1,
+        productivity: 3,
+        enthusiasm: 0.1,
+        contacts,
+      })
+      const result = $(collection.add(dones))
+      expect(result).toBe(dones)
+      expect($(collection.all())).toHaveLength(224)
     })
   })
 

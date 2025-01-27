@@ -30,7 +30,7 @@ export const TimeEntryGenerator = ({
       projects,
       clients,
     })
-    for (const timeEntry of timeEntries) add(timeEntry)
+    add(timeEntries)
     setSuccessMessage(`Generated ${timeEntries.length} entries`)
   }
 
@@ -64,5 +64,5 @@ type Props = {
   projects: Project[]
   clients: Client[]
   destroyAll(): void
-  add(done: TimeEntry): void
+  add(entries: TimeEntry[]): void
 }

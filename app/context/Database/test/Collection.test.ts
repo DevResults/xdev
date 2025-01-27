@@ -84,6 +84,12 @@ describe("Collection", () => {
       const items = $(collection.findBy("week", "2024-11-03"))
       expect(items).toHaveLength(8)
     })
+
+    it("finds an item by year", () => {
+      const { collection } = setup()
+      const items = $(collection.findBy("year", 2024))
+      expect(items).toHaveLength(14)
+    })
   })
 
   describe("add", () => {

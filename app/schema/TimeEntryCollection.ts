@@ -8,6 +8,7 @@ export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
   override readonly indexes = {
     date: { unique: false, accessor: (e: TimeEntry) => e.date.toString() },
     week: { unique: false, accessor: (e: TimeEntry) => getSunday(e.date).toString() },
+    year: { unique: false, accessor: (e: TimeEntry) => e.date.year().toString() },
     userName: { unique: false },
     project: { unique: false, accessor: (e: TimeEntry) => e.project.id as string },
     client: { unique: false, accessor: (e: TimeEntry) => e.client?.id as string },

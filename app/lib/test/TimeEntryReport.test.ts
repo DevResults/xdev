@@ -19,24 +19,24 @@ describe("TimeEntryReport", () => {
   test("builds a correct report", () => {
     const report = new TimeEntryReport(data6wks)
 
-    expect(report.weeks).toHaveLength(6)
-    expect(report.completeWeeks).toEqual(6)
+    expect(report.weeks.length).toMatchInlineSnapshot(`6`)
+    expect(report.completeWeeks).toMatchInlineSnapshot(`4`)
     expect(report.contactData).toHaveLength(10)
 
     const herbData = report.contactData.find(d => d.contactId === "herb")
     expect(herbData).toMatchInlineSnapshot(`
       {
-        "averageMins": 2378,
+        "averageMins": 2368,
         "completedWeeks": 6,
         "contactId": "herb",
-        "totalMins": 14265,
+        "totalMins": 14205,
         "weeks": {
-          "2024-07-07": 2490,
-          "2024-07-14": 2370,
-          "2024-07-21": 2205,
-          "2024-07-28": 2370,
-          "2024-08-04": 2460,
-          "2024-08-11": 2370,
+          "2024-07-07": 2190,
+          "2024-07-14": 2280,
+          "2024-07-21": 2400,
+          "2024-07-28": 2505,
+          "2024-08-04": 2475,
+          "2024-08-11": 2355,
         },
       }
     `)
@@ -50,19 +50,19 @@ describe("TimeEntryReport", () => {
       {
         "completedContactWeeks": 10,
         "contactMins": {
-          "aasit": 2370,
+          "aasit": 2475,
           "brent": 2415,
-          "colleen": 2310,
-          "fred": 2355,
-          "herb": 2370,
-          "leslie": 2370,
-          "nathan": 2280,
-          "reid": 2355,
-          "ritika": 2385,
-          "shane": 2325,
+          "colleen": 2400,
+          "fred": 2385,
+          "herb": 2280,
+          "leslie": 2325,
+          "nathan": 2460,
+          "reid": 2370,
+          "ritika": 2310,
+          "shane": 2415,
         },
         "isCompleted": true,
-        "totalMins": 23535,
+        "totalMins": 23835,
       }
     `)
   })

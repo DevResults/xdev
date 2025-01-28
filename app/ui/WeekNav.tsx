@@ -37,11 +37,7 @@ export const WeekNav = () => {
           title="Today (t)"
           relative="path"
           to={goToCurrent}
-          children={
-            <>
-              <IconCalendarDue className="size-4" />
-            </>
-          }
+          children={<IconCalendarDue className="size-4" />}
         />
         <NavLink
           className="px-3 py-1"

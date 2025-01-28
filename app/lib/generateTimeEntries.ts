@@ -2,7 +2,7 @@ import { makeRandom } from "@herbcaudill/random"
 import { type LocalDate } from "@js-joda/core"
 import { dummyDones } from "data/dummyDones"
 import type { Client } from "schema/Client"
-import type { Contact } from "schema/Contact"
+import type { Contact, ContactId } from "schema/Contact"
 import { reconstructInput, type Project } from "schema/Project"
 import { TimeEntry } from "schema/TimeEntry"
 import { getWorkDays } from "./getWorkDays"
@@ -15,74 +15,95 @@ export function generateTimeEntries({
   weekCount,
   seed = "1234",
 }: Inputs) {
-  const startTime = performance.now()
-
   const random = makeRandom(seed)
-
   const OUT = projects.find(d => d.code.toLowerCase() === "out")!
-
   const timeEntries: TimeEntry[] = []
-
   const workDays = getWorkDays(weekCount, startDate)
 
-  const contactIds = contacts.map(c => c.id)
+  // Assign a timekeeping style to each contact
+  const contactStyles = Object.fromEntries(
+    contacts.map(c => {
+      const procrastinates =
+        c.firstName === "Herb" || c.firstName === "Aasit" || random.probability(0.1)
 
-  let percentComplete = 0
-  let dayIndex = 0
-  for (const date of workDays) {
-    const currentPercentComplete = Math.floor((dayIndex / workDays.length) * 10) * 10
-    if (currentPercentComplete > percentComplete) percentComplete = currentPercentComplete
+      const weeksDelay = procrastinates ? random.integer(2, 4) : random.integer(0, 2)
+      const gapProbability = procrastinates ? random.decimal(0.1, 0.3) : 0
+      return [c.id, { weeksDelay, gapProbability }]
+    }),
+  )
 
-    // generate hrs of timeEntries for each contact
-    for (const contactId of contactIds) {
-      if (random.probability(0.15)) {
-        // take the day off :)
-        const duration = 60 * 8
-        timeEntries.push(
-          new TimeEntry({
-            contactId,
-            date,
-            project: OUT,
-            duration,
-            input: `Out ${duration}mins`,
-          }),
-        )
-      } else {
-        const todaysTotal = random.integer(28, 36) * 15 // between 7 and 9 hours
-        let totalDuration = 0
-        while (totalDuration < todaysTotal) {
-          const duration = Math.min(random.integer(1, 32) * 15, todaysTotal - totalDuration)
-          const project = random.pick(projects)
-          const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
-          const description = random.probability(0.05) ? random.pick(dummyDones) : ""
-          const input = reconstructInput({
-            durationInHours: duration / 60,
-            project: project.fullCode,
-            client: maybeClient.client?.code,
-            description,
-          })
-          timeEntries.push(
-            new TimeEntry({
-              contactId,
-              date,
-              project,
-              ...maybeClient,
-              duration,
-              input,
-              description,
-            }),
-          )
-          totalDuration += duration
-        }
-      }
-    }
+  // Group workdays into weeks
+  const weeks = workDays.reduce<LocalDate[][]>((acc, date, i) => {
+    const weekNum = Math.floor(i / 5)
+    acc[weekNum] ||= []
+    acc[weekNum].push(date)
+    return acc
+  }, [])
 
-    dayIndex++
+  const dayOff = (contactId: ContactId, date: LocalDate) => {
+    const duration = 60 * 8
+    return [
+      new TimeEntry({
+        contactId,
+        date,
+        project: OUT,
+        duration,
+        input: `Out ${duration}mins`,
+      }),
+    ]
   }
 
-  const endTime = performance.now()
-  const elapsedMs = Math.round(endTime - startTime)
-  // console.log(`generated ${timeEntries.length} time entries in ${elapsedMs}ms`)
+  const normalDay = (contactId: ContactId, date: LocalDate) => {
+    const todaysTotal = random.integer(28, 36) * 15
+    let totalDuration = 0
+
+    const newEntries: TimeEntry[] = []
+
+    while (totalDuration < todaysTotal) {
+      const duration = Math.min(random.integer(1, 32) * 15, todaysTotal - totalDuration)
+      const project = random.pick(projects)
+      const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
+      const description = random.probability(0.05) ? random.pick(dummyDones) : ""
+      const input = reconstructInput({
+        durationInHours: duration / 60,
+        project: project.fullCode,
+        client: maybeClient.client?.code,
+        description,
+      })
+      newEntries.push(
+        new TimeEntry({
+          contactId,
+          date,
+          project,
+          ...maybeClient,
+          duration,
+          input,
+          description,
+        }),
+      )
+      totalDuration += duration
+    }
+
+    return newEntries
+  }
+
+  // For each contact, generate entries based on their style
+  for (const contact of contacts) {
+    const { weeksDelay, gapProbability } = contactStyles[contact.id]
+
+    for (const week of weeks) {
+      const procrastinating = weeks.indexOf(week) > weeks.length - weeksDelay // procrastinators will be missing recent weeks
+      const recencyFalloff = 2 ** (weeks.indexOf(week) / weeks.length)
+      const skipWeek = random.probability(gapProbability * recencyFalloff)
+      if (skipWeek || procrastinating) continue
+
+      for (const date of week) {
+        const isDayOff = random.probability(0.15)
+        const newEntries = isDayOff ? dayOff(contact.id, date) : normalDay(contact.id, date)
+        timeEntries.push(...newEntries)
+      }
+    }
+  }
 
   return timeEntries
 }

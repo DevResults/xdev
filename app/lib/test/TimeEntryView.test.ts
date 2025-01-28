@@ -32,7 +32,7 @@ describe("TimeEntryView", () => {
     const sunday = getSunday(LocalDate.parse("2024-07-14"))
     const actual = view.byWeek(sunday)
 
-    expect(actual.entries.length).toMatchInlineSnapshot(`56`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`47`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
@@ -44,8 +44,8 @@ describe("TimeEntryView", () => {
             "_year": 2024,
           },
           "description": "",
-          "duration": 390,
-          "input": "6:30 #Feature:Metadata-visualization",
+          "duration": 420,
+          "input": "7:00 #Feature:Metadata-visualization",
           "project": {
             "code": "Feature",
             "color": "#f59e0b",
@@ -62,14 +62,14 @@ describe("TimeEntryView", () => {
             "_year": 2024,
           },
           "description": "",
-          "duration": 30,
-          "input": "0:30 #Feature:DevIndicators",
+          "duration": 75,
+          "input": "1:15 #Feature:Survey123",
           "project": {
             "code": "Feature",
             "color": "#f59e0b",
             "description": undefined,
             "requiresClient": false,
-            "subCode": "DevIndicators",
+            "subCode": "Survey123",
           },
         },
       ]
@@ -79,7 +79,7 @@ describe("TimeEntryView", () => {
   test("byContact", () => {
     const view = new TimeEntryView(data6wks)
     const actual = view.byContact("herb")
-    expect(actual.entries.length).toMatchInlineSnapshot(`67`)
+    expect(actual.entries.length).toMatchInlineSnapshot(`35`)
 
     expect(actual.entries.slice(0, 2).map(d => strip(d))).toMatchInlineSnapshot(`
       [
@@ -90,32 +90,33 @@ describe("TimeEntryView", () => {
             "_month": 7,
             "_year": 2024,
           },
-          "duration": 480,
-          "input": "Out 480mins",
+          "description": "",
+          "duration": 150,
+          "input": "2:30 #Support:Scaling-training-&-help",
           "project": {
-            "code": "Out",
-            "color": "#eab308",
-            "description": undefined,
+            "code": "Support",
+            "color": "#10b981",
+            "description": "Videos, help materials, etc.",
             "requiresClient": false,
-            "subCode": undefined,
+            "subCode": "Scaling-training-&-help",
           },
         },
         {
           "contactId": "herb",
           "date": {
-            "_day": 9,
+            "_day": 8,
             "_month": 7,
             "_year": 2024,
           },
           "description": "",
-          "duration": 360,
-          "input": "6:00 #Support:Ongoing",
+          "duration": 180,
+          "input": "3:00 #Overhead",
           "project": {
-            "code": "Support",
-            "color": "#10b981",
-            "description": "Includes engineering support to individual clients (but not bug fixing)",
+            "code": "Overhead",
+            "color": "#84cc16",
+            "description": "General meetings, company process stuff, finance stuff, HR, onboarding, learning…",
             "requiresClient": false,
-            "subCode": "Ongoing",
+            "subCode": undefined,
           },
         },
       ]
@@ -226,14 +227,14 @@ describe("TimeEntryView", () => {
     const herbWeek1 = week1.byContact("herb").entries
     const leslieWeek1 = week1.byContact("leslie").entries
 
-    expect(herbWeek1.length).toMatchInlineSnapshot(`9`)
-    expect(leslieWeek1.length).toMatchInlineSnapshot(`15`)
+    expect(herbWeek1.length).toMatchInlineSnapshot(`13`)
+    expect(leslieWeek1.length).toMatchInlineSnapshot(`11`)
 
     const week2 = view.byWeek(sundays[1])
     const herbWeek2 = week2.byContact("herb").entries
     const leslieWeek2 = week2.byContact("leslie").entries
 
-    expect(herbWeek2.length).toMatchInlineSnapshot(`11`)
-    expect(leslieWeek2.length).toMatchInlineSnapshot(`10`)
+    expect(herbWeek2.length).toMatchInlineSnapshot(`9`)
+    expect(leslieWeek2.length).toMatchInlineSnapshot(`11`)
   })
 })

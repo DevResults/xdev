@@ -13,6 +13,7 @@ export function generateTimeEntries({
   clients,
   startDate,
   weekCount,
+  procrastinators = [],
   seed = "1234",
 }: Inputs) {
   const random = makeRandom(seed)
@@ -23,9 +24,7 @@ export function generateTimeEntries({
   // Assign a timekeeping style to each contact
   const contactStyles = Object.fromEntries(
     contacts.map(c => {
-      const procrastinates =
-        c.firstName === "Herb" || c.firstName === "Aasit" || random.probability(0.1)
-
+      const procrastinates = procrastinators.includes(c.firstName) || random.probability(0.1)
       const weeksDelay = procrastinates ? random.integer(2, 4) : random.integer(0, 2)
       const gapProbability = procrastinates ? random.decimal(0.1, 0.3) : 0
       return [c.id, { weeksDelay, gapProbability }]
@@ -114,5 +113,6 @@ type Inputs = {
   clients: Client[]
   startDate: LocalDate
   weekCount: number
+  procrastinators?: string[]
   seed?: string
 }

@@ -7,7 +7,6 @@ import { isCompleteWeek } from "lib/isCompleteWeek"
 import { sum } from "lib/sum"
 import { TimeEntryReport } from "lib/TimeEntryReport"
 import { Fragment } from "react/jsx-runtime"
-import type { ExtendedContact } from "schema/Contact"
 import type { ContactCollection } from "schema/ContactCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 
@@ -103,7 +102,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
 type Props = {
   year: number
   timeEntries: TimeEntryCollection
-  contacts: ContactCollection<ExtendedContact>
+  contacts: ContactCollection
 }
 
 const getSundaysForYear = (year: number) => {

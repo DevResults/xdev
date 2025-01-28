@@ -10,6 +10,7 @@ export class TimeEntryCollection extends Collection<"timeEntries", TimeEntry> {
     week: { unique: false, accessor: (e: TimeEntry) => getSunday(e.date).toString() },
     year: { unique: false, accessor: (e: TimeEntry) => getSunday(e.date).year().toString() },
     userName: { unique: false },
+    contact: { unique: false, accessor: (e: TimeEntry) => e.contactId as string },
     project: { unique: false, accessor: (e: TimeEntry) => e.project.id as string },
     client: { unique: false, accessor: (e: TimeEntry) => e.client?.id as string },
   } as const

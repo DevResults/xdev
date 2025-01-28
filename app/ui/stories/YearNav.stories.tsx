@@ -32,10 +32,7 @@ const createStory = ({
   maxYear?: number
 }): Story => {
   return {
-    args: {
-      minYear,
-      maxYear,
-    },
+    args: { minYear, maxYear },
     parameters: {
       reactRouter: reactRouterParameters({
         location: {
@@ -64,8 +61,14 @@ export const AtMaxLimit: Story = createStory({
   maxYear: currentYear,
 })
 
-export const OutsideLimits: Story = createStory({
+// should redirect to current year
+export const BeforeLimits: Story = createStory({
+  year: currentYear - 7,
+  minYear: currentYear,
+})
+
+// should redirect to current year
+export const AfterLimits: Story = createStory({
   year: currentYear + 7,
-  minYear: currentYear - 2,
   maxYear: currentYear,
 })

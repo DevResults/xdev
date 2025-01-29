@@ -10,7 +10,7 @@ const Avatar = React.forwardRef<
   return (
     <AvatarPrimitive.Root
       ref={ref}
-      className={cx("relative flex shrink-0 overflow-hidden rounded-lg", sizeStyle, className)}
+      className={cx("relative flex shrink-0 overflow-hidden", sizeStyle, className)}
       {...props}
     />
   )
@@ -37,7 +37,7 @@ const AvatarFallback = React.forwardRef<
     ref={ref}
     delayMs={500}
     className={cx(
-      "flex h-full w-full items-center justify-center rounded-lg bg-neutral-400 font-black text-white",
+      "flex h-full w-full items-center justify-center bg-neutral-400 font-black text-white",
       className,
     )}
     {...props}
@@ -48,11 +48,11 @@ AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 export { Avatar, AvatarFallback, AvatarImage }
 
 const sizeStyles = {
-  "2xs": "size-5 text-xs",
-  xs: "size-6 text-xs",
-  sm: "size-7 text-sm",
-  md: "size-9 text-lg",
-  lg: "size-12 text-2xl",
+  "2xs": "size-5 text-xs rounded-md",
+  xs: "size-6 text-xs rounded-md",
+  sm: "size-7 text-sm rounded-lg",
+  md: "size-9 text-lg rounded-lg",
+  lg: "size-12 text-2xl rounded-lg",
 }
 
 export type AvatarSize = keyof typeof sizeStyles

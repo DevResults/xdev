@@ -51,10 +51,11 @@ export const January: Story = {
         projects,
         startDate: LocalDate.parse("2024-01-01"),
         weekCount: 2,
+        omit: ["Colleen"],
       }),
     ),
   },
-  decorators: [setDate(new Date(2024, 0, 7))],
+  decorators: [setDate(new Date(2024, 0, 7))], // jan 7
 }
 
 export const July: Story = {
@@ -67,10 +68,11 @@ export const July: Story = {
         startDate: LocalDate.parse("2024-01-01"),
         weekCount: 29,
         procrastinators: ["Herb", "Aasit"],
+        omit: ["Colleen"],
       }),
     ),
   },
-  decorators: [setDate(new Date(2024, 6, 15))],
+  decorators: [setDate(new Date(2024, 6, 13))], // july 13
 }
 
 export const December: Story = {
@@ -82,8 +84,9 @@ export const December: Story = {
         projects,
         startDate: LocalDate.parse("2024-01-01"),
         weekCount: 53,
+        omit: ["Colleen"],
       }),
     ),
   },
-  decorators: [setDate(new Date(2024, 11, 31))],
+  decorators: [setDate(new Date(2024, 11, 31))], // dec 31
 }

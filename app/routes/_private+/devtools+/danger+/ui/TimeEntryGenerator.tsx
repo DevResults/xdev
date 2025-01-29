@@ -29,6 +29,8 @@ export const TimeEntryGenerator = ({
       contacts,
       projects,
       clients,
+      procrastinators: ["Herb", "Aasit"],
+      omit: ["Colleen"],
     })
     add(timeEntries)
     setSuccessMessage(`Generated ${timeEntries.length} entries`)

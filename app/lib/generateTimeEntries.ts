@@ -14,6 +14,7 @@ export function generateTimeEntries({
   startDate,
   weekCount,
   procrastinators = [],
+  omit = [],
   seed = "1234",
 }: Inputs) {
   const random = makeRandom(seed)
@@ -88,6 +89,8 @@ export function generateTimeEntries({
 
   // For each contact, generate entries based on their style
   for (const contact of contacts) {
+    if (omit.includes(contact.firstName)) continue
+
     const { weeksDelay, gapProbability } = contactStyles[contact.id]
 
     for (const week of weeks) {
@@ -114,5 +117,6 @@ type Inputs = {
   startDate: LocalDate
   weekCount: number
   procrastinators?: string[]
+  omit?: string[]
   seed?: string
 }

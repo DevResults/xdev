@@ -1,7 +1,7 @@
 import { LocalDate } from "@js-joda/core"
 import type { Decorator, Meta, StoryObj } from "@storybook/react"
 import { clients } from "data/clients"
-import { contacts } from "data/contacts"
+import { fakeExtendedContacts as contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import MockDate from "mockdate"

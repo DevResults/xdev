@@ -21,6 +21,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
   const weeks = getSundaysForYear(year)
 
   const isPast = (week: LocalDate) => week.minusDays(1).isBefore(LocalDate.now())
+  const isFirstOfMonth = (week: LocalDate) => week.dayOfMonth() <= 7
 
   // How many weeks have there been this year?
   const weeksToDate = weeks.filter(isPast).length
@@ -61,139 +62,145 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
 
   const rankByShame = rankItems(completionScores)
 
-  const shame = (id: ContactId) =>
+  const shameIcon = (id: ContactId) =>
     weeksToDate - completionByContact.get(id)! < 3 ?
       null // no shame if only 1-2 weeks behind
     : rankByShame.get(0)?.includes(id) ?
-      <IconMoodWrrrFilled className="size-5" /> // last place
+      <IconMoodWrrrFilled className="text-danger" /> // last place
     : rankByShame.get(1)?.includes(id) ?
-      <IconMoodConfuzed className="size-5" /> // next-to-last place
+      <IconMoodConfuzed className="text-danger" /> // next-to-last place
     : null
+
+  const completeIcon = <IconDiscountCheckFilled className="text-success" />
+  const weekCompleteIcon = <IconCircleCheckFilled className="text-success" />
+  const weekPartialIcon = <IconCircleCheck className="text-neutral-300" />
+  const weekEmptyIcon = <IconCircle className="text-neutral-300" />
 
   const completeWeeks = [...completionByWeek.values()].filter(Boolean).length
 
   return (
-    <div className="p-4">
-      <div
-        className={cx(
-          "grid text-sm ",
-          "*:flex *:min-h-8 *:items-center *:border-b *:p-1", // common styles for all cells
-        )}
-        style={{
-          gridTemplateColumns: `4em 4em minmax(4em, 8em) repeat(${weeks.length}, 1.7em)`,
-        }}
-      >
-        {/* Header row with dates */}
-        <div className="col-span-3 border-b-2 border-black"></div>
-        {weeks.map(week => {
-          return (
-            <div key={week.toString()} className={cx("border-b-2 border-b-black")}>
-              {week.dayOfMonth() <= 7 && (
-                <span className="font-semibold">{formatDate(week, "MMM")}</span>
-              )}
-            </div>
-          )
-        })}
-
-        {/* Data rows */}
-        {reportingContacts.map(contact => {
-          const { id, firstName } = contact
-          const completion = completionByContact.get(id)!
-          return (
-            <Fragment key={id}>
-              {/* Overall completion by contact */}
-              <div className={cx(shame(id) ? "font-semibold text-danger" : "text-neutral")}>
-                <div className={cx("w-full pr-1 text-right text-xs ")}>
-                  {asPercentage(completion, weeksToDate)}
-                </div>
-              </div>
-
-              {/* Badge or shame icon  */}
-              <div
-                className={cx(
-                  shame(id) ? "font-semibold text-danger"
-                  : completion >= weeksToDate ? "font-semibold text-success"
-                  : "text-neutral",
-                )}
-              >
-                <div className="w-full *:m-auto">
-                  {completion >= weeksToDate ?
-                    <IconStarFilled className="size-4" />
-                  : shame(id)}
-                </div>
-              </div>
-
-              {/* Avatar & name */}
-              <div className="gap-2">
-                <Avatar contact={contact} size="2xs" />
-                {firstName}
-              </div>
-
-              {/* Completion by week */}
-              {weeks.map(week => {
-                const minutes = getMinutes(id, week)
-                const hours = Math.round(minutes / 60)
-
-                const isComplete = isCompleteWeek(minutes)
-                const isPartial = minutes > 0
-                const isFuture = !isPast(week)
-
-                const dateRange = formatDateRange(week, week.plusDays(6), {
-                  monthFormat: "short",
-                  includeYear: false,
-                })
-
-                const title = `${dateRange}: ${hours} hrs`
-                return (
-                  <div
-                    key={week.toString()}
-                    title={title}
-                    className={cx(
-                      `text-center text-neutral-200`,
-                      week.dayOfMonth() <= 7 && "border-l border-l-neutral-100",
-                      isFuture && "bg-neutral-50",
-                    )}
-                  >
-                    {isComplete ?
-                      <IconCircleCheck className="m-auto text-success" />
-                    : isPartial ?
-                      <IconCircleCheck className="m-auto text-neutral-300" />
-                    : !isFuture && <IconCircle className="m-auto text-neutral-300" />}
-                  </div>
-                )
-              })}
-            </Fragment>
-          )
-        })}
-
-        {/* Overall completion by week */}
-        <div className="border-t border-t-black ">
-          <div className="w-full text-right font-semibold">
-            {asPercentage(completeWeeks, weeksToDate)}
+    <div
+      className={cx(
+        "grid text-sm",
+        "*:flex *:min-h-8 *:items-center *:border-b *:py-1", // common styles for all cells
+      )}
+      style={{
+        gridTemplateColumns: `minmax(auto,4em) minmax(auto,4em) minmax(6em,10em) repeat(${weeks.length}, minmax(.8em,1.3em))`,
+      }}
+    >
+      {/* Header row with dates */}
+      <div className="col-span-3 border-b-2 border-black"></div>
+      {weeks.map(week => {
+        return (
+          <div key={week.toString()} className={cx("border-b-2 border-b-black")}>
+            {isFirstOfMonth(week) && <span className="font-serif">{formatDate(week, "MMM")}</span>}
           </div>
+        )
+      })}
+
+      {/* Data rows */}
+      {reportingContacts.map(contact => {
+        const { id, firstName } = contact
+        const completeWeeks = completionByContact.get(id)!
+        const allWeeksComplete = completeWeeks >= weeksToDate
+        return (
+          <Fragment key={id}>
+            {/* Overall completion by contact */}
+            <div className={cx(shameIcon(id) ? "font-semibold text-danger" : "text-neutral")}>
+              <div
+                className={cx("w-full text-right text-xs")}
+                title={`${completeWeeks}/${weeksToDate} complete weeks this year`}
+              >
+                {asPercentage(completeWeeks, weeksToDate)}
+              </div>
+            </div>
+
+            {/* Badge or shame icon  */}
+            <div>
+              <div className="w-full *:m-auto ">
+                {allWeeksComplete ? completeIcon : shameIcon(id)}
+              </div>
+            </div>
+
+            {/* Avatar & name */}
+            <div className="gap-2">
+              <Avatar contact={contact} size="2xs" />
+              {firstName}
+            </div>
+
+            {/* Completion by week */}
+            {weeks.map(week => {
+              const minutes = getMinutes(id, week)
+              const hours = Math.round(minutes / 60)
+
+              const isComplete = isCompleteWeek(minutes)
+              const isPartial = minutes > 0
+              const isFuture = !isPast(week)
+
+              const dateRange = formatDateRange(week, week.plusDays(6), {
+                monthFormat: "short",
+                includeYear: false,
+              })
+
+              const title = `${dateRange}: ${hours} hrs`
+              return (
+                <div
+                  key={week.toString()}
+                  title={title}
+                  className={cx(
+                    `text-neutral-200`,
+                    isFirstOfMonth(week) && "border-l border-l-neutral-100",
+                    isFuture && "bg-neutral-50",
+                  )}
+                  style={{ containerName: "cell", containerType: "size" }}
+                >
+                  <div className="bg-yellow ] w-full *:m-auto *:size-[90%]">
+                    {isComplete ?
+                      weekCompleteIcon
+                    : isPartial ?
+                      weekPartialIcon
+                    : !isFuture && weekEmptyIcon}
+                  </div>
+                </div>
+              )
+            })}
+          </Fragment>
+        )
+      })}
+
+      {/* Overall completion by week */}
+      <div className="border-t border-t-black ">
+        <div
+          className="w-full text-right font-semibold"
+          title={`${completeWeeks}/${weeksToDate} complete weeks this year`}
+        >
+          {asPercentage(completeWeeks, weeksToDate)}
         </div>
-        <div className="border-t border-t-black"></div>
-        <div className="border-t border-t-black font-semibold">Overall</div>
-        {weeks.map(week => {
-          const isComplete = completionByWeek.get(String(week))
-          const isFuture = week.isAfter(LocalDate.now())
-          return (
-            <div
-              key={week.toString()}
-              className={cx(
-                `border-t border-t-black text-center text-neutral-200`,
-                isFuture && "bg-neutral-50",
-              )}
-            >
+      </div>
+      <div className="border-t border-t-black"></div>
+      <div className="border-t border-t-black font-semibold">Overall</div>
+      {weeks.map(week => {
+        const isComplete = completionByWeek.get(String(week))
+        const isFuture = week.isAfter(LocalDate.now())
+        return (
+          <div
+            key={week.toString()}
+            className={cx(
+              `border-t border-t-black text-neutral-200`,
+              isFirstOfMonth(week) && "border-l border-l-neutral-100",
+              isFuture && "bg-neutral-50",
+            )}
+          >
+            <div className="w-full text-2xs *:m-auto *:size-[90%]">
               {isFuture ?
                 null
               : isComplete ?
-                <IconCircleCheckFilled className="m-auto text-success" />
-              : <IconCircle className="m-auto text-neutral-300" />}
+                weekCompleteIcon
+              : weekEmptyIcon}
             </div>
-          )
-        })}
-      </div>
+          </div>
+        )
+      })}
     </div>
   )
 }

@@ -16,7 +16,7 @@ export const TimeEntryGenerator = ({
   projects,
   clients,
 }: Props) => {
-  const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
+  const weekOptions = ["1", "2", "5", "10", "20", "50", "100"]
   const [weeks, setWeeks] = useState(Number(weekOptions[2]))
 
   const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)

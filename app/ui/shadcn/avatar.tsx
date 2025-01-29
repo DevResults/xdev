@@ -48,6 +48,7 @@ AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 export { Avatar, AvatarFallback, AvatarImage }
 
 const sizeStyles = {
+  "2xs": "size-5 text-xs",
   xs: "size-6 text-xs",
   sm: "size-7 text-sm",
   md: "size-9 text-lg",

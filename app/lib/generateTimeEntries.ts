@@ -53,7 +53,7 @@ export function generateTimeEntries({
   }
 
   const normalDay = (contactId: ContactId, date: LocalDate) => {
-    const todaysTotal = random.integer(28, 36) * 15
+    const todaysTotal = random.integer(5.5, 8.5) * 60 // 5.5 - 8.5 hrs
     let totalDuration = 0
 
     const newEntries: TimeEntry[] = []

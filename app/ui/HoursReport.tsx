@@ -1,4 +1,4 @@
-import { DayOfWeek, LocalDate, TemporalAdjusters } from "@js-joda/core"
+import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { $ } from "lib/Effect"
 import { formatDate } from "lib/formatDate"
@@ -11,115 +11,149 @@ import { Fragment } from "react/jsx-runtime"
 import type { ContactId, ExtendedContact } from "schema/Contact"
 import type { ContactCollection } from "schema/ContactCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { asPercentage } from "lib/asPercentage"
+import { getSundaysForYear } from "lib/getSundaysForYear"
+import { plural } from "lib/plural"
 import { Avatar } from "./Avatar"
+import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
   const entries = $(timeEntries.findBy("year", year))
+  if (entries.length === 0) {
+    return (
+      <CenteredLayout>
+        <p className="flex flex-col items-center">
+          <span className="text-6xl text-gray-400">
+            <IconCactus />
+          </span>
+
+          <span className="text-sm">No hours logged yet this year!</span>
+        </p>
+      </CenteredLayout>
+    )
+  }
+
   const allContacts = $(contacts.all())
+
+  /** Which contacts have any hours data at all? */
   const reportingContacts = allContacts.filter(c => entries.some(e => e.contactId === c.id))
 
+  /** All weeks in the given year */
   const weeks = getSundaysForYear(year)
 
   const isPast = (week: LocalDate) => week.minusDays(1).isBefore(LocalDate.now())
-  const isFirstOfMonth = (week: LocalDate) => week.dayOfMonth() <= 7
+  const isStartOfMonth = (week: LocalDate) => week.dayOfMonth() <= 7
 
-  // How many weeks have there been this year?
+  /** How many weeks have there been this year? */
   const weeksToDate = weeks.filter(isPast).length
 
+  /** How many minutes have been logged by each contact for each week? */
   const minutesByWeekByContact = new Map(
-    reportingContacts.map(contact => [
-      contact.id, // key
-      new Map(
-        weeks.map(week => [
-          String(week), // key
-          sum(
+    reportingContacts.map(({ id }) => {
+      const minutesByWeek = new Map(
+        weeks.map(week => {
+          const totalMinutes = sum(
             entries
               .filter(({ date }) => getSunday(date).equals(week)) // for this week
-              .filter(({ contactId }) => contactId === contact.id) // for this contact
-              .map(entry => entry.duration), // sum of duration
-          ),
-        ]),
-      ),
-    ]),
+              .filter(({ contactId }) => contactId === id) // for this contact
+              .map(entry => entry.duration),
+          )
+          return [String(week), totalMinutes]
+        }),
+      )
+      return [id, minutesByWeek]
+    }),
   )
 
+  /** Convenience lookup for minutesByWeekByContact */
   const getMinutes = (contactId: ContactId, week: LocalDate) =>
     minutesByWeekByContact.get(contactId)?.get(String(week)) ?? 0
 
-  const completionByWeek = new Map(
-    weeks.map(week => [
-      String(week),
-      reportingContacts.every(({ id }) => isCompleteWeek(getMinutes(id, week))),
-    ]),
-  )
+  /** How many weeks has each contact completed? (as an array of objects) */
+  const completionScores = reportingContacts.map(({ id }) => {
+    const score = weeks.filter(week => isCompleteWeek(getMinutes(id, week)) && isPast(week)).length
+    return { id, score }
+  })
 
-  const completionScores = reportingContacts.map(({ id }) => ({
-    id,
-    score: weeks.filter(week => isCompleteWeek(getMinutes(id, week)) && isPast(week)).length,
-  }))
-
+  /** How many weeks has each contact completed? (as a map) */
   const completionByContact = new Map(completionScores.map(({ id, score }) => [id, score]))
 
-  const rankByShame = rankItems(completionScores)
+  /** Rank of contacts according to completion rates (0 = least complete) */
+  const rankByCompletion = rankItems(completionScores)
 
-  const shameIcon = (id: ContactId) =>
-    weeksToDate - completionByContact.get(id)! < 3 ?
-      null // no shame if only 1-2 weeks behind
-    : rankByShame.get(0)?.includes(id) ?
-      <IconMoodWrrrFilled className="text-danger" /> // last place
-    : rankByShame.get(1)?.includes(id) ?
-      <IconMoodConfuzed className="text-danger" /> // next-to-last place
-    : null
+  /** As a team, which weeks do we have complete data for? */
+  const teamCompletionByWeek = new Map(
+    weeks.map(week => {
+      const isComplete = reportingContacts.every(({ id }) => isCompleteWeek(getMinutes(id, week)))
+      return [String(week), isComplete]
+    }),
+  )
 
-  const completeIcon = <IconDiscountCheckFilled className="text-success" />
-  const weekCompleteIcon = <IconCircleCheckFilled className="text-success" />
-  const weekPartialIcon = <IconCircleCheck className="text-neutral-300" />
-  const weekEmptyIcon = <IconCircle className="text-neutral-300" />
-
-  const completeWeeks = [...completionByWeek.values()].filter(Boolean).length
+  /** As a team, how many weeks do we have complete data for?  */
+  const teamCompleteWeeks = [...teamCompletionByWeek.values()].filter(Boolean).length
 
   return (
     <div
       className={cx(
         "grid text-sm",
-        "*:flex *:min-h-8 *:items-center *:border-b *:py-1", // common styles for all cells
+        "*:flex *:min-h-8 *:items-center *:border-b *:py-1", // shared styles for all grid cells
       )}
       style={{
-        gridTemplateColumns: `minmax(auto,4em) minmax(auto,4em) minmax(6em,10em) repeat(${weeks.length}, minmax(.8em,1.3em))`,
+        gridTemplateColumns: [
+          "minmax(auto,4em)", // completion %
+          "minmax(auto,4em)", // badge
+          "minmax(6em,10em)", // avatar & name
+          `repeat(${weeks.length}, minmax(.8em,1.3em))`, // weeks
+        ].join(" "),
       }}
     >
-      {/* Header row with dates */}
-      <div className="col-span-3 border-b-2 border-black"></div>
-      {weeks.map(week => {
-        return (
-          <div key={week.toString()} className={cx("border-b-2 border-b-black")}>
-            {isFirstOfMonth(week) && <span className="font-serif">{formatDate(week, "MMM")}</span>}
-          </div>
-        )
-      })}
+      {/* HEADING ROW  */}
 
-      {/* Data rows */}
+      <div className={cx("col-span-3", headingRowBorder)}>{/* empty cell */}</div>
+
+      {/* Week headings */}
+      {weeks.map((week, i) => (
+        <div key={i} className={headingRowBorder}>
+          {/* Show month name on first week of month */}
+          {isStartOfMonth(week) && <span className="font-serif">{formatDate(week, "MMM")}</span>}
+        </div>
+      ))}
+
+      {/* DATA ROWS  */}
+
       {reportingContacts.map(contact => {
         const { id, firstName } = contact
+
         const completeWeeks = completionByContact.get(id)!
-        const allWeeksComplete = completeWeeks >= weeksToDate
+        const weeksBehind = weeksToDate - completeWeeks
+        const isMostShamed = Boolean(rankByCompletion.get(0)?.includes(id))
+        const isAlsoShamed = Boolean(rankByCompletion.get(1)?.includes(id))
+        const isShamed = weeksBehind > 2 && (isMostShamed || isAlsoShamed)
+
+        const badge =
+          isShamed ?
+            isMostShamed ?
+              mostShamedBadge //
+            : alsoShamedBadge
+          : weeksBehind <= 0 ?
+            completeBadge //
+          : null
+
         return (
           <Fragment key={id}>
-            {/* Overall completion by contact */}
-            <div className={cx(shameIcon(id) ? "font-semibold text-danger" : "text-neutral")}>
-              <div
-                className={cx("w-full text-right text-xs")}
-                title={`${completeWeeks}/${weeksToDate} complete weeks this year`}
-              >
+            {/* Completion rate for contact */}
+            <div
+              className={isShamed ? "font-semibold text-danger" : "text-neutral"}
+              title={`${completeWeeks}/${weeksToDate} complete weeks this year`}
+            >
+              <div className="w-full text-right text-xs">
                 {asPercentage(completeWeeks, weeksToDate)}
               </div>
             </div>
 
-            {/* Badge or shame icon  */}
+            {/* Badge */}
             <div>
-              <div className="w-full *:m-auto ">
-                {allWeeksComplete ? completeIcon : shameIcon(id)}
-              </div>
+              <div className="w-full *:m-auto">{badge}</div>
             </div>
 
             {/* Avatar & name */}
@@ -133,34 +167,27 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
               const minutes = getMinutes(id, week)
               const hours = Math.round(minutes / 60)
 
-              const isComplete = isCompleteWeek(minutes)
-              const isPartial = minutes > 0
-              const isFuture = !isPast(week)
+              const icon =
+                isCompleteWeek(minutes) ? weekCompleteIcon
+                : minutes > 0 ? weekPartialIcon
+                : isPast(week) ? weekEmptyIcon
+                : null
 
               const dateRange = formatDateRange(week, week.plusDays(6), {
                 monthFormat: "short",
                 includeYear: false,
               })
 
-              const title = `${dateRange}: ${hours} hrs`
               return (
                 <div
                   key={week.toString()}
-                  title={title}
+                  title={`${dateRange}: ${hours} hrs`}
                   className={cx(
-                    `text-neutral-200`,
-                    isFirstOfMonth(week) && "border-l border-l-neutral-100",
-                    isFuture && "bg-neutral-50",
+                    isStartOfMonth(week) && monthBorder, //
+                    !isPast(week) && futureBackground,
                   )}
-                  style={{ containerName: "cell", containerType: "size" }}
                 >
-                  <div className="bg-yellow ] w-full *:m-auto *:size-[90%]">
-                    {isComplete ?
-                      weekCompleteIcon
-                    : isPartial ?
-                      weekPartialIcon
-                    : !isFuture && weekEmptyIcon}
-                  </div>
+                  <div className="w-full *:m-auto">{icon}</div>
                 </div>
               )
             })}
@@ -168,36 +195,39 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
         )
       })}
 
-      {/* Overall completion by week */}
-      <div className="border-t border-t-black ">
+      {/* TOTAL ROW  */}
+
+      {/* Team completion rate */}
+      <div className={totalRowBorder}>
         <div
           className="w-full text-right font-semibold"
-          title={`${completeWeeks}/${weeksToDate} complete weeks this year`}
+          title={`${teamCompleteWeeks}/${weeksToDate} complete ${plural(teamCompleteWeeks, "week")} this year`}
         >
-          {asPercentage(completeWeeks, weeksToDate)}
+          {asPercentage(teamCompleteWeeks, weeksToDate)}
         </div>
       </div>
-      <div className="border-t border-t-black"></div>
-      <div className="border-t border-t-black font-semibold">Overall</div>
+
+      <div className={totalRowBorder}>{/* empty cell */}</div>
+
+      <div className={cx("font-semibold", totalRowBorder)}>Overall</div>
+
       {weeks.map(week => {
-        const isComplete = completionByWeek.get(String(week))
+        const isComplete = teamCompletionByWeek.get(String(week))
         const isFuture = week.isAfter(LocalDate.now())
+        const icon =
+          isFuture ? null
+          : isComplete ? weekCompleteIcon
+          : weekEmptyIcon
         return (
           <div
             key={week.toString()}
             className={cx(
-              `border-t border-t-black text-neutral-200`,
-              isFirstOfMonth(week) && "border-l border-l-neutral-100",
-              isFuture && "bg-neutral-50",
+              totalRowBorder,
+              isStartOfMonth(week) && monthBorder,
+              isFuture && futureBackground,
             )}
           >
-            <div className="w-full text-2xs *:m-auto *:size-[90%]">
-              {isFuture ?
-                null
-              : isComplete ?
-                weekCompleteIcon
-              : weekEmptyIcon}
-            </div>
+            <div className="w-full *:m-auto">{icon}</div>
           </div>
         )
       })}
@@ -205,21 +235,27 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
   )
 }
 
+// ICONS
+
+const mostShamedBadge = <IconMoodWrrrFilled className="text-danger" />
+const alsoShamedBadge = <IconMoodConfuzed className="text-danger" />
+const completeBadge = <IconDiscountCheckFilled className="text-success" />
+
+const weekCompleteIcon = <IconCircleCheck className="text-success" />
+const weekPartialIcon = <IconCircleCheck className="text-neutral-300" />
+const weekEmptyIcon = <IconCircle className="text-neutral-300" />
+
+// COMMON STYLES
+
+const monthBorder = cx("border-l border-l-neutral-100")
+const headingRowBorder = cx("border-b-black")
+const totalRowBorder = cx("border-t border-t-black")
+const futureBackground = cx("bg-neutral-50")
+
+// TYPES
+
 type Props = {
   year: number
   timeEntries: TimeEntryCollection
   contacts: ContactCollection<ExtendedContact>
 }
-
-const getSundaysForYear = (year: number) => {
-  const firstSunday = LocalDate.of(year, 1, 1).with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
-
-  const sundays = []
-  for (let d = firstSunday; d.year() === year; d = d.plusWeeks(1)) {
-    sundays.push(d)
-  }
-
-  return sundays
-}
-
-const asPercentage = (num: number, total: number) => `${Math.round((num / total) * 100)}%`

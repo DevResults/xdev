@@ -20,7 +20,6 @@ export function generateTimeEntries({
   const random = makeRandom(seed)
   const OUT = projects.find(d => d.code.toLowerCase() === "out")!
   const timeEntries: TimeEntry[] = []
-  const workDays = getWorkDays(weekCount, startDate)
 
   // Assign a timekeeping style to each contact
   const contactStyles = Object.fromEntries(
@@ -33,6 +32,7 @@ export function generateTimeEntries({
   )
 
   // Group workdays into weeks
+  const workDays = getWorkDays(weekCount, startDate)
   const weeks = workDays.reduce<LocalDate[][]>((acc, date, i) => {
     const weekNum = Math.floor(i / 5)
     acc[weekNum] ||= []

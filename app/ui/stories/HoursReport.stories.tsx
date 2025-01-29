@@ -8,6 +8,9 @@ import MockDate from "mockdate"
 import { ContactCollection } from "schema/ContactCollection"
 import { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { HoursReport } from "../HoursReport"
+import { TimeEntry } from "schema/TimeEntry"
+import { ProjectCollection } from "schema/ProjectCollection"
+import { $ } from "lib/Effect"
 
 const resetDate: Decorator = Story => {
   MockDate.reset()
@@ -15,9 +18,9 @@ const resetDate: Decorator = Story => {
 }
 
 const setDate =
-  (date: Date): Decorator =>
+  (date: string): Decorator =>
   Story => {
-    MockDate.set(date)
+    MockDate.set(new Date(date))
     return <Story />
   }
 
@@ -32,7 +35,7 @@ const meta = {
   decorators: [
     resetDate,
     Story => (
-      <div className="h-screen">
+      <div className="h-screen p-4">
         <Story />
       </div>
     ),
@@ -42,51 +45,62 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const January: Story = {
-  args: {
-    timeEntries: new TimeEntryCollection(
-      generateTimeEntries({
-        clients,
-        contacts,
-        projects,
-        startDate: LocalDate.parse("2024-01-01"),
-        weekCount: 2,
-        omit: ["Colleen"],
-      }),
-    ),
-  },
-  decorators: [setDate(new Date(2024, 0, 7))], // jan 7
+const projectCollection = new ProjectCollection(projects)
+
+const makeStory = ({
+  today,
+  weekCount,
+  procrastinators = [],
+  entries = weekCount ?
+    generateTimeEntries({
+      clients,
+      contacts,
+      projects,
+      startDate: LocalDate.parse("2024-01-01"),
+      weekCount,
+      procrastinators,
+      omit: ["Colleen"],
+    })
+  : [],
+}: {
+  today: string
+  entries?: TimeEntry[]
+  weekCount?: number
+  procrastinators?: string[]
+}): Story => {
+  return {
+    args: {
+      timeEntries: new TimeEntryCollection(entries),
+    },
+    decorators: [setDate(today)],
+  }
 }
 
-export const July: Story = {
-  args: {
-    timeEntries: new TimeEntryCollection(
-      generateTimeEntries({
-        clients,
-        contacts,
-        projects,
-        startDate: LocalDate.parse("2024-01-01"),
-        weekCount: 29,
-        procrastinators: ["Herb", "Aasit"],
-        omit: ["Colleen"],
-      }),
-    ),
-  },
-  decorators: [setDate(new Date(2024, 6, 13))], // july 13
-}
+export const Empty = makeStory({ today: LocalDate.now().toString(), entries: [] })
 
-export const December: Story = {
-  args: {
-    timeEntries: new TimeEntryCollection(
-      generateTimeEntries({
-        clients,
-        contacts,
-        projects,
-        startDate: LocalDate.parse("2024-01-01"),
-        weekCount: 53,
-        omit: ["Colleen"],
-      }),
-    ),
-  },
-  decorators: [setDate(new Date(2024, 11, 31))], // dec 31
-}
+export const OneEntry = makeStory({
+  today: "2024-01-07",
+  entries: [
+    new TimeEntry({
+      contactId: contacts[0].id,
+      date: LocalDate.parse("2024-01-07"),
+      duration: 60,
+      project: $(projectCollection.findBy("code", "Out"))[0],
+      input: "1h #out",
+    }),
+  ],
+})
+
+export const January = makeStory({ today: "2024-01-07", weekCount: 2 })
+
+export const July = makeStory({
+  today: "2024-07-13",
+  weekCount: 29,
+  procrastinators: ["Herb", "Aasit"],
+})
+
+export const December = makeStory({
+  today: "2024-12-31",
+  weekCount: 53,
+  procrastinators: ["Herb", "Aasit"],
+})

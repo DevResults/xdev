@@ -91,7 +91,7 @@ test(`shows other team members' dones`, async ({ context }) => {
   await expect(herb.page.locator("main")).toContainText(doneText)
 })
 
-test.fixme(`syncs edits to other members`, async ({ context }) => {
+test(`syncs edits to other members`, async ({ context }) => {
   const { herb } = await setup(context)
 
   await herb.createDone(doneText)

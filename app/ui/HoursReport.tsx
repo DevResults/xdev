@@ -5,7 +5,7 @@ import { formatDate } from "lib/formatDate"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
 import { isCompleteWeek } from "lib/isCompleteWeek"
-import { rankItems } from "lib/rankItems"
+import { rankByScore } from "lib/rankByScore"
 import { sum } from "lib/sum"
 import { Fragment } from "react/jsx-runtime"
 import type { ContactId, ExtendedContact } from "schema/Contact"
@@ -79,7 +79,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
   const completionByContact = new Map(completionScores.map(({ id, score }) => [id, score]))
 
   /** Rank of contacts according to completion rates (0 = least complete) */
-  const rankByCompletion = rankItems(completionScores)
+  const rankByCompletion = rankByScore(completionScores)
 
   /** As a team, which weeks do we have complete data for? */
   const teamCompletionByWeek = new Map(

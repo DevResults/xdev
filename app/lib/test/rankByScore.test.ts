@@ -1,14 +1,14 @@
 import { describe, test, expect } from "vitest"
-import { rankItems } from "../rankItems"
+import { rankByScore } from "../rankByScore"
 
-describe("rankItems", () => {
+describe("rankByScore", () => {
   test("no ties", () => {
     const items = [
       { id: "a", score: 20 },
       { id: "b", score: 30 },
       { id: "c", score: 10 },
     ]
-    const result = rankItems(items)
+    const result = rankByScore(items)
     expect(result).toEqual(
       new Map([
         [0, ["c"]],
@@ -25,7 +25,7 @@ describe("rankItems", () => {
       { id: "c", score: 10 },
       { id: "d", score: 30 },
     ]
-    const result = rankItems(items)
+    const result = rankByScore(items)
     expect(result).toEqual(
       new Map([
         [0, ["a", "c"]],
@@ -43,7 +43,7 @@ describe("rankItems", () => {
       { id: "d", score: 20 },
       { id: "e", score: 30 },
     ]
-    const result = rankItems(items)
+    const result = rankByScore(items)
     expect(result).toEqual(
       new Map([
         [0, ["a", "c"]],

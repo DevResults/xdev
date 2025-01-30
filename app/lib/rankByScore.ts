@@ -3,7 +3,7 @@ import type { NonEmptyArray } from "effect/Array"
 import { Array as A, pipe } from "lib/Effect"
 
 /** Given a list of scores associated with IDs, returns a map of rank to ids, where 0 is the lowest rank. */
-export const rankItems = (items: Item[]) => {
+export const rankByScore = (items: Item[]) => {
   const itemsByRank = pipe(
     items as NonEmptyArray<Item>,
     A.sortWith(item => item.score, Order.number),

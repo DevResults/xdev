@@ -220,7 +220,7 @@ export class App {
   // HOURS
 
   hoursArea() {
-    return this.page.locator("h3:has-text('Hours') ~ div ul")
+    return this.page.locator("div:has(h3:has-text('Hours')) ~ div ul")
   }
 
   hoursForDay(index: number) {
@@ -229,7 +229,7 @@ export class App {
 
   firstTimeEntryInput() {
     // locates the first textarea after the "Hours" heading
-    return this.hoursForDay(0).locator("textarea").first()
+    return this.hoursForDay(0).getByRole("combobox").first()
   }
 
   firstTimeEntry() {

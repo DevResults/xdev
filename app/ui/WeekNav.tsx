@@ -1,8 +1,9 @@
-import { NavLink, useLocation, useParams } from "@remix-run/react"
+import { useLocation, useParams } from "@remix-run/react"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
+import { Link } from "react-router-dom"
 
 export const WeekNav = () => {
   const { start, end } = useSelectedWeek()
@@ -10,13 +11,13 @@ export const WeekNav = () => {
   const { pathname } = useLocation()
   const { date = "" } = useParams()
 
-  const goToCurrent = pathname.replace(date, getSunday().toString())
-  const toToPrev = pathname.replace(date, start.minusWeeks(1).toString())
-  const goToNext = pathname.replace(date, start.plusWeeks(1).toString())
+  const current = pathname.replace(date, getSunday().toString())
+  const prev = pathname.replace(date, start.minusWeeks(1).toString())
+  const next = pathname.replace(date, start.plusWeeks(1).toString())
 
-  useNavigationHotkey("t", goToCurrent)
-  useNavigationHotkey("p,j,pageup", toToPrev)
-  useNavigationHotkey("n,k,pagedown", goToNext)
+  useNavigationHotkey("t", current)
+  useNavigationHotkey("p,j,pageup", prev)
+  useNavigationHotkey("n,k,pagedown", next)
 
   return (
     <div className="flex flex-row items-center gap-2 ">
@@ -25,25 +26,25 @@ export const WeekNav = () => {
       </span>
 
       <div className="flex flex-row items-center gap-2 rounded-lg border ">
-        <NavLink
+        <Link
           className="border-r px-3 py-1"
           title="Previous week (p)"
           relative="path"
-          to={toToPrev}
+          to={prev}
           children={<IconCaretLeftFilled className="size-4" />}
         />
-        <NavLink
+        <Link
           className="border-r px-3 py-1"
           title="Today (t)"
           relative="path"
-          to={goToCurrent}
+          to={current}
           children={<IconCalendarDue className="size-4" />}
         />
-        <NavLink
+        <Link
           className="px-3 py-1"
           title="Next week (n)" //
           relative="path"
-          to={goToNext}
+          to={next}
           children={<IconCaretRightFilled className="size-4" />}
         />
       </div>

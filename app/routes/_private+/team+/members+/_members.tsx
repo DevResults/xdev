@@ -2,7 +2,7 @@ import { useTeam } from "hooks/useTeam"
 import { Outlet } from "react-router-dom"
 import { Members } from "ui/Members"
 
-export default function TeamMembers() {
+export default function MembersPage() {
   const { contacts, self } = useTeam()
   return (
     <>
@@ -15,6 +15,7 @@ export default function TeamMembers() {
         onInvite={() => {}}
         onRevokeInvitation={() => {}}
       />
+      {/* Outlet for dialogs */}
       <Outlet />
     </>
   )

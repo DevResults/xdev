@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 import type { ContactId } from "schema/Contact"
 import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
 
-export default function RemoveMember() {
+export default function RemovePage() {
   const { userId } = useLocation().state as { userId: ContactId }
   const { contacts } = useDatabase()
 

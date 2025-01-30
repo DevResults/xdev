@@ -8,7 +8,7 @@ import { HoursReport } from "ui/HoursReport"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { YearNav } from "ui/YearNav"
 
-export default function HoursByYearPage() {
+export default function Hours$YearPage() {
   const { contacts, timeEntries } = useDatabase()
   const currentYear = getCurrentYear()
   const { self } = useTeam()

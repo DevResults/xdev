@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 import type { ContactId } from "schema/Contact"
 import { RevokeInvitationDialog } from "ui/RevokeInvitationDialog"
 
-export default function RevokeInvitation() {
+export default function RevokeInvitationPage() {
   const { userId } = useLocation().state as { userId: ContactId }
 
   const { self, contacts } = useTeam()

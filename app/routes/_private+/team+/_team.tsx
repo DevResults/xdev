@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { PageLayout } from "ui/layouts/PageLayout"
 
-export default function Team() {
+export default function TeamLayout() {
   return (
     <PageLayout
       nav={

@@ -1,10 +1,9 @@
-import { useLocation } from "@remix-run/react"
+import { Link, useLocation } from "@remix-run/react"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useRedirect } from "hooks/useRedirect"
 import { useSelectedYear } from "hooks/useSelectedYear"
 import { cx } from "lib/cx"
 import { getCurrentYear } from "lib/getCurrentYear"
-import { Link } from "react-router-dom"
 
 const currentYear = getCurrentYear()
 

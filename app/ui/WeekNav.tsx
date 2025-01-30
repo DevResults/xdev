@@ -1,9 +1,8 @@
-import { useLocation, useParams } from "@remix-run/react"
+import { Link, useLocation, useParams } from "@remix-run/react"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
-import { Link } from "react-router-dom"
 
 export const WeekNav = () => {
   const { start, end } = useSelectedWeek()

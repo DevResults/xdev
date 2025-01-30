@@ -151,10 +151,10 @@ describe("Collection", () => {
       const { collection } = setup()
       const dones = $(collection.all())
       const item = dones[0]
-      $(collection.update({ ...item, likes: [bob.id] }))
+      $(collection.update({ ...item, likes: [bob] }))
 
       const updated = $(collection.find(item.id))
-      expect(updated.likes).toEqual([bob.id])
+      expect(updated.likes).toEqual([bob])
     })
   })
 

@@ -12,5 +12,5 @@ export class DoneEntryCollection extends Collection<"doneEntries", DoneEntry> {
     contactId: { unique: false },
   } as const
 
-  override readonly encode = DoneEntry.encode
+  override readonly encode = (d: DoneEntry) => DoneEntry.encode(d)
 }

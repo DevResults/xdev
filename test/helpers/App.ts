@@ -217,6 +217,11 @@ export class App {
     await doneEntry.press("Tab")
   }
 
+  likeButton(doneText: string) {
+    const done = this.page.locator("li").filter({ hasText: doneText })
+    return done.getByRole("button", { name: "Click to like" })
+  }
+
   // HOURS
 
   hoursArea() {

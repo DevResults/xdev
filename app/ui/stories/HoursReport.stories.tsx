@@ -3,14 +3,14 @@ import type { Decorator, Meta, StoryObj } from "@storybook/react"
 import { clients } from "data/clients"
 import { fakeExtendedContacts as contacts } from "data/contacts"
 import { projects } from "data/projects"
+import { $ } from "lib/Effect"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import MockDate from "mockdate"
 import { ContactCollection } from "schema/ContactCollection"
+import { ProjectCollection } from "schema/ProjectCollection"
+import { TimeEntry } from "schema/TimeEntry"
 import { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { HoursReport } from "../HoursReport"
-import { TimeEntry } from "schema/TimeEntry"
-import { ProjectCollection } from "schema/ProjectCollection"
-import { $ } from "lib/Effect"
 
 const resetDate: Decorator = Story => {
   MockDate.reset()

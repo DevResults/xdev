@@ -89,7 +89,6 @@ export const MyWeek = ({
       })}
 
       {/* HOURS */}
-
       <h3 className="col-span-full hidden py-3 sm:block">Hours</h3>
       {days.map(date => (
         <div
@@ -118,7 +117,6 @@ export const MyWeek = ({
       ))}
 
       {/* DONES */}
-
       <h3 className="col-span-full hidden py-3 sm:block">Dones</h3>
       {days.map((date, i) => {
         return (

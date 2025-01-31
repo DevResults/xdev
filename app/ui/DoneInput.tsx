@@ -27,8 +27,7 @@ export const DoneInput = ({
 
   // handle entering and exiting edit mode
   useEffect(() => {
-    // blur when leaving editing mode
-    if (!editing) doneInput.current?.blur()
+    if (!editing) input.current?.blur() // blur when leaving editing mode
   }, [editing])
 
   // update the input when the content of the done is modified from elsewhere
@@ -38,44 +37,26 @@ export const DoneInput = ({
 
   // focus the input when isFocused is true
   useEffect(() => {
-    if (isFocused) doneInput.current?.focus()
+    if (isFocused) input.current?.focus()
   }, [isFocused])
 
-  const doneInput = useHotkeys<HTMLTextAreaElement>(
+  const input = useHotkeys<HTMLTextAreaElement>(
     [enter, escape, up, down, left, right],
-    (e, handler) => {
-      if (!doneInput.current) return
-      const { value, selectionStart } = doneInput.current
-
-      const key = handler.keys?.join("")
-      switch (key) {
-        case escape: {
-          // restore the original content
-          setNewContent(content)
-          setEditing(false)
-          break
-        }
-
-        case enter: {
-          e.preventDefault()
-          setEditing(false)
-          onFocusNext()
-          break
-        }
-
-        case up: {
-          if (selectionStart === 0) onFocusPrev()
-          break
-        }
-
-        case down: {
-          if (selectionStart === value.length) onFocusNext()
-          break
-        }
-
-        default: {
-          break
-        }
+    (e, { keys = [] }) => {
+      if (!input.current) return
+      const { value, selectionStart } = input.current
+      const [key] = keys
+      if (key === escape) {
+        setNewContent(content) // restore the original content
+        setEditing(false)
+      } else if (key === up && selectionStart === 0) {
+        onFocusPrev()
+      } else if (key === down && selectionStart === value.length) {
+        onFocusNext()
+      } else if (key === enter) {
+        e.preventDefault()
+        setEditing(false)
+        onFocusNext()
       }
     },
     { enableOnFormTags: true },
@@ -83,7 +64,7 @@ export const DoneInput = ({
 
   return (
     <TextareaAutosize
-      ref={doneInput}
+      ref={input}
       className="done-entry bg-transparent"
       value={newContent}
       onFocus={() => {
@@ -100,9 +81,7 @@ export const DoneInput = ({
 
         setEditing(false)
       }}
-      onChange={e => {
-        setNewContent(e.target.value)
-      }}
+      onChange={e => setNewContent(e.target.value)}
     />
   )
 }

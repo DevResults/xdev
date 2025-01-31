@@ -53,7 +53,7 @@
     "@localfirst/auth-syncserver": "^6.0.0",
     "@localfirst/crypto": "^6.0.0",
     "@paralleldrive/cuid2": "^2.2.2",
-    "@playwright/test": "^1.42.1",
+    "@playwright/test": "^1.49.1",
     "@radix-ui/react-avatar": "^1.0.4",
     "@radix-ui/react-checkbox": "^1.1.2",
     "@radix-ui/react-dialog": "^1.0.5",

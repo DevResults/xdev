@@ -3,7 +3,7 @@ import { type LocalDate } from "@js-joda/core"
 import { dummyDones } from "data/dummyDones"
 import type { Client } from "schema/Client"
 import type { Contact } from "schema/Contact"
-import type { Project } from "schema/Project"
+import { reconstructInput, type Project } from "schema/Project"
 import { TimeEntry } from "schema/TimeEntry"
 import { getWorkDays } from "./getWorkDays"
 
@@ -53,13 +53,12 @@ export function generateTimeEntries({
           const project = random.pick(projects)
           const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
           const description = random.probability(0.05) ? random.pick(dummyDones) : ""
-          const input = [
-            project.code,
-            project.subCode ? `:${project.subCode}` : "",
-            " ",
-            maybeClient.client ? maybeClient.client.code + " " : "",
-            `${duration}mins`,
-          ].join("")
+          const input = reconstructInput({
+            durationInHours: duration / 60,
+            project: project.fullCode,
+            client: maybeClient.client?.code,
+            description,
+          })
           timeEntries.push(
             new TimeEntry({
               contactId,

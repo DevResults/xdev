@@ -11,6 +11,8 @@ import {
   zeroOrMore,
 } from "ts-regex-builder"
 
+const validCodeCharacters = choiceOf(alphanumeric, "&")
+
 export const parseProject = (input: string) =>
   E.gen(function* () {
     const projects = yield* ProvidedProjects
@@ -22,8 +24,8 @@ export const parseProject = (input: string) =>
             "#",
             capture(
               [
-                oneOrMore(choiceOf(alphanumeric)), // code
-                optional([":", zeroOrMore(whitespace), oneOrMore(alphanumeric)]), // subCode
+                oneOrMore(validCodeCharacters), // code
+                optional([":", zeroOrMore(whitespace), oneOrMore(validCodeCharacters)]), // subCode
               ],
               { name: "code" }, // code doesn't include the #
             ),

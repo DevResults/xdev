@@ -1,6 +1,7 @@
-import { E, Data } from "lib/Effect"
+import { createId } from "@paralleldrive/cuid2"
+import { Data, E } from "lib/Effect"
 import type { Project } from "schema/Project"
-import { TimeEntry, type TimeEntryInput } from "../TimeEntry"
+import { TimeEntry, TimeEntryId, type TimeEntryInput } from "../TimeEntry"
 import { parseClient } from "./parseClient"
 import { parseDuration } from "./parseDuration"
 import { parseProject } from "./parseProject"
@@ -8,7 +9,12 @@ import { parseProject } from "./parseProject"
 /**
  * Takes a string input like "1h #out doctor" and parses it into a TimeEntry object.
  */
-export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
+export const parseTimeEntry = ({
+  input,
+  contactId,
+  date,
+  id = TimeEntryId.make(createId()),
+}: TimeEntryInput) =>
   E.gen(function* (_) {
     const { duration, text: durationText } = yield* parseDuration(input)
     const { project, text: projectText } = yield* parseProject(input)
@@ -26,7 +32,7 @@ export const parseTimeEntry = ({ input, contactId, date }: TimeEntryInput) =>
         .replace(clientText, ""),
     )
 
-    return new TimeEntry({ contactId, date, duration, project, client, description, input })
+    return new TimeEntry({ id, contactId, date, duration, project, client, description, input })
   })
 
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()

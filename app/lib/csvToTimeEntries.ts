@@ -1,13 +1,13 @@
 import { createId } from "@paralleldrive/cuid2"
-import { E, S, Data } from "lib/Effect"
+import { Data, E, S } from "lib/Effect"
 import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"
+import { reconstructInput } from "schema/Project"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
 import { csvToSchema } from "./parseCsv"
-import { formatDuration } from "./formatDuration"
 
-class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
+export class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
   userName: S.String,
   date: S.String,
   duration: S.NumberFromString,
@@ -41,7 +41,11 @@ export const csvToTimeEntries = (csvData: string) =>
           client: client?.id,
           contactId: contact.id,
           timestamp: Date.now(),
-          input: reconstructInput(row),
+          input: reconstructInput({
+            ...row,
+            durationInHours: row.duration,
+            project: project.fullCode,
+          }),
         })
       }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index, cause })))
     })
@@ -85,13 +89,3 @@ const adaptError = (error: Error) => {
 
   return message
 }
-
-const reconstructInput = ({ duration, project, client, description }: TimeEntryCsvRow) =>
-  [
-    formatDuration(duration * 60), //
-    `#${project}`,
-    client ? `@${client}` : undefined,
-    description,
-  ]
-    .filter(Boolean)
-    .join(" ")

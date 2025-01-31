@@ -34,24 +34,3 @@ function getUiDirs(dir: string = path.join(__dirname, "../app")): string[] {
   const otherDirs = dirs.filter(dir => dir.name !== "ui")
   return uiDirs.concat(otherDirs.flatMap(subDir => getUiDirs(fullPath(subDir)).sort()))
 }
-
-function getParent(dir: string) {
-  return path.basename(path.dirname(dir))
-}
-
-function stripPunctuation(str: string) {
-  return str.replace(/[^\w\s]/g, "")
-}
-
-function titleCase(str: string) {
-  return str
-    .split(" ")
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ")
-}
-
-function getTitlePrefix(dir: string) {
-  const parent = getParent(dir)
-  const title = titleCase(stripPunctuation(parent)).replace("App", "")
-  return `Components/${title}`
-}

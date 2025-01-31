@@ -4,7 +4,7 @@ import { getSunday } from "lib/getSunday"
 
 const currentWeek = getSunday().toString()
 
-export default function TeamDones() {
+export default function DonesLayout() {
   useRedirect({ from: "/dones", to: `/dones/${currentWeek}` })
   return <Outlet />
 }

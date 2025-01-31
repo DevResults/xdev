@@ -2,8 +2,6 @@ import { E, ParseResult, S } from "lib/Effect"
 import { Project, ProjectId } from "./Project"
 import { ProvidedProjects } from "./ProjectCollection"
 
-// TRANSFORMATIONS
-
 export const ProjectFromId = S.transformOrFail(ProjectId, S.typeSchema(Project), {
   strict: true,
   decode: (id, _, ast) =>

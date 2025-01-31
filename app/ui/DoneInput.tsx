@@ -1,3 +1,4 @@
+import { cx } from "lib/cx"
 import { Keys } from "lib/keys"
 import { useEffect, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
@@ -65,7 +66,9 @@ export const DoneInput = ({
   return (
     <TextareaAutosize
       ref={input}
-      className="done-entry bg-transparent"
+      className={cx(
+        "done-entry h-auto grow focus:outline-none", //
+      )}
       value={newContent}
       onFocus={() => {
         onFocus(index)

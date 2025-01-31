@@ -9,9 +9,13 @@ import type { Contact } from "schema/Contact"
 import type { DoneEntryCollection } from "schema/DoneEntryCollection"
 import type { ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
-import { formatDuration } from "../lib/formatDuration"
+import { formatDuration } from "lib/formatDuration"
+import { sum } from "lib/sum"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
+
+const FULL_DAY = 7 * 60
+const FULL_WEEK = FULL_DAY * 5
 
 export const MyWeek = ({
   start,
@@ -36,8 +40,12 @@ export const MyWeek = ({
     }
   }, {})
 
+  const weeklyTotal = sum(Object.values(dailyTotals))
+
   // find the longest day to set the height of the time entries
   const longestDay = Math.max(...Object.values(dailyTotals))
+
+  const weekendShading = (date: LocalDate) => cx(isWeekend(date) && "bg-neutral-100")
 
   return (
     <div
@@ -47,15 +55,14 @@ export const MyWeek = ({
         { "grid-rows-7": showWeekends },
         { "grid-rows-5": !showWeekends },
         // desktop
-        "sm:grid-flow-row sm:grid-rows-[auto_auto_2fr_auto_auto_1fr] ",
+        "sm:grid-flow-row sm:grid-rows-[auto_auto_1fr_auto_auto_1fr] ",
         { "sm:grid-cols-7": showWeekends },
         { "sm:grid-cols-5": !showWeekends },
         // common
-        " grid h-full w-full",
+        "grid h-full w-full",
       )}
     >
       {/* DAYS OF WEEK HEADINGS */}
-
       {days.map(date => {
         const isToday = date.equals(LocalDate.now())
 
@@ -68,7 +75,7 @@ export const MyWeek = ({
               "flex border-b border-r border-r-black ",
               // desktop: dark line below, day & date vertical
               "sm:flex-col sm:border-r-0 sm:border-b-black",
-              { "bg-neutral-50": isWeekend(date) },
+              weekendShading(date),
             )}
           >
             {/* day of week */}
@@ -87,46 +94,51 @@ export const MyWeek = ({
           </h2>
         )
       })}
-
       {/* HOURS */}
-      <h3 className="col-span-full hidden py-3 sm:block">Hours</h3>
+      <div className="col-span-full flex items-center gap-1 p-2">
+        <h3 className="flex grow items-center gap-1 ">
+          <IconClock2 />
+          Hours
+        </h3>
+        <div className="flex items-center text-xs font-semibold text-neutral-400">
+          <IconStopwatch />
+          {formatDuration(weeklyTotal)}
+          {weeklyTotal >= FULL_WEEK ?
+            <IconSquareRoundedCheckFilled className="mx-2 size-5 text-success" />
+          : null}
+        </div>
+      </div>
       {days.map(date => (
-        <div
-          key={date.toString()}
-          className={cx("pr-2", {
-            "bg-neutral-50": isWeekend(date),
-          })}
-        >
+        <div key={date.toString()} className={cx("p-1", weekendShading(date))}>
           <DailyTimeEntries {...{ timeEntries, projects, clients, date, self, longestDay }} />
         </div>
       ))}
-
       {/* daily totals */}
-      {days.map(date => (
-        <div
-          key={date.toString()}
-          className={cx("mt-2", {
-            "bg-neutral-50": isWeekend(date),
-          })}
-        >
-          <div className="flex flex-row gap-px text-sm font-semibold text-neutral-600">
-            <IconStopwatch />
-            {formatDuration(dailyTotals[date.toString()] || 0)}
-          </div>
-        </div>
-      ))}
-
-      {/* DONES */}
-      <h3 className="col-span-full hidden py-3 sm:block">Dones</h3>
-      {days.map((date, i) => {
+      {days.map(date => {
+        const total = dailyTotals[date.toString()] || 0
         return (
           <div
             key={date.toString()}
-            className={cx("overflow-auto border-b border-r border-t", {
-              "border-l": i === 0,
-              "bg-neutral-50": isWeekend(date),
-            })}
+            className={cx("flex flex-col items-center", weekendShading(date))}
           >
+            <div className="flex flex-row items-center gap-px pb-1 pt-2 text-xs font-semibold text-neutral-400">
+              <IconStopwatch />
+              {formatDuration(total)}
+              {total >= FULL_DAY ?
+                <IconSquareRoundedCheckFilled className="mx-2 size-4 text-success" />
+              : null}
+            </div>
+          </div>
+        )
+      })}
+      {/* DONES */}
+      <h3 className="col-span-full flex items-center gap-1 py-2">
+        <IconClipboardCheck />
+        Dones
+      </h3>
+      {days.map(date => {
+        return (
+          <div key={date.toString()} className={cx("overflow-auto", weekendShading(date))}>
             <DailyDones {...{ doneEntries, date, self }} />
           </div>
         )

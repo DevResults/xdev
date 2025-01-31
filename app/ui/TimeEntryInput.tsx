@@ -11,6 +11,7 @@ import type { Contact } from "schema/Contact"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntry } from "schema/TimeEntry"
+import { AutocompleteTextarea } from "./AutocompleteTextarea"
 
 const { enter, escape, up, down, left, right } = Keys
 
@@ -22,7 +23,7 @@ export const TimeEntryInput = ({
   content,
   index,
   isFocused = false,
-  self,
+  self: { id: contactId },
   date,
   projects,
   clients,
@@ -33,17 +34,17 @@ export const TimeEntryInput = ({
   onCommit = NO_OP,
   onDiscard = NO_OP,
 }: Props) => {
-  // the content of the time entry while editing
+  // the content of the entry while editing
   const [newContent, setNewContent] = useState(content)
 
-  // errors detected on the input
+  // errors detected in the input
   const [errors, setErrors] = useState<Error[]>([])
+  const showError = errors.length > 0
+  const errorMessageId = `time-entry-error-${date.toString()}`
 
   useEffect(() => {
-    if (isFocused) {
-      // select the content when entering focus
-      input.current?.select()
-    }
+    // select the content when entering focus
+    if (isFocused) textareaRef.current?.select()
   }, [isFocused])
 
   useEffect(() => {
@@ -51,10 +52,42 @@ export const TimeEntryInput = ({
     setNewContent(content)
   }, [content])
 
-  const errorMessageId = `time-entry-error-${date.toString()}`
+  const [autocompleteOpen, setAutocompleteOpen] = useState(false)
 
-  const contactId = self.id
+  // bind textarea to hotkeys
+  const textareaRef = useHotkeys<HTMLTextAreaElement>(
+    [enter, escape, up, down, left, right],
+    (e, { keys = [] }) => {
+      const key = keys.join("")
+      if (!textareaRef.current) return
+      const textarea = textareaRef.current
+      const { value, selectionStart } = textarea
 
+      if (key === escape) {
+        setNewContent(content) // restore the original content
+        setErrors([])
+        onDiscard()
+        // yield a tick to let the content be restored and then blur
+        setTimeout(() => textarea.blur(), 1)
+      } else if (key === enter) {
+        e.preventDefault()
+        commit(textareaRef.current.textContent ?? "")
+      } else if (!autocompleteOpen) {
+        // only handle arrow keys if we're not in an autocomplete query
+        if (key === up && selectionStart === 0) {
+          onFocusPrev()
+        } else if (key === down && selectionStart === value.length) {
+          onFocusNext()
+        }
+      }
+    },
+    { enableOnFormTags: true },
+  )
+
+  /**
+   * Given an input string, attempts to parse it into a time entry.
+   * Returns an effect.
+   */
   const parse = (input: string) =>
     parseTimeEntry({ contactId, date, input }).pipe(
       // rewrite some error messages
@@ -67,6 +100,11 @@ export const TimeEntryInput = ({
       E.provideService(ProvidedClients, clients),
     )
 
+  /**
+   * Given a (potentially multiline) input string, attempts to parse into one or more time entries.
+   * Records any errors in states, and if there are none commits the entries. If the input is empty,
+   * the entry is destroyed.
+   */
   const commit = (content: string) => {
     content = content.trim()
     if (content.length === 0) {
@@ -86,58 +124,62 @@ export const TimeEntryInput = ({
     }
   }
 
-  const input = useHotkeys<HTMLTextAreaElement>(
-    [enter, escape, up, down, left, right],
-    (e, { keys = [] }) => {
-      const key = keys.join("")
-      if (!input.current) return
-      const { value, selectionStart } = input.current
-      if (key === escape) {
-        setNewContent(content) // restore the original content
-        setErrors([])
-        onDiscard()
-      } else if (key === up && selectionStart === 0) {
-        onFocusPrev()
-      } else if (key === down && selectionStart === value.length) {
-        onFocusNext()
-      } else if (key === enter) {
-        e.preventDefault()
-        commit(input.current.textContent ?? "")
-      }
-    },
-    { enableOnFormTags: true },
-  )
-
   return (
-    <Popover open={errors.length > 0}>
+    <Popover open={showError}>
       <PopoverAnchor asChild>
-        <textarea
-          ref={input}
+        {/* INPUT TEXTAREA */}
+        <AutocompleteTextarea
+          ref={textareaRef}
           className={cx(
-            "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
-            "text-xs font-normal leading-tight",
+            "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2  outline-none",
+            " text-xs font-normal leading-tight",
+            "focus:border-2 focus:border-primary-600",
+            showError && "border-danger",
           )}
           value={newContent}
-          aria-invalid={errors.length > 0}
+          modes={
+            [
+              { type: "PROJECT", trigger: "#", collection: projects, property: "fullCode" },
+              { type: "CLIENT", trigger: "@", collection: clients, property: "code" },
+            ] as const
+          }
+          aria-invalid={showError}
           aria-errormessage={errorMessageId}
           onFocus={() => onFocus(index)}
-          onBlur={e => commit(e.target.value)}
-          onChange={e => setNewContent(e.target.value)}
+          onBlur={e => {
+            commit(e.target.value)
+          }}
+          onChange={(value: string) => {
+            setErrors([]) // don't keep errors around of the user starts typing again
+            setNewContent(value)
+          }}
+          onOpen={() => setAutocompleteOpen(true)}
+          onClose={() => setAutocompleteOpen(false)}
         />
       </PopoverAnchor>
-      {/* Error popover */}
-      <PopoverContent asChild side="top" onOpenAutoFocus={e => e.preventDefault()}>
-        <div id={errorMessageId} className="flex flex-col gap-1 bg-danger p-2">
-          <PopoverArrow className="-mt-1 h-3 w-4 fill-danger" />
-          {errors.map((error, i) => (
-            <div key={i} className="flex flex-row gap-1 leading-tight text-white">
-              <span className="text-sm">
-                <IconExclamationCircleFilled className="text-white" />
-              </span>
-              <span className="text-sm">{error.message}</span>
-            </div>
-          ))}
-        </div>
+      <PopoverContent
+        asChild
+        side={showError ? "top" : "bottom"}
+        onOpenAutoFocus={e => e.preventDefault()}
+      >
+        {/* ERRORS */}
+        {showError ?
+          <div
+            id={errorMessageId}
+            className="flex flex-col gap-1 rounded-md bg-danger p-2 shadow-md outline-none"
+            style={{ width: "var(--radix-popover-trigger-width)" }}
+          >
+            <PopoverArrow className="-mt-px h-3 w-4 fill-danger" />
+            {errors.map((error, i) => (
+              <div key={i} className="flex flex-row gap-1 leading-tight text-white">
+                <span className="text-sm">
+                  <IconExclamationCircleFilled className="text-white" />
+                </span>
+                <span className="text-sm">{error.message}</span>
+              </div>
+            ))}
+          </div>
+        : null}
       </PopoverContent>
     </Popover>
   )

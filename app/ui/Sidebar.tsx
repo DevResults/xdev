@@ -21,7 +21,12 @@ export function Sidebar({ self, close }: Props) {
   return (
     <aside className="flex h-full flex-col gap-2 overflow-y-auto bg-neutral-50 pb-2">
       {/* avatar & name */}
-      <header className="flex h-12 flex-row items-center border-b px-2">
+      <header
+        className={cx(
+          "flex flex-row items-center border-b px-2",
+          "h-12", // matches height of nav in PageLayout
+        )}
+      >
         <span className="w-11">
           <Avatar size="sm" contact={self} className="mx-auto" />
         </span>

@@ -1,43 +1,56 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import type { Contact, ContactId } from "schema/Contact"
+import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId } from "schema/DoneEntry"
 import { Avatar } from "ui/Avatar"
 import { DoneDisplay } from "ui/DoneDisplay"
+import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
-  const donesByUser = dones.reduce<Record<string, DoneEntry[]>>((userDones, doneData) => {
+  if (dones.length === 0)
+    return (
+      <CenteredLayout>
+        <p className="flex flex-col items-center">
+          <span className="text-6xl text-gray-400">
+            <IconCactus />
+          </span>
+
+          <span className="text-sm">No dones yet for this week!</span>
+        </p>
+      </CenteredLayout>
+    )
+
+  const donesByContact = dones.reduce<Record<string, DoneEntry[]>>((userDones, doneData) => {
     if (userDones[doneData.contactId]) userDones[doneData.contactId].push(doneData)
     else userDones[doneData.contactId] = [doneData]
     return userDones
   }, {})
-
   return (
-    <div className="flex grow flex-col gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-5">
-      {contacts.map(contact => (
-        <Card key={contact.id}>
-          <CardHeader>
-            {/* user's avatar & name */}
-            <CardTitle className="flex flex-row items-center gap-2">
-              <Avatar size="md" contact={contact} />
-              <span>{contact.firstName}</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {/* user's dones */}
-            <ul className="flex flex-col divide-y  font-normal text-neutral-700">
-              {donesByUser[contact.id]?.map(done => (
-                <DoneDisplay
-                  key={done.id}
-                  done={done}
-                  updateLikes={likes => updateLikes(done.id, likes)}
-                  self={self}
-                  className="py-1"
-                />
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      ))}
+    <div className="flex grow flex-col gap-x-2 gap-y-8 sm:grid sm:grid-cols-3 lg:grid-cols-5">
+      {contacts.map(contact => {
+        const contactDones = donesByContact[contact.id]
+
+        return contactDones?.length > 0 ?
+            <div className="min-h-1/3 flex flex-col gap-2" key={contact.id}>
+              {/* user's avatar & name */}
+              <h3 className="flex flex-row items-center gap-2 text-base">
+                <Avatar size="md" contact={contact} />
+                <span>{contact.firstName}</span>
+              </h3>
+              {/* user's dones */}
+              <ul className="flex flex-col gap-1 font-normal text-neutral-700">
+                {contactDones?.map(done => {
+                  return (
+                    <DoneDisplay
+                      key={done.id}
+                      done={done}
+                      updateLikes={likes => updateLikes(done.id, likes)}
+                      self={self}
+                    />
+                  )
+                })}
+              </ul>
+            </div>
+          : null
+      })}
     </div>
   )
 }
@@ -45,6 +58,6 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
 type Props = {
   dones: DoneEntry[]
   contacts: Contact[]
-  updateLikes: (id: DoneEntryId, likes: ContactId[]) => void
+  updateLikes: (id: DoneEntryId, likes: Contact[]) => void
   self: Contact
 }

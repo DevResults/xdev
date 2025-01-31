@@ -43,5 +43,5 @@ export class ProjectRequiresClientError //
     project: Project
   }>
 {
-  message = `For ${this.project.fullCode}, you need to specify a @client`
+  message = `For ${this.project.fullCode}, you need to specify a client`
 }

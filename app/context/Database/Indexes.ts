@@ -36,7 +36,8 @@ export abstract class BaseIndex<Item extends CollectionItem> {
         if (this.unique && existingItems.length > 0)
           throw new Error(`Duplicate key '${key}' found while building index`)
 
-        return { ...acc, [key]: [...existingItems, item] }
+        acc[key] = [...existingItems, item]
+        return acc
       }, {})
     }
 
@@ -58,33 +59,35 @@ export abstract class BaseIndex<Item extends CollectionItem> {
   }
 
   /** Adds a new item. For unique indexes, throws an error if an item with the same key already exists. */
-  add(itemToAdd: Item) {
-    const key = this.accessor(itemToAdd)
-    const existingItems = this.index[key] ?? []
+  add(arg: Item | Item[]) {
+    const items = Array.isArray(arg) ? arg : [arg]
 
-    if (this.unique && existingItems.length > 0)
-      return E.fail(new KeyExistsError({ field: this.name, value: key }))
+    for (const item of items) {
+      const key = this.accessor(item)
 
-    this.index = {
-      ...this.index,
-      [key]: [...existingItems, itemToAdd],
+      this.index[key] ??= []
+
+      const existingItems = this.index[key] ?? []
+
+      if (this.unique && existingItems.length > 0)
+        return E.fail(new KeyExistsError({ field: this.name, value: key }))
+
+      this.index[key] = [...existingItems, item]
     }
 
-    return E.succeed(itemToAdd)
+    return E.succeed(arg)
   }
 
   /** Updates an existing item. Throws an error if there is not an existing item. */
   update(item: Item) {
     return E.gen(this, function* () {
       const key = this.accessor(item)
+
       const items = [yield* this.find(key)].flat() as Item[]
       const matchingItem = items.find(i => i.id === item.id)
       if (!matchingItem) yield* E.fail(new KeyNotFoundError({ field: this.name, value: key }))
 
-      this.index = {
-        ...this.index,
-        [key]: items.map(i => (i.id === item.id ? item : i)),
-      }
+      this.index[key] = items.map(i => (i.id === item.id ? item : i))
     })
   }
 
@@ -96,10 +99,7 @@ export abstract class BaseIndex<Item extends CollectionItem> {
       const matchingItem = items.find(i => i.id === item.id)
       if (!matchingItem) yield* E.fail(new KeyNotFoundError({ field: this.name, value: key }))
 
-      this.index = {
-        ...this.index,
-        [key]: items.filter(i => i.id !== item.id),
-      }
+      this.index[key] = items.filter(i => i.id !== item.id)
     })
   }
 

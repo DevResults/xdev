@@ -113,17 +113,24 @@ export abstract class Collection<
   }
 
   /** Adds an item to the collection */
-  add(item: Item) {
+  add(arg: Item | Item[]) {
+    const items = Array.isArray(arg) ? arg : [arg]
+
     return E.gen(this, function* () {
-      // add the item to all indexes
-      for (const index of this.allIndexes) yield* index.add(item)
+      // add each item to all indexes
+      for (const index of this.allIndexes) {
+        yield* index.add(items)
+      }
 
       // update automerge-repo
-      this.change((root: Types.Mutable<RootEncoded>) => {
-        const rootElement = root[this.name]
-        rootElement[item.id] = this.encode(item)
-      })
-      return item
+      for (const item of items) {
+        this.change((root: Types.Mutable<RootEncoded>) => {
+          const rootElement = root[this.name]
+          rootElement[item.id] = this.encode(item)
+        })
+      }
+
+      return arg
     })
   }
 

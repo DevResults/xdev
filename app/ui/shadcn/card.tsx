@@ -5,7 +5,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cx("rounded-lg border border-zinc-200 bg-white text-zinc-950 ", className)}
+      className={cx("rounded-lg border border-neutral-200 bg-white text-neutral-950 ", className)}
       {...props}
     />
   ),
@@ -14,7 +14,7 @@ Card.displayName = "Card"
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cx("flex flex-col space-y-1.5 px-4 py-6", className)} {...props} />
+    <div ref={ref} className={cx("flex flex-col space-y-1.5  p-4", className)} {...props} />
   ),
 )
 CardHeader.displayName = "CardHeader"
@@ -34,7 +34,7 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cx("text-sm text-zinc-500", className)} {...props} />
+  <p ref={ref} className={cx("text-sm text-neutral-500", className)} {...props} />
 ))
 CardDescription.displayName = "CardDescription"
 

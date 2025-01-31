@@ -1,7 +1,7 @@
 import { useNavigate } from "@remix-run/react"
 import { useDeviceInvitationGenerator } from "hooks/useDeviceInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
-import { InviteDeviceDialog } from "./ui/InviteDeviceDialog"
+import { InviteDeviceDialog } from "ui/InviteDeviceDialog"
 
 export default function InviteDevice() {
   const { self } = useTeam()

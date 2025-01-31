@@ -1,10 +1,10 @@
-import { type DocumentId } from "@automerge/automerge-repo"
-import { Schema as S } from "@effect/schema"
+import type { Team, User } from "@localfirst/auth"
 import type { Base58 } from "@localfirst/crypto"
-import { Context, Effect as E, pipe } from "effect"
-import { BaseError } from "./BaseError"
+import { $, Context, E, pipe, S } from "lib/Effect"
+import { getInvitationStatus } from "lib/getInvitationStatus"
 import { BrandedSchema } from "./BrandedSchema"
 import { Cuid } from "./Cuid"
+import { withDefaultId } from "./lib/withDefault"
 
 export const ContactId = pipe(Cuid, S.brand("ContactId"))
 export type ContactId = typeof ContactId.Type
@@ -12,15 +12,12 @@ export type ContactId = typeof ContactId.Type
 /** A contact's record, including staff directory type information */
 export class Contact extends S.Class<Contact>("Contact")({
   /** For members, this is the lf/auth userId. Otherwise contains their username as a placeholder. */
-  id: ContactId,
+  id: withDefaultId(ContactId),
 
   userName: S.String,
   firstName: S.String,
   lastName: S.String,
   avatarUrl: S.String,
-
-  /** Reference to the Automerge document containing their staff contact info */
-  documentId: BrandedSchema<DocumentId>(),
 
   /** If invited, we store the id so that when they're admitted we can associate their lf/auth contact with their contact document */
   invitationId: S.optional(BrandedSchema<Base58>()),
@@ -36,7 +33,35 @@ export class Contact extends S.Class<Contact>("Contact")({
   get initials() {
     return `${this.firstName[0]}${this.lastName[0]}`.toUpperCase()
   }
+
+  static encode = S.encodeSync(Contact)
+  static decode = S.decodeSync(Contact)
+
+  static extendContact = (c: Contact, { team, user }: { team: Team; user: User }) =>
+    pipe(
+      c,
+      extendContact,
+      E.provideService(ProvidedTeam, team),
+      E.provideService(ProvidedUser, user),
+      $,
+    )
 }
+
+export type EncodedContact = typeof Contact.Encoded
+
+export class ProvidedTeam extends Context.Tag("ProvidedTeam")<ProvidedTeam, Team>() {}
+export class ProvidedUser extends Context.Tag("ProvidedUser")<ProvidedUser, User>() {}
+
+export const extendContact = (contact: Contact) =>
+  E.gen(function* (_) {
+    const team = yield* ProvidedTeam
+    const user = yield* ProvidedUser
+    const isMember = team.has(contact.id)
+    const isAdmin = isMember ? team.memberIsAdmin(contact.id) : false
+    const isSelf = contact.id === user.userId
+    const invitationStatus = isMember ? undefined : getInvitationStatus(team, contact.invitationId)
+    return new ExtendedContact({ ...contact, isSelf, isMember, isAdmin, invitationStatus })
+  })
 
 /** A contact along with information regarding their team membership */
 export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedContact")({
@@ -51,46 +76,16 @@ export class ExtendedContact extends Contact.extend<ExtendedContact>("ExtendedCo
 
   /** The status of this contact's invitation, if applicable */
   invitationStatus: S.optional(S.Literal("NOT_INVITED", "PENDING", "REVOKED", "EXPIRED")),
-
-  // TODO if contact is a member, include their member info - admin roles, keys, roles & devices
-}) {}
-
-// PROVIDER
-
-/** Give this class a list of contacts and you can use it to look up contactIds  */
-export class ContactsProvider {
-  private readonly index: Record<ContactId, Contact> = {}
-  private readonly indexByUserName: Record<string, Contact> = {}
-
-  constructor(private readonly contacts: Contact[]) {
-    this.index = Object.fromEntries(contacts.map(contact => [contact.id, contact])) // turn array into map by id
-    this.indexByUserName = Object.fromEntries(
-      contacts.map(contact => [contact.userName.toLowerCase(), contact]),
-    ) // turn array into map by id
-  }
-
-  getById = (contactId: ContactId) => {
-    const contact = this.index[contactId]
-    return contact ? E.succeed(contact) : E.fail(new ContactIdNotFoundError({ contactId }))
-  }
-
-  getByUserName = (userName: string) => {
-    const contact = this.indexByUserName[userName.toLowerCase()]
-    return contact ? E.succeed(contact) : E.fail(new UserNameNotFoundError({ userName }))
-  }
-}
-
-export class Contacts extends Context.Tag("Contacts")<Contacts, ContactsProvider>() {}
-
-// ERRORS
-
-export class ContactIdNotFoundError extends BaseError("ContactsProvider/ContactIdNotFound") {
-  constructor(context: { contactId: ContactId }) {
-    super(`The contact ID "${context.contactId}" doesn't match a known contact`, context)
-  }
-}
-export class UserNameNotFoundError extends BaseError("ContactsProvider/UserNameNotFound") {
-  constructor(context: { userName: string }) {
-    super(`The contact name "${context.userName}" doesn't match a known contact`, context)
-  }
+}) {
+  static encode = Contact.encode
+  /** takes an encoded contact and returns a decoded + extended contact */
+  static decode = (c: EncodedContact, { team, user }: { team: Team; user: User }) =>
+    pipe(
+      c,
+      Contact.decode,
+      extendContact,
+      E.provideService(ProvidedTeam, team),
+      E.provideService(ProvidedUser, user),
+      $,
+    )
 }

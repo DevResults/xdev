@@ -11,6 +11,9 @@ export default defineConfig({
   /* tests fail if they take longer than this */
   timeout: 45_000,
 
+  /* abort if we get several test failures (probably server isn't running or something) */
+  maxFailures: 5,
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 
@@ -20,8 +23,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Opt out of parallel tests */
-  workers: 1,
+  /* Opt out of parallel tests in CI */
+  workers: process.env.CI ? 1 : "100%",
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "list",
@@ -29,7 +32,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: "http://localhost:3000",
+    baseURL: "http://localhost:3001",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
@@ -68,13 +71,15 @@ export default defineConfig({
       []
     : [
         {
-          command: "pnpm dev:start",
-          url: "http://localhost:3000",
+          command: "pnpm remix vite:dev --port 3001",
+          env: { VITE_SYNC_SERVER_PORT: "3031" },
+          url: "http://localhost:3001",
           reuseExistingServer: false,
         },
         {
           command: "pnpm dev:syncserver",
-          url: "http://localhost:3030",
+          env: { PORT: "3031" },
+          url: "http://localhost:3031",
           reuseExistingServer: false,
         },
       ],

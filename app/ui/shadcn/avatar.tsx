@@ -37,7 +37,7 @@ const AvatarFallback = React.forwardRef<
     ref={ref}
     delayMs={500}
     className={cx(
-      "flex h-full w-full items-center justify-center rounded-lg bg-zinc-400 font-black text-white",
+      "flex h-full w-full items-center justify-center rounded-lg bg-neutral-400 font-black text-white",
       className,
     )}
     {...props}

@@ -1,4 +1,4 @@
-import { ParseResult, Schema as S } from "@effect/schema"
+import { ParseResult, S } from "lib/Effect"
 import { LocalDate } from "@js-joda/core"
 
 export const isLocalDate = (x: unknown): x is LocalDate => x instanceof LocalDate

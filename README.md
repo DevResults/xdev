@@ -26,6 +26,17 @@ pnpm dev
 This will start a local sync server, and run `vite` in parallel to build and launch the application
 with hot reloading after code changes.
 
+### Prepopulating team members
+
+The app currently has no facilities for creating or editing contacts. To create an team prepopulated with DevResults staff:
+
+- Use your first name in lowercase, e.g. `herb`
+- Use `DevResults` as the team name
+
+### Troubleshooting
+
+- If it works in an incognito window but you see errors otherwise, you need to clear your local storage in the normal browser window.
+
 ## Additional topics
 
 - [Tests and stories](https://github.com/devresults/xdev/wiki/tests-and-stories)

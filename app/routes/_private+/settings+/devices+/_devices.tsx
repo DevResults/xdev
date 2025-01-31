@@ -1,6 +1,6 @@
 import { useTeam } from "hooks/useTeam"
 import { Outlet } from "react-router-dom"
-import { Devices } from "./ui/Devices"
+import { Devices } from "ui/Devices"
 
 export default function MyDevices() {
   const { device, devices } = useTeam()

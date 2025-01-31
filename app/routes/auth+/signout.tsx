@@ -1,6 +1,6 @@
 import { useSignOut } from "hooks/useSignOut"
 import { useState } from "react"
-import { Signout } from "./ui/Signout"
+import { Signout } from "ui/Signout"
 
 export default function SignOutPage() {
   const signOut = useSignOut()

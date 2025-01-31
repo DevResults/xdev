@@ -1,49 +1,45 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Schema as S } from "@effect/schema"
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
-import { Effect as E, pipe } from "effect"
-import { Clients, ClientsProvider } from "schema/Client"
-import { parseTimeEntry } from "schema/parse/parseTimeEntry"
-import { Projects, ProjectsProvider } from "schema/Project"
+import { $, E, pipe, S } from "lib/Effect"
+import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
+import { parseTimeEntry } from "schema/lib/parseTimeEntry"
+import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect, it } from "vitest"
-import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 import type { ContactId } from "../Contact"
+import { TimeEntry, type TimeEntryEncoded } from "../TimeEntry"
 
 describe("TimeEntry", () => {
-  const TestProjects = new ProjectsProvider(projects)
-  const TestClients = new ClientsProvider(clients)
+  const TestProjects = new ProjectCollection(projects)
+  const TestClients = new ClientCollection(clients)
 
   const parse = (input: string) =>
-    E.runSync(
-      pipe(
-        input,
-        input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
-        parseTimeEntry,
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      input,
+      input => ({ contactId: "1234" as ContactId, date: LocalDate.parse(`2024-06-10`), input }), // this stuff is provided by the app when an entry is made
+      parseTimeEntry,
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   const encode = (decoded: TimeEntry) =>
-    E.runSync(
-      pipe(
-        decoded,
-        S.encode(TimeEntry),
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      decoded,
+      S.encode(TimeEntry),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   const decode = (encoded: TimeEntryEncoded) =>
-    E.runSync(
-      pipe(
-        encoded,
-        S.decode(TimeEntry),
-        E.provideService(Projects, TestProjects),
-        E.provideService(Clients, TestClients),
-      ),
+    pipe(
+      encoded,
+      S.decode(TimeEntry),
+      E.provideService(ProvidedProjects, TestProjects),
+      E.provideService(ProvidedClients, TestClients),
+      $,
     )
 
   it("parses a TimeEntry", () => {
@@ -51,21 +47,24 @@ describe("TimeEntry", () => {
 
     expect(timeEntry).toEqual({
       id: expect.any(String),
-      contactId: "1234",
+      contactId: expect.any(String),
       date: LocalDate.parse("2024-06-10"), // hydrated LocalDate
       input: "1h #Support: Ongoing @ABA update geography",
       project: {
         // hydrated project
-        id: "051",
+        id: expect.any(String),
         code: "Support",
+        color: expect.any(String),
         subCode: "Ongoing",
         description: "Includes engineering support to individual clients (but not bug fixing)",
         requiresClient: false,
+        timestamp: expect.any(Date),
       },
       client: {
         // hydrated client
-        id: "001",
+        id: expect.any(String),
         code: "aba",
+        timestamp: expect.any(Date),
       },
       description: "update geography",
       duration: 60,
@@ -80,10 +79,10 @@ describe("TimeEntry", () => {
 
     expect(encoded).toEqual({
       id: timeEntry.id,
-      contactId: "1234",
+      contactId: expect.any(String),
       date: "2024-06-10", // string
-      project: "051", // projectId
-      client: "001", // clientId
+      project: expect.any(String), // projectId
+      client: expect.any(String), // clientId
       duration: 60,
       description: "update geography",
       input: "1h #Support: Ongoing @ABA update geography",

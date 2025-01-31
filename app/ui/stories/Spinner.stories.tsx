@@ -3,6 +3,7 @@ import { Spinner } from "../Spinner"
 import { CenteredDecorator } from "./util/CenteredDecorator"
 
 const meta = {
+  title: "Components/Spinner",
   component: Spinner,
   decorators: [CenteredDecorator],
 }

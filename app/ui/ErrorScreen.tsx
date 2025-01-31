@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import { isRouteErrorResponse as _isRouteErrorResponse, type ErrorResponse } from "react-router-dom"
+import { type ErrorResponse } from "react-router-dom"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 const isRouteErrorResponse = (e: Error | ErrorResponse): e is ErrorResponse => {
-  return _isRouteErrorResponse(e)
+  return "status" in e && "statusText" in e && "data" in e
 }
 
 export function ErrorScreen({ error, isDevelopment = false }: Props) {
@@ -52,10 +52,11 @@ export function ErrorScreen({ error, isDevelopment = false }: Props) {
               <IconExclamationCircle className="inline-block h-6 w-6" />
               {output.status}
             </div>
-            <h1 className="mt-4">{output.statusText}</h1>
           </CardTitle>
         </CardHeader>
         <CardContent>
+          <h1 className="mt-4">{output.statusText}</h1>
+
           {output.message ?
             <pre className="mt-6 text-sm leading-7 text-neutral-600">{output.message}</pre>
           : null}

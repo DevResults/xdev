@@ -1,4 +1,3 @@
-import type { DocumentId } from "@automerge/automerge-repo"
 import { type ContactId, Contact } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
@@ -63,13 +62,12 @@ export const contacts = [
     firstName: "Colleen",
     lastName: "Williams",
     avatarUrl:
-      "https://github.com/local-first-web/auth/assets/2136620/c7499fc3-89ce-4577-953c-2ff23ea353c4",
+      "https://github-production-user-asset-6210df.s3.amazonaws.com/2136620/319523394-c7499fc3-89ce-4577-953c-2ff23ea353c4.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20241107%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241107T172214Z&X-Amz-Expires=300&X-Amz-Signature=3c8566391ec13159c78f8f82851e32887ceb850aa48efb06abd5a36ab01e1b71&X-Amz-SignedHeaders=host",
   },
 ].map(
   contact =>
     new Contact({
       ...contact,
       id: contact.userName as ContactId,
-      documentId: "" as DocumentId,
     }),
 )

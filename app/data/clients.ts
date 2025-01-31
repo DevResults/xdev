@@ -1,4 +1,4 @@
-import { Client, type ClientId } from "schema/Client"
+import { Client } from "schema/Client"
 
 export const clients = `
 2scale
@@ -125,8 +125,4 @@ zam`
   .trim()
   .split("\n")
   .filter(s => s.length)
-  .map((line, i) => {
-    const code = line.trim()
-    const id = i.toString().padStart(3, "0") as ClientId
-    return new Client({ id, code })
-  })
+  .map(line => new Client({ code: line.trim() }))

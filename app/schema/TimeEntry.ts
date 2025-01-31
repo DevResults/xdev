@@ -1,16 +1,21 @@
-import { Schema as S } from "@effect/schema"
-import { pipe } from "effect"
-import { ClientFromId } from "./Client"
+import { $, E, pipe, S } from "lib/Effect"
+import { stripUndefined } from "lib/stripUndefined"
+import { type Client } from "./Client"
+import { ClientCollection, ProvidedClients } from "./ClientCollection"
+import { ClientFromId } from "./ClientFromId"
+import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { ProjectFromId } from "./Project"
-import { ContactId } from "./Contact"
-import { withDefault, withDefaultId } from "./withDefault"
+import { type Project } from "./Project"
+import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
+import { ProjectFromId } from "./ProjectFromId"
+import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
 
 export class TimeEntryInput extends S.Class<TimeEntryInput>("TimeEntryInput")({
+  id: S.optional(TimeEntryId),
   contactId: ContactId,
   date: LocalDateSchema,
   input: S.String,
@@ -27,6 +32,31 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
   description: S.optional(S.String),
   input: S.String,
   timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
-}) {}
+}) {
+  static decode = (
+    encoded: TimeEntryEncoded,
+    { projects, clients }: { projects: Project[]; clients: Client[] },
+  ) =>
+    pipe(
+      encoded,
+      S.decode(TimeEntry),
+      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
+      E.provideService(ProvidedClients, new ClientCollection(clients)),
+      $,
+    )
+
+  static encode = (decoded: TimeEntry) =>
+    pipe(
+      decoded,
+      S.encode(TimeEntry),
+
+      // these are necessary - not sure why, since we only need these to decode
+      E.provideService(ProvidedProjects, new ProjectCollection([])),
+      E.provideService(ProvidedClients, new ClientCollection([])),
+
+      $,
+      stripUndefined,
+    )
+}
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded

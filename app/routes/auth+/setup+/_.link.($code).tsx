@@ -1,11 +1,11 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
 import { useNavigate } from "@remix-run/react"
-import { createDevice } from "context/auth/createDevice"
-import { getRootDocumentIdFromTeam } from "context/auth/getRootDocumentIdFromTeam"
-import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
-import { parseInvitationCode } from "context/auth/parseInvitationCode"
+import { createDevice } from "context/Auth/createDevice"
+import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
+import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
+import { parseInvitationCode } from "context/Auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
-import { InvitationForm } from "../ui/InvitationForm"
+import { InvitationForm } from "ui/InvitationForm"
 
 export default function AuthorizeDevice() {
   const { userName = "", update } = useLocalState()

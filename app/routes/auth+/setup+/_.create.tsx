@@ -5,13 +5,19 @@
 import { createUser } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { useNavigate } from "@remix-run/react"
-import { createDevice, type UserInfo } from "context/auth/createDevice"
-import { getInitialContacts } from "context/auth/getInitialContacts"
-import { initializeAuthRepo } from "context/auth/initializeAuthRepo"
-import { storeRootDocumentIdOnTeam } from "context/auth/storeRootDocumentIdOnTeam"
+import { createDevice, type UserInfo } from "context/Auth/createDevice"
+import { getInitialContacts } from "context/Auth/getInitialContacts"
+import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
+import { storeRootDocumentIdOnTeam } from "context/Auth/storeRootDocumentIdOnTeam"
+import type { CollectionItem } from "context/Database/types"
+import { clients } from "data/clients"
+import { projects } from "data/projects"
 import { useLocalState } from "hooks/useLocalState"
-import { type Contact, type SharedState } from "types/types"
-import { TeamNameForm } from "../ui/TeamNameForm"
+import { Client } from "schema/Client"
+import { Contact } from "schema/Contact"
+import { Project } from "schema/Project"
+import { type RootEncoded } from "schema/Root"
+import { TeamNameForm } from "ui/TeamNameForm"
 
 export default function CreateTeam() {
   const { userName, update } = useLocalState()
@@ -24,11 +30,11 @@ export default function CreateTeam() {
     return null
   }
 
-  const teamName = "DevResults"
+  const defaultTeamName = "DevResults"
 
   return (
     <TeamNameForm
-      teamName={teamName}
+      teamName={defaultTeamName}
       onSubmit={async ({ teamName }) => {
         // Create new user and device
         const user = createUser(userName)
@@ -40,32 +46,33 @@ export default function CreateTeam() {
         // The auth provider creates a team, registers it with the server, and waits for connection
         const team = await auth.createTeam(teamName)
 
-        // Create contact documents
+        // Initialize the root document
         const contacts = getInitialContacts(user, teamName)
-        const contactDocumentIds = contacts.map(contact => {
-          const contactHandle = repo.create(contact as Contact) // missing documentId but we'll fix that
-          const { documentId } = contactHandle
-          contactHandle.change(s => {
-            s.documentId = documentId
-          })
-          return documentId
-        })
+        const rootDoc: RootEncoded = {
+          contacts: encode(contacts, Contact.encode),
+          projects: encode(projects, Project.encode),
+          clients: encode(clients, Client.encode),
+          doneEntries: {},
+          timeEntries: {},
+        }
 
-        // Initialize the root document.
-        const rootDocHandle = repo.create<SharedState>({
-          dones: {},
-          contacts: contactDocumentIds,
-        })
+        // Store the root document in the repo and get a document ID
+        const rootDocHandle = repo.create(rootDoc)
         const rootDocumentId = rootDocHandle.documentId
 
         // Store the root document ID on the team so other devices can find it
         storeRootDocumentIdOnTeam(team, rootDocumentId)
 
+        // Get the share ID and update local state
         const shareId = getShareId(team)
         update({ user, device, rootDocumentId, shareId })
 
+        // Navigate to the app
         navigate("/")
       }}
     />
   )
 }
+
+const encode = <T extends CollectionItem>(values: T[], encoder: (value: T) => any) =>
+  Object.fromEntries(values.map(value => [value.id, encoder(value)]))

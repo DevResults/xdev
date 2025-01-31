@@ -1,15 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react"
+import { PageLayout } from "ui/layouts/PageLayout"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { AppLayout } from "../layouts/AppLayout"
 import { storyContact } from "./util/storyContact"
 
 const meta = {
-  parameters: {
-    layout: "fullscreen",
-  },
-  args: {
-    self: storyContact("herb"),
-  },
+  title: "Layouts/AppLayout",
+  parameters: { layout: "fullscreen" },
+  args: { self: storyContact("herb") },
 
   component: AppLayout,
 } satisfies Meta<typeof AppLayout>
@@ -22,13 +20,20 @@ export const Empty: Story = { args: { children: null } }
 export const WithTopNav: Story = {
   args: {
     children: (
-      <SecondaryNav
-        heading="Test"
-        items={[
-          { to: `/one`, label: "One" },
-          { to: `/two`, label: "Two" },
-        ]}
-      />
+      <PageLayout
+        nav={
+          <SecondaryNav
+            heading="Test"
+            parent="foo"
+            items={[
+              { to: `/one`, label: "One" },
+              { to: `/two`, label: "Two" },
+            ]}
+          />
+        }
+      >
+        Content goes here
+      </PageLayout>
     ),
   },
 }

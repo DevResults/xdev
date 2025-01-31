@@ -1,13 +1,10 @@
+import { Outlet } from "@remix-run/react"
 import { useRedirect } from "hooks/useRedirect"
-import { Outlet } from "react-router-dom"
-import { PageLayout } from "ui/layouts/PageLayout"
-import { WeekNav } from "./ui/WeekNav"
+import { getSunday } from "lib/getSunday"
 
-export default function Dones() {
-  useRedirect({ from: "/dones", to: "/dones/me" })
-  return (
-    <PageLayout removePadding={true} nav={<WeekNav />}>
-      <Outlet />
-    </PageLayout>
-  )
+const currentWeek = getSunday().toString()
+
+export default function TeamDones() {
+  useRedirect({ from: "/dones", to: `/dones/${currentWeek}` })
+  return <Outlet />
 }

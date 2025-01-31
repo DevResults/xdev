@@ -118,7 +118,7 @@ const FormDescription = React.forwardRef<
     <p
       ref={ref}
       id={formDescriptionId}
-      className={cx("text-sm text-zinc-500", className)}
+      className={cx("text-sm text-neutral-500", className)}
       {...props}
     />
   )

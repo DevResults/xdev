@@ -1,7 +1,11 @@
+import { useRedirect } from "hooks/useRedirect"
 import { cx } from "lib/cx"
 import { NavLink } from "react-router-dom"
 
-export function SecondaryNav({ heading, items = [] }: Props) {
+export function SecondaryNav({ heading, items = [], parent: parentPath }: Props) {
+  const [firstItem] = items
+  useRedirect({ from: `/${parentPath}`, to: `/${parentPath}/${firstItem.to}` })
+
   return (
     <nav className="flex h-12 w-full shrink-0 flex-row items-stretch gap-2 ">
       <div className="mr-4 flex items-center border-b-4 border-transparent font-semibold ">
@@ -31,4 +35,5 @@ export function SecondaryNav({ heading, items = [] }: Props) {
 type Props = {
   heading: React.ReactNode
   items?: Array<{ to: string; label: string }>
+  parent: string
 }

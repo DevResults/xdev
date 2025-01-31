@@ -4,7 +4,7 @@ import { cx } from "lib/cx"
 import * as React from "react"
 
 const labelVariants = cva(
-  "text-sm text-zinc-700 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+  "text-sm text-neutral-700 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
 )
 
 const Label = React.forwardRef<

@@ -62,19 +62,10 @@ const label = ({ label, input }: TestCase) =>
 
 const errorPadding = Math.max(...testCases.filter(tc => tc.error).map(tc => label(tc).length))
 
-const TestProjects = new ProjectCollection(projects)
-const TestClients = new ClientCollection(clients)
 const TestContacts = new ContactCollection(contacts)
 
 const decode = (csv: string) =>
-  pipe(
-    csv,
-    csvToDoneEntries,
-    E.provideService(ProvidedContacts, TestContacts),
-    E.provideService(ProvidedProjects, TestProjects),
-    E.provideService(ProvidedClients, TestClients),
-    $,
-  )
+  pipe(csv, csvToDoneEntries, E.provideService(ProvidedContacts, TestContacts), $)
 
 for (const testCase of testCases) {
   const { input, only, skip } = testCase

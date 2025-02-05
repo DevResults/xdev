@@ -1,7 +1,6 @@
 import { LocalDate } from "@js-joda/core"
 import { asPercentage } from "lib/asPercentage"
 import { cx } from "lib/cx"
-import { E } from "lib/Effect"
 import { formatDate } from "lib/formatDate"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
@@ -18,7 +17,7 @@ import { Avatar } from "./Avatar"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
-  const entries = E.runSync(timeEntries.effect.findBy("year", year))
+  const entries = timeEntries.findBy("year", year)
   if (entries.length === 0) {
     return (
       <CenteredLayout>
@@ -33,7 +32,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
     )
   }
 
-  const allContacts = E.runSync(contacts.effect.all())
+  const allContacts = contacts.all()
 
   /** Which contacts have any hours data at all? */
   const reportingContacts = allContacts.filter(c => entries.some(e => e.contactId === c.id))

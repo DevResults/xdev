@@ -1,6 +1,5 @@
 import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
-import { E } from "lib/Effect"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
 import { formatDuration } from "lib/formatDuration"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
@@ -28,7 +27,8 @@ export const MyWeek = ({
 }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
-  const myTimeEntries = E.runSync(timeEntries.effect.findBy("week", start)) // for the week being shown
+  const myTimeEntries = timeEntries
+    .findBy("week", start) // for the week being shown
     // only my entries
     .filter(({ contactId }) => contactId === self.id)
 

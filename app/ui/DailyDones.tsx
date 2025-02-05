@@ -12,7 +12,8 @@ import { DoneInput } from "ui/DoneInput"
 export const DailyDones = ({ date, doneEntries, self }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
-  const dones = E.runSync(doneEntries.effect.findBy("date", date)) // for this day
+  const dones = doneEntries
+    .findBy("date", date) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
   const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length + 1))
@@ -27,8 +28,8 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             <DoneEditable
               done={done}
               index={index}
-              onUpdate={content => E.runSync(doneEntries.effect.update({ id: done.id, content }))}
-              onDestroy={() => E.runSync(doneEntries.effect.destroy(done.id))}
+              onUpdate={content => doneEntries.update({ id: done.id, content })}
+              onDestroy={() => doneEntries.destroy(done.id)}
               isFocused={focus === index}
               onFocus={setFocus}
               onFocusNext={focusNext}

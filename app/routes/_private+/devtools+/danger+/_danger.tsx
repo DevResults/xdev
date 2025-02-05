@@ -1,6 +1,5 @@
 import { Alert, AlertDescription } from "@ui/alert"
 import { useDatabase } from "hooks/useDatabase"
-import { E } from "lib/Effect"
 import { DoneEntry } from "schema/DoneEntry"
 import { DoneEntryGenerator } from "./ui/DoneEntryGenerator"
 import { DoneEntryImporter } from "./ui/DoneEntryImporter"
@@ -27,9 +26,9 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <DoneEntryGenerator
-                    contacts={E.runSync(contacts.effect.all())}
-                    add={done => E.runSync(doneEntries.effect.add(done))}
-                    destroyAll={() => E.runSync(doneEntries.effect.destroyAll())}
+                    contacts={contacts.all()}
+                    add={done => doneEntries.add(done)}
+                    destroyAll={() => doneEntries.destroyAll()}
                   />
                 </div>
               ),
@@ -38,9 +37,9 @@ export default function DangerPage() {
               heading: "Import dones data",
               content: (
                 <DoneEntryImporter
-                  contacts={E.runSync(contacts.effect.all())}
-                  add={done => E.runSync(doneEntries.effect.add(new DoneEntry(done)))}
-                  destroyAll={() => E.runSync(doneEntries.effect.destroyAll())}
+                  contacts={contacts.all()}
+                  add={done => doneEntries.add(new DoneEntry(done))}
+                  destroyAll={() => doneEntries.destroyAll()}
                 />
               ),
             },
@@ -49,11 +48,11 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <TimeEntryGenerator
-                    contacts={E.runSync(contacts.effect.all())}
-                    clients={E.runSync(clients.effect.all())}
-                    projects={E.runSync(projects.effect.all())}
-                    add={t => E.runSync(timeEntries.effect.add(t))}
-                    destroyAll={() => E.runSync(timeEntries.effect.destroyAll())}
+                    contacts={contacts.all()}
+                    clients={clients.all()}
+                    projects={projects.all()}
+                    add={t => timeEntries.add(t)}
+                    destroyAll={() => timeEntries.destroyAll()}
                   />
                 </div>
               ),
@@ -64,11 +63,11 @@ export default function DangerPage() {
                 <div>
                   <TimeEntryImporter
                     defaultOpen={true}
-                    destroyAll={() => E.runSync(timeEntries.effect.destroyAll())}
-                    add={timeEntry => E.runSync(timeEntries.effect.add(timeEntry))}
-                    contacts={E.runSync(contacts.effect.all())}
-                    clients={E.runSync(clients.effect.all())}
-                    projects={E.runSync(projects.effect.all())}
+                    destroyAll={() => timeEntries.destroyAll()}
+                    add={timeEntry => timeEntries.add(timeEntry)}
+                    contacts={contacts.all()}
+                    clients={clients.all()}
+                    projects={projects.all()}
                   />
                 </div>
               ),

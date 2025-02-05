@@ -1,6 +1,6 @@
 import { $, E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
-import { ContactId, type Contact } from "schema/Contact"
+import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
 import { LocalDateFromString } from "schema/LocalDate"
 import type { Optional } from "types/types"
@@ -19,11 +19,11 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
   likes: S.optionalWith(S.Array(ContactFromId), { default: () => [], exact: true }),
   timestamp: S.optionalWith(S.DateFromNumber, { default: () => new Date(), exact: true }),
 }) {
-  static decode = (encoded: DoneEntryEncoded, { contacts }: { contacts: Contact[] }) =>
+  static decode = (encoded: DoneEntryEncoded, { contacts }: { contacts: ContactCollection }) =>
     pipe(
-      encoded,
+      encoded, //
       S.decode(DoneEntry),
-      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
+      E.provideService(ProvidedContacts, contacts),
       $,
     )
 
@@ -31,7 +31,7 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
     pipe(
       decoded, //
       S.encode(DoneEntry),
-      E.provideService(ProvidedContacts, new ContactCollection([] as Contact[])),
+      E.provideService(ProvidedContacts, new ContactCollection()),
       $,
       stripUndefined,
     )

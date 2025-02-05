@@ -2,15 +2,13 @@ import type { LocalDate } from "@js-joda/core"
 import { Popover, PopoverAnchor, PopoverArrow, PopoverContent } from "@ui/popover"
 import { NO_OP } from "lib/constants"
 import { cx } from "lib/cx"
-import { $, E } from "lib/Effect"
 import { Keys } from "lib/keys"
 import { useEffect, useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
-import { ProvidedClients, type ClientCollection } from "schema/ClientCollection"
+import { type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
-import { parseTimeEntry } from "schema/lib/parseTimeEntry"
-import { ProvidedProjects, type ProjectCollection } from "schema/ProjectCollection"
-import type { TimeEntry } from "schema/TimeEntry"
+import { type ProjectCollection } from "schema/ProjectCollection"
+import { TimeEntry } from "schema/TimeEntry"
 import { AutocompleteTextarea } from "./AutocompleteTextarea"
 
 const { enter, escape, up, down, left, right } = Keys
@@ -58,20 +56,20 @@ export const TimeEntryInput = ({
   const textareaRef = useHotkeys<HTMLTextAreaElement>(
     [enter, escape, up, down, left, right],
     (e, { keys = [] }) => {
-      const key = keys.join("")
-      if (!textareaRef.current) return
       const textarea = textareaRef.current
-      const { value, selectionStart } = textarea
+      if (!textarea) return
+      const { value, textContent, selectionStart } = textarea
 
+      const key = keys.join("")
       if (key === escape) {
         setNewContent(content) // restore the original content
         setErrors([])
         onDiscard()
-        // yield a tick to let the content be restored and then blur
+        // yield a tick to let the content be restored, and then blur
         setTimeout(() => textarea.blur(), 1)
       } else if (key === enter) {
         e.preventDefault()
-        commit(textareaRef.current.textContent ?? "")
+        commit(textContent ?? "")
       } else if (!autocompleteOpen) {
         // only handle arrow keys if we're not in an autocomplete query
         if (key === up && selectionStart === 0) {
@@ -140,11 +138,9 @@ export const TimeEntryInput = ({
           aria-invalid={showError}
           aria-errormessage={errorMessageId}
           onFocus={() => onFocus(index)}
-          onBlur={e => {
-            commit(e.target.value)
-          }}
+          onBlur={e => commit(e.target.value)}
           onChange={(value: string) => {
-            setErrors([]) // don't keep errors around of the user starts typing again
+            setErrors([]) // don't keep errors around if the user starts typing again
             setNewContent(value)
           }}
           onOpen={() => setAutocompleteOpen(true)}

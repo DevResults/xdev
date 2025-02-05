@@ -85,36 +85,30 @@ export const TimeEntryInput = ({
   )
 
   /**
-   * Given an input string, attempts to parse it into a time entry.
-   * Returns an effect.
-   */
-  const parse = (input: string) =>
-    parseTimeEntry({ contactId, date, input }).pipe(
-      // rewrite some error messages
-      E.mapError(error =>
-        error._tag === "KeyNotFound" ?
-          { ...error, message: `The client @${error.value} wasn't found.` }
-        : error,
-      ),
-      E.provideService(ProvidedProjects, projects),
-      E.provideService(ProvidedClients, clients),
-    )
-
-  /**
    * Given a (potentially multiline) input string, attempts to parse into one or more time entries.
-   * Records any errors in states, and if there are none commits the entries. If the input is empty,
-   * the entry is destroyed.
+   * Records any errors, and if there are none commits the entries. If the input is empty, the entry
+   * is destroyed.
    */
   const commit = (content: string) => {
     content = content.trim()
+
+    // empty content means the entry should be removed
     if (content.length === 0) {
-      // empty content means the entry should be removed
       onDestroy()
     } else {
       // process each line as a separate entry
-      const lines = content.split("\n")
-      const [errors, parsedEntries] = $(E.partition(lines, input => parse(input)))
+      const [errors, parsedEntries] = TimeEntry.parseMany({
+        input: content,
+        contactId,
+        date,
+        projects,
+        clients,
+      })
+
+      // errors will be displayed in the popover
       setErrors(errors)
+
+      // only commit if there are no errors
       if (errors.length === 0) {
         for (const entry of parsedEntries) {
           onCommit(entry)

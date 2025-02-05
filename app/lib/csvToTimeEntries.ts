@@ -2,7 +2,7 @@ import { createId } from "@paralleldrive/cuid2"
 import { Data, E, S } from "lib/Effect"
 import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"
-import { reconstructInput } from "schema/Project"
+import { reconstructTimeEntryInput } from "schema/lib/reconstructTimeEntryInput"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
 import { csvToSchema } from "./parseCsv"
@@ -41,7 +41,7 @@ export const csvToTimeEntries = (csvData: string) =>
           client: client?.id,
           contactId: contact.id,
           timestamp: Date.now(),
-          input: reconstructInput({
+          input: reconstructTimeEntryInput({
             ...row,
             durationInHours: row.duration,
             project: project.fullCode,

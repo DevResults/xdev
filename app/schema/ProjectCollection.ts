@@ -27,12 +27,12 @@ export class ProjectCollection extends Collection<"projects", Project> {
 
       // see if the code matches a unique fullCode, e.g. `Feature: API` or `Out`
       const fullCode = makeFullCode(code, subCode)
-      const fullCodeMatches = yield* E.either(_this.findBy("fullCode", fullCode))
+      const fullCodeMatches = yield* E.either(_this.effect.findBy("fullCode", fullCode))
       if (Either.isRight(fullCodeMatches)) return fullCodeMatches.right
 
       if (!subCode) {
         // see if the code matches a unique subcode, e.g. `Training` or `Project X`
-        const subCodeMatches = yield* _this.findBy("subCode", code)
+        const subCodeMatches = yield* _this.effect.findBy("subCode", code)
 
         if (subCodeMatches.length === 0) {
           return yield* E.fail(new ProjectCodeNotFoundError({ input }))

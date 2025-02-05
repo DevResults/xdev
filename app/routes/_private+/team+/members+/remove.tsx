@@ -17,7 +17,7 @@ export default function RemovePage() {
   // Only admins can remove members
   if (!self?.isAdmin) return null
 
-  const contact = E.runSync(contacts.find(userId))
+  const contact = E.runSync(contacts.effect.find(userId))
 
   return (
     <RemoveMemberDialog
@@ -26,7 +26,7 @@ export default function RemovePage() {
       contact={contact}
       remove={() => {
         team.remove(contact.id)
-        contacts.destroy(contact.id)
+        contacts.effect.destroy(contact.id)
       }}
     />
   )

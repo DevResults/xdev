@@ -18,7 +18,7 @@ import { Avatar } from "./Avatar"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
-  const entries = E.runSync(timeEntries.findBy("year", year))
+  const entries = E.runSync(timeEntries.effect.findBy("year", year))
   if (entries.length === 0) {
     return (
       <CenteredLayout>
@@ -33,7 +33,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
     )
   }
 
-  const allContacts = E.runSync(contacts.all())
+  const allContacts = E.runSync(contacts.effect.all())
 
   /** Which contacts have any hours data at all? */
   const reportingContacts = allContacts.filter(c => entries.some(e => e.contactId === c.id))

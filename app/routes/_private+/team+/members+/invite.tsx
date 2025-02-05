@@ -14,7 +14,7 @@ export default function MembersInvitePage() {
   const navigate = useNavigate()
 
   // look up the contact information for the user we're inviting
-  const contact = E.runSync(contacts.find(userId))
+  const contact = E.runSync(contacts.effect.find(userId))
 
   // generate an invitation code for the contact
   const invitationCode = useMemberInvitationGenerator(contact)

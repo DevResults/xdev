@@ -16,7 +16,7 @@ export default function Hours$YearPage() {
 
   useRedirect({ from: "/hours", to: `/hours/${currentYear}`, condition: year > currentYear })
 
-  const years = Arr.dedupe(E.runSync(timeEntries.all()).map(entry => entry.date.year()))
+  const years = Arr.dedupe(E.runSync(timeEntries.effect.all()).map(entry => entry.date.year()))
   const minYear = Math.min(...years)
   const maxYear = Math.max(...years)
 

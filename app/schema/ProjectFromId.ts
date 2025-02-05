@@ -7,7 +7,7 @@ export const ProjectFromId = S.transformOrFail(ProjectId, S.typeSchema(Project),
   decode: (id, _, ast) =>
     E.gen(function* () {
       const projects = yield* ProvidedProjects
-      return yield* projects.find(id)
+      return yield* projects.effect.find(id)
     }).pipe(E.mapError(error => new ParseResult.Type(ast, id, error.message))),
 
   encode: p => ParseResult.succeed(ProjectId.make(p.id)),

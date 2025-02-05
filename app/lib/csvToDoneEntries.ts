@@ -23,13 +23,13 @@ export const csvToDoneEntries = (csvData: string) =>
       const { input, index } = row
       return E.gen(function* () {
         const contacts = yield* ProvidedContacts
-        const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
+        const contact = yield* contacts.effect.findBy("userName", row.userName.toLowerCase())
 
         // `likes` comes in as as serialized array of user names; need to convert that to contactIDs
         const likesUserNames = JSON.parse(row.likes) as string[]
         const likes = [] as ContactId[]
         for (const userName of likesUserNames) {
-          const contact = yield* contacts.findBy("userName", userName.toLowerCase())
+          const contact = yield* contacts.effect.findBy("userName", userName.toLowerCase())
           likes.push(contact.id)
         }
 

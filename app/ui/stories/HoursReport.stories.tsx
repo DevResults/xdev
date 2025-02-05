@@ -85,7 +85,7 @@ export const OneEntry = makeStory({
       contactId: contacts[0].id,
       date: LocalDate.parse("2024-01-07"),
       duration: 60,
-      project: E.runSync(projectCollection.findBy("code", "Out"))[0],
+      project: E.runSync(projectCollection.effect.findBy("code", "Out"))[0],
       input: "1h #out",
     }),
   ],

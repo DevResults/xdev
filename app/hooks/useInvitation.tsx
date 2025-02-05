@@ -23,7 +23,7 @@ export function useInvitation(contact: ExtendedContact) {
 
       // update the contact record
       const updated = { ...contact, invitationId: undefined }
-      E.runSync(contacts.update(updated))
+      E.runSync(contacts.effect.update(updated))
     }
   }
 

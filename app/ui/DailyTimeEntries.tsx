@@ -21,7 +21,7 @@ export const DailyTimeEntries = ({
 }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
-  const entries = E.runSync(timeEntries.findBy("date", date)) // for this day
+  const entries = E.runSync(timeEntries.effect.findBy("date", date)) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
   const onFocusNext = () => setFocus((f: number) => f + 1)
@@ -59,13 +59,15 @@ export const DailyTimeEntries = ({
                   {...{ index, date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
                   isFocused={focus === index}
                   onFocus={setFocus}
-                  onDestroy={() => E.runSync(timeEntries.destroy(timeEntry.id))}
-                  onCommit={e => E.runSync(timeEntries.update({ ...e, id: timeEntry.id }))}
+                  onDestroy={() => E.runSync(timeEntries.effect.destroy(timeEntry.id))}
+                  onCommit={e => E.runSync(timeEntries.effect.update({ ...e, id: timeEntry.id }))}
                 />
               : <div className="group relative h-full cursor-pointer">
                   <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />
                   <span className="absolute right-0 top-0 z-10">
-                    <DeleteButton onDestroy={() => E.runSync(timeEntries.destroy(timeEntry.id))} />
+                    <DeleteButton
+                      onDestroy={() => E.runSync(timeEntries.effect.destroy(timeEntry.id))}
+                    />
                   </span>
                 </div>
               }
@@ -81,7 +83,7 @@ export const DailyTimeEntries = ({
             {...{ date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
             isFocused={focus === entries.length}
             onFocus={setFocus}
-            onCommit={e => E.runSync(timeEntries.add(e))}
+            onCommit={e => E.runSync(timeEntries.effect.add(e))}
           />
         </li>
       </ul>

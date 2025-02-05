@@ -29,9 +29,10 @@ export const csvToTimeEntries = (csvData: string) =>
         const projects = yield* ProvidedProjects
         const clients = yield* ProvidedClients
 
-        const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
+        const contact = yield* contacts.effect.findBy("userName", row.userName.toLowerCase())
         const project = yield* projects.findByCode(row.project)
-        const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
+        const client =
+          row.client.length > 0 ? yield* clients.effect.findBy("code", row.client) : undefined
 
         return yield* S.decode(TimeEntry)({
           ...row,

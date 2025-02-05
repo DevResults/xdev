@@ -104,7 +104,7 @@ export const getAutocompleteItems = <
 
   const { collection, property } = mode
 
-  return E.runSync(collection.all())
+  return E.runSync(collection.effect.all())
     .map(item => String(item[property]))
     .filter(value => value.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => {

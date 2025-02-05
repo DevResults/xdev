@@ -11,7 +11,7 @@ export default function Dones$DatePage() {
   const { start } = useSelectedWeek()
   const { self, contacts } = useTeam()
 
-  const dones = E.runSync(doneEntries.findBy("week", start))
+  const dones = E.runSync(doneEntries.effect.findBy("week", start))
 
   return (
     <PageLayout
@@ -28,7 +28,7 @@ export default function Dones$DatePage() {
           dones={dones}
           contacts={Object.values(contacts)}
           self={self}
-          updateLikes={(id, likes) => E.runSync(doneEntries.update({ id, likes }))}
+          updateLikes={(id, likes) => E.runSync(doneEntries.effect.update({ id, likes }))}
         />
       </div>
     </PageLayout>

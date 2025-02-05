@@ -28,7 +28,7 @@ export const MyWeek = ({
 }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
-  const myTimeEntries = E.runSync(timeEntries.findBy("week", start)) // for the week being shown
+  const myTimeEntries = E.runSync(timeEntries.effect.findBy("week", start)) // for the week being shown
     // only my entries
     .filter(({ contactId }) => contactId === self.id)
 

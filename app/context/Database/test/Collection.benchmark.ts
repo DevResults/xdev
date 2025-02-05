@@ -17,7 +17,7 @@ const addEntries = (weekCount: number) => {
   })
 
   const collection = new TimeEntryCollection([])
-  E.runSync(collection.add(entries))
+  E.runSync(collection.effect.add(entries))
 }
 
 describe("collection.add()", () => {

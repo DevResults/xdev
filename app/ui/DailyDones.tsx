@@ -55,9 +55,7 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              E.runSync(
-                doneEntries.effect.add(new DoneEntry({ date, contactId: self.id, content })),
-              )
+              doneEntries.add(new DoneEntry({ date, contactId: self.id, content }))
               setFocus(dones.length + 1)
             }}
           />

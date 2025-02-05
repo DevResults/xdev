@@ -9,6 +9,7 @@ import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { type Project } from "./Project"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { ProjectFromId } from "./ProjectFromId"
+import { parseTimeEntry } from "./lib/parseTimeEntry" // eslint-disable-line import/no-cycle
 import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -35,7 +36,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
 }) {
   static decode = (
     encoded: TimeEntryEncoded,
-    { projects, clients }: { projects: Project[]; clients: Client[] },
+    { projects, clients }: { projects: Project[]; clients: Client[] }, // TODO: always pass collections, not arrays
   ) =>
     pipe(
       encoded,
@@ -57,6 +58,35 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       $,
       stripUndefined,
     )
+
+  /**
+   * Takes an input string consisting of one or more lines, and attempts to parse it into one or
+   * more entries. Returns `[errors, parsedEntries]`.  */
+  static parseMany = ({
+    input: multilineInput,
+    contactId,
+    date,
+    projects,
+    clients,
+  }: TimeEntryInput & {
+    projects: ProjectCollection
+    clients: ClientCollection
+  }) => {
+    const parse = (input: string) =>
+      pipe(
+        { input, contactId, date },
+        parseTimeEntry,
+        E.provideService(ProvidedProjects, projects),
+        E.provideService(ProvidedClients, clients),
+      )
+
+    return pipe(
+      multilineInput,
+      s => s.split("\n"),
+      E.partition(parse), // try to parse each line
+      $,
+    )
+  }
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded

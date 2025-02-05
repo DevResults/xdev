@@ -9,7 +9,7 @@ import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
 import { type Project } from "./Project"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { ProjectFromId } from "./ProjectFromId"
-import { parseTimeEntry } from "./lib/parseTimeEntry" // eslint-disable-line import/no-cycle
+import { parseTimeEntry } from "./lib/parseTimeEntry"
 import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))

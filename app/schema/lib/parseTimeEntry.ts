@@ -1,7 +1,7 @@
 import { createId } from "@paralleldrive/cuid2"
 import { Data, E } from "lib/Effect"
 import type { Project } from "schema/Project"
-import { TimeEntry, TimeEntryId, type TimeEntryInput } from "../TimeEntry" // eslint-disable-line import/no-cycle
+import { TimeEntry, TimeEntryId, type TimeEntryInput } from "../TimeEntry"
 import { parseClient } from "./parseClient"
 import { parseDuration } from "./parseDuration"
 import { parseProject } from "./parseProject"

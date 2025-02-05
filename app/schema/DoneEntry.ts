@@ -1,4 +1,4 @@
-import { $, E, pipe, S } from "lib/Effect"
+import { E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
@@ -24,7 +24,7 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
       encoded, //
       S.decode(DoneEntry),
       E.provideService(ProvidedContacts, contacts),
-      $,
+      E.runSync,
     )
 
   static encode = (decoded: DoneEntry) =>
@@ -32,7 +32,7 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
       decoded, //
       S.encode(DoneEntry),
       E.provideService(ProvidedContacts, new ContactCollection()),
-      $,
+      E.runSync,
       stripUndefined,
     )
 }

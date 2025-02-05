@@ -1,24 +1,24 @@
 import { LocalDate } from "@js-joda/core"
+import { asPercentage } from "lib/asPercentage"
 import { cx } from "lib/cx"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { formatDate } from "lib/formatDate"
 import { formatDateRange } from "lib/formatDateRange"
 import { getSunday } from "lib/getSunday"
+import { getSundaysForYear } from "lib/getSundaysForYear"
 import { isCompleteWeek } from "lib/isCompleteWeek"
+import { plural } from "lib/plural"
 import { rankByScore } from "lib/rankByScore"
 import { sum } from "lib/sum"
 import { Fragment } from "react/jsx-runtime"
 import type { ContactId, ExtendedContact } from "schema/Contact"
 import type { ContactCollection } from "schema/ContactCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
-import { asPercentage } from "lib/asPercentage"
-import { getSundaysForYear } from "lib/getSundaysForYear"
-import { plural } from "lib/plural"
 import { Avatar } from "./Avatar"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
-  const entries = $(timeEntries.findBy("year", year))
+  const entries = E.runSync(timeEntries.findBy("year", year))
   if (entries.length === 0) {
     return (
       <CenteredLayout>
@@ -33,7 +33,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
     )
   }
 
-  const allContacts = $(contacts.all())
+  const allContacts = E.runSync(contacts.all())
 
   /** Which contacts have any hours data at all? */
   const reportingContacts = allContacts.filter(c => entries.some(e => e.contactId === c.id))

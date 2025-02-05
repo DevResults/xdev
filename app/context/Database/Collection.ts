@@ -1,6 +1,6 @@
 import type { ChangeFn } from "@automerge/automerge"
 import { NO_OP } from "lib/constants"
-import { $, E, type Types } from "lib/Effect"
+import { E, type Types } from "lib/Effect"
 import type { Root, RootEncoded } from "schema/Root"
 import type { KeyNotFoundError } from "./Errors"
 import { NonUniqueIndex, UniqueIndex } from "./Indexes"
@@ -67,7 +67,7 @@ export abstract class Collection<
 
   constructor(
     /** The initial items to populate the collection with  */
-    items: Item[] | Record<string, Item>,
+    items: Item[] | Record<string, Item> = [],
 
     /**
      * The automerge-repo change function returned by useDoc<Root>.
@@ -207,7 +207,7 @@ export abstract class Collection<
 
     // create the index on demand
     if (!(name in indexes)) {
-      const items = $(this.all())
+      const items = E.runSync(this.all())
       const index =
         unique ?
           new UniqueIndex(items, key, name) //

@@ -1,7 +1,7 @@
 import { Button } from "@ui/button"
 import { NO_OP } from "lib/constants"
 import { csvToTimeEntries } from "lib/csvToTimeEntries"
-import { $, E, pipe } from "lib/Effect"
+import { E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { type Client } from "schema/Client"
 import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
@@ -31,7 +31,7 @@ export const TimeEntryImporter = ({
       E.provideService(ProvidedContacts, new ContactCollection(contacts)),
       E.provideService(ProvidedProjects, new ProjectCollection(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
-      $,
+      E.runSync,
     )
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {

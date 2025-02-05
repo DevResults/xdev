@@ -1,4 +1,4 @@
-import { $, E, pipe, S } from "lib/Effect"
+import { E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { ClientCollection, ProvidedClients } from "./ClientCollection"
 import { ClientFromId } from "./ClientFromId"
@@ -41,7 +41,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       S.decode(TimeEntry),
       E.provideService(ProvidedProjects, projects),
       E.provideService(ProvidedClients, clients),
-      $,
+      E.runSync,
     )
 
   static encode = (decoded: TimeEntry) =>
@@ -53,7 +53,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       E.provideService(ProvidedProjects, new ProjectCollection([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
-      $,
+      E.runSync,
       stripUndefined,
     )
 
@@ -83,7 +83,7 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       multilineInput,
       s => s.split("\n"),
       E.partition(parse), // try to parse each line
-      $,
+      E.runSync,
     )
   }
 }

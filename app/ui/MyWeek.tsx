@@ -1,16 +1,16 @@
 import { LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { DAY_OF_MONTH, DAY_OF_WEEK, formatDate } from "lib/formatDate"
+import { formatDuration } from "lib/formatDuration"
 import { getDaysOfWeek } from "lib/getDaysOfWeek"
 import { isWeekend } from "lib/isWeekend"
+import { sum } from "lib/sum"
 import type { ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
 import type { DoneEntryCollection } from "schema/DoneEntryCollection"
 import type { ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
-import { formatDuration } from "lib/formatDuration"
-import { sum } from "lib/sum"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
 
@@ -28,7 +28,7 @@ export const MyWeek = ({
 }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
-  const myTimeEntries = $(timeEntries.findBy("week", start)) // for the week being shown
+  const myTimeEntries = E.runSync(timeEntries.findBy("week", start)) // for the week being shown
     // only my entries
     .filter(({ contactId }) => contactId === self.id)
 

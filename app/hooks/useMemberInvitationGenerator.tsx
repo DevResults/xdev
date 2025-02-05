@@ -6,7 +6,7 @@ import { getShareId } from "@localfirst/auth-provider-automerge-repo"
 import { randomKey } from "@localfirst/crypto"
 import { useTeam } from "hooks/useTeam"
 import { HOUR } from "lib/constants"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { useEffect, useState } from "react"
 import { type ExtendedContact } from "schema/Contact"
 import { useDatabase } from "./useDatabase"
@@ -28,7 +28,7 @@ export function useMemberInvitationGenerator(contact?: ExtendedContact) {
       const { id } = team.inviteMember({ seed, expiration, maxUses })
 
       // Record the invitation on the contact's document
-      $(contacts.update({ ...contact, invitationId: id }))
+      E.runSync(contacts.update({ ...contact, invitationId: id }))
 
       // The "invitation code" that we give the member is the shareId + the invitation seed
       const shareId = getShareId(team)

@@ -2,7 +2,7 @@ import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { contacts } from "data/contacts"
 import { projects } from "data/projects"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { bench, describe } from "vitest"
@@ -17,7 +17,7 @@ const addEntries = (weekCount: number) => {
   })
 
   const collection = new TimeEntryCollection([])
-  $(collection.add(entries))
+  E.runSync(collection.add(entries))
 }
 
 describe("collection.add()", () => {

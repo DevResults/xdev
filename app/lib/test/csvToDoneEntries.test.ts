@@ -1,7 +1,7 @@
 import { clients } from "data/clients"
 import { contacts } from "data/contacts"
 import { projects } from "data/projects"
-import { $, E, pipe } from "lib/Effect"
+import { E, pipe } from "lib/Effect"
 import { type BaseTestCase } from "lib/runTestCases"
 import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
@@ -73,7 +73,7 @@ const decode = (csv: string) =>
     E.provideService(ProvidedContacts, TestContacts),
     E.provideService(ProvidedProjects, TestProjects),
     E.provideService(ProvidedClients, TestClients),
-    $,
+    E.runSync,
   )
 
 for (const testCase of testCases) {

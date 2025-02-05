@@ -1,6 +1,6 @@
 import type { Invitation } from "@localfirst/auth"
 import { useTeam } from "hooks/useTeam"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { useEffect, useState } from "react"
 import { type ExtendedContact } from "schema/Contact"
 import { useDatabase } from "./useDatabase"
@@ -23,7 +23,7 @@ export function useInvitation(contact: ExtendedContact) {
 
       // update the contact record
       const updated = { ...contact, invitationId: undefined }
-      $(contacts.update(updated))
+      E.runSync(contacts.update(updated))
     }
   }
 

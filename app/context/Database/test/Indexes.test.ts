@@ -1,5 +1,5 @@
 import { LocalDate } from "@js-joda/core"
-import { $, E, Either } from "lib/Effect"
+import { E, Either } from "lib/Effect"
 import { getSunday } from "lib/getSunday"
 import { createId } from "schema/Cuid"
 import { assert, describe, expect, it } from "vitest"
@@ -20,7 +20,7 @@ describe("UniqueIndex", () => {
   describe("constructor", () => {
     it("builds an index", () => {
       const { index } = setup()
-      expect($(index.keys())).toEqual(["1", "2"])
+      expect(E.runSync(index.keys())).toEqual(["1", "2"])
     })
 
     it("fails if there are duplicate keys", () => {
@@ -32,7 +32,7 @@ describe("UniqueIndex", () => {
 
       expect(() => {
         const index = new UniqueIndex(items, "name")
-        const _ = $(index.all()) // index is built on demand, so this won't fail until we access it
+        const _ = E.runSync(index.all()) // index is built on demand, so this won't fail until we access it
       }).toThrowError(`Duplicate key 'alice' found while building index`)
     })
   })
@@ -40,34 +40,34 @@ describe("UniqueIndex", () => {
   describe("keys", () => {
     it("returns all keys in the index", () => {
       const { index } = setup()
-      expect($(index.keys())).toEqual(["1", "2"])
+      expect(E.runSync(index.keys())).toEqual(["1", "2"])
     })
   })
 
   describe("find", () => {
     it("finds an item by key", () => {
       const { index } = setup()
-      const result = $(index.find("1"))
+      const result = E.runSync(index.find("1"))
       expect(result).toEqual({ id: "1", name: "Alice" })
     })
 
     it("is case insensitive", () => {
       const { items } = setup()
       const index = new UniqueIndex(items, "name")
-      const result = $(index.find("alice"))
+      const result = E.runSync(index.find("alice"))
       expect(result).toEqual({ id: "1", name: "Alice" })
     })
 
     it("fails if the key is not found", () => {
       const { index } = setup()
-      const result = index.find("3").pipe(E.either, $)
+      const result = index.find("3").pipe(E.either, E.runSync)
       expect(Either.isLeft(result)).toBe(true)
     })
 
     it("supports a simple key accessor", () => {
       const { items } = setup()
       const index = new UniqueIndex(items, item => item.id)
-      expect($(index.find("1"))).toEqual({ id: "1", name: "Alice" })
+      expect(E.runSync(index.find("1"))).toEqual({ id: "1", name: "Alice" })
     })
   })
 
@@ -76,12 +76,12 @@ describe("UniqueIndex", () => {
       const { index } = setup()
       const newItem = { id: "3", name: "Charlie" }
       index.add(newItem)
-      expect($(index.find("3"))).toEqual(newItem)
+      expect(E.runSync(index.find("3"))).toEqual(newItem)
     })
 
     it("fails if the key already exists", () => {
       const { index } = setup()
-      const result = index.add({ id: "1", name: "Bob" }).pipe(E.either, $)
+      const result = index.add({ id: "1", name: "Bob" }).pipe(E.either, E.runSync)
       expect(Either.isLeft(result)).toBe(true)
     })
   })
@@ -89,13 +89,13 @@ describe("UniqueIndex", () => {
   describe("update", () => {
     it("updates an item", () => {
       const { index } = setup()
-      $(index.update({ id: "1", name: "Agnes" }))
-      expect($(index.find("1"))).toEqual({ id: "1", name: "Agnes" })
+      E.runSync(index.update({ id: "1", name: "Agnes" }))
+      expect(E.runSync(index.find("1"))).toEqual({ id: "1", name: "Agnes" })
     })
 
     it("fails if the key does not exist", () => {
       const { index } = setup()
-      const result = index.update({ id: "3", name: "Charlie" }).pipe(E.either, $)
+      const result = index.update({ id: "3", name: "Charlie" }).pipe(E.either, E.runSync)
       expect(Either.isLeft(result)).toBe(true)
     })
   })
@@ -103,13 +103,13 @@ describe("UniqueIndex", () => {
   describe("destroy", () => {
     it("removes an item", () => {
       const { index } = setup()
-      $(index.destroy({ id: "1", name: "Alice" }))
-      expect($(index.all())).toHaveLength(1)
+      E.runSync(index.destroy({ id: "1", name: "Alice" }))
+      expect(E.runSync(index.all())).toHaveLength(1)
     })
 
     it("fails if the key does not exist", () => {
       const { index } = setup()
-      const result = index.destroy({ id: "3", name: "Charlie" }).pipe(E.either, $)
+      const result = index.destroy({ id: "3", name: "Charlie" }).pipe(E.either, E.runSync)
       expect(Either.isLeft(result)).toBe(true)
     })
   })
@@ -117,8 +117,8 @@ describe("UniqueIndex", () => {
   describe("destroyAll", () => {
     it("removes all items", () => {
       const { index } = setup()
-      $(index.destroyAll())
-      expect($(index.all())).toEqual([])
+      E.runSync(index.destroyAll())
+      expect(E.runSync(index.all())).toEqual([])
     })
   })
 })
@@ -164,61 +164,61 @@ describe("NonUniqueIndex", () => {
   describe("constructor", () => {
     it("builds an index", () => {
       const { index } = setup()
-      expect($(index.all())).toHaveLength(14)
+      expect(E.runSync(index.all())).toHaveLength(14)
     })
   })
 
   describe("keys", () => {
     it("returns all keys in the index", () => {
       const { index } = setup()
-      expect($(index.keys())).toEqual(["alice", "bob"])
+      expect(E.runSync(index.keys())).toEqual(["alice", "bob"])
     })
   })
 
   describe("find", () => {
     it("groups with the same key", () => {
       const { index } = setup()
-      expect($(index.find("Alice"))).toHaveLength(7)
+      expect(E.runSync(index.find("Alice"))).toHaveLength(7)
     })
 
     it("returns an empty array if the key is not found", () => {
       const { index } = setup()
-      expect($(index.find("Charlie"))).toEqual([])
+      expect(E.runSync(index.find("Charlie"))).toEqual([])
     })
 
     it("accepts a function to return a key", () => {
       const { dones } = setup()
       const index = new NonUniqueIndex(dones, item => item.userName)
-      expect($(index.find("Alice"))).toHaveLength(7)
+      expect(E.runSync(index.find("Alice"))).toHaveLength(7)
     })
 
     it("indexes dones by week", () => {
       const { dones } = setup()
       const byWeek = (done: Done) => getSunday(done.date).toString()
       const index = new NonUniqueIndex(dones, byWeek)
-      expect($(index.keys())).toEqual(["2024-11-03", "2024-11-10"])
+      expect(E.runSync(index.keys())).toEqual(["2024-11-03", "2024-11-10"])
     })
   })
 
   describe("add", () => {
     it("adds an item to the index", () => {
       const { index } = setup()
-      $(index.add(new Done("Charlie", "asdf", "2024-11-12")))
-      expect($(index.find("Charlie"))).toHaveLength(1)
+      E.runSync(index.add(new Done("Charlie", "asdf", "2024-11-12")))
+      expect(E.runSync(index.find("Charlie"))).toHaveLength(1)
     })
 
     it("adds an item with an existing key to the index", () => {
       const { index } = setup()
-      $(index.add(new Done("Alice", "zzz", "2024-11-13")))
-      expect($(index.find("Alice"))).toHaveLength(8)
+      E.runSync(index.add(new Done("Alice", "zzz", "2024-11-13")))
+      expect(E.runSync(index.find("Alice"))).toHaveLength(8)
     })
   })
 
   describe("update", () => {
     it("updates an item in the index", () => {
       const { index } = setup()
-      const firstDone = () => $(index.all())[0]
-      $(index.update({ ...firstDone(), content: "zzz" }))
+      const firstDone = () => E.runSync(index.all())[0]
+      E.runSync(index.update({ ...firstDone(), content: "zzz" }))
       expect(firstDone().content).toBe("zzz")
     })
 
@@ -226,7 +226,7 @@ describe("NonUniqueIndex", () => {
       const { index } = setup()
       const done = new Done("Charlie", "asdf", "2024-11-12")
 
-      const result = index.update(done).pipe(E.either, $)
+      const result = index.update(done).pipe(E.either, E.runSync)
       assert(Either.isLeft(result))
       expect(result.left.message).toBe(`An item with userName "charlie" wasn't found`)
     })
@@ -236,16 +236,16 @@ describe("NonUniqueIndex", () => {
     it("removes an item from the index", () => {
       const { index } = setup()
 
-      const done = $(index.all())[0]
-      $(index.destroy(done))
-      expect($(index.all())).toHaveLength(13)
+      const done = E.runSync(index.all())[0]
+      E.runSync(index.destroy(done))
+      expect(E.runSync(index.all())).toHaveLength(13)
     })
 
     it("fails if the item is not found", () => {
       const { index } = setup()
       const done = new Done("Charlie", "asdf", "2024-11-12")
 
-      const result = index.destroy(done).pipe(E.either, $)
+      const result = index.destroy(done).pipe(E.either, E.runSync)
       assert(Either.isLeft(result))
       expect(result.left.message).toBe(`An item with userName "charlie" wasn't found`)
     })
@@ -254,8 +254,8 @@ describe("NonUniqueIndex", () => {
   describe("destroyAll", () => {
     it("removes all items from the index", () => {
       const { index } = setup()
-      $(index.destroyAll())
-      expect($(index.all())).toHaveLength(0)
+      E.runSync(index.destroyAll())
+      expect(E.runSync(index.all())).toHaveLength(0)
     })
   })
 })

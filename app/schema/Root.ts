@@ -1,5 +1,5 @@
 import type * as Auth from "@localfirst/auth"
-import { $, E, pipe, S } from "lib/Effect"
+import { E, pipe, S } from "lib/Effect"
 import { Client, ClientId } from "./Client"
 import { ClientCollection, ProvidedClients } from "./ClientCollection"
 import {
@@ -39,7 +39,7 @@ export class Root extends S.Class<Root>("Root")({
       E.provideService(ProvidedProjects, new ProjectCollection(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
       E.provideService(ProvidedContacts, new ContactCollection(contacts)),
-      $,
+      E.runSync,
     )
   }
 
@@ -52,7 +52,7 @@ export class Root extends S.Class<Root>("Root")({
     }).pipe(
       E.provideService(ProvidedUser, user), //
       E.provideService(ProvidedTeam, team),
-      $,
+      E.runSync,
     )
   }
 }

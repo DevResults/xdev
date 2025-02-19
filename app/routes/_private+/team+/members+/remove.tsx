@@ -1,6 +1,6 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { useLocation, useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router"
 import type { ContactId } from "schema/Contact"
 import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
 

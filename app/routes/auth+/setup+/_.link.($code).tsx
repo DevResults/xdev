@@ -1,5 +1,5 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "react-router"
 import { createDevice } from "context/Auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"

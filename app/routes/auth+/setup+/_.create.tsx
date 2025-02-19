@@ -4,7 +4,7 @@
 
 import { createUser } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "react-router"
 import { createDevice, type UserInfo } from "context/Auth/createDevice"
 import { getInitialContacts } from "context/Auth/getInitialContacts"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"

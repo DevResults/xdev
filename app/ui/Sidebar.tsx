@@ -1,4 +1,4 @@
-import { NavLink } from "@remix-run/react"
+import { NavLink } from "react-router"
 import { cx } from "lib/cx"
 import { type ExtendedContact } from "schema/Contact"
 import { type NavItem } from "types/types"

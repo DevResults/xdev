@@ -1,5 +1,5 @@
 import { useTeam } from "hooks/useTeam"
-import { Outlet } from "react-router-dom"
+import { Outlet } from "react-router"
 import { Devices } from "ui/Devices"
 
 export default function DevicesPage() {

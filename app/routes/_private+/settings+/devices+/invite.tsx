@@ -1,4 +1,4 @@
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "react-router"
 import { useDeviceInvitationGenerator } from "hooks/useDeviceInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "ui/InviteDeviceDialog"

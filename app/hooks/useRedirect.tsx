@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */ // state is any
 
-import { useLocation, useNavigate } from "@remix-run/react"
+import { useLocation, useNavigate } from "react-router"
 import { useEffect } from "react"
 
 export function useRedirect({ from, to, condition = true }: Params) {

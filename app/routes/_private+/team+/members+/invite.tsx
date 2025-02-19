@@ -1,7 +1,7 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useMemberInvitationGenerator } from "hooks/useMemberInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
-import { useLocation, useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router"
 import { type ContactId } from "schema/Contact"
 import { InviteMemberDialog } from "ui/InviteMemberDialog"
 

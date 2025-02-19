@@ -1,14 +1,21 @@
 import "@ibm/plex/css/ibm-plex.css"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 import { Loading } from "ui/Loading"
+import { ClientProvider } from "@dxos/react-client"
+import { configProvider } from "./config"
 import "./index.css"
+
+const createWorker = () =>
+  new SharedWorker(new URL("../public/shared-worker", import.meta.url), {
+    type: "module",
+    name: "dxos-client-worker",
+  })
 
 export default function App() {
   return (
-    <>
+    <ClientProvider shell="./shell.html" config={configProvider} createWorker={createWorker}>
       <Outlet />
-      <Links />
-    </>
+    </ClientProvider>
   )
 }
 

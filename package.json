@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "benchmark": "vitest bench",
-    "build": "react-router build",
+    "build": "run-s build:reactrouter build:shell",
+    "build:reactrouter": "react-router build",
+    "build:shell": "vite build -c vite.config.shell.ts",
     "build:storybook": "storybook build",
     "build:icons": "node ./scripts/generate-icon-types.js",
     "dev": "run-p dev:open dev:syncserver",
@@ -131,6 +133,7 @@
     "unplugin-auto-import": "^0.17.5",
     "vite": "5.1.4",
     "vite-plugin-pwa": "^0.19.3",
+    "vite-plugin-top-level-await": "^1.5.0",
     "vite-plugin-wasm": "^3.3.0",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "^1.5.0",

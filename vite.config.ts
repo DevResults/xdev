@@ -9,6 +9,8 @@ import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
 import { defineConfig } from "vitest/config"
+import { ConfigPlugin } from "@dxos/config/vite-plugin"
+import topLevelAwait from "vite-plugin-top-level-await"
 
 const pwaOptions: Partial<VitePWAOptions> = {
   includeAssets: ["favicon.ico"],
@@ -58,8 +60,9 @@ export default defineConfig({
     vitePWA(pwaOptions),
     autoImport(autoImportOptions) as Plugin,
     icons({ compiler: "jsx", jsx: "react" }),
+    ConfigPlugin(),
   ],
-  worker: { format: "es", plugins: () => [wasm() as Plugin] },
+  worker: { format: "es", plugins: () => [wasm() as Plugin, topLevelAwait()] },
   optimizeDeps: {
     // use route files as entry points when crawling for dependencies
     entries: ["**/routes/**/*.tsx"],

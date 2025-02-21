@@ -7,7 +7,7 @@ export const ClientFromId = S.transformOrFail(ClientId, S.typeSchema(Client), {
   decode: (id, _, ast) =>
     E.gen(function* () {
       const clients = yield* ProvidedClients
-      return yield* clients.find(id)
+      return yield* clients.effect.find(id)
     }).pipe(
       E.mapError(error => {
         return new ParseResult.Type(ast, id, error.message)

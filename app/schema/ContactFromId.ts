@@ -7,7 +7,7 @@ export const ContactFromId = S.transformOrFail(ContactId, S.typeSchema(Contact),
   decode: (id, _, ast) =>
     E.gen(function* () {
       const contacts = yield* ProvidedContacts
-      return yield* contacts.find(id)
+      return yield* contacts.effect.find(id)
     }).pipe(
       E.mapError(error => {
         return new ParseResult.Type(ast, id, error.message)

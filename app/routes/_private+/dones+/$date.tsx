@@ -1,7 +1,6 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
-import { $ } from "lib/Effect"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { TeamDones } from "ui/TeamDones"
 import { WeekNav } from "ui/WeekNav"
@@ -11,7 +10,7 @@ export default function Dones$DatePage() {
   const { start } = useSelectedWeek()
   const { self, contacts } = useTeam()
 
-  const dones = $(doneEntries.findBy("week", start))
+  const dones = doneEntries.findBy("week", start)
 
   return (
     <PageLayout
@@ -28,7 +27,7 @@ export default function Dones$DatePage() {
           dones={dones}
           contacts={Object.values(contacts)}
           self={self}
-          updateLikes={(id, likes) => $(doneEntries.update({ id, likes }))}
+          updateLikes={(id, likes) => doneEntries.update({ id, likes })}
         />
       </div>
     </PageLayout>

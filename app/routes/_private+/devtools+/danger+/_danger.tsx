@@ -1,6 +1,5 @@
 import { Alert, AlertDescription } from "@ui/alert"
 import { useDatabase } from "hooks/useDatabase"
-import { $ } from "lib/Effect"
 import { DoneEntry } from "schema/DoneEntry"
 import { DoneEntryGenerator } from "./ui/DoneEntryGenerator"
 import { DoneEntryImporter } from "./ui/DoneEntryImporter"
@@ -27,9 +26,9 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <DoneEntryGenerator
-                    contacts={$(contacts.all())}
-                    add={done => $(doneEntries.add(done))}
-                    destroyAll={() => $(doneEntries.destroyAll())}
+                    contacts={contacts.all()}
+                    add={done => doneEntries.add(done)}
+                    destroyAll={() => doneEntries.destroyAll()}
                   />
                 </div>
               ),
@@ -38,9 +37,9 @@ export default function DangerPage() {
               heading: "Import dones data",
               content: (
                 <DoneEntryImporter
-                  contacts={$(contacts.all())}
-                  add={done => $(doneEntries.add(new DoneEntry(done)))}
-                  destroyAll={() => $(doneEntries.destroyAll())}
+                  contacts={contacts.all()}
+                  add={done => doneEntries.add(new DoneEntry(done))}
+                  destroyAll={() => doneEntries.destroyAll()}
                 />
               ),
             },
@@ -49,11 +48,11 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <TimeEntryGenerator
-                    contacts={$(contacts.all())}
-                    clients={$(clients.all())}
-                    projects={$(projects.all())}
-                    add={t => $(timeEntries.add(t))}
-                    destroyAll={() => $(timeEntries.destroyAll())}
+                    contacts={contacts.all()}
+                    clients={clients.all()}
+                    projects={projects.all()}
+                    add={t => timeEntries.add(t)}
+                    destroyAll={() => timeEntries.destroyAll()}
                   />
                 </div>
               ),
@@ -64,11 +63,11 @@ export default function DangerPage() {
                 <div>
                   <TimeEntryImporter
                     defaultOpen={true}
-                    destroyAll={() => $(timeEntries.destroyAll())}
-                    add={timeEntry => $(timeEntries.add(timeEntry))}
-                    contacts={$(contacts.all())}
-                    clients={$(clients.all())}
-                    projects={$(projects.all())}
+                    destroyAll={() => timeEntries.destroyAll()}
+                    add={timeEntry => timeEntries.add(timeEntry)}
+                    contacts={contacts.all()}
+                    clients={clients.all()}
+                    projects={projects.all()}
                   />
                 </div>
               ),

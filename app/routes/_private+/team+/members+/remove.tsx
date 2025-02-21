@@ -1,6 +1,5 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { $ } from "lib/Effect"
 import { useLocation, useNavigate } from "react-router-dom"
 import type { ContactId } from "schema/Contact"
 import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
@@ -17,7 +16,7 @@ export default function RemovePage() {
   // Only admins can remove members
   if (!self?.isAdmin) return null
 
-  const contact = $(contacts.find(userId))
+  const contact = contacts.find(userId)
 
   return (
     <RemoveMemberDialog
@@ -26,7 +25,7 @@ export default function RemovePage() {
       contact={contact}
       remove={() => {
         team.remove(contact.id)
-        contacts.destroy(contact.id)
+        contacts.effect.destroy(contact.id)
       }}
     />
   )

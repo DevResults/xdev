@@ -2,7 +2,7 @@
 import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
-import { $, E, pipe, S } from "lib/Effect"
+import { E, pipe, S } from "lib/Effect"
 import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
 import { parseTimeEntry } from "schema/lib/parseTimeEntry"
 import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
@@ -21,7 +21,7 @@ describe("TimeEntry", () => {
       parseTimeEntry,
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      $,
+      E.runSync,
     )
 
   const encode = (decoded: TimeEntry) =>
@@ -30,7 +30,7 @@ describe("TimeEntry", () => {
       S.encode(TimeEntry),
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      $,
+      E.runSync,
     )
 
   const decode = (encoded: TimeEntryEncoded) =>
@@ -39,7 +39,7 @@ describe("TimeEntry", () => {
       S.decode(TimeEntry),
       E.provideService(ProvidedProjects, TestProjects),
       E.provideService(ProvidedClients, TestClients),
-      $,
+      E.runSync,
     )
 
   it("parses a TimeEntry", () => {

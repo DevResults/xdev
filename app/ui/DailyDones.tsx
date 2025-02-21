@@ -1,6 +1,6 @@
 import { type LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
-import { $ } from "lib/Effect"
+import { E } from "lib/Effect"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"
@@ -12,7 +12,8 @@ import { DoneInput } from "ui/DoneInput"
 export const DailyDones = ({ date, doneEntries, self }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
-  const dones = $(doneEntries.findBy("date", date)) // for this day
+  const dones = doneEntries
+    .findBy("date", date) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
   const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length + 1))
@@ -27,8 +28,8 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             <DoneEditable
               done={done}
               index={index}
-              onUpdate={content => $(doneEntries.update({ id: done.id, content }))}
-              onDestroy={() => $(doneEntries.destroy(done.id))}
+              onUpdate={content => doneEntries.update({ id: done.id, content })}
+              onDestroy={() => doneEntries.destroy(done.id)}
               isFocused={focus === index}
               onFocus={setFocus}
               onFocusNext={focusNext}
@@ -54,7 +55,7 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              $(doneEntries.add(new DoneEntry({ date, contactId: self.id, content })))
+              doneEntries.add(new DoneEntry({ date, contactId: self.id, content }))
               setFocus(dones.length + 1)
             }}
           />

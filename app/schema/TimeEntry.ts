@@ -1,14 +1,13 @@
-import { $, E, pipe, S } from "lib/Effect"
+import { E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
-import { type Client } from "./Client"
 import { ClientCollection, ProvidedClients } from "./ClientCollection"
 import { ClientFromId } from "./ClientFromId"
 import { ContactId } from "./Contact"
 import { Cuid } from "./Cuid"
 import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { type Project } from "./Project"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { ProjectFromId } from "./ProjectFromId"
+import { parseTimeEntry } from "./lib/parseTimeEntry"
 import { withDefault, withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
@@ -35,14 +34,14 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
 }) {
   static decode = (
     encoded: TimeEntryEncoded,
-    { projects, clients }: { projects: Project[]; clients: Client[] },
+    { projects, clients }: { projects: ProjectCollection; clients: ClientCollection },
   ) =>
     pipe(
       encoded,
       S.decode(TimeEntry),
-      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
-      E.provideService(ProvidedClients, new ClientCollection(clients)),
-      $,
+      E.provideService(ProvidedProjects, projects),
+      E.provideService(ProvidedClients, clients),
+      E.runSync,
     )
 
   static encode = (decoded: TimeEntry) =>
@@ -54,9 +53,39 @@ export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
       E.provideService(ProvidedProjects, new ProjectCollection([])),
       E.provideService(ProvidedClients, new ClientCollection([])),
 
-      $,
+      E.runSync,
       stripUndefined,
     )
+
+  /**
+   * Takes an input string consisting of one or more lines, and attempts to parse it into one or
+   * more entries. Returns `[errors, parsedEntries]`.
+   */
+  static parseMany = ({
+    input: multilineInput,
+    contactId,
+    date,
+    projects,
+    clients,
+  }: TimeEntryInput & {
+    projects: ProjectCollection
+    clients: ClientCollection
+  }) => {
+    const parse = (input: string) =>
+      pipe(
+        { input, contactId, date },
+        parseTimeEntry,
+        E.provideService(ProvidedProjects, projects),
+        E.provideService(ProvidedClients, clients),
+      )
+
+    return pipe(
+      multilineInput,
+      s => s.split("\n"),
+      E.partition(parse), // try to parse each line
+      E.runSync,
+    )
+  }
 }
 
 export type TimeEntryEncoded = typeof TimeEntry.Encoded

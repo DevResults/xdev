@@ -5,7 +5,7 @@ import { useTeam } from "hooks/useTeam"
 import { AppLayout } from "ui/layouts/AppLayout"
 import { Loading } from "ui/Loading"
 
-export default function Private() {
+export default function PrivateLayout() {
   return (
     <AuthContextProvider>
       <DatabaseContextProvider>

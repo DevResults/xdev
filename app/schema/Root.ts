@@ -10,6 +10,7 @@ import {
   ProvidedUser,
   type ExtendedContact,
 } from "./Contact"
+import { ContactCollection, ProvidedContacts } from "./ContactCollection"
 import { DoneEntry, DoneEntryId } from "./DoneEntry"
 import { Project, ProjectId } from "./Project"
 import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
@@ -30,12 +31,14 @@ export class Root extends S.Class<Root>("Root")({
     // we need to hydrate projects and clients first in order to hydrate timeEntries
     const projects = Object.values(encoded.projects).map(p => S.decodeSync(Project)(p))
     const clients = Object.values(encoded.clients).map(c => S.decodeSync(Client)(c))
+    const contacts = Object.values(encoded.contacts).map(c => S.decodeSync(Contact)(c))
 
     return pipe(
       encoded,
       S.decode(Root),
       E.provideService(ProvidedProjects, new ProjectCollection(projects)),
       E.provideService(ProvidedClients, new ClientCollection(clients)),
+      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
       $,
     )
   }

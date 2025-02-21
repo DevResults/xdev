@@ -1,28 +1,32 @@
-import { type ContactId } from "schema/Contact"
+import { contacts } from "data/contacts"
+import { type Contact } from "schema/Contact"
 import { describe, expect, test } from "vitest"
 import { likesDescription } from "../likesDescription"
 
+const [herb, shane, brent, leslie, ritika, aasit, reid, nathan, fred] = contacts
+
 describe("likesDescription", () => {
   test("sorts names", () => {
-    expect(likes("b", "a")).toBe("a and b liked this")
+    expect(likes(shane, herb)).toBe("Herb and Shane liked this")
   })
 
-  test("replaces userId with 'you'", () => {
-    expect(likes("joe")).toBe("you liked this")
+  test("replaces self's name with 'you'", () => {
+    expect(likes(fred)).toBe("you liked this")
   })
 
   test("puts 'you' last", () => {
-    expect(likes("a", "b", "joe", "z")).toBe("a, b, z, and you liked this")
-  })
-
-  test("does not elide anyone", () => {
-    expect(likes("a", "b", "c", "d", "e", "f", "g", "h", "i", "j")).toBe(
-      "a, b, c, d, e, f, g, h, i, and j liked this",
+    expect(likes(herb, shane, brent, leslie, fred)).toBe(
+      "Brent, Herb, Leslie, Shane, and you liked this",
     )
   })
 
-  // curry the current user to make tests simpler
-  function likes(...likers: string[]) {
-    return likesDescription(likers, "joe" as ContactId)
+  test("does not elide anyone", () => {
+    expect(likes(herb, shane, brent, leslie, ritika, aasit, reid, nathan, fred)).toBe(
+      "Aasit, Brent, Herb, Leslie, Nathan, Reid, Ritika, Shane, and you liked this",
+    )
+  })
+
+  function likes(...likers: Contact[]) {
+    return likesDescription(likers, fred)
   }
 })

@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom"
 import { PageLayout } from "ui/layouts/PageLayout"
 import { SecondaryNav } from "ui/SecondaryNav"
 
-export default function DevTools() {
+export default function DevtoolsPage() {
   return (
     <PageLayout
       nav={

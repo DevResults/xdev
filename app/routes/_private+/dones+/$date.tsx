@@ -1,4 +1,3 @@
-import { Outlet } from "@remix-run/react"
 import { useDatabase } from "hooks/useDatabase"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
@@ -7,7 +6,7 @@ import { PageLayout } from "ui/layouts/PageLayout"
 import { TeamDones } from "ui/TeamDones"
 import { WeekNav } from "ui/WeekNav"
 
-export default function TeamDonesByDate() {
+export default function Dones$DatePage() {
   const { doneEntries } = useDatabase()
   const { start } = useSelectedWeek()
   const { self, contacts } = useTeam()
@@ -31,7 +30,6 @@ export default function TeamDonesByDate() {
           self={self}
           updateLikes={(id, likes) => $(doneEntries.update({ id, likes }))}
         />
-        <Outlet />
       </div>
     </PageLayout>
   )

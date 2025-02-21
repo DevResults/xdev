@@ -15,14 +15,13 @@ export function useRootDocument<
   assert(rootDocumentId, "useRootDocument should only be used within an AuthContextProvider")
 
   const [rootDocument, changeFn] = useDocument<RootEncoded>(rootDocumentId)
-  const rootDocumentIsDefined = Boolean(rootDocument)
 
   const decoded = useMemo(
     () =>
       rootDocument ?
         ((decode ? Root.decode(rootDocument) : rootDocument) as ReturnType)
       : undefined,
-    [rootDocumentIsDefined, decode],
+    [rootDocument, decode],
   )
 
   return [decoded, changeFn] as const

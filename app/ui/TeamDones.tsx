@@ -1,4 +1,4 @@
-import type { Contact, ContactId } from "schema/Contact"
+import type { Contact } from "schema/Contact"
 import { type DoneEntry, type DoneEntryId } from "schema/DoneEntry"
 import { Avatar } from "ui/Avatar"
 import { DoneDisplay } from "ui/DoneDisplay"
@@ -58,6 +58,6 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
 type Props = {
   dones: DoneEntry[]
   contacts: Contact[]
-  updateLikes: (id: DoneEntryId, likes: ContactId[]) => void
+  updateLikes: (id: DoneEntryId, likes: Contact[]) => void
   self: Contact
 }

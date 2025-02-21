@@ -1,11 +1,11 @@
 import { cx } from "lib/cx"
 import { likesDescription } from "lib/likesDescription"
 import { useState } from "react"
-import { type Contact, type ContactId } from "schema/Contact"
+import { type Contact } from "schema/Contact"
 
 export function Likes({ likes = [], self, onToggle }: Props) {
   const numLikes = likes.length ?? 0
-  const likedByMe = likes.includes(self.id)
+  const likedByMe = likes.map(({ id }) => id).includes(self.id)
   const readonly = onToggle === undefined
 
   const [animateLike, setAnimateLike] = useState(false)
@@ -14,7 +14,7 @@ export function Likes({ likes = [], self, onToggle }: Props) {
   if (readonly && numLikes === 0) return null
 
   return (
-    <div
+    <button
       className="flex min-h-[1.5em] cursor-pointer flex-row items-center gap-1 py-px font-sans text-xs text-neutral-400"
       onClick={() => {
         if (readonly) return
@@ -28,7 +28,7 @@ export function Likes({ likes = [], self, onToggle }: Props) {
 
         onToggle()
       }}
-      title={numLikes === 0 ? "Click to like" : likesDescription(likes, self.id)}
+      title={numLikes === 0 ? "Click to like" : likesDescription(likes, self)}
     >
       {numLikes === 0 ?
         <IconHeart
@@ -49,12 +49,12 @@ export function Likes({ likes = [], self, onToggle }: Props) {
           {numLikes}
         </>
       }
-    </div>
+    </button>
   )
 }
 
 type Props = {
-  likes?: ContactId[]
+  likes?: Contact[]
   self: Contact
   onToggle?: () => void
 }

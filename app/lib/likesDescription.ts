@@ -1,28 +1,28 @@
-import { type ContactId } from "schema/Contact"
+import { type Contact } from "schema/Contact"
 
-export function likesDescription(likes: string[], contactId: ContactId) {
+export function likesDescription(likes: Contact[], self: Contact) {
   const numLikes = likes.length
-  const sortedLikes = [...likes].sort()
-  const index = sortedLikes.indexOf(contactId)
+  const sortedNames = likes.map(({ firstName }) => firstName).sort()
+  const index = sortedNames.indexOf(self.firstName)
   if (index >= 0) {
-    sortedLikes.splice(index, 1)
-    sortedLikes.push("you")
+    sortedNames.splice(index, 1)
+    sortedNames.push("you")
   }
 
   let title = null
   switch (numLikes) {
     case 1: {
-      title = sortedLikes[0]
+      title = sortedNames[0]
       break
     }
 
     case 2: {
-      title = sortedLikes.join(" and ")
+      title = sortedNames.join(" and ")
       break
     }
 
     default: {
-      title = `${sortedLikes.slice(0, numLikes - 1).join(", ")}, and ${sortedLikes[numLikes - 1]}`
+      title = `${sortedNames.slice(0, numLikes - 1).join(", ")}, and ${sortedNames[numLikes - 1]}`
       break
     }
   }

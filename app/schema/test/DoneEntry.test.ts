@@ -1,7 +1,8 @@
 import { LocalDate } from "@js-joda/core"
+import { contacts } from "data/contacts"
 import { describe, expect, expectTypeOf, it } from "vitest"
-import { DoneEntry, type DoneEntryEncoded } from "../DoneEntry"
 import type { ContactId } from "../Contact"
+import { DoneEntry, type DoneEntryEncoded } from "../DoneEntry"
 
 describe("DoneEntry", () => {
   it("constructs a DoneEntry", () => {
@@ -48,7 +49,7 @@ describe("DoneEntry", () => {
     expectTypeOf(encoded).toMatchTypeOf<DoneEntryEncoded>()
 
     // round trip
-    const decodedAgain = DoneEntry.decode(encoded)
+    const decodedAgain = DoneEntry.decode(encoded, { contacts })
     expect(decodedAgain).toEqual(decoded)
   })
 })

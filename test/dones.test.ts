@@ -91,7 +91,7 @@ test(`shows other team members' dones`, async ({ context }) => {
   await expect(herb.page.locator("main")).toContainText(doneText)
 })
 
-test.fixme(`syncs edits to other members`, async ({ context }) => {
+test(`syncs edits to other members`, async ({ context }) => {
   const { herb } = await setup(context)
 
   await herb.createDone(doneText)
@@ -118,7 +118,7 @@ test.fixme(`syncs edits to other members`, async ({ context }) => {
   )
 })
 
-test.fixme("likes a done", async ({ context }) => {
+test("likes a done", async ({ context }) => {
   const { herb } = await setup(context)
 
   await herb.createDone(doneText)
@@ -128,12 +128,29 @@ test.fixme("likes a done", async ({ context }) => {
   const ritika = await newBrowser(context)
   await ritika.joinAsMember("ritika", invitationCode)
 
-  await ritika.navigateTo("Dones")
+  {
+    // ritika goes to the team dones page
+    await ritika.navigateTo("Dones")
 
-  const done = ritika.page.getByText(doneText)
-  await done.click()
+    // the done is visible and has no likes
+    const done = ritika.page.locator("li").filter({ hasText: doneText })
+    await expect(done).toBeVisible()
+    await expect(done).not.toContainText("1")
 
-  const likes = ritika.page.getByText("👍🏿")
-  await expect(likes).toBeVisible()
-  await expect(likes).toHaveAttribute("title", "you liked this")
+    // they like the done
+    const likeButton = done.getByRole("button", { name: "Click to like" }).first()
+    await likeButton.click()
+
+    // the done now has 1 like and ritika can see that they liked it
+    await expect(done).toContainText("1")
+    await expect(done.getByTitle("you liked this")).toBeVisible()
+  }
+
+  {
+    // herb sees that the done has 1 like and it's from from ritika
+    await herb.navigateTo("Dones")
+    const done = herb.page.locator("li").filter({ hasText: doneText })
+    await expect(done).toContainText("1")
+    await expect(herb.page.getByTitle("Ritika liked this")).toBeVisible()
+  }
 })

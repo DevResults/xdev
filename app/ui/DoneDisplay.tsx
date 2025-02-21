@@ -1,5 +1,5 @@
 import { cx } from "lib/cx"
-import { type Contact, type ContactId } from "schema/Contact"
+import { type Contact } from "schema/Contact"
 import { type DoneEntry } from "schema/DoneEntry"
 import { Likes } from "./Likes"
 
@@ -16,7 +16,7 @@ export function DoneDisplay({ className = "", done, updateLikes, self }: Props) 
         self={self}
         onToggle={() => {
           const newLikes = new Set(likes ?? [])
-          if (!newLikes.delete(self.id)) newLikes.add(self.id)
+          if (!newLikes.delete(self)) newLikes.add(self)
           updateLikes([...newLikes])
         }}
       />
@@ -27,6 +27,6 @@ export function DoneDisplay({ className = "", done, updateLikes, self }: Props) 
 type Props = {
   className?: string
   done: DoneEntry
-  updateLikes: (likes: ContactId[]) => void
+  updateLikes: (likes: Contact[]) => void
   self: Contact
 }

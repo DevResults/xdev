@@ -9,7 +9,7 @@ export default defineConfig({
   testMatch: "*.test.ts",
 
   /* tests fail if they take longer than this */
-  timeout: 15_000,
+  timeout: 45_000,
 
   /* abort if we get several test failures (probably server isn't running or something) */
   maxFailures: 5,

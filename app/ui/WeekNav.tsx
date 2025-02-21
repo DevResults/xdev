@@ -1,5 +1,4 @@
-import { NavLink, useLocation, useParams } from "@remix-run/react"
-import { Button } from "@ui/button"
+import { Link, useLocation, useParams } from "@remix-run/react"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"
@@ -20,39 +19,34 @@ export const WeekNav = () => {
   useNavigationHotkey("n,k,pagedown", next)
 
   return (
-    <div className="my-2 flex flex-row items-stretch gap-2">
-      <Button asChild className="px-4">
-        <NavLink
+    <div className="flex flex-row items-center gap-2 ">
+      <span className="whitespace-nowrap font-serif tracking-tight">
+        {formatDateRange(start, end)}
+      </span>
+
+      <div className="flex flex-row items-center gap-2 rounded-lg border ">
+        <Link
+          className="border-r px-3 py-1"
           title="Previous week (p)"
           relative="path"
           to={prev}
           children={<IconCaretLeftFilled className="size-4" />}
         />
-      </Button>
-      <Button asChild className="px-4">
-        <NavLink
+        <Link
+          className="border-r px-3 py-1"
           title="Today (t)"
           relative="path"
           to={current}
-          children={
-            <>
-              <IconCalendarDue className="size-4" />
-              <span>Today</span>
-            </>
-          }
+          children={<IconCalendarDue className="size-4" />}
         />
-      </Button>
-      <Button asChild className="px-4">
-        <NavLink
+        <Link
+          className="px-3 py-1"
           title="Next week (n)" //
           relative="path"
           to={next}
           children={<IconCaretRightFilled className="size-4" />}
         />
-      </Button>
-      <span className="mx-2 whitespace-nowrap font-serif text-xl tracking-tight">
-        {formatDateRange(start, end)}
-      </span>
+      </div>
     </div>
   )
 }

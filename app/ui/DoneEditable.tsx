@@ -1,3 +1,4 @@
+import { cx } from "lib/cx"
 import type { Contact } from "schema/Contact"
 import { type DoneEntry } from "schema/DoneEntry"
 import { DeleteButton } from "./DeleteButton"
@@ -13,7 +14,12 @@ export const DoneEditable = ({ done, onDestroy, onUpdate, self, ...passthruProps
   const { content, likes = [] } = done
 
   return (
-    <span className="group relative block py-1">
+    <span
+      className={cx(
+        "group relative block rounded-md border-2 border-transparent bg-neutral-50 p-2",
+        "focus-within:border-primary-600 focus-within:bg-white",
+      )}
+    >
       <DoneInput content={content} {...passthruProps} onDestroy={onDestroy} onChange={onUpdate} />
       <Likes likes={[...likes]} self={self} />
       <span className="absolute right-0 top-0">

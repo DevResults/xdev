@@ -75,6 +75,23 @@ test("uses an invitation to join as member", async ({ context }) => {
   await ritika.expect.toBeLoggedIn("Ritika Bhasker")
 })
 
+test("can remove member", async ({ context }) => {
+  const noise = await newBrowser(context)
+  await noise.createTeam("noise", `Noise team`)
+
+  const herb = await newBrowser(context)
+  await herb.createTeam("herb", "DevResults")
+
+  const invitationCode = await herb.invite("Shane Kunkle")
+  const shane = await newBrowser(context)
+  await shane.joinAsMember("shane", invitationCode)
+  await shane.expect.toBeLoggedIn("Shane Kunkle")
+
+  await herb.deleteContact("shane")
+  await herb.reload()
+  await herb.expect.not.toSeeContact("Shane Kunkle")
+})
+
 test("sees new members when they join", async ({ context }) => {
   const herb = await newBrowser(context)
   await herb.createTeam("herb", "DevResults")

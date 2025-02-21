@@ -3,7 +3,7 @@ import { Tabs, TabsList, TabsContent, TabsTrigger } from "@ui/tabs"
 import { JsonView, defaultStyles } from "react-json-view-lite"
 import "react-json-view-lite/dist/index.css"
 
-export default function Clients() {
+export default function InspectorPage() {
   const [rootDoc] = useRootDocument({ decode: false })
   if (!rootDoc) return null
 

@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 import { type ContactId } from "schema/Contact"
 import { InviteMemberDialog } from "ui/InviteMemberDialog"
 
-export default function InviteMember() {
+export default function MembersInvitePage() {
   // the userId of the contact we're inviting is passed in the location state
   const { userId } = useLocation().state as { userId: ContactId }
   const { contacts } = useDatabase()

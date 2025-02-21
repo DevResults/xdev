@@ -3,7 +3,7 @@ import { useDeviceInvitationGenerator } from "hooks/useDeviceInvitationGenerator
 import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "ui/InviteDeviceDialog"
 
-export default function InviteDevice() {
+export default function DevicesInvitePage() {
   const { self } = useTeam()
   const navigate = useNavigate()
 

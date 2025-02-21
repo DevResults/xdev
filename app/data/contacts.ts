@@ -1,4 +1,4 @@
-import { type ContactId, Contact } from "schema/Contact"
+import { type ContactId, Contact, ExtendedContact } from "schema/Contact"
 
 //  These will be replaced with contact information that people can edit
 
@@ -70,4 +70,9 @@ export const contacts = [
       ...contact,
       id: contact.userName as ContactId,
     }),
+)
+
+/** for testing purposes */
+export const fakeExtendedContacts = contacts.map(
+  contact => new ExtendedContact({ ...contact, isSelf: false, isMember: true, isAdmin: true }),
 )

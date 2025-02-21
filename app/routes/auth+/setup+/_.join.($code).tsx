@@ -18,7 +18,7 @@ import type { Root } from "schema/Root"
 import { InvitationForm } from "ui/InvitationForm"
 import { load } from "./lib/load"
 
-export default function JoinTeam() {
+export default function AuthJoinPage() {
   const { userName = "", update } = useLocalState()
   const navigate = useNavigate()
   const invitationCodeFromUrl = useParams().code

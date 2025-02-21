@@ -7,7 +7,7 @@ import { parseInvitationCode } from "context/Auth/parseInvitationCode"
 import { useLocalState } from "hooks/useLocalState"
 import { InvitationForm } from "ui/InvitationForm"
 
-export default function AuthorizeDevice() {
+export default function AuthLinkPage() {
   const { userName = "", update } = useLocalState()
   const navigate = useNavigate()
 

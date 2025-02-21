@@ -51,11 +51,11 @@ export const parseProject = (input: string) =>
 class MultipleProjectsError //
   extends Data.TaggedError("parseProject/MultipleProjects")<{ input: string }>
 {
-  message = `An entry can only have one #project code.`
+  message = `An entry can only have one project code.`
 }
 
 export class NoProjectError //
   extends Data.TaggedError("parseProject/NoProject")<{ input: string }>
 {
-  message = `You need to include a #project code.`
+  message = `You need to include a project code.`
 }

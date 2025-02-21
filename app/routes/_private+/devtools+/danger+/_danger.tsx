@@ -7,7 +7,7 @@ import { DoneEntryImporter } from "./ui/DoneEntryImporter"
 import { TimeEntryGenerator } from "./ui/TimeEntryGenerator"
 import { TimeEntryImporter } from "./ui/TimeEntryImporter"
 
-export default function DangerZone() {
+export default function DangerPage() {
   const { timeEntries, doneEntries, clients, projects, contacts } = useDatabase()
 
   return (

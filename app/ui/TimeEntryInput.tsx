@@ -131,8 +131,9 @@ export const TimeEntryInput = ({
         <AutocompleteTextarea
           ref={textareaRef}
           className={cx(
-            "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2",
-            "text-xs font-normal leading-tight",
+            "block h-full w-full resize-none overflow-hidden break-words rounded-md border p-2  outline-none",
+            " text-xs font-normal leading-tight",
+            "focus:border-2 focus:border-primary-600",
             showError && "border-danger",
           )}
           value={newContent}

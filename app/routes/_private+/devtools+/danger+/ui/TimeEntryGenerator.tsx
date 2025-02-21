@@ -16,7 +16,7 @@ export const TimeEntryGenerator = ({
   projects,
   clients,
 }: Props) => {
-  const weekOptions = ["1", "2", "5", "10", "20", "50", "200"]
+  const weekOptions = ["1", "2", "5", "10", "20", "50", "100"]
   const [weeks, setWeeks] = useState(Number(weekOptions[2]))
 
   const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
@@ -29,8 +29,10 @@ export const TimeEntryGenerator = ({
       contacts,
       projects,
       clients,
+      procrastinators: ["Herb", "Aasit"],
+      omit: ["Colleen"],
     })
-    for (const timeEntry of timeEntries) add(timeEntry)
+    add(timeEntries)
     setSuccessMessage(`Generated ${timeEntries.length} entries`)
   }
 
@@ -64,5 +66,5 @@ type Props = {
   projects: Project[]
   clients: Client[]
   destroyAll(): void
-  add(done: TimeEntry): void
+  add(entries: TimeEntry[]): void
 }

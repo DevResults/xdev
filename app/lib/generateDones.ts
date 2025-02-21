@@ -2,7 +2,7 @@ import type { LocalDate } from "@js-joda/core"
 import { dummyDones } from "data/dummyDones"
 import { isWeekend } from "lib/isWeekend"
 import { randomElement } from "lib/randomElement"
-import type { Contact, ContactId } from "schema/Contact"
+import type { Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"
 
 export const generateDones = ({ today, weeks, productivity, enthusiasm, contacts }: params) => {
@@ -18,7 +18,7 @@ export const generateDones = ({ today, weeks, productivity, enthusiasm, contacts
     const { id } = randomElement(contacts)
     const date = getRandomWorkday(today, weeks)
     const content = randomElement(dummyDones)
-    const likes: ContactId[] = contacts.map(u => u.id).filter(() => Math.random() < enthusiasm)
+    const likes: Contact[] = contacts.filter(() => Math.random() < enthusiasm)
     result.push(new DoneEntry({ content, date, contactId: id, likes }))
   }
 

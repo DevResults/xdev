@@ -1,4 +1,5 @@
 import { Drawer, DrawerContent } from "@ui/drawer"
+import { cx } from "lib/cx"
 import { useState } from "react"
 import { type ExtendedContact } from "schema/Contact"
 import { Sidebar } from "ui/Sidebar"
@@ -9,7 +10,12 @@ export function AppLayout({ self, children }: Props) {
   return (
     <>
       {/* show sidebar button (smaller screens) */}
-      <div className="absolute top-0 z-40 flex h-12 w-12 items-center border-r pl-4 lg:hidden">
+      <div
+        className={cx(
+          "absolute top-0 z-40 flex w-12 items-center border-r pl-4 lg:hidden",
+          "h-12 ", // matches height of nav in PageLayout
+        )}
+      >
         <button
           className="text-neutral-700"
           title="Open sidebar"

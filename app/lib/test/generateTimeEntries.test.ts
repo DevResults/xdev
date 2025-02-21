@@ -23,7 +23,7 @@ describe("generateTimeEntries", () => {
     const totalHours = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
     expect(totalHours).toBeGreaterThanOrEqual(
       60 * // mins per hour
-        7 * // hours per day (lower bound in generator)
+        5.5 * // hours per day (lower bound in generator)
         5 * // days per week
         1 * // weeks
         1, // contacts
@@ -45,7 +45,7 @@ describe("generateTimeEntries", () => {
     const totalMins = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
     expect(totalMins).toBeGreaterThanOrEqual(
       60 * // mins per hour
-        7 * // hours per day (lower bound in generator)
+        5.5 * // hours per day (lower bound in generator)
         5 * // days per week
         6 * // weeks
         5, // contacts
@@ -67,7 +67,7 @@ describe("generateTimeEntries", () => {
     const totalMins = Math.ceil(entries.reduce((total, entry) => total + entry.duration, 0))
     expect(totalMins).toBeGreaterThanOrEqual(
       60 * // mins per hour
-        7 * // hours per day (lower bound in generator)
+        5.5 * // hours per day (lower bound in generator)
         5 * // days per week
         104 * // weeks
         10, // contacts

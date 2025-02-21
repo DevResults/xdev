@@ -19,7 +19,7 @@ import { Project } from "schema/Project"
 import { type RootEncoded } from "schema/Root"
 import { TeamNameForm } from "ui/TeamNameForm"
 
-export default function CreateTeam() {
+export default function AuthCreatePage() {
   const { userName, update } = useLocalState()
   const navigate = useNavigate()
 

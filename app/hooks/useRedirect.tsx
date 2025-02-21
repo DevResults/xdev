@@ -3,10 +3,11 @@
 import { useLocation, useNavigate } from "@remix-run/react"
 import { useEffect } from "react"
 
-export function useRedirect({ from, to }: Params) {
+export function useRedirect({ from, to, condition = true }: Params) {
   const { pathname, state } = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
+    if (!condition) return
     if (typeof from === "string" && pathname === from) {
       console.log(`redirecting from ${from} to ${to}`)
       navigate(to, { state })
@@ -21,4 +22,5 @@ export function useRedirect({ from, to }: Params) {
 type Params = {
   from: string | RegExp
   to: string
+  condition?: boolean
 }

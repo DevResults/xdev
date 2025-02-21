@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { createDevice } from "context/Auth/createDevice"
 import { Devices } from "../Devices"
-import { userAgentStrings } from "./userAgentStrings"
+import { userAgentStrings } from "./util/userAgentStrings"
 
 const macBook =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"

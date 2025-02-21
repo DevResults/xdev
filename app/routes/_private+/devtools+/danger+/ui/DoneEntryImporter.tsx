@@ -13,13 +13,14 @@ export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = 
   const [doneEntries, setDones] = useState<DoneEntry[]>([])
   const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
-  const decode = (csv: string) =>
-    pipe(
+  const decode = (csv: string) => {
+    return pipe(
       csv,
       csvToDoneEntries,
       E.provideService(ProvidedContacts, new ContactCollection(contacts)),
       $,
     )
+  }
 
   const onImportDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const csv = event.target.value
@@ -48,10 +49,11 @@ export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = 
           cols={200}
           placeholder={[
             "Enter comma-delimited entries, one per line in this format: ",
-            "contactId,date,content ",
+            "contactId,date,content,likes",
             "",
-            "Example: ",
-            "brent,2023-01-27,Added feature X",
+            "Examples: ",
+            "brent,2023-01-27,Added feature X,[]",
+            'herb,2023-01-27,"Updated weekly meeting template to be a ""custom building block""","[""shane"",""ritika"",""aasit"",""reid"",""colleen""]"',
           ].join("\n")}
         ></textarea>
         <div className="-mt-1 mb-2 rounded-md rounded-t-none border border-t-0 bg-neutral-50 p-2 pt-3">

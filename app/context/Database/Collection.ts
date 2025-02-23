@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/member-ordering */
 import type { ChangeFn } from "@automerge/automerge"
 import { NO_OP } from "lib/constants"
-import { $, E, type Types } from "lib/Effect"
+import { E, type Types } from "lib/Effect"
 import type { Root, RootEncoded } from "schema/Root"
 import type { KeyNotFoundError } from "./Errors"
 import { NonUniqueIndex, UniqueIndex } from "./Indexes"
@@ -67,7 +68,7 @@ export abstract class Collection<
 
   constructor(
     /** The initial items to populate the collection with  */
-    items: Item[] | Record<string, Item>,
+    items: Item[] | Record<string, Item> = [],
 
     /**
      * The automerge-repo change function returned by useDoc<Root>.
@@ -79,14 +80,16 @@ export abstract class Collection<
     this.index = new UniqueIndex(items, "id" as StringKeyOf<Item>)
   }
 
+  // NON-EFFECTFUL (SYNC) API FOR USE BY APPLICATION
+
   /** Returns all items in the collection. */
   all() {
-    return this.index.all()
+    return E.runSync(this.effect_all())
   }
 
   /** Finds an item by its ID. */
   find(id: string) {
-    return this.index.find(id)
+    return E.runSync(this.effect_find(id))
   }
 
   /**
@@ -97,23 +100,81 @@ export abstract class Collection<
    * @example `contactCollection.findBy("userName", "alice")` // returns one contact
    * @example `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
    */
-  findBy<IndexName extends UniqueIndexName<this>>(
-    indexName: IndexName,
-    value: any,
-  ): E.Effect<never, KeyNotFoundError> | E.Effect<Item>
-
-  findBy<IndexName extends NonUniqueIndexName<this>>(
-    indexName: IndexName,
-    value: any,
-  ): E.Effect<Item[]>
-
-  findBy<IndexName extends AnyIndexName<this>>(indexName: IndexName, value: any) {
-    const index = this.getIndex(indexName)
-    return index.find(String(value))
+  findBy(...args: Parameters<typeof this.effect_findBy>) {
+    return E.runSync(this.effect_findBy(...args))
   }
 
   /** Adds an item to the collection */
   add(arg: Item | Item[]) {
+    return E.runSync(this.effect_add(arg))
+  }
+
+  /** Updates an item given an object containing its ID and one or more updated properties. */
+  update(item: { id: IdOf<Item> } & Partial<Item>) {
+    E.runSync(this.effect_update(item))
+  }
+
+  /** Removes an item from a collection, given its ID. */
+  destroy(id: IdOf<Item>) {
+    E.runSync(this.effect_destroy(id))
+  }
+
+  /** Removes all items from the collection. */
+  destroyAll() {
+    E.runSync(this.effect_destroyAll())
+  }
+
+  // EFFECTFUL API FOR USE WITHIN DATA LAYER
+
+  public effect = {
+    all: this.effect_all.bind(this),
+    find: this.effect_find.bind(this),
+    findBy: this.effect_findBy.bind(this),
+    add: this.effect_add.bind(this),
+    update: this.effect_update.bind(this),
+    destroy: this.effect_destroy.bind(this),
+    destroyAll: this.effect_destroyAll.bind(this),
+  }
+
+  // PRIVATE
+
+  /** Returns all items in the collection. Returns an effect. */
+  private effect_all() {
+    return this.index.all()
+  }
+
+  /** Finds an item by its ID. Returns an effect. */
+  private effect_find(id: string) {
+    return this.index.find(id)
+  }
+
+  /**
+   * Finds an item or items using an index.
+   * - If the index is unique (first overload), returns a single item, and throws if none is found.
+   * - If the index is non-unique (second overload), returns an array zero or more of items.
+   *
+   * @example `contactCollection.findBy("userName", "alice")` // returns one contact
+   * @example `contactCollection.findBy("company", "DevResults")` // returns an array of contacts
+   *
+   * Returns an effect.
+   */
+  private effect_findBy<IndexName extends UniqueIndexName<this>>(
+    indexName: IndexName,
+    value: any,
+  ): E.Effect<never, KeyNotFoundError> | E.Effect<Item>
+
+  private effect_findBy<IndexName extends NonUniqueIndexName<this>>(
+    indexName: IndexName,
+    value: any,
+  ): E.Effect<Item[]>
+
+  private effect_findBy<IndexName extends AnyIndexName<this>>(indexName: IndexName, value: any) {
+    const index = this.getIndex(indexName)
+    return index.find(String(value))
+  }
+
+  /** Adds an item to the collection. Returns an effect. */
+  private effect_add(arg: Item | Item[]) {
     const items = Array.isArray(arg) ? arg : [arg]
 
     return E.gen(this, function* () {
@@ -134,10 +195,10 @@ export abstract class Collection<
     })
   }
 
-  /** Updates an item given an object containing its ID and one or more updated properties. */
-  update(item: { id: IdOf<Item> } & Partial<Item>) {
+  /** Updates an item given an object containing its ID and one or more updated properties. Returns an effect. */
+  private effect_update(item: { id: IdOf<Item> } & Partial<Item>) {
     return E.gen(this, function* () {
-      const prevValue = yield* this.find(item.id)
+      const prevValue = yield* this.effect_find(item.id)
       const newValue: Item = { ...prevValue, ...item }
 
       // update the item in all indexes
@@ -155,10 +216,10 @@ export abstract class Collection<
     })
   }
 
-  /** Removes an item from a collection, given its ID. */
-  destroy(id: IdOf<Item>) {
+  /** Removes an item from a collection, given its ID. Returns an effect. */
+  private effect_destroy(id: IdOf<Item>) {
     return E.gen(this, function* () {
-      const item = yield* this.find(id)
+      const item = yield* this.effect_find(id)
 
       // remove the item from all indexes
       for (const index of this.allIndexes) {
@@ -173,8 +234,8 @@ export abstract class Collection<
     })
   }
 
-  /** Removes all items from the collection. */
-  destroyAll() {
+  /** Removes all items from the collection. Returns an effect. */
+  private effect_destroyAll() {
     return E.gen(this, function* () {
       // remove all items from all indexes
       for (const index of this.allIndexes) {
@@ -187,8 +248,6 @@ export abstract class Collection<
       })
     })
   }
-
-  // PRIVATE
 
   /** Returns an array containing all indexes in the collection */
   private get allIndexes() {
@@ -207,7 +266,7 @@ export abstract class Collection<
 
     // create the index on demand
     if (!(name in indexes)) {
-      const items = $(this.all())
+      const items = E.runSync(this.effect_all())
       const index =
         unique ?
           new UniqueIndex(items, key, name) //

@@ -1,7 +1,7 @@
 import { Button } from "@ui/button"
 import { NO_OP } from "lib/constants"
 import { csvToDoneEntries } from "lib/csvToDoneEntries"
-import { $, E, pipe } from "lib/Effect"
+import { E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
@@ -18,7 +18,7 @@ export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = 
       csv,
       csvToDoneEntries,
       E.provideService(ProvidedContacts, new ContactCollection(contacts)),
-      $,
+      E.runSync,
     )
   }
 

@@ -1,5 +1,5 @@
 import { contacts } from "data/contacts"
-import { $, E, pipe } from "lib/Effect"
+import { E, pipe } from "lib/Effect"
 import { type BaseTestCase } from "lib/runTestCases"
 import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
 import { assert, expect, test } from "vitest"
@@ -61,7 +61,7 @@ const errorPadding = Math.max(...testCases.filter(tc => tc.error).map(tc => labe
 const TestContacts = new ContactCollection(contacts)
 
 const decode = (csv: string) =>
-  pipe(csv, csvToDoneEntries, E.provideService(ProvidedContacts, TestContacts), $)
+  pipe(csv, csvToDoneEntries, E.provideService(ProvidedContacts, TestContacts), E.runSync)
 
 for (const testCase of testCases) {
   const { input, only, skip } = testCase

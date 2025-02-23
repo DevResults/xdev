@@ -2,7 +2,7 @@ import { createId } from "@paralleldrive/cuid2"
 import { Data, E, S } from "lib/Effect"
 import { ProvidedClients } from "schema/ClientCollection"
 import { ProvidedContacts } from "schema/ContactCollection"
-import { reconstructInput } from "schema/Project"
+import { reconstructTimeEntryInput } from "schema/lib/reconstructTimeEntryInput"
 import { ProvidedProjects } from "schema/ProjectCollection"
 import { TimeEntry } from "schema/TimeEntry"
 import { csvToSchema } from "./parseCsv"
@@ -29,9 +29,10 @@ export const csvToTimeEntries = (csvData: string) =>
         const projects = yield* ProvidedProjects
         const clients = yield* ProvidedClients
 
-        const contact = yield* contacts.findBy("userName", row.userName.toLowerCase())
+        const contact = yield* contacts.effect.findBy("userName", row.userName.toLowerCase())
         const project = yield* projects.findByCode(row.project)
-        const client = row.client.length > 0 ? yield* clients.findBy("code", row.client) : undefined
+        const client =
+          row.client.length > 0 ? yield* clients.effect.findBy("code", row.client) : undefined
 
         return yield* S.decode(TimeEntry)({
           ...row,
@@ -41,7 +42,7 @@ export const csvToTimeEntries = (csvData: string) =>
           client: client?.id,
           contactId: contact.id,
           timestamp: Date.now(),
-          input: reconstructInput({
+          input: reconstructTimeEntryInput({
             ...row,
             durationInHours: row.duration,
             project: project.fullCode,

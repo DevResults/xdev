@@ -1,7 +1,6 @@
 import type { Collection } from "context/Database/Collection"
 import type { CollectionItem, ItemOf, StringKeyOf } from "context/Database/types"
 import { cx } from "lib/cx"
-import { $ } from "lib/Effect"
 import { Keys } from "lib/keys"
 import { useState } from "react"
 import { useHotkeys } from "react-hotkeys-hook"
@@ -104,7 +103,8 @@ export const getAutocompleteItems = <
 
   const { collection, property } = mode
 
-  return $(collection.all())
+  return collection
+    .all()
     .map(item => String(item[property]))
     .filter(value => value.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => {

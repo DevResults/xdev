@@ -3,7 +3,6 @@ import type { Decorator, Meta, StoryObj } from "@storybook/react"
 import { clients } from "data/clients"
 import { fakeExtendedContacts as contacts } from "data/contacts"
 import { projects } from "data/projects"
-import { $ } from "lib/Effect"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import MockDate from "mockdate"
 import { ContactCollection } from "schema/ContactCollection"
@@ -85,7 +84,7 @@ export const OneEntry = makeStory({
       contactId: contacts[0].id,
       date: LocalDate.parse("2024-01-07"),
       duration: 60,
-      project: $(projectCollection.findBy("code", "Out"))[0],
+      project: projectCollection.findBy("code", "Out")[0],
       input: "1h #out",
     }),
   ],

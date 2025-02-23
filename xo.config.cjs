@@ -38,6 +38,7 @@ module.exports = {
     "ban-types": OFF, // deprecated
     "capitalized-comments": OFF, // case in point this comment
     "default-case": OFF, // conflicts with the superior @typescript-eslint/switch-exhaustiveness-check"
+    "import/no-cycle": OFF, // this artificially prevents us from modularizing some code, e.g. `TimeEntry` and `parseTimeEntry` would have to be in the same file
     "n/file-extension-in-import": OFF, // duplicate of import/extensions
     "n/prefer-global/process": OFF, // not helpful for browser code
     "new-cap": OFF, // @effect/schema has things like `S.Class` and `Context.Tag` that aren't constructors

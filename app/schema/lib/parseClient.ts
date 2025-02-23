@@ -45,7 +45,7 @@ export const parseClient = (input: string) =>
     if (results.length === 0) return { client: undefined, text: "" }
 
     const { code, text } = results[0]
-    const client = yield* clients.findBy("code", code)
+    const client = yield* clients.effect.findBy("code", code)
     return { text, client }
   })
 

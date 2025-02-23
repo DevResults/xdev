@@ -33,7 +33,13 @@ export const parseTimeEntry = ({
     )
 
     return new TimeEntry({ id, contactId, date, duration, project, client, description, input })
-  })
+  }).pipe(
+    E.mapError(error =>
+      error._tag === "KeyNotFound" ?
+        { ...error, message: `The client @${error.value} wasn't found.` }
+      : error,
+    ),
+  )
 
 const collapseWhitespace = (s: string) => s.replaceAll(/\s+/g, " ").trim()
 

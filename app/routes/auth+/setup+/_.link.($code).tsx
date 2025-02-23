@@ -30,7 +30,7 @@ export default function AuthLinkPage() {
         const rootDocumentId = getRootDocumentIdFromTeam(team)
         update({ user, device, rootDocumentId, shareId })
 
-        navigate("/")
+        void navigate("/")
       }}
     />
   )

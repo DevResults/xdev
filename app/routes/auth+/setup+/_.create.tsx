@@ -26,7 +26,7 @@ export default function AuthCreatePage() {
   // hooks ↑
 
   if (!userName) {
-    navigate("/auth/begin")
+    void navigate("/auth/begin")
     return null
   }
 
@@ -68,7 +68,7 @@ export default function AuthCreatePage() {
         update({ user, device, rootDocumentId, shareId })
 
         // Navigate to the app
-        navigate("/")
+        void navigate("/")
       }}
     />
   )

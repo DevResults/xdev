@@ -15,7 +15,7 @@ export default function DevicesInvitePage() {
   return (
     <InviteDeviceDialog
       defaultOpen={true}
-      onClose={() => navigate("..")}
+      onClose={async () => navigate("..")}
       invitationCode={invitationCode}
     />
   )

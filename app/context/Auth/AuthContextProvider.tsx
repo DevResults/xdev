@@ -42,7 +42,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
     switch (scenario) {
       case "FIRST_LOAD": {
         // start the auth flow
-        navigate("/auth/begin")
+        void navigate("/auth/begin")
         break
       }
 
@@ -66,7 +66,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const signOutIfNotAMember = (team: Auth.Team) => {
     if (user && team.memberWasRemoved(user.userId)) {
       signOut()
-      navigate("/")
+      void navigate("/")
     }
   }
 

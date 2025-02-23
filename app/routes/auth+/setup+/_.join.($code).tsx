@@ -95,7 +95,7 @@ export default function AuthJoinPage() {
     // Save our user info etc. to local storage
     update({ user, device, rootDocumentId, shareId })
 
-    navigate("/")
+    void navigate("/")
   }
 
   return invitationCodeFromUrl ?

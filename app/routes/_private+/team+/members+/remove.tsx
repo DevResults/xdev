@@ -21,7 +21,7 @@ export default function RemovePage() {
   return (
     <RemoveMemberDialog
       defaultOpen={true}
-      onClose={() => navigate("..")}
+      onClose={async () => navigate("..")}
       contact={contact}
       remove={() => {
         team.remove(contact.id)

@@ -11,7 +11,7 @@ export default function AuthBeginPage() {
       userName={userName}
       onSubmit={({ n: userName }) => {
         update({ userName })
-        navigate("/auth/setup")
+        void navigate("/auth/setup")
       }}
     />
   )

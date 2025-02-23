@@ -10,11 +10,11 @@ export function useRedirect({ from, to, condition = true }: Params) {
     if (!condition) return
     if (typeof from === "string" && pathname === from) {
       console.log(`redirecting from ${from} to ${to}`)
-      navigate(to, { state })
+      void navigate(to, { state })
     } else if (from instanceof RegExp && from.test(pathname)) {
       const newTo = pathname.replace(from, to)
       console.log(`redirecting from ${from} to ${newTo}`)
-      navigate(newTo, { state })
+      void navigate(newTo, { state })
     }
   }, [pathname])
 }

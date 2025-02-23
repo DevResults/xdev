@@ -23,7 +23,7 @@ export default function RevokeInvitationPage() {
   return (
     <RevokeInvitationDialog
       defaultOpen={true}
-      onClose={() => navigate("..")}
+      onClose={async () => navigate("..")}
       contact={contact}
       invitation={invitation}
       revoke={revoke}

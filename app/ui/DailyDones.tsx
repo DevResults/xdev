@@ -1,6 +1,5 @@
 import { type LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
-import { E } from "lib/Effect"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
 import { DoneEntry } from "schema/DoneEntry"

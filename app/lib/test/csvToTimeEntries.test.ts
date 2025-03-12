@@ -24,6 +24,10 @@ const testCases = [
   },
   {
     input: "herb,2024-05-30",
+    error: "The field `duration` is required",
+  },
+  {
+    input: "herb,2024-05-30,1",
     error: "The field `project` is required",
   },
   {

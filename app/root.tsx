@@ -4,6 +4,11 @@ import { Loading } from "ui/Loading"
 import { ClientProvider } from "@dxos/react-client"
 import { configProvider } from "./config"
 import "./index.css"
+import { DoneEntry } from "./schema/DoneEntry"
+import { TimeEntry } from "./schema/TimeEntry"
+import { Contact } from "./schema/Contact"
+import { Client } from "./schema/Client"
+import { Project } from "./schema/Project"
 
 const createWorker = () =>
   new SharedWorker(new URL("../public/shared-worker", import.meta.url), {
@@ -13,7 +18,12 @@ const createWorker = () =>
 
 export default function App() {
   return (
-    <ClientProvider shell="./shell.html" config={configProvider} createWorker={createWorker}>
+    <ClientProvider
+      shell="./shell.html"
+      config={configProvider}
+      createWorker={createWorker}
+      types={[Contact, DoneEntry, TimeEntry, Client, Project]}
+    >
       <Outlet />
     </ClientProvider>
   )

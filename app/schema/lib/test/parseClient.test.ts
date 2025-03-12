@@ -1,16 +1,16 @@
 import { clients } from "data/clients"
 import { E, pipe } from "lib/Effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
-import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
+import { ProvidedClients } from "schema/ClientCollection"
 import { describe, expect } from "vitest"
 import { parseClient } from "../parseClient"
 
 describe("parseClient", () => {
-  const TestClients = new ClientCollection(clients)
+  const TestClients = clients
   runTestCases({
     testCases: [
       { input: "@aba @chemonics", error: "MultipleClients" },
-      { input: "#out @aaba 1h", error: "KeyNotFound" },
+      { input: "#out @aaba 1h", error: "ClientNotFound" },
       { input: "#out 1h", noClient: true },
       { input: "1h #Support: ongoing @aba", code: "aba", text: "@aba" },
       { input: "1h #Ongoing @chemonics", code: "chemonics", text: "@chemonics" },

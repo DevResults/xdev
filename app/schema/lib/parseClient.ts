@@ -1,6 +1,6 @@
 import { Data, E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
-import { ProvidedClients } from "schema/ClientCollection"
+import { ClientNotFoundError, ProvidedClients } from "schema/ClientCollection"
 import { buildRegExp, capture, oneOrMore } from "ts-regex-builder"
 
 /**
@@ -45,7 +45,10 @@ export const parseClient = (input: string) =>
     if (results.length === 0) return { client: undefined, text: "" }
 
     const { code, text } = results[0]
-    const client = yield* clients.effect.findBy("code", code)
+    const client = clients.find(d => d.code.toLowerCase() === code.toLowerCase())
+
+    if (!client) return yield* E.fail(new ClientNotFoundError({ code }))
+
     return { text, client }
   })
 

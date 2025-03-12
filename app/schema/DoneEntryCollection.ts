@@ -1,16 +1,3 @@
-import { Collection } from "context/Database/Collection"
-import { getSunday } from "lib/getSunday"
-import { DoneEntry } from "./DoneEntry"
+import { type DoneEntry } from "./DoneEntry"
 
-export class DoneEntryCollection extends Collection<"doneEntries", DoneEntry> {
-  override readonly name = "doneEntries" as const
-
-  override readonly indexes = {
-    date: { unique: false, accessor: (d: DoneEntry) => d.date.toString() },
-    week: { unique: false, accessor: (d: DoneEntry) => getSunday(d.date).toString() },
-    year: { unique: false, accessor: (e: DoneEntry) => getSunday(e.date).year().toString() },
-    contactId: { unique: false },
-  } as const
-
-  override readonly encode = (d: DoneEntry) => DoneEntry.encode(d)
-}
+export type DoneEntryCollection = DoneEntry[]

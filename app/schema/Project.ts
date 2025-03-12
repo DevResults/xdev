@@ -1,19 +1,24 @@
+import { TypedObject } from "@dxos/echo-schema"
 import { pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
 import { Cuid } from "./Cuid"
-import { withDefault, withDefaultId } from "./lib/withDefault"
+import { withDefaultId } from "./lib/withDefault"
 
 export const ProjectId = pipe(Cuid, S.brand("ProjectId"))
 export type ProjectId = typeof ProjectId.Type
 
-export class Project extends S.Class<Project>("Project")({
+export class Project extends TypedObject({
+  typename: "devresults.com/type/Project",
+  version: "0.1.0",
+})({
   id: withDefaultId(ProjectId),
   code: S.String,
   subCode: S.optional(S.String),
+  fullCode: S.String, // ideally calculated fields would not need to be on the defined schema
   description: S.optional(S.String),
-  requiresClient: S.Boolean.pipe(withDefault(() => false)),
+  requiresClient: S.Boolean,
   color: S.optional(S.String),
-  timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
+  timestamp: S.String,
 }) {
   static decode = S.decodeSync(Project)
   static encode = (project: Project) =>
@@ -22,10 +27,6 @@ export class Project extends S.Class<Project>("Project")({
       S.encodeSync(Project),
       stripUndefined,
     )
-
-  get fullCode() {
-    return makeFullCode(this.code, this.subCode)
-  }
 }
 
 export const makeFullCode = (code: string, subCode?: string) =>

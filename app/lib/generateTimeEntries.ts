@@ -5,7 +5,7 @@ import type { Client } from "schema/Client"
 import type { Contact, ContactId } from "schema/Contact"
 import { type Project } from "schema/Project"
 import { reconstructTimeEntryInput } from "schema/lib/reconstructTimeEntryInput"
-import { TimeEntry } from "schema/TimeEntry"
+import { type TimeEntry } from "schema/TimeEntry"
 import { getWorkDays } from "./getWorkDays"
 
 export function generateTimeEntries({
@@ -19,8 +19,8 @@ export function generateTimeEntries({
   seed = "1234",
 }: Inputs) {
   const random = makeRandom(seed)
-  const OUT = projects.find(d => d.code.toLowerCase() === "out")!
-  const timeEntries: TimeEntry[] = []
+  const OUT = projects.find(d => d.code.toLowerCase() === "out")!.id
+  const timeEntries: Array<Omit<TimeEntry, "id">> = []
 
   // Assign a timekeeping style to each contact
   const contactStyles = Object.fromEntries(
@@ -41,47 +41,48 @@ export function generateTimeEntries({
     return acc
   }, [])
 
-  const dayOff = (contactId: ContactId, date: LocalDate) => {
+  const dayOff = (contactId: ContactId, date: string) => {
     const duration = 60 * 8
     return [
-      new TimeEntry({
+      {
         contactId,
         date,
         project: OUT,
         duration,
         input: `Out ${duration}mins`,
-      }),
+        timestamp: new Date().toISOString(),
+      },
     ]
   }
 
-  const normalDay = (contactId: ContactId, date: LocalDate) => {
+  const normalDay = (contactId: ContactId, date: string) => {
     const todaysTotal = random.integer(5.5, 8.5) * 60 // 5.5 - 8.5 hrs
+    const timestamp = new Date().toISOString()
     let totalDuration = 0
 
-    const newEntries: TimeEntry[] = []
+    const newEntries: Array<Omit<TimeEntry, "id">> = []
 
     while (totalDuration < todaysTotal) {
       const duration = Math.min(random.integer(1, 32) * 15, todaysTotal - totalDuration)
       const project = random.pick(projects)
-      const maybeClient = project.requiresClient ? { client: random.pick(clients) } : {}
+      const maybeClient = project.requiresClient ? random.pick(clients) : null
       const description = random.probability(0.05) ? random.pick(dummyDones) : ""
       const input = reconstructTimeEntryInput({
         durationInHours: duration / 60,
         project: project.fullCode,
-        client: maybeClient.client?.code,
+        client: maybeClient?.code,
         description,
       })
-      newEntries.push(
-        new TimeEntry({
-          contactId,
-          date,
-          project,
-          ...maybeClient,
-          duration,
-          input,
-          description,
-        }),
-      )
+      newEntries.push({
+        contactId,
+        date,
+        project: project.id,
+        client: maybeClient?.id,
+        duration,
+        input,
+        description,
+        timestamp,
+      })
       totalDuration += duration
     }
 
@@ -101,8 +102,9 @@ export function generateTimeEntries({
       if (skipWeek || procrastinating) continue
 
       for (const date of week) {
+        const sDate = date.toString()
         const isDayOff = random.probability(0.15)
-        const newEntries = isDayOff ? dayOff(contact.id, date) : normalDay(contact.id, date)
+        const newEntries = isDayOff ? dayOff(contact.id, sDate) : normalDay(contact.id, sDate)
         timeEntries.push(...newEntries)
       }
     }

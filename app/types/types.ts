@@ -45,6 +45,17 @@ export type NavItem = {
   icon: Icon
 }
 
+/** A CollectionItem is an object with an id */
+export type CollectionItem = {
+  [key: string]: any
+  id: string
+}
+
+/** Matches the name of any string-valued property of T */
+export type StringKeyOf<Item extends CollectionItem> = {
+  [K in keyof Item]: Item[K] extends string ? K & string : never
+}[keyof Item]
+
 // TYPE UTILITIES
 
 export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<T>

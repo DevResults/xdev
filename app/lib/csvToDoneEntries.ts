@@ -1,8 +1,7 @@
-import { createId } from "@paralleldrive/cuid2"
+import { LocalDate } from "@js-joda/core"
 import { Data, E, S } from "lib/Effect"
 import { type ContactId } from "schema/Contact"
-import { ProvidedContacts } from "schema/ContactCollection"
-import { DoneEntry, DoneEntryId } from "schema/DoneEntry"
+import { ContactNotFoundError, ProvidedContacts } from "schema/ContactCollection"
 import { csvToSchema } from "./parseCsv"
 
 class DoneEntryCsvRow extends S.Class<DoneEntryCsvRow>("DoneEntryCsvRow")({
@@ -10,6 +9,7 @@ class DoneEntryCsvRow extends S.Class<DoneEntryCsvRow>("DoneEntryCsvRow")({
   date: S.String,
   content: S.String,
   likes: S.String,
+  timestamp: S.String,
 }) {}
 
 export const csvToDoneEntries = (csvData: string) =>
@@ -22,23 +22,33 @@ export const csvToDoneEntries = (csvData: string) =>
       const { input, index } = row
       return E.gen(function* () {
         const contacts = yield* ProvidedContacts
-        const contact = yield* contacts.effect.findBy("userName", row.userName.toLowerCase())
+        const contact = contacts.find(({ userName }) => userName.toLowerCase() === row.userName)
+        if (contact === undefined)
+          return yield* E.fail(new ContactNotFoundError({ userName: row.userName }))
 
         // `likes` comes in as as serialized array of user names; need to convert that to contactIDs
-        const likesUserNames = (row.likes ? JSON.parse(row.likes) : []) as string[]
+        const likesUserNames = JSON.parse(row.likes) as string[]
         const likes = [] as ContactId[]
         for (const userName of likesUserNames) {
-          const contact = yield* contacts.effect.findBy("userName", userName.toLowerCase())
+          const contact = contacts.find(d => d.userName.toLowerCase() === userName)
+          if (contact === undefined) return yield* E.fail(new ContactNotFoundError({ userName }))
           likes.push(contact.id)
         }
 
-        return yield* S.decode(DoneEntry)({
-          id: DoneEntryId.make(createId()),
+        let date
+        try {
+          date = LocalDate.parse(row.date).toString()
+        } catch {
+          return yield* E.fail(new Error("Invalid date."))
+        }
+
+        return {
           contactId: contact.id,
-          date: row.date,
+          date,
           content: row.content,
           likes,
-        })
+          timestamp: new Date(Number(row.timestamp)).toISOString(),
+        }
       }).pipe(E.mapError(cause => new DoneEntryCsvParseError({ input, index, cause })))
     })
     const allErrors = [
@@ -63,10 +73,6 @@ export class DoneEntryCsvParseError //
 
 const adaptError = (error: Error) => {
   const { message } = error
-
-  if (message.includes("could not be parsed as LocalDate")) {
-    return "Invalid date."
-  }
 
   if (message.includes("is missing")) {
     const field = /"([^"]+)"/.exec(message)?.[1]

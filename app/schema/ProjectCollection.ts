@@ -1,55 +1,44 @@
-import { Collection } from "context/Database/Collection"
-import { Context, E, Either, Data } from "lib/Effect"
-import { makeFullCode, Project } from "./Project"
+import { Context, Data, E } from "lib/Effect"
+import { makeFullCode, type Project } from "./Project"
 
-export class ProjectCollection extends Collection<"projects", Project> {
-  override readonly name = "projects" as const
+export type ProjectCollection = Project[]
 
-  override readonly indexes = {
-    fullCode: { unique: true },
-    code: { unique: false },
-    subCode: { unique: false },
-  } as const
+/**
+ * We have particular requirements for looking up projects by code, so we can't just use an index.
+ * - You can look up a project by its full code, e.g. `Feature: API` or `Out`
+ * - You can look up a project by its subcode, e.g. `Training` or `Project X` as long as there is only one project with that subcode
+ */
+export const findByCode = (input: string, projects: ProjectCollection) => {
+  if (input.length === 0) return E.fail(new ProjectCodeNotFoundError({ input }))
 
-  override readonly encode = Project.encode
+  const _this: ProjectCollection = projects
+  return E.gen(function* () {
+    const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
 
-  /**
-   * We have particular requirements for looking up projects by code, so we can't just use an index.
-   * - You can look up a project by its full code, e.g. `Feature: API` or `Out`
-   * - You can look up a project by its subcode, e.g. `Training` or `Project X` as long as there is only one project with that subcode
-   */
-  findByCode = (input: string) => {
-    if (input.length === 0) return E.fail(new ProjectCodeNotFoundError({ input }))
+    // see if the code matches a unique fullCode, e.g. `Feature: API` or `Out`
+    const fullCode = makeFullCode(code, subCode)
+    const fullCodeMatches = _this.find(d => d.fullCode.toLowerCase() === fullCode.toLowerCase())
+    if (fullCodeMatches) return fullCodeMatches
 
-    const _this: ProjectCollection = this
-    return E.gen(function* () {
-      const [code, subCode] = input.split(/:\s*/gi).map(s => s.trim().replaceAll(/\s+/g, "-"))
+    if (!subCode) {
+      // see if the code matches a unique subcode, e.g. `Training` or `Project X`
+      const subCodeMatches = _this.filter(d => d.subCode?.toLowerCase() === code.toLowerCase())
 
-      // see if the code matches a unique fullCode, e.g. `Feature: API` or `Out`
-      const fullCode = makeFullCode(code, subCode)
-      const fullCodeMatches = yield* E.either(_this.effect.findBy("fullCode", fullCode))
-      if (Either.isRight(fullCodeMatches)) return fullCodeMatches.right
-
-      if (!subCode) {
-        // see if the code matches a unique subcode, e.g. `Training` or `Project X`
-        const subCodeMatches = yield* _this.effect.findBy("subCode", code)
-
-        if (subCodeMatches.length === 0) {
-          return yield* E.fail(new ProjectCodeNotFoundError({ input }))
-        }
-
-        // If there are multiple subCode matches, we can't determine which one the user meant
-        if (subCodeMatches.length > 1) {
-          const matches = subCodeMatches.map(p => p.fullCode)
-          return yield* E.fail(new AmbiguousProjectCodeError({ input, matches }))
-        }
-
-        return subCodeMatches[0]
+      if (subCodeMatches.length === 0) {
+        return yield* E.fail(new ProjectCodeNotFoundError({ input }))
       }
 
-      return yield* E.fail(new ProjectCodeNotFoundError({ input }))
-    })
-  }
+      // If there are multiple subCode matches, we can't determine which one the user meant
+      if (subCodeMatches.length > 1) {
+        const matches = subCodeMatches.map(p => p.fullCode)
+        return yield* E.fail(new AmbiguousProjectCodeError({ input, matches }))
+      }
+
+      return subCodeMatches[0]
+    }
+
+    return yield* E.fail(new ProjectCodeNotFoundError({ input }))
+  })
 }
 
 export class ProvidedProjects extends Context.Tag("ProvidedProjects")<

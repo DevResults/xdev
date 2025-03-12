@@ -4,9 +4,9 @@ import actualHoursCsv from "data/csv/actual-hours.csv?raw"
 import { projects } from "data/projects"
 import { E, pipe } from "lib/Effect"
 import { type BaseTestCase } from "lib/runTestCases"
-import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
-import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
-import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
+import { ProvidedClients } from "schema/ClientCollection"
+import { ProvidedContacts } from "schema/ContactCollection"
+import { ProvidedProjects } from "schema/ProjectCollection"
 import { assert, expect, test } from "vitest"
 import { csvToTimeEntries } from "../csvToTimeEntries"
 
@@ -48,7 +48,7 @@ const testCases = [
   },
   {
     input: "leslie,2024-05-30,1,Support: Ongoing,qrs,tickets",
-    error: `An item with code "qrs" wasn't found`,
+    error: `There is no client with code "qrs"`,
   },
 
   // VALID
@@ -78,9 +78,9 @@ const label = ({ label, input }: TestCase) =>
 
 const errorPadding = Math.max(...testCases.filter(tc => tc.error).map(tc => label(tc).length))
 
-const TestProjects = new ProjectCollection(projects)
-const TestClients = new ClientCollection(clients)
-const TestContacts = new ContactCollection(contacts)
+const TestProjects = projects
+const TestClients = clients
+const TestContacts = contacts
 
 for (const testCase of testCases) testCsvToTimeEntries(testCase)
 

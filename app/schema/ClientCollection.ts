@@ -1,16 +1,13 @@
-import { Collection } from "context/Database/Collection"
-import { Context } from "lib/Effect"
-import { Client } from "./Client"
+import { Context, Data } from "lib/Effect"
+import type { Client } from "./Client"
 
-export class ClientCollection extends Collection<"clients", Client> {
-  override readonly name = "clients" as const
-
-  override readonly indexes = {
-    code: { unique: true },
-  } as const
-
-  override readonly encode = Client.encode
-}
+export type ClientCollection = Client[]
 
 // prettier-ignore
 export class ProvidedClients extends Context.Tag("ProvidedClients")<ProvidedClients, ClientCollection>() { }
+
+export class ClientNotFoundError //
+  extends Data.TaggedError("ClientCollection/ClientNotFound")<{ code: string }>
+{
+  message = `There is no client with code "${this.code}"`
+}

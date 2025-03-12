@@ -1,6 +1,6 @@
 import { Data, E } from "lib/Effect"
 import { alphanumeric, endWord, startWord } from "lib/regex"
-import { ProvidedProjects } from "schema/ProjectCollection"
+import { findByCode, ProvidedProjects } from "schema/ProjectCollection"
 import {
   buildRegExp,
   capture,
@@ -44,7 +44,7 @@ export const parseProject = (input: string) =>
     if (results.length === 0) return yield* E.fail(new NoProjectError({ input }))
 
     const { code, text } = results[0]
-    const project = yield* projects.findByCode(code)
+    const project = yield* findByCode(code, projects)
     return { project, text }
   })
 

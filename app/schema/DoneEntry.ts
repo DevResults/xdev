@@ -1,29 +1,28 @@
+import { TypedObject } from "@dxos/echo-schema"
 import { E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
-import { ContactId } from "schema/Contact"
 import { Cuid } from "schema/Cuid"
-import { LocalDateFromString } from "schema/LocalDate"
 import type { Optional } from "types/types"
-import { ContactCollection, ProvidedContacts } from "./ContactCollection"
-import { ContactFromId } from "./ContactFromId"
 import { withDefaultId } from "./lib/withDefault"
 
 export const DoneEntryId = pipe(Cuid, S.brand("DoneEntryId"))
 export type DoneEntryId = typeof DoneEntryId.Type
 
-export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
+export class DoneEntry extends TypedObject({
+  typename: "devresults.com/type/DoneEntry",
+  version: "0.1.0",
+})({
   id: withDefaultId(DoneEntryId),
-  contactId: ContactId,
-  date: LocalDateFromString,
+  date: S.String,
+  contactId: S.String,
   content: S.String,
-  likes: S.optionalWith(S.Array(ContactFromId), { default: () => [], exact: true }),
-  timestamp: S.optionalWith(S.DateFromNumber, { default: () => new Date(), exact: true }),
+  likes: S.Array(S.String),
+  timestamp: S.String,
 }) {
-  static decode = (encoded: DoneEntryEncoded, { contacts }: { contacts: ContactCollection }) =>
+  static decode = (encoded: DoneEntryEncoded) =>
     pipe(
       encoded, //
       S.decode(DoneEntry),
-      E.provideService(ProvidedContacts, contacts),
       E.runSync,
     )
 
@@ -31,7 +30,6 @@ export class DoneEntry extends S.Class<DoneEntry>("DoneEntry")({
     pipe(
       decoded, //
       S.encode(DoneEntry),
-      E.provideService(ProvidedContacts, new ContactCollection()),
       E.runSync,
       stripUndefined,
     )

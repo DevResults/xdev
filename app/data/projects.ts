@@ -1,6 +1,9 @@
+import { create } from "@dxos/react-client/echo"
 import { unique } from "lib/unique"
-import { Project } from "schema/Project"
+import { makeFullCode, Project } from "schema/Project"
 import tailwindColors from "tailwindcss/colors"
+
+const sNow = new Date().toISOString()
 
 const projectList = `
 Business:Contracts	yes	Contract negotiation & other back-and-forth
@@ -72,7 +75,6 @@ Thought Leadership		`
     return {
       code,
       subCode,
-      fullCode,
       requiresClient: requiresClient === "yes",
       description,
     }
@@ -112,10 +114,14 @@ const codeColor = (code: string) => {
   return colors[index % colors.length]
 }
 
-export const projects = projectList.map(
-  p =>
-    new Project({
-      ...p,
-      color: codeColor(p.code),
-    }),
+export const projects = projectList.map(({ code, subCode, requiresClient, description }) =>
+  create(Project, {
+    code,
+    subCode,
+    fullCode: makeFullCode(code, subCode),
+    description,
+    requiresClient,
+    color: codeColor(code),
+    timestamp: sNow,
+  }),
 )

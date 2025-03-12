@@ -1,10 +1,9 @@
-import { createId } from "@paralleldrive/cuid2"
+import { LocalDate } from "@js-joda/core"
 import { Data, E, S } from "lib/Effect"
-import { ProvidedClients } from "schema/ClientCollection"
-import { ProvidedContacts } from "schema/ContactCollection"
+import { ClientNotFoundError, ProvidedClients } from "schema/ClientCollection"
+import { ContactNotFoundError, ProvidedContacts } from "schema/ContactCollection"
 import { reconstructTimeEntryInput } from "schema/lib/reconstructTimeEntryInput"
-import { ProvidedProjects } from "schema/ProjectCollection"
-import { TimeEntry } from "schema/TimeEntry"
+import { findByCode, ProvidedProjects } from "schema/ProjectCollection"
 import { csvToSchema } from "./parseCsv"
 
 export class TimeEntryCsvRow extends S.Class<TimeEntryCsvRow>("TimeEntryCsvRow")({
@@ -29,25 +28,43 @@ export const csvToTimeEntries = (csvData: string) =>
         const projects = yield* ProvidedProjects
         const clients = yield* ProvidedClients
 
-        const contact = yield* contacts.effect.findBy("userName", row.userName.toLowerCase())
-        const project = yield* projects.findByCode(row.project)
-        const client =
-          row.client.length > 0 ? yield* clients.effect.findBy("code", row.client) : undefined
+        const contact = contacts.find(
+          ({ userName }) => userName.toLowerCase() === row.userName.toLowerCase(),
+        )
+        if (contact === undefined) {
+          return yield* E.fail(new ContactNotFoundError({ userName: row.userName }))
+        }
 
-        return yield* S.decode(TimeEntry)({
+        const project = yield* findByCode(row.project, projects)
+        let client
+        if (row.client.length > 0) {
+          client = clients.find(({ code }) => code.toLowerCase() === row.client.toLowerCase())
+          if (client === undefined) {
+            return yield* E.fail(new ClientNotFoundError({ code: row.client }))
+          }
+        }
+
+        let date
+        try {
+          date = LocalDate.parse(row.date).toString()
+        } catch {
+          return yield* E.fail(new Error("Invalid date."))
+        }
+
+        return {
           ...row,
-          id: createId(),
+          date,
           duration: Math.floor(row.duration * 60), // duration comes in as hours
           project: project.id,
           client: client?.id,
           contactId: contact.id,
-          timestamp: Date.now(),
+          timestamp: new Date().toISOString(),
           input: reconstructTimeEntryInput({
             ...row,
             durationInHours: row.duration,
             project: project.fullCode,
           }),
-        })
+        }
       }).pipe(E.mapError(cause => new TimeEntryCsvParseError({ input, index, cause })))
     })
 
@@ -74,10 +91,6 @@ export class TimeEntryCsvParseError //
 
 const adaptError = (error: Error) => {
   const { message } = error
-
-  if (message.includes("could not be parsed as LocalDate")) {
-    return "Invalid date."
-  }
 
   if (message.includes("is missing")) {
     const field = /"([^"]+)"/.exec(message)?.[1]

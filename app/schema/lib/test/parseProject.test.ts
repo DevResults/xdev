@@ -1,12 +1,12 @@
 import { projects } from "data/projects"
 import { E, pipe } from "lib/Effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
-import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
+import { ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
 import { parseProject } from "../parseProject"
 
 describe("parseProject", () => {
-  const testProjects = new ProjectCollection(projects)
+  const testProjects = projects
 
   runTestCases({
     testCases: [

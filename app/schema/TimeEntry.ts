@@ -1,61 +1,41 @@
+import { TypedObject } from "@dxos/echo-schema"
 import { E, pipe, S } from "lib/Effect"
 import { stripUndefined } from "lib/stripUndefined"
-import { ClientCollection, ProvidedClients } from "./ClientCollection"
-import { ClientFromId } from "./ClientFromId"
-import { ContactId } from "./Contact"
+import { type ClientCollection, ProvidedClients } from "./ClientCollection"
 import { Cuid } from "./Cuid"
-import { LocalDateFromString, LocalDateSchema } from "./LocalDate"
-import { ProjectCollection, ProvidedProjects } from "./ProjectCollection"
-import { ProjectFromId } from "./ProjectFromId"
+import { type ProjectCollection, ProvidedProjects } from "./ProjectCollection"
 import { parseTimeEntry } from "./lib/parseTimeEntry"
-import { withDefault, withDefaultId } from "./lib/withDefault"
+import { withDefaultId } from "./lib/withDefault"
 
 export const TimeEntryId = pipe(Cuid, S.brand("TimeEntryId"))
 export type TimeEntryId = typeof TimeEntryId.Type
 
 export class TimeEntryInput extends S.Class<TimeEntryInput>("TimeEntryInput")({
   id: S.optional(TimeEntryId),
-  contactId: ContactId,
-  date: LocalDateSchema,
+  contactId: S.String,
+  date: S.String,
   input: S.String,
 }) {}
 
 /** A time entry that decodes from serialized form (e.g. from storage) */
-export class TimeEntry extends S.Class<TimeEntry>("TimeEntry")({
+export class TimeEntry extends TypedObject({
+  typename: "devresults.com/type/TimeEntry",
+  version: "0.1.0",
+})({
   id: withDefaultId(TimeEntryId),
-  contactId: ContactId,
-  date: LocalDateFromString,
+  contactId: S.String,
+  date: S.String,
   duration: S.Number,
-  project: ProjectFromId,
-  client: S.optional(ClientFromId),
+  project: S.String,
+  client: S.optional(S.String),
   description: S.optional(S.String),
   input: S.String,
-  timestamp: S.DateFromNumber.pipe(withDefault(() => new Date())),
+  timestamp: S.String,
 }) {
-  static decode = (
-    encoded: TimeEntryEncoded,
-    { projects, clients }: { projects: ProjectCollection; clients: ClientCollection },
-  ) =>
-    pipe(
-      encoded,
-      S.decode(TimeEntry),
-      E.provideService(ProvidedProjects, projects),
-      E.provideService(ProvidedClients, clients),
-      E.runSync,
-    )
+  static decode = (encoded: TimeEntryEncoded) => pipe(encoded, S.decode(TimeEntry), E.runSync)
 
   static encode = (decoded: TimeEntry) =>
-    pipe(
-      decoded,
-      S.encode(TimeEntry),
-
-      // these are necessary - not sure why, since we only need these to decode
-      E.provideService(ProvidedProjects, new ProjectCollection([])),
-      E.provideService(ProvidedClients, new ClientCollection([])),
-
-      E.runSync,
-      stripUndefined,
-    )
+    pipe(decoded, S.encode(TimeEntry), E.runSync, stripUndefined)
 
   /**
    * Takes an input string consisting of one or more lines, and attempts to parse it into one or

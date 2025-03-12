@@ -1,20 +1,15 @@
-import { Collection } from "context/Database/Collection"
-import { Context } from "lib/Effect"
-import { Contact, type ExtendedContact } from "./Contact"
+import { Context, Data } from "lib/Effect"
+import type { Contact, ExtendedContact } from "./Contact"
 
-export class ContactCollection<
-  T extends Contact | ExtendedContact = Contact | ExtendedContact,
-> extends Collection<"contacts", T> {
-  override readonly name = "contacts" as const
-
-  override readonly indexes = {
-    userName: { unique: true },
-  } as const
-
-  override readonly encode = Contact.encode
-}
+export type ContactCollection<T extends Contact | ExtendedContact = Contact | ExtendedContact> = T[]
 
 export class ProvidedContacts extends Context.Tag("ProvidedContacts")<
   ProvidedContacts,
   ContactCollection
 >() {}
+
+export class ContactNotFoundError //
+  extends Data.TaggedError("ContactCollection/ContactNotFound")<{ userName: string }>
+{
+  message = `There is no contact with username "${this.userName}"`
+}

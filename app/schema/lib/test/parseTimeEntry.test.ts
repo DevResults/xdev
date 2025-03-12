@@ -1,19 +1,18 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */ // expect.any is `any`
 
-import { LocalDate } from "@js-joda/core"
 import { clients } from "data/clients"
 import { projects } from "data/projects"
 import { E } from "lib/Effect"
 import { runTestCases, type BaseTestCase } from "lib/runTestCases"
-import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
-import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
+import { ProvidedClients } from "schema/ClientCollection"
+import { ProvidedProjects } from "schema/ProjectCollection"
 import { describe, expect } from "vitest"
 import type { ContactId } from "../../Contact"
 import { parseTimeEntry } from "../parseTimeEntry"
 
 describe("parseTimeEntry", () => {
-  const TestProjects = new ProjectCollection(projects)
-  const TestClients = new ClientCollection(clients)
+  const TestProjects = projects
+  const TestClients = clients
 
   const testCases = [
     // failure
@@ -52,7 +51,7 @@ describe("parseTimeEntry", () => {
     decoder: (input: string) =>
       parseTimeEntry({
         contactId: "1234" as ContactId,
-        date: LocalDate.parse(`2021-01-01`),
+        date: `2021-01-01`,
         input,
       }).pipe(
         E.provideService(ProvidedProjects, TestProjects),
@@ -62,9 +61,9 @@ describe("parseTimeEntry", () => {
       expect(actual.id).toBeTypeOf("string")
       expect(actual.input).toEqual(expected.input)
       expect(actual.duration).toEqual(expected.duration)
-      expect(actual.project.id).toEqual(expected.projectId)
-      expect(actual.timestamp).toBeInstanceOf(Date)
-      if (expected.clientId) expect(actual.client!.id).toEqual(expected.clientId)
+      expect(actual.project).toEqual(expected.projectId)
+      expect(actual.timestamp).toEqual(expect.any(String))
+      if (expected.clientId) expect(actual.client).toEqual(expected.clientId)
       else expect(actual.client).toBeUndefined()
     },
   })

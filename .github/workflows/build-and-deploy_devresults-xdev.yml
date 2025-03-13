@@ -35,13 +35,22 @@ jobs:
       - name: lint
         run: pnpm lint
 
-      - name: test
-        run: |
-          pnpm test
-          pnpm test:pw
+      - name: unit tests
+        run: pnpm test
 
       - name: build
         run: pnpm build
+
+      - name: playwright tests
+        id: playwright
+        run: pnpm test:pw
+
+      - name: Capture playwright output
+        if: ${{ failure() && steps.playwright.conclusion == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: ./test-results
 
       - name: Build And Deploy
         id: builddeploy

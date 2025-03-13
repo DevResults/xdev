@@ -13,10 +13,8 @@
     "dev": "pnpm dev:open",
     "dev:open": "pnpm dev:start --open",
     "dev:start": "react-router dev --port 3000 --host",
-    "dev:syncserver": "cross-env DEBUG=localfirst* NODE_ENV=development node ./scripts/syncserver.js",
     "icon-types": "node ./scripts/generate-icon-types.js",
     "context": "node ./scripts/populate-context.js",
-    "linklocal": "node ./scripts/link-local.js",
     "lint": "xo",
     "preinstall": "npx only-allow pnpm",
     "preview": "vite preview --port 3000",
@@ -30,8 +28,7 @@
     "test:pw:exec:ui": "pnpm playwright test --project=chromium --ui",
     "test:pw:log": "pnpm test:pw 2>&1 | node ./scripts/clean-log.js > ./logs/log.txt && code ./logs/log.txt",
     "test:pw:ui": "cross-env PLAYWRIGHT_UI=1 run-p dev:start dev:syncserver test:pw:exec:ui",
-    "typecheck": "tsc -p ./app/tsconfig.json --noEmit",
-    "unlinklocal": "node ./scripts/link-local.js --unlink"
+    "typecheck": "tsc -p ./app/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@dxos/config": "0.7.4",

@@ -1,8 +1,8 @@
+import { LocalDate } from "@js-joda/core"
 import { useDatabase } from "hooks/useDatabase"
 import { useRedirect } from "hooks/useRedirect"
 import { useSelectedYear } from "hooks/useSelectedYear"
 import { useTeam } from "hooks/useTeam"
-import { Array as Arr } from "lib/Effect"
 import { getCurrentYear } from "lib/getCurrentYear"
 import { HoursReport } from "ui/HoursReport"
 import { PageLayout } from "ui/layouts/PageLayout"
@@ -16,7 +16,10 @@ export default function Hours$YearPage() {
 
   useRedirect({ from: "/hours", to: `/hours/${currentYear}`, condition: year > currentYear })
 
-  const years = Arr.dedupe(timeEntries.all().map(entry => entry.date.year()))
+  const years =
+    timeEntries.length > 0 ?
+      new Set(timeEntries.map(({ date }) => LocalDate.parse(date).year()))
+    : [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]
   const minYear = Math.min(...years)
   const maxYear = Math.max(...years)
 

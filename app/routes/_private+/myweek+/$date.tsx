@@ -1,5 +1,7 @@
+import { useSpace } from "@dxos/react-client/echo"
 import { Checkbox } from "@ui/checkbox"
 import { useDatabase } from "hooks/useDatabase"
+import { useLocalState } from "hooks/useLocalState"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { useTeam } from "hooks/useTeam"
 import { useState } from "react"
@@ -8,10 +10,16 @@ import { MyWeek } from "ui/MyWeek"
 import { WeekNav } from "ui/WeekNav"
 
 export default function MyWeek$DatePage() {
-  const { doneEntries, timeEntries, projects, clients } = useDatabase()
-  const { start } = useSelectedWeek()
+  const { doneEntries, timeEntries, projects, clients, contacts } = useDatabase()
+  const { start, end } = useSelectedWeek()
   const { self } = useTeam()
   const [showWeekends, setShowWeekends] = useState(false)
+  const { spaceKey } = useLocalState()
+  const space = useSpace(spaceKey)
+
+  const sStart = start.toString()
+  const sEnd = end.toString()
+  const times = timeEntries.filter(d => d.date >= sStart && d.date <= sEnd)
 
   return (
     <PageLayout
@@ -35,7 +43,22 @@ export default function MyWeek$DatePage() {
       }
     >
       <div className="h-full p-1">
-        <MyWeek {...{ start, showWeekends, doneEntries, timeEntries, projects, clients, self }} />
+        <MyWeek
+          {...{
+            start,
+            showWeekends,
+            doneEntries,
+            timeEntries: times,
+            projects,
+            clients,
+            self,
+            contacts,
+            onAddDone: d => space?.db.add(d),
+            onRemoveDone: d => space?.db.remove(d),
+            onAddTime: d => space?.db.add(d),
+            onRemoveTime: d => space?.db.remove(d),
+          }}
+        />
       </div>
     </PageLayout>
   )

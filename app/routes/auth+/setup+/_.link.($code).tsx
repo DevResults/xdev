@@ -1,37 +1,33 @@
-import { eventPromise } from "@herbcaudill/eventemitter42"
-import { useNavigate } from "react-router"
-import { createDevice } from "context/Auth/createDevice"
-import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
-import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
-import { parseInvitationCode } from "context/Auth/parseInvitationCode"
-import { useLocalState } from "hooks/useLocalState"
+import { useNavigate, useParams } from "react-router"
+import { useShell } from "@dxos/react-client"
+import { useState } from "react"
 import { InvitationForm } from "ui/InvitationForm"
 
 export default function AuthLinkPage() {
-  const { userName = "", update } = useLocalState()
   const navigate = useNavigate()
+  const invitationCodeFromUrl = useParams().code
+  const [error] = useState<string | undefined>(undefined)
+  const shell = useShell()
 
   // hooks ↑
 
-  return (
-    <InvitationForm
-      heading="Link a device"
-      onSubmit={async ({ invitationCode }) => {
-        const device = createDevice({ userName }) // we'll temporarily use the userName instead of the userId
-        const { auth } = await initializeAuthRepo({ device })
+  const joinWithCode = async (invitationCode: string) => {
+    await shell.joinIdentity({ invitationCode })
+    // do something with the identity? error handling?
+    void navigate("/")
+  }
 
-        const { shareId, invitationSeed } = parseInvitationCode(invitationCode)
-        await auth.addInvitation({ shareId, invitationSeed, userName })
-
-        // Once we're admitted, we'll get the Team data and the real User object
-        const { team, user } = await eventPromise(auth, "joined")
-        device.userId = user.userId
-
-        const rootDocumentId = getRootDocumentIdFromTeam(team)
-        update({ user, device, rootDocumentId, shareId })
-
-        void navigate("/")
-      }}
-    />
-  )
+  return invitationCodeFromUrl ?
+      <InvitationForm
+        heading="Link a device"
+        error={error}
+        invitationCode={invitationCodeFromUrl}
+        readOnly={true}
+        onSubmit={async () => joinWithCode(invitationCodeFromUrl)}
+      />
+    : <InvitationForm
+        heading="Link a device"
+        error={error}
+        onSubmit={async ({ invitationCode }) => joinWithCode(invitationCode)}
+      />
 }

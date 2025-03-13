@@ -44,7 +44,7 @@ export const TimeEntryImporter = ({
 
   const onImport = () => {
     destroyAll()
-    for (const d of timeEntries) add(d)
+    add(timeEntries)
     setSuccessMessage(`Imported ${timeEntries.length} entries`)
   }
 
@@ -112,5 +112,5 @@ type Props = {
   projects: Project[]
   clients: Client[]
   destroyAll(): void
-  add(t: TimeEntryInput): void
+  add(ts: TimeEntryInput[]): void
 }

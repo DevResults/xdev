@@ -1,4 +1,3 @@
-import { NodeGlobalsPolyfillPlugin as nodeGlobalsPolyfillPlugin } from "@esbuild-plugins/node-globals-polyfill"
 import { reactRouter } from "@react-router/dev/vite"
 import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
 import autoImport from "unplugin-auto-import/vite"
@@ -69,8 +68,6 @@ export default defineConfig({
     esbuildOptions: {
       // Node.js global to browser globalThis
       define: { global: "globalThis" },
-      // Enable esbuild polyfill plugins
-      plugins: [nodeGlobalsPolyfillPlugin({ buffer: true })],
     },
   },
   build: { target: "esnext" },

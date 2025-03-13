@@ -91,12 +91,9 @@ export const findAutocompleteQuery = (
  * Given a query and a set of autocomplete definitions, returns an array of strings to show in an
  * autocomplete menu.
  */
-export const getAutocompleteItems = <
-  Name extends keyof RootEncoded,
-  Item extends CollectionItem = ItemOf<Name>,
->(
+export const getAutocompleteItems = <Item extends CollectionItem>(
   { query, trigger }: AutocompleteState,
-  autocompleteModes: Array<AutocompleteMode<Name, Item>>,
+  autocompleteModes: Array<AutocompleteMode<Item>>,
 ) => {
   const mode = autocompleteModes.find(m => m.trigger === trigger)
   if (!mode) return []
@@ -104,7 +101,6 @@ export const getAutocompleteItems = <
   const { collection, property } = mode
 
   return collection
-    .all()
     .map(item => String(item[property]))
     .filter(value => value.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) => {
@@ -123,9 +119,8 @@ export type AutocompleteTrigger = {
 }
 
 export type AutocompleteMode<
-  Name extends keyof RootEncoded = any,
-  Item extends CollectionItem = ItemOf<Name>,
-  C = Collection<Name>,
+  Item extends CollectionItem = any,
+  C = Item[],
 > = AutocompleteTrigger & {
   property: StringKeyOf<Item>
   collection: C

@@ -25,8 +25,8 @@ export const FirstUse = makeStory([
 
 export const AllMembers = makeStory([
   storyContact("ritika", { admin: true, self: true }),
-  storyContact("fred", { member: true }),
-  storyContact("herb", { member: true }),
+  storyContact("fred", { admin: false }),
+  storyContact("herb", { admin: false }),
 ])
 
 export const AllAdmins = makeStory([
@@ -36,27 +36,9 @@ export const AllAdmins = makeStory([
 ])
 
 export const SelfIsNotAdmin = makeStory([
-  storyContact("ritika", { member: true, self: true }),
+  storyContact("ritika", { admin: false, self: true }),
   storyContact("fred", { admin: true }),
   storyContact("herb"),
-])
-
-export const PendingInvitation = makeStory([
-  storyContact("ritika", { admin: true, self: true }),
-  storyContact("fred"),
-  storyContact("herb", { invitationStatus: "PENDING" }),
-])
-
-export const RevokedInvitation = makeStory([
-  storyContact("ritika", { admin: true, self: true }),
-  storyContact("fred"),
-  storyContact("herb", { invitationStatus: "REVOKED" }),
-])
-
-export const ExpiredInvitation = makeStory([
-  storyContact("ritika", { admin: true, self: true }),
-  storyContact("fred"),
-  storyContact("herb", { invitationStatus: "EXPIRED" }),
 ])
 
 // HELPERS

@@ -5,10 +5,8 @@ import { fakeExtendedContacts as contacts } from "data/contacts"
 import { projects } from "data/projects"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import MockDate from "mockdate"
-import { ContactCollection } from "schema/ContactCollection"
-import { ProjectCollection } from "schema/ProjectCollection"
-import { TimeEntry } from "schema/TimeEntry"
-import { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { type TimeEntry } from "schema/TimeEntry"
+import { type TimeEntryCollection } from "schema/TimeEntryCollection"
 import { HoursReport } from "../HoursReport"
 
 const resetDate: Decorator = Story => {
@@ -29,7 +27,7 @@ const meta = {
   component: HoursReport,
   args: {
     year: 2024,
-    contacts: new ContactCollection(contacts),
+    contacts,
   },
   decorators: [
     resetDate,
@@ -44,14 +42,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const projectCollection = new ProjectCollection(projects)
-
 const makeStory = ({
   today,
   weekCount,
   procrastinators = [],
   entries = weekCount ?
-    generateTimeEntries({
+    (generateTimeEntries({
       clients,
       contacts,
       projects,
@@ -59,7 +55,7 @@ const makeStory = ({
       weekCount,
       procrastinators,
       omit: ["Colleen"],
-    })
+    }) as TimeEntryCollection)
   : [],
 }: {
   today: string
@@ -69,7 +65,7 @@ const makeStory = ({
 }): Story => {
   return {
     args: {
-      timeEntries: new TimeEntryCollection(entries),
+      timeEntries: entries,
     },
     decorators: [setDate(today)],
   }
@@ -80,13 +76,13 @@ export const Empty = makeStory({ today: LocalDate.now().toString(), entries: [] 
 export const OneEntry = makeStory({
   today: "2024-01-07",
   entries: [
-    new TimeEntry({
+    {
       contactId: contacts[0].id,
-      date: LocalDate.parse("2024-01-07"),
+      date: "2024-01-07",
       duration: 60,
-      project: projectCollection.findBy("code", "Out")[0],
+      project: "Out",
       input: "1h #out",
-    }),
+    } as unknown as TimeEntry,
   ],
 })
 

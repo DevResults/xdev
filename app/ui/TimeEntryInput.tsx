@@ -98,7 +98,7 @@ export const TimeEntryInput = ({
       const [errors, parsedEntries] = TimeEntry.parseMany({
         input: content,
         contactId,
-        date,
+        date: date.toString(),
         projects,
         clients,
       })

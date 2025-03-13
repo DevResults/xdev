@@ -4,7 +4,7 @@ import { NO_OP } from "lib/constants"
 import { generateDones } from "lib/generateDones"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
-import { type DoneEntry } from "schema/DoneEntry"
+import { type DoneEntryInput } from "schema/DoneEntry"
 import { RadioGroup } from "ui/RadioGroup"
 
 export const DoneEntryGenerator = ({ destroyAll = NO_OP, add = () => {}, contacts }: Props) => {
@@ -80,5 +80,5 @@ export const DoneEntryGenerator = ({ destroyAll = NO_OP, add = () => {}, contact
 type Props = {
   contacts: Contact[]
   destroyAll(): void
-  add(done: DoneEntry): void
+  add(done: DoneEntryInput): void
 }

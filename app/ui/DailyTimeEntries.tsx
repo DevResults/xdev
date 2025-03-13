@@ -5,6 +5,7 @@ import { type ClientCollection } from "schema/ClientCollection"
 import type { Contact } from "schema/Contact"
 import { type ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { type TimeEntry } from "schema/TimeEntry"
 import { DeleteButton } from "./DeleteButton"
 import { TimeEntryDisplay } from "./TimeEntryDisplay"
 import { TimeEntryInput } from "./TimeEntryInput"
@@ -17,12 +18,13 @@ export const DailyTimeEntries = ({
   clients,
   longestDay,
   self,
+  onAdd = () => {},
+  onRemove = () => {},
 }: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
-  const entries = timeEntries
-    .findBy("date", date) // for this day
-    .filter(({ contactId }) => contactId === self.id) // for this contact
+  const sDate = date.toString()
+  const entries = timeEntries.filter(({ date }) => date === sDate)
 
   const onFocusNext = () => setFocus((f: number) => f + 1)
   const onFocusPrev = () => setFocus((f: number) => Math.max(f - 1, 0))
@@ -59,13 +61,19 @@ export const DailyTimeEntries = ({
                   {...{ index, date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
                   isFocused={focus === index}
                   onFocus={setFocus}
-                  onDestroy={() => timeEntries.destroy(timeEntry.id)}
-                  onCommit={e => timeEntries.update({ ...e, id: timeEntry.id })}
+                  onDestroy={() => onRemove(timeEntry)}
+                  onCommit={e => Object.assign(timeEntry, e)}
                 />
               : <div className="group relative h-full cursor-pointer">
-                  <TimeEntryDisplay key={index} timeEntry={timeEntry} self={self} />
+                  <TimeEntryDisplay
+                    key={index}
+                    timeEntry={timeEntry}
+                    projects={projects}
+                    clients={clients}
+                    self={self}
+                  />
                   <span className="absolute right-0 top-0 z-10">
-                    <DeleteButton onDestroy={() => timeEntries.destroy(timeEntry.id)} />
+                    <DeleteButton onDestroy={() => onRemove(timeEntry)} />
                   </span>
                 </div>
               }
@@ -81,7 +89,7 @@ export const DailyTimeEntries = ({
             {...{ date, projects, clients, self, onFocusNext, onFocusPrev, onDiscard }}
             isFocused={focus === entries.length}
             onFocus={setFocus}
-            onCommit={e => timeEntries.add(e)}
+            onCommit={e => onAdd(e)}
           />
         </li>
       </ul>
@@ -96,4 +104,6 @@ type Props = {
   clients: ClientCollection
   longestDay: number
   self: Contact
+  onAdd: (time: TimeEntry) => void
+  onRemove: (time: TimeEntry) => void
 }

@@ -1,5 +1,5 @@
 import type { Contact } from "schema/Contact"
-import { type DoneEntry, type DoneEntryId } from "schema/DoneEntry"
+import { type DoneEntry } from "schema/DoneEntry"
 import { Avatar } from "ui/Avatar"
 import { DoneDisplay } from "ui/DoneDisplay"
 import { CenteredLayout } from "./layouts/CenteredLayout"
@@ -42,8 +42,9 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
                     <DoneDisplay
                       key={done.id}
                       done={done}
-                      updateLikes={likes => updateLikes(done.id, likes)}
+                      updateLikes={likes => updateLikes(done, likes)}
                       self={self}
+                      contacts={contacts}
                     />
                   )
                 })}
@@ -58,6 +59,6 @@ export const TeamDones = ({ dones, contacts, updateLikes, self }: Props) => {
 type Props = {
   dones: DoneEntry[]
   contacts: Contact[]
-  updateLikes: (id: DoneEntryId, likes: Contact[]) => void
+  updateLikes: (done: DoneEntry, likes: string[]) => void
   self: Contact
 }

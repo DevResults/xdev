@@ -1,16 +1,20 @@
 import { cx } from "lib/cx"
 import { formatDuration } from "lib/formatDuration"
 import type { ReactNode } from "react"
+import { type Client } from "schema/Client"
 import { type Contact } from "schema/Contact"
+import { type Project } from "schema/Project"
 import { type TimeEntry } from "schema/TimeEntry"
 
 /**
  * Displays a read-only TimeEntry
  */
-export function TimeEntryDisplay({ className = "", timeEntry }: Props) {
+export function TimeEntryDisplay({ className = "", timeEntry, projects, clients }: Props) {
   if (timeEntry === undefined) return null
 
-  const { input, client, project, duration, description } = timeEntry
+  const { input, client: clientId, project: projectId, duration, description } = timeEntry
+  const project = projects.find(d => d.id === projectId) ?? unknownProject
+  const client = clients.find(d => d.id === clientId)
 
   return (
     <div
@@ -90,8 +94,16 @@ export function Badge({
   )
 }
 
+const unknownProject = {
+  color: "red",
+  code: "?",
+  subCode: "?",
+}
+
 type Props = {
   className?: string
   timeEntry: TimeEntry
+  projects: Project[]
+  clients: Client[]
   self: Contact
 }

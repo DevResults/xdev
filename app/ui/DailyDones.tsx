@@ -1,3 +1,4 @@
+import { create } from "@dxos/react-client/echo"
 import { type LocalDate } from "@js-joda/core"
 import { cx } from "lib/cx"
 import { useState } from "react"
@@ -8,11 +9,19 @@ import { DoneEditable } from "ui/DoneEditable"
 import { DoneInput } from "ui/DoneInput"
 
 /** Displays a single day of the current user's dones */
-export const DailyDones = ({ date, doneEntries, self }: Props) => {
+export const DailyDones = ({
+  date,
+  doneEntries,
+  self,
+  contacts,
+  onAdd = () => {},
+  onRemove = () => {},
+}: Props) => {
   const [focus, setFocus] = useState<number>(-1) // nothing focused by default
 
+  const sDate = date.toString()
   const dones = doneEntries
-    .findBy("date", date) // for this day
+    .filter(d => d.date === sDate) // for this day
     .filter(({ contactId }) => contactId === self.id) // for this contact
 
   const focusNext = () => setFocus((f: number) => Math.min(f + 1, dones.length + 1))
@@ -27,13 +36,16 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             <DoneEditable
               done={done}
               index={index}
-              onUpdate={content => doneEntries.update({ id: done.id, content })}
-              onDestroy={() => doneEntries.destroy(done.id)}
+              onUpdate={content => {
+                done.content = content
+              }}
+              onDestroy={() => onRemove(done)}
               isFocused={focus === index}
               onFocus={setFocus}
               onFocusNext={focusNext}
               onFocusPrev={focusPrev}
               self={self}
+              contacts={contacts}
             />
           </li>
         ))}
@@ -54,7 +66,15 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
             onFocusPrev={focusPrev}
             onDestroy={() => {}}
             onChange={content => {
-              doneEntries.add(new DoneEntry({ date, contactId: self.id, content }))
+              onAdd(
+                create(DoneEntry, {
+                  date: sDate,
+                  contactId: self.id,
+                  content,
+                  likes: [],
+                  timestamp: new Date().toISOString(),
+                }),
+              )
               setFocus(dones.length + 1)
             }}
           />
@@ -67,5 +87,8 @@ export const DailyDones = ({ date, doneEntries, self }: Props) => {
 type Props = {
   date: LocalDate
   doneEntries: DoneEntryCollection
+  onAdd: (done: DoneEntry) => void
+  onRemove: (done: DoneEntry) => void
   self: Contact
+  contacts: Contact[]
 }

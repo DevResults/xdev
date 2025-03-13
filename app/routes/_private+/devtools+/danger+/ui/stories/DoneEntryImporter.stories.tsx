@@ -23,18 +23,18 @@ const paste = async (canvasElement: HTMLElement, ...text: string[]) => {
 
 export const NoErrors: Story = {
   async play({ canvasElement }) {
-    await paste(canvasElement, "herb, 2024-11-30, adsf", "herb, 2024-11-30, qrs")
+    await paste(canvasElement, "herb, 2024-11-30, adsf, [],", "herb, 2024-11-30, qrs, [],")
   },
 }
 
 export const OneError: Story = {
   async play({ canvasElement }) {
-    await paste(canvasElement, "alice, 2024-11-30, adsf", "herb, 2024-11-30, qrs")
+    await paste(canvasElement, "herb, 2024-11-30, adsf, [],", "herb, 2024-11-30, qrs")
   },
 }
 
 export const TwoErrors: Story = {
   async play({ canvasElement }) {
-    await paste(canvasElement, "alice, 2024-11-30, adsf", "herb, 2024-11-42, qrs")
+    await paste(canvasElement, "alice, 2024-11-30, adsf, [],", "herb, 2024-11-42, qrs")
   },
 }

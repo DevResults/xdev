@@ -10,14 +10,15 @@ import { plural } from "lib/plural"
 import { rankByScore } from "lib/rankByScore"
 import { sum } from "lib/sum"
 import { Fragment } from "react/jsx-runtime"
-import type { ContactId, ExtendedContact } from "schema/Contact"
+import type { ContactId } from "schema/Contact"
 import type { ContactCollection } from "schema/ContactCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
 import { Avatar } from "./Avatar"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
-  const entries = timeEntries.findBy("year", year)
+  const sYear = year.toString()
+  const entries = timeEntries.filter(d => d.date.startsWith(sYear))
   if (entries.length === 0) {
     return (
       <CenteredLayout>
@@ -32,10 +33,8 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
     )
   }
 
-  const allContacts = contacts.all()
-
   /** Which contacts have any hours data at all? */
-  const reportingContacts = allContacts.filter(c => entries.some(e => e.contactId === c.id))
+  const reportingContacts = contacts.filter(c => entries.some(e => e.contactId === c.id))
 
   /** All weeks in the given year */
   const weeks = getSundaysForYear(year)
@@ -53,7 +52,7 @@ export const HoursReport = ({ year, contacts, timeEntries }: Props) => {
         weeks.map(week => {
           const totalMinutes = sum(
             entries
-              .filter(({ date }) => getSunday(date).equals(week)) // for this week
+              .filter(({ date }) => getSunday(LocalDate.parse(date)).equals(week)) // for this week
               .filter(({ contactId }) => contactId === id) // for this contact
               .map(entry => entry.duration),
           )
@@ -256,5 +255,5 @@ const futureBackground = cx("bg-neutral-50")
 type Props = {
   year: number
   timeEntries: TimeEntryCollection
-  contacts: ContactCollection<ExtendedContact>
+  contacts: ContactCollection
 }

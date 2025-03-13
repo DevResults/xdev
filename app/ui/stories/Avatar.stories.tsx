@@ -13,7 +13,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const herb = storyContact("herb")
-const herbWithoutAvatar = { ...herb, avatarUrl: "" }
+const herbWithoutAvatar = storyContact("herb")
+herbWithoutAvatar.contact.avatarUrl = ""
 
 export const ExtraSmall: Story = { args: { size: "xs", contact: herb } }
 export const ExtraSmallNoImage: Story = {

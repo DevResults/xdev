@@ -1,5 +1,4 @@
 import { type Contact } from "schema/Contact"
-import { type Invitation } from "@localfirst/auth"
 import { ConfirmDialog } from "ui/ConfirmDialog"
 
 export function RevokeInvitationDialog({
@@ -30,7 +29,7 @@ export function RevokeInvitationDialog({
 export type Props = {
   onClose: () => void
   contact: Contact
-  invitation: Invitation
+  invitation: any
   revoke: () => void
   defaultOpen?: boolean
 }

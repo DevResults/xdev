@@ -6,13 +6,12 @@ import { projects } from "data/projects"
 import { generateDones } from "lib/generateDones"
 import { generateTimeEntries } from "lib/generateTimeEntries"
 import { getSunday } from "lib/getSunday"
-import { ClientCollection } from "schema/ClientCollection"
-import { DoneEntry } from "schema/DoneEntry"
-import { DoneEntryCollection } from "schema/DoneEntryCollection"
-import { ProjectCollection } from "schema/ProjectCollection"
-import { TimeEntry } from "schema/TimeEntry"
-import { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { type DoneEntry } from "schema/DoneEntry"
+import { type DoneEntryCollection } from "schema/DoneEntryCollection"
+import { type TimeEntry } from "schema/TimeEntry"
+import { type TimeEntryCollection } from "schema/TimeEntryCollection"
 import { storyContact } from "ui/stories/util/storyContact"
+import { NO_OP } from "lib/constants"
 import { MyWeek } from "../MyWeek"
 
 const herb = storyContact("herb")
@@ -24,8 +23,13 @@ const meta = {
   args: {
     self: herb,
     start: getSunday(LocalDate.parse("2024-11-07")),
-    projects: new ProjectCollection(projects),
-    clients: new ClientCollection(clients),
+    contacts,
+    clients,
+    projects,
+    onAddDone: NO_OP,
+    onRemoveDone: NO_OP,
+    onAddTime: NO_OP,
+    onRemoveTime: NO_OP,
   },
   decorators: [
     Story => (
@@ -41,51 +45,48 @@ type Story = StoryObj<typeof meta>
 
 export const Empty: Story = {
   args: {
-    doneEntries: new DoneEntryCollection([]),
-    timeEntries: new TimeEntryCollection([]),
+    doneEntries: [] as DoneEntryCollection,
+    timeEntries: [] as TimeEntryCollection,
   },
 }
 
 export const Partial: Story = {
   args: {
-    doneEntries: new DoneEntryCollection([
-      new DoneEntry({
+    doneEntries: [
+      {
         contactId: herb.id,
-        date: LocalDate.parse("2024-11-07"),
+        date: "2024-11-07",
         content: "Completed terabytes of coding and compiling",
-      }),
-    ]),
-    timeEntries: new TimeEntryCollection([
-      new TimeEntry({
+        likes: [],
+      } as unknown as DoneEntry,
+    ],
+    timeEntries: [
+      {
         contactId: herb.id,
-        date: LocalDate.parse("2024-11-07"),
+        date: "2024-11-07",
         duration: 8 * 60,
-        project: projects.find(p => p.code === "Out")!,
+        project: "Out",
         input: "8h #out",
-      }),
-    ]),
+      } as unknown as TimeEntry,
+    ],
   },
 }
 
 export const Full: Story = {
   args: {
-    doneEntries: new DoneEntryCollection(
-      generateDones({
-        today: LocalDate.parse("2024-11-09"),
-        weeks: 1,
-        productivity: 2,
-        enthusiasm: 0.1,
-        contacts,
-      }).filter(d => d.contactId === herb.id),
-    ),
-    timeEntries: new TimeEntryCollection(
-      generateTimeEntries({
-        clients,
-        contacts,
-        projects,
-        startDate: LocalDate.parse("2024-11-09"),
-        weekCount: 3,
-      }).filter(t => t.contactId === herb.id),
-    ),
+    doneEntries: generateDones({
+      today: LocalDate.parse("2024-11-09"),
+      weeks: 1,
+      productivity: 2,
+      enthusiasm: 0.1,
+      contacts,
+    }).filter(d => d.contactId === herb.id) as DoneEntryCollection,
+    timeEntries: generateTimeEntries({
+      clients,
+      contacts,
+      projects,
+      startDate: LocalDate.parse("2024-11-09"),
+      weekCount: 1,
+    }).filter(t => t.contactId === herb.id) as TimeEntryCollection,
   },
 }

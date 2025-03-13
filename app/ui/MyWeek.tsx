@@ -10,6 +10,8 @@ import type { Contact } from "schema/Contact"
 import type { DoneEntryCollection } from "schema/DoneEntryCollection"
 import type { ProjectCollection } from "schema/ProjectCollection"
 import type { TimeEntryCollection } from "schema/TimeEntryCollection"
+import { type TimeEntry } from "schema/TimeEntry"
+import { type DoneEntry } from "schema/DoneEntry"
 import { DailyDones } from "./DailyDones"
 import { DailyTimeEntries } from "./DailyTimeEntries"
 
@@ -24,13 +26,15 @@ export const MyWeek = ({
   projects,
   clients,
   self,
+  contacts,
+  onAddDone = () => {},
+  onRemoveDone = () => {},
+  onAddTime = () => {},
+  onRemoveTime = () => {},
 }: Props) => {
   const days = getDaysOfWeek(start).filter(date => showWeekends || !isWeekend(date))
 
-  const myTimeEntries = timeEntries
-    .findBy("week", start) // for the week being shown
-    // only my entries
-    .filter(({ contactId }) => contactId === self.id)
+  const myTimeEntries = timeEntries.filter(({ contactId }) => contactId === self.id)
 
   const dailyTotals = myTimeEntries.reduce<Record<string, number>>((acc, { date, duration }) => {
     const day = date.toString()
@@ -110,7 +114,18 @@ export const MyWeek = ({
       </div>
       {days.map(date => (
         <div key={date.toString()} className={cx("p-1", weekendShading(date))}>
-          <DailyTimeEntries {...{ timeEntries, projects, clients, date, self, longestDay }} />
+          <DailyTimeEntries
+            {...{
+              timeEntries: myTimeEntries,
+              projects,
+              clients,
+              date,
+              self,
+              longestDay,
+              onAdd: onAddTime,
+              onRemove: onRemoveTime,
+            }}
+          />
         </div>
       ))}
       {/* daily totals */}
@@ -139,7 +154,9 @@ export const MyWeek = ({
       {days.map(date => {
         return (
           <div key={date.toString()} className={cx("overflow-auto", weekendShading(date))}>
-            <DailyDones {...{ doneEntries, date, self }} />
+            <DailyDones
+              {...{ doneEntries, date, self, contacts, onAdd: onAddDone, onRemove: onRemoveDone }}
+            />
           </div>
         )
       })}
@@ -155,4 +172,9 @@ type Props = {
   projects: ProjectCollection
   clients: ClientCollection
   self: Contact
+  contacts: Contact[]
+  onAddDone: (done: DoneEntry) => void
+  onRemoveDone: (done: DoneEntry) => void
+  onAddTime: (time: TimeEntry) => void
+  onRemoveTime: (time: TimeEntry) => void
 }

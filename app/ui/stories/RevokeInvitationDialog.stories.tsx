@@ -1,4 +1,3 @@
-import { type Invitation } from "@localfirst/auth"
 import type { Meta, StoryObj } from "@storybook/react"
 import { storyContact } from "ui/stories/util/storyContact"
 import { RevokeInvitationDialog } from "../RevokeInvitationDialog"
@@ -16,7 +15,7 @@ const invitation = {}
 export const _RevokeInvitationDialog: Story = {
   args: {
     contact: storyContact("herb"),
-    invitation: invitation as Invitation,
+    invitation,
     defaultOpen: true,
   },
 }

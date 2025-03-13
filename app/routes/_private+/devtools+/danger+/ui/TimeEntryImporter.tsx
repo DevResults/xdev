@@ -4,12 +4,12 @@ import { csvToTimeEntries } from "lib/csvToTimeEntries"
 import { E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { type Client } from "schema/Client"
-import { ClientCollection, ProvidedClients } from "schema/ClientCollection"
+import { ProvidedClients } from "schema/ClientCollection"
 import { type Contact } from "schema/Contact"
-import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
+import { ProvidedContacts } from "schema/ContactCollection"
 import { type Project } from "schema/Project"
-import { ProjectCollection, ProvidedProjects } from "schema/ProjectCollection"
-import { type TimeEntry } from "schema/TimeEntry"
+import { ProvidedProjects } from "schema/ProjectCollection"
+import { type TimeEntryInput } from "schema/TimeEntry"
 
 export const TimeEntryImporter = ({
   add = NO_OP,
@@ -20,7 +20,7 @@ export const TimeEntryImporter = ({
 }: Props) => {
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [timeEntries, setTimes] = useState<TimeEntry[]>([])
+  const [timeEntries, setTimes] = useState<TimeEntryInput[]>([])
 
   const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
@@ -28,9 +28,9 @@ export const TimeEntryImporter = ({
     pipe(
       csv,
       csvToTimeEntries,
-      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
-      E.provideService(ProvidedProjects, new ProjectCollection(projects)),
-      E.provideService(ProvidedClients, new ClientCollection(clients)),
+      E.provideService(ProvidedContacts, contacts),
+      E.provideService(ProvidedProjects, projects),
+      E.provideService(ProvidedClients, clients),
       E.runSync,
     )
 
@@ -112,5 +112,5 @@ type Props = {
   projects: Project[]
   clients: Client[]
   destroyAll(): void
-  add(t: TimeEntry): void
+  add(t: TimeEntryInput): void
 }

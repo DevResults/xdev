@@ -6,7 +6,7 @@ import { useState } from "react"
 import type { Client } from "schema/Client"
 import { type Contact } from "schema/Contact"
 import type { Project } from "schema/Project"
-import type { TimeEntry } from "schema/TimeEntry"
+import type { TimeEntryInput } from "schema/TimeEntry"
 import { RadioGroup } from "ui/RadioGroup"
 
 export const TimeEntryGenerator = ({
@@ -66,5 +66,5 @@ type Props = {
   projects: Project[]
   clients: Client[]
   destroyAll(): void
-  add(entries: TimeEntry[]): void
+  add(entries: TimeEntryInput[]): void
 }

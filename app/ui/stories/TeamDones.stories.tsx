@@ -5,6 +5,7 @@ import { contacts } from "data/contacts"
 import { generateDones } from "lib/generateDones"
 import type { Contact } from "schema/Contact"
 import { storyContact } from "ui/stories/util/storyContact"
+import { type DoneEntryCollection } from "schema/DoneEntryCollection"
 import { TeamDones } from "../TeamDones"
 
 const random = makeRandom("dones")
@@ -28,7 +29,7 @@ const generateDonesForContacts = (contacts: Contact[]) => {
     productivity: 0.75,
     enthusiasm: 0.05,
     contacts,
-  })
+  }) as DoneEntryCollection
 }
 
 export const Empty: Story = {

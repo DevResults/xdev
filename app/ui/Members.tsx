@@ -5,7 +5,13 @@ import { cx } from "lib/cx"
 import { type ExtendedContact } from "schema/Contact"
 import { Avatar } from "ui/Avatar"
 
-export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () => {} }: Props) => {
+export const Members = ({
+  self,
+  contacts,
+  onPromote = () => {},
+  onDemote = () => {},
+  onInvite = () => {},
+}: Props) => {
   const adminIcon = <IconCircleKey className="size-5 text-primary-500" />
 
   if (!self || !contacts) return null
@@ -97,10 +103,14 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
               {/* Invite or revoke button */}
               <div className="text-center">
                 {!contact.isMember && !contact.isSelf && contact.invitationStatus !== "PENDING" ?
-                  <Button asChild intent="primary" size="xs">
-                    <Link to="/team/members/invite" state={{ userId: contact.id }}>
-                      Invite
-                    </Link>
+                  <Button
+                    intent="primary"
+                    size="xs"
+                    onClick={() => {
+                      onInvite()
+                    }}
+                  >
+                    Invite
                   </Button>
                 : null}
 
@@ -133,6 +143,21 @@ export const Members = ({ self, contacts, onPromote = () => {}, onDemote = () =>
             </div>
           )
         })}
+
+        <div className="col-span-4 grid grid-cols-subgrid gap-2 border-b p-2 text-center">
+          <div></div>
+          <div className="flex flex-1 flex-row items-start gap-2">
+            <Button
+              intent="primary"
+              size="xs"
+              onClick={() => {
+                onInvite()
+              }}
+            >
+              Invite
+            </Button>
+          </div>
+        </div>
       </div>
     </>
   )
@@ -144,6 +169,6 @@ type Props = {
   onPromote?: (userId: string) => void
   onDemote?: (userId: string) => void
   onRemove?: (userId: string) => void
-  onInvite?: (userId: string) => void
+  onInvite?: () => void
   onRevokeInvitation?: (userId: string) => void
 }

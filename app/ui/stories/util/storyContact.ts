@@ -1,29 +1,23 @@
 import { contacts } from "data/contacts"
 import { ExtendedContact } from "schema/Contact"
-import { type InvitationStatus } from "types/types"
 
 export function storyContact(
   firstName: string,
   {
     admin = false, //
-    member = false,
     self = false,
-    invitationStatus,
   }: Params = {},
 ): ExtendedContact {
   const c = contacts.find(c => c.id === firstName.toLowerCase())!
   return new ExtendedContact({
-    ...c,
+    contact: c,
     isSelf: self,
     isAdmin: admin,
-    isMember: member || admin,
-    invitationStatus,
+    identity: undefined, // todo
   })
 }
 
 type Params = {
   admin?: boolean
-  member?: boolean
   self?: boolean
-  invitationStatus?: InvitationStatus
 }

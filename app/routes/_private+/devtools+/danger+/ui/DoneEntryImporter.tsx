@@ -4,20 +4,20 @@ import { csvToDoneEntries } from "lib/csvToDoneEntries"
 import { E, pipe } from "lib/Effect"
 import { useState } from "react"
 import { type Contact } from "schema/Contact"
-import { ContactCollection, ProvidedContacts } from "schema/ContactCollection"
-import { type DoneEntry, type DoneEntryInput } from "schema/DoneEntry"
+import { ProvidedContacts } from "schema/ContactCollection"
+import { type DoneEntryInput } from "schema/DoneEntry"
 
 export const DoneEntryImporter = ({ add = NO_OP, destroyAll = NO_OP, contacts = [] }: Props) => {
   const [importData, setImportData] = useState("")
   const [errors, setErrors] = useState<Error[]>([])
-  const [doneEntries, setDones] = useState<DoneEntry[]>([])
+  const [doneEntries, setDones] = useState<DoneEntryInput[]>([])
   const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined)
 
   const decode = (csv: string) => {
     return pipe(
       csv,
       csvToDoneEntries,
-      E.provideService(ProvidedContacts, new ContactCollection(contacts)),
+      E.provideService(ProvidedContacts, contacts), //
       E.runSync,
     )
   }

@@ -23,8 +23,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Opt out of parallel tests in CI */
-  workers: process.env.CI ? 1 : "100%",
+  /* Opt out of parallel tests */
+  workers: 1,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "list",
@@ -69,18 +69,9 @@ export default defineConfig({
   webServer:
     isPlaywrightUI ?
       []
-    : [
-        {
-          command: "pnpm react-router dev --port 3001",
-          env: { VITE_SYNC_SERVER_PORT: "3031" },
-          url: "http://localhost:3001",
-          reuseExistingServer: false,
-        },
-        {
-          command: "pnpm dev:syncserver",
-          env: { PORT: "3031" },
-          url: "http://localhost:3031",
-          reuseExistingServer: false,
-        },
-      ],
+    : {
+        command: "pnpm react-router dev --port 3001",
+        url: "http://localhost:3001",
+        reuseExistingServer: true,
+      },
 })

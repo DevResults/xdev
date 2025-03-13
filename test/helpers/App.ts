@@ -48,7 +48,7 @@ export class App {
   }
 
   async reload() {
-    await pause(100) // give storage etc. time to finish
+    await pause(1000) // give storage etc. time to finish
     await this.page.reload()
     return this
   }
@@ -142,17 +142,6 @@ export class App {
     return contactRow
   }
 
-  async invite(userName: string) {
-    const contactRow = await this.getContactRow(userName)
-    const inviteButtonLink = contactRow.getByRole("link", { name: "Invite" })
-    await expect(inviteButtonLink).toBeVisible()
-    await inviteButtonLink.click()
-    await this.pressButton("Copy code")
-    await this.page.keyboard.press("Escape")
-    const invitationCode: string = await this.getClipboard()
-    return invitationCode
-  }
-
   async revoke(userName: string) {
     const contactRow = await this.getContactRow(userName)
     const revokeButtonLink = contactRow.getByRole("link", { name: "Revoke" })
@@ -178,22 +167,6 @@ export class App {
     await this.page.keyboard.press("Escape")
     const invitationCode: string = await this.getClipboard()
     return invitationCode
-  }
-
-  async joinAsMember(userName: string, invitationCode: string) {
-    await this.enterFirstName(userName)
-    await this.pressButton("Continue")
-    await this.pressButton("Join a team")
-    await this.page.getByLabel("Invitation code").fill(invitationCode)
-    await this.pressButton("Join")
-  }
-
-  async joinAsDevice(userName: string, invitationCode: string) {
-    await this.enterFirstName(userName)
-    await this.pressButton("Continue")
-    await this.pressButton("Authorize this device")
-    await this.page.getByLabel("Invitation code").fill(invitationCode)
-    await this.pressButton("Join")
   }
 
   async contacts() {

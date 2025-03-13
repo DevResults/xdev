@@ -1,33 +1,29 @@
-import { type Member } from "@localfirst/auth"
-import { useRootDocument } from "hooks/useRootDocument"
-import { useState } from "react"
-import { type ContactId } from "schema/Contact"
-import { useAuth } from "./useAuth"
+import { DeviceKind, useDevices, useIdentity } from "@dxos/react-client/halo"
+import { HaloSpaceMember, Filter, useMembers, useQuery, useSpace } from "@dxos/react-client/echo"
+import { Contact, ExtendedContact } from "schema/Contact"
+import { useLocalState } from "./useLocalState"
 
 /**
  * Takes our auth state and builds a bunch of useful derived state about the user and team.
  */
 export const useTeam = () => {
-  const authState = useAuth()
-  const { user, team } = authState
-
-  // Get the list of team members, and our list of linked devices, and keep them updated
-  const [_, setMembers] = useState<Member[]>(team.members())
-  const [devices, setDevices] = useState(team.members(user.userId).devices)
-  team.on("updated", () => {
-    setMembers(team.members())
-    setDevices(team.members(user.userId).devices)
+  const identity = useIdentity()
+  const { spaceKey } = useLocalState()
+  const space = useSpace(spaceKey)
+  const members = useMembers(space?.key)
+  const contacts = useQuery(space, Filter.schema(Contact)).map(c => {
+    const member = members.find(m => m.identity.identityKey.toString() === c.identityId)
+    const isAdmin = member?.role === HaloSpaceMember.Role.OWNER
+    const isSelf = member?.identity.identityKey.toString() === identity?.identityKey.toString()
+    return new ExtendedContact({ contact: c, isAdmin, isSelf, identity: member?.identity })
   })
-
-  const [rootDoc] = useRootDocument()
-  const contacts = rootDoc ? rootDoc.extendedContacts({ user, team }) : {}
-
-  // Identify our own extended contact
-  const self = contacts[user.userId as ContactId]
+  const devices = useDevices()
+  const device = devices.find(d => d.kind === DeviceKind.CURRENT)
+  const self = contacts.find(d => d.isSelf)!
 
   return {
-    ...authState,
     self,
+    device,
     devices,
     contacts,
   }

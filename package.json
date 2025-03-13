@@ -10,7 +10,7 @@
     "build:shell": "vite build -c vite.config.shell.ts",
     "build:storybook": "storybook build",
     "build:icons": "node ./scripts/generate-icon-types.js",
-    "dev": "run-p dev:open dev:syncserver",
+    "dev": "pnpm dev:open",
     "dev:open": "pnpm dev:start --open",
     "dev:start": "react-router dev --port 3000 --host",
     "dev:syncserver": "cross-env DEBUG=localfirst* NODE_ENV=development node ./scripts/syncserver.js",

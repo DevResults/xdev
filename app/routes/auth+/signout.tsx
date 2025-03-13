@@ -11,7 +11,7 @@ export default function SignOutPage() {
       confirmed={confirmed}
       onConfirm={() => {
         setConfirmed(true)
-        signOut()
+        void signOut()
       }}
     />
   )

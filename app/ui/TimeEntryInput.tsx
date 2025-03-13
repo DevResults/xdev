@@ -21,7 +21,7 @@ export const TimeEntryInput = ({
   content,
   index,
   isFocused = false,
-  self: { id: contactId },
+  self,
   date,
   projects,
   clients,
@@ -97,7 +97,7 @@ export const TimeEntryInput = ({
       // process each line as a separate entry
       const [errors, parsedEntries] = TimeEntry.parseMany({
         input: content,
-        contactId,
+        contactId: self.id,
         date: date.toString(),
         projects,
         clients,

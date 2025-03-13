@@ -1,14 +1,13 @@
 import { useLocalState } from "hooks/useLocalState"
+import { type Client, useClient } from "@dxos/react-client"
 
 export const useSignOut = () => {
   const localState = useLocalState()
+  const client = useClient() as Client
 
-  return () => {
-    // clear user, device, team from local storage
+  return async () => {
+    // clear user, device, team from local storage / halo
     localState.reset()
-
-    // delete automerge-repo database
-    indexedDB.deleteDatabase("localforage")
-    indexedDB.deleteDatabase("automerge")
+    await client.reset()
   }
 }

@@ -1,13 +1,28 @@
 import { Alert, AlertDescription } from "@ui/alert"
+import { create, useSpace, type ReactiveEchoObject } from "@dxos/react-client/echo"
+import type { BaseObject } from "@dxos/echo-schema"
 import { useDatabase } from "hooks/useDatabase"
+import { useLocalState } from "hooks/useLocalState"
 import { DoneEntry } from "schema/DoneEntry"
+import { TimeEntry } from "schema/TimeEntry"
 import { DoneEntryGenerator } from "./ui/DoneEntryGenerator"
 import { DoneEntryImporter } from "./ui/DoneEntryImporter"
 import { TimeEntryGenerator } from "./ui/TimeEntryGenerator"
 import { TimeEntryImporter } from "./ui/TimeEntryImporter"
 
 export default function DangerPage() {
-  const { timeEntries, doneEntries, clients, projects, contacts } = useDatabase()
+  const { spaceKey } = useLocalState()
+  const space = useSpace(spaceKey)
+  const { clients, contacts, doneEntries, projects, timeEntries } = useDatabase()
+
+  const addDone = (done: Omit<DoneEntry, "id">) => space?.db.add(create(DoneEntry, done))
+  const addTimeEntries = (timeEntries: Array<Omit<TimeEntry, "id">>) => {
+    for (const timeEntry of timeEntries) space?.db.add(create(TimeEntry, timeEntry))
+  }
+
+  function destroyAll<T extends ReactiveEchoObject<U>, U extends BaseObject>(list: T[]) {
+    for (const item of list) space?.db.remove(item)
+  }
 
   return (
     <div>
@@ -26,9 +41,9 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <DoneEntryGenerator
-                    contacts={contacts.all()}
-                    add={done => doneEntries.add(done)}
-                    destroyAll={() => doneEntries.destroyAll()}
+                    contacts={contacts}
+                    add={addDone}
+                    destroyAll={() => destroyAll(doneEntries)}
                   />
                 </div>
               ),
@@ -37,9 +52,9 @@ export default function DangerPage() {
               heading: "Import dones data",
               content: (
                 <DoneEntryImporter
-                  contacts={contacts.all()}
-                  add={done => doneEntries.add(new DoneEntry(done))}
-                  destroyAll={() => doneEntries.destroyAll()}
+                  contacts={contacts}
+                  add={addDone}
+                  destroyAll={() => destroyAll(doneEntries)}
                 />
               ),
             },
@@ -48,11 +63,11 @@ export default function DangerPage() {
               content: (
                 <div className="w-[30em]">
                   <TimeEntryGenerator
-                    contacts={contacts.all()}
-                    clients={clients.all()}
-                    projects={projects.all()}
-                    add={t => timeEntries.add(t)}
-                    destroyAll={() => timeEntries.destroyAll()}
+                    contacts={contacts}
+                    clients={clients}
+                    projects={projects}
+                    add={addTimeEntries}
+                    destroyAll={() => destroyAll(timeEntries)}
                   />
                 </div>
               ),
@@ -63,11 +78,11 @@ export default function DangerPage() {
                 <div>
                   <TimeEntryImporter
                     defaultOpen={true}
-                    destroyAll={() => timeEntries.destroyAll()}
-                    add={timeEntry => timeEntries.add(timeEntry)}
-                    contacts={contacts.all()}
-                    clients={clients.all()}
-                    projects={projects.all()}
+                    destroyAll={() => destroyAll(timeEntries)}
+                    add={addTimeEntries}
+                    contacts={contacts}
+                    clients={clients}
+                    projects={projects}
                   />
                 </div>
               ),

@@ -1,17 +1,27 @@
+import { type Client, useClient } from "@dxos/react-client"
+import { useIdentity } from "@dxos/react-client/halo"
+import { useEffect } from "react"
 import { useNavigate } from "react-router"
-import { useLocalState } from "hooks/useLocalState"
 import { UserNameForm } from "ui/UserNameForm"
 
-export default function AuthBeginPage() {
-  const { userName, update } = useLocalState()
+export default function Begin() {
+  const identity = useIdentity()
+  const client = useClient() as Client
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (identity?.profile?.displayName) {
+      void navigate("/auth/setup")
+    }
+  }, [identity, navigate])
 
   return (
     <UserNameForm
-      userName={userName}
+      userName=""
       onSubmit={({ n: userName }) => {
-        update({ userName })
-        void navigate("/auth/setup")
+        void (identity ?
+          client.halo.updateProfile({ displayName: userName })
+        : client.halo.createIdentity({ displayName: userName }))
       }}
     />
   )

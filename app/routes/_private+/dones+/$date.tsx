@@ -7,10 +7,13 @@ import { WeekNav } from "ui/WeekNav"
 
 export default function Dones$DatePage() {
   const { doneEntries } = useDatabase()
-  const { start } = useSelectedWeek()
+  const { start, end } = useSelectedWeek()
   const { self, contacts } = useTeam()
 
-  const dones = doneEntries.findBy("week", start)
+  // get dones for a week
+  const sStart = start.toString()
+  const sEnd = end.toString()
+  const dones = doneEntries.filter(d => d.date >= sStart && d.date <= sEnd)
 
   return (
     <PageLayout
@@ -25,9 +28,11 @@ export default function Dones$DatePage() {
       <div className="flex flex-col gap-2 p-4">
         <TeamDones
           dones={dones}
-          contacts={Object.values(contacts)}
+          contacts={contacts}
           self={self}
-          updateLikes={(id, likes) => doneEntries.update({ id, likes })}
+          updateLikes={(done, likes) => {
+            done.likes = [...likes]
+          }}
         />
       </div>
     </PageLayout>

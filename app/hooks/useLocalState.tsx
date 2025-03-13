@@ -5,14 +5,11 @@ export function useLocalState() {
   const initialState: LocalState = {}
   const [state, setState] = useLocalStorage("xdev-localstate", initialState)
 
-  const { userName, user, device, shareId, rootDocumentId } = state
+  const { spaceKey, invitationCode } = state
 
   return {
-    userName,
-    user,
-    device,
-    shareId,
-    rootDocumentId,
+    spaceKey,
+    invitationCode,
 
     update: (s: Partial<LocalState>) => setState({ ...state, ...s }),
     reset: () => setState(initialState),

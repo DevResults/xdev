@@ -17,7 +17,10 @@ const pwaOptions: Partial<VitePWAOptions> = {
   filename: "sw.ts",
   registerType: "autoUpdate",
   strategies: "injectManifest",
-  injectManifest: { globPatterns: ["**/*.{js,css,html,ico,wasm}"] },
+  injectManifest: {
+    globPatterns: ["**/*.{js,css,html,ico,wasm}"],
+    maximumFileSizeToCacheInBytes: 3_000_000, // default is ~2MB but sometimes we get bigger files
+  },
   manifest: {
     name: "XDev",
     short_name: "XDev",

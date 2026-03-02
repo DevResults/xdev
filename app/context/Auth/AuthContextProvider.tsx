@@ -2,7 +2,7 @@ import type { Repo } from "@automerge/automerge-repo"
 import { RepoContext } from "@automerge/automerge-repo-react-hooks"
 import type * as Auth from "@localfirst/auth"
 import { type AuthProvider } from "@localfirst/auth-provider-automerge-repo"
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
 import { useLocalState } from "hooks/useLocalState"
 import { useSignOut } from "hooks/useSignOut"
@@ -42,7 +42,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
     switch (scenario) {
       case "FIRST_LOAD": {
         // start the auth flow
-        void navigate("/auth/begin")
+        navigate("/auth/begin")
         break
       }
 
@@ -66,7 +66,7 @@ export function AuthContextProvider({ children }: { children: React.ReactNode })
   const signOutIfNotAMember = (team: Auth.Team) => {
     if (user && team.memberWasRemoved(user.userId)) {
       signOut()
-      void navigate("/")
+      navigate("/")
     }
   }
 

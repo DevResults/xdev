@@ -1,5 +1,5 @@
 import { eventPromise } from "@herbcaudill/eventemitter42"
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { createDevice } from "context/Auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
@@ -30,7 +30,7 @@ export default function AuthLinkPage() {
         const rootDocumentId = getRootDocumentIdFromTeam(team)
         update({ user, device, rootDocumentId, shareId })
 
-        void navigate("/")
+        navigate("/")
       }}
     />
   )

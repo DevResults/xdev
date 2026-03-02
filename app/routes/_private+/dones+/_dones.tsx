@@ -1,4 +1,4 @@
-import { Outlet } from "react-router"
+import { Outlet } from "@remix-run/react"
 import { useRedirect } from "hooks/useRedirect"
 import { getSunday } from "lib/getSunday"
 

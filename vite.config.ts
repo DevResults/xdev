@@ -1,5 +1,6 @@
 import { NodeGlobalsPolyfillPlugin as nodeGlobalsPolyfillPlugin } from "@esbuild-plugins/node-globals-polyfill"
-import { reactRouter } from "@react-router/dev/vite"
+import { vitePlugin as remix, type VitePluginConfig } from "@remix-run/dev"
+import { flatRoutes } from "remix-flat-routes"
 import { type Options as AutoImportOptions } from "unplugin-auto-import/types"
 import autoImport from "unplugin-auto-import/vite"
 import iconsResolver from "unplugin-icons/resolver"
@@ -9,6 +10,19 @@ import { VitePWA as vitePWA, type VitePWAOptions } from "vite-plugin-pwa"
 import wasm from "vite-plugin-wasm"
 import tsconfigPaths from "vite-tsconfig-paths"
 import { defineConfig } from "vitest/config"
+
+const remixOptions: VitePluginConfig = {
+  // SPA mode https://remix.run/docs/en/main/future/spa-mode
+  ssr: false,
+
+  // see https://github.com/kiliman/remix-flat-routes
+  ignoredRouteFiles: ["**/*"],
+  routes: async defineRoutes =>
+    flatRoutes("routes", defineRoutes, {
+      // allow colocating route modules with their components
+      ignoredRouteFiles: ["**/lib/*", "**/hooks/*", "**/context/*", "**/ui/*"],
+    }),
+}
 
 const pwaOptions: Partial<VitePWAOptions> = {
   includeAssets: ["favicon.ico"],
@@ -52,7 +66,7 @@ const isStorybook = process.argv[1].includes("storybook")
 
 export default defineConfig({
   plugins: [
-    !isStorybook && reactRouter(),
+    !isStorybook && remix(remixOptions),
     tsconfigPaths(),
     wasm() as Plugin,
     vitePWA(pwaOptions),

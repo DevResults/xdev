@@ -11,8 +11,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
-    "types": ["@react-router/node", "vite/client"],
-    "rootDirs": [".", "./.react-router/types"]
+    "types": ["vite/client"]
   },
   "include": ["*.ts", "test/**/*.ts"]
 }

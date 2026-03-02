@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card"
-import { type ErrorResponse } from "react-router"
+import { type ErrorResponse } from "react-router-dom"
 import { CenteredLayout } from "./layouts/CenteredLayout"
 
 const isRouteErrorResponse = (e: Error | ErrorResponse): e is ErrorResponse => {

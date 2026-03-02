@@ -1,6 +1,6 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useTeam } from "hooks/useTeam"
-import { useLocation, useNavigate } from "react-router"
+import { useLocation, useNavigate } from "react-router-dom"
 import type { ContactId } from "schema/Contact"
 import { RemoveMemberDialog } from "ui/RemoveMemberDialog"
 
@@ -21,7 +21,7 @@ export default function RemovePage() {
   return (
     <RemoveMemberDialog
       defaultOpen={true}
-      onClose={async () => navigate("..")}
+      onClose={() => navigate("..")}
       contact={contact}
       remove={() => {
         team.remove(contact.id)

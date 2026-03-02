@@ -1,11 +1,11 @@
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { useLocalState } from "hooks/useLocalState"
 import { SetupOptions } from "ui/SetupOptions"
 
 export default function AuthSetupPage() {
   const { userName } = useLocalState()
   const navigate = useNavigate()
-  if (!userName) void navigate("/auth/begin")
+  if (!userName) navigate("/auth/begin")
 
   return <SetupOptions />
 }

@@ -1,7 +1,7 @@
 import { useDatabase } from "hooks/useDatabase"
 import { useMemberInvitationGenerator } from "hooks/useMemberInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
-import { useLocation, useNavigate } from "react-router"
+import { useLocation, useNavigate } from "react-router-dom"
 import { type ContactId } from "schema/Contact"
 import { InviteMemberDialog } from "ui/InviteMemberDialog"
 
@@ -26,7 +26,7 @@ export default function MembersInvitePage() {
   return (
     <InviteMemberDialog
       defaultOpen={true}
-      onClose={async () => navigate("..")}
+      onClose={() => navigate("..")}
       contact={contact}
       invitationCode={invitationCode}
     />

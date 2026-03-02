@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@remix-run/react"
+import { Link, useLocation } from "react-router"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useRedirect } from "hooks/useRedirect"
 import { useSelectedYear } from "hooks/useSelectedYear"

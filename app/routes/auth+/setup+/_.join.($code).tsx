@@ -5,7 +5,7 @@ import { eventPromise } from "@herbcaudill/eventemitter42"
 import * as Auth from "@localfirst/auth"
 import { createUser } from "@localfirst/auth"
 import { type AuthErrorType } from "@localfirst/auth-provider-automerge-repo"
-import { useNavigate, useParams } from "@remix-run/react"
+import { useNavigate, useParams } from "react-router"
 import { createDevice, type UserInfo } from "context/Auth/createDevice"
 import { getRootDocumentIdFromTeam } from "context/Auth/getRootDocumentIdFromTeam"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
@@ -95,7 +95,7 @@ export default function AuthJoinPage() {
     // Save our user info etc. to local storage
     update({ user, device, rootDocumentId, shareId })
 
-    navigate("/")
+    void navigate("/")
   }
 
   return invitationCodeFromUrl ?

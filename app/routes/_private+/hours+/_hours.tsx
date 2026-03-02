@@ -1,4 +1,4 @@
-import { Outlet } from "@remix-run/react"
+import { Outlet } from "react-router"
 import { useRedirect } from "hooks/useRedirect"
 import { getCurrentYear } from "lib/getCurrentYear"
 

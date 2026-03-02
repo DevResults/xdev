@@ -1,5 +1,5 @@
 import type { Device, DeviceWithSecrets, UnixTimestamp } from "@localfirst/auth"
-import { Link } from "@remix-run/react"
+import { Link } from "react-router"
 import { Button } from "@ui/button"
 import { cx } from "lib/cx"
 import { getBrowserIcon, getDeviceIcon, getOsIcon } from "lib/getDeviceIcon"

@@ -1,6 +1,6 @@
 import { useInvitation } from "hooks/useInvitation"
 import { useTeam } from "hooks/useTeam"
-import { useLocation, useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router"
 import type { ContactId } from "schema/Contact"
 import { RevokeInvitationDialog } from "ui/RevokeInvitationDialog"
 
@@ -23,7 +23,7 @@ export default function RevokeInvitationPage() {
   return (
     <RevokeInvitationDialog
       defaultOpen={true}
-      onClose={() => navigate("..")}
+      onClose={async () => navigate("..")}
       contact={contact}
       invitation={invitation}
       revoke={revoke}

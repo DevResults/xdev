@@ -4,7 +4,7 @@
 
 import { createUser } from "@localfirst/auth"
 import { getShareId } from "@localfirst/auth-provider-automerge-repo"
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "react-router"
 import { createDevice, type UserInfo } from "context/Auth/createDevice"
 import { getInitialContacts } from "context/Auth/getInitialContacts"
 import { initializeAuthRepo } from "context/Auth/initializeAuthRepo"
@@ -26,7 +26,7 @@ export default function AuthCreatePage() {
   // hooks ↑
 
   if (!userName) {
-    navigate("/auth/begin")
+    void navigate("/auth/begin")
     return null
   }
 
@@ -68,7 +68,7 @@ export default function AuthCreatePage() {
         update({ user, device, rootDocumentId, shareId })
 
         // Navigate to the app
-        navigate("/")
+        void navigate("/")
       }}
     />
   )

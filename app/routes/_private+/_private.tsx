@@ -1,4 +1,4 @@
-import { Outlet } from "@remix-run/react"
+import { Outlet } from "react-router"
 import { AuthContextProvider } from "context/Auth/AuthContextProvider"
 import { DatabaseContextProvider } from "context/Database/DatabaseContextProvider"
 import { useTeam } from "hooks/useTeam"

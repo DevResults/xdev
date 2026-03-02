@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */ // state is any
 
-import { useLocation, useNavigate } from "react-router"
+import { useLocation, useNavigate } from "@remix-run/react"
 import { useEffect } from "react"
 
 export function useRedirect({ from, to, condition = true }: Params) {
@@ -10,11 +10,11 @@ export function useRedirect({ from, to, condition = true }: Params) {
     if (!condition) return
     if (typeof from === "string" && pathname === from) {
       console.log(`redirecting from ${from} to ${to}`)
-      void navigate(to, { state })
+      navigate(to, { state })
     } else if (from instanceof RegExp && from.test(pathname)) {
       const newTo = pathname.replace(from, to)
       console.log(`redirecting from ${from} to ${newTo}`)
-      void navigate(newTo, { state })
+      navigate(newTo, { state })
     }
   }, [pathname])
 }

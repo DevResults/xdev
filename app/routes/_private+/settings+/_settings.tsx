@@ -1,4 +1,4 @@
-import { Outlet } from "react-router"
+import { Outlet } from "react-router-dom"
 import { SecondaryNav } from "ui/SecondaryNav"
 import { PageLayout } from "ui/layouts/PageLayout"
 

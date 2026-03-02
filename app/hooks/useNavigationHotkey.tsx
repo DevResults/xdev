@@ -1,10 +1,10 @@
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { useHotkeys } from "react-hotkeys-hook"
 
 export function useNavigationHotkey(keys: string, path: string) {
   const navigate = useNavigate()
   useHotkeys(keys, e => {
     e.preventDefault()
-    void navigate(path, { relative: "path" })
+    navigate(path, { relative: "path" })
   })
 }

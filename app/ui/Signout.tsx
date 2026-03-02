@@ -1,6 +1,6 @@
 import { Button } from "@ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@ui/card"
-import { Link } from "react-router"
+import { Link } from "@remix-run/react"
 
 export const Signout = ({ confirmed = false, onConfirm = () => {} }: Props) => {
   const warning = (

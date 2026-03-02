@@ -1,4 +1,4 @@
-import { useRouteError } from "react-router"
+import { useRouteError } from "@remix-run/react"
 import { ErrorScreen } from "ui/ErrorScreen"
 
 export function ErrorBoundary() {

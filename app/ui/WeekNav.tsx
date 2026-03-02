@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from "react-router"
+import { Link, useLocation, useParams } from "@remix-run/react"
 import { useNavigationHotkey } from "hooks/useNavigationHotkey"
 import { useSelectedWeek } from "hooks/useSelectedWeek"
 import { formatDateRange } from "lib/formatDateRange"

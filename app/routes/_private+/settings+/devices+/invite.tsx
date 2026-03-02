@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { useDeviceInvitationGenerator } from "hooks/useDeviceInvitationGenerator"
 import { useTeam } from "hooks/useTeam"
 import { InviteDeviceDialog } from "ui/InviteDeviceDialog"
@@ -15,7 +15,7 @@ export default function DevicesInvitePage() {
   return (
     <InviteDeviceDialog
       defaultOpen={true}
-      onClose={async () => navigate("..")}
+      onClose={() => navigate("..")}
       invitationCode={invitationCode}
     />
   )

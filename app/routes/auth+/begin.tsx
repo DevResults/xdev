@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router"
+import { useNavigate } from "@remix-run/react"
 import { useLocalState } from "hooks/useLocalState"
 import { UserNameForm } from "ui/UserNameForm"
 
@@ -11,7 +11,7 @@ export default function AuthBeginPage() {
       userName={userName}
       onSubmit={({ n: userName }) => {
         update({ userName })
-        void navigate("/auth/setup")
+        navigate("/auth/setup")
       }}
     />
   )

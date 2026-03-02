@@ -1,6 +1,6 @@
 import { useRedirect } from "hooks/useRedirect"
 import { cx } from "lib/cx"
-import { NavLink } from "react-router"
+import { NavLink } from "react-router-dom"
 
 export function SecondaryNav({ heading, items = [], parent: parentPath }: Props) {
   const [firstItem] = items

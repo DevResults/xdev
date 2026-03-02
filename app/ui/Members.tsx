@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { Link } from "@remix-run/react"
 import { Button } from "@ui/button"
 import { by } from "lib/by"
 import { cx } from "lib/cx"

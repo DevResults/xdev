@@ -71,7 +71,7 @@ export default defineConfig({
       []
     : [
         {
-          command: "pnpm react-router dev --port 3001",
+          command: "pnpm remix vite:dev --port 3001",
           env: { VITE_SYNC_SERVER_PORT: "3031" },
           url: "http://localhost:3001",
           reuseExistingServer: false,
